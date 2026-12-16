@@ -38,6 +38,9 @@ Impronta SHA-256 del certificato (pubblica):
 
 Perché Android apra il gioco senza la barra dell'indirizzo in cima, il sito deve dichiarare di riconoscere l'app:
 `assetlinks.json` va pubblicato alla radice del dominio, in `https://timrouter.dns.army/.well-known/assetlinks.json`.
+Il file del dominio è uno solo per tutte le app (AETHER, Retro486...) e sta nel repository della landing di
+Balthasar (`.well-known/assetlinks.json`, installato dal suo `installa.sh`). Se la chiave di firma di AETHER
+cambia, va aggiornata la sua voce lì, oltre che in `android/assetlinks.json` qui.
 Finché non c'è, l'app funziona lo stesso, ma mostra una sottile barra con l'indirizzo.
 
 ## Installare sul telefono

@@ -537,7 +537,9 @@ con Chrome; si installa permettendo le origini sconosciute).
 
 L'app è una Trusted Web Activity generata con Bubblewrap: un guscio di pochi MB che apre il gioco in linea a tutto
 schermo, quindi è sempre aggiornata senza ripubblicarla. Il dominio la riconosce con
-`https://timrouter.dns.army/.well-known/assetlinks.json`, servito dalla configurazione Apache di AETHER.
+`https://timrouter.dns.army/.well-known/assetlinks.json`. Il file è unico per tutto il dominio e lo installa la
+landing di Balthasar (`.well-known/assetlinks.json` nel suo repository), con una voce per ogni app: quella di
+AETHER è la stessa di `android/assetlinks.json`.
 Come rigenerarla, compilarla e firmarla: [android/README.md](android/README.md).
 
 ## Lingue
