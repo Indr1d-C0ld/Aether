@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.29.0](https://img.shields.io/badge/versione-0.29.0-39ff88)
+![Versione 0.29.1](https://img.shields.io/badge/versione-0.29.1-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -350,6 +350,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.29.1 | 22 dicembre 2026 | Rete: solo le differenze e compresse, accessi che non fermano il mondo, server che regge messaggi malformati |
 | 0.29.0 | 27 novembre 2026 | AETHER anche in inglese: interfaccia, traguardi e testi del mondo, per chi lo sceglie |
 | 0.28.1 | 27 novembre 2026 | Zoom libero sulla mappa: rotella, due dita, pulsanti |
 | 0.28.0 | 26 novembre 2026 | L'app Android |
@@ -420,7 +421,8 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 32 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito: più di dieci minuti
+scripts/test-all.sh                 # tutti i 33 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=6 per sei): circa cinque minuti
+node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-soc.ts 7099      # sala operativa blu: presidi, sensori come prova, analista (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/economy.ts             # economia: ricompense per grado, CR/ora, ore per salire di livello (senza server)

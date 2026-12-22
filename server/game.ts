@@ -580,7 +580,6 @@ export class Game {
   flush() {
     if (!this.persistDirty.size) return;
     const keys = [...this.persistDirty];
-    this.persistDirty.clear();
     this.store.transaction(() => {
       for (const key of keys) {
         const [kind, ...rest] = key.split(":");
@@ -601,6 +600,8 @@ export class Game {
         else this.store.remove(kind!, id);
       }
     });
+    // solo a scrittura riuscita: se il disco protesta si riprova al giro dopo
+    this.persistDirty.clear();
   }
 
   // ============================================================ PROFONDITÀ
@@ -3281,6 +3282,7 @@ export class Game {
     const before = agent.credits;
     const opBefore = this.ops.get(agent.id);
     const nodeBefore = opBefore ? this.node(opBefore.chain.at(-1)!) : null;
+    p = cleanParams(p);
     const r = this.actInner(agent, a, p);
     if (r.ok && !agent.npc) {
       if (a === "sys") this.deed(agent, `sys:${String(p.cmd)}`, nodeBefore);
@@ -5232,6 +5234,21 @@ export class Game {
 }
 
 class UserError extends Error {}
+
+/**
+ * I parametri che arrivano dalla rete: solo dati semplici. Un oggetto con un suo «toString» o «constructor» farebbe
+ * saltare ogni String(...) del motore; qui quelle chiavi spariscono, a ogni livello.
+ */
+const POISON = new Set(["toString", "valueOf", "toJSON", "constructor", "prototype", "__proto__"]);
+function cleanParams(p: unknown): Record<string, unknown> {
+  const clean = (v: unknown, depth: number): unknown => {
+    if (v === null || typeof v !== "object") return v;
+    if (depth > 4) return null;
+    if (Array.isArray(v)) return v.slice(0, 200).map((x) => clean(x, depth + 1));
+    return Object.fromEntries(Object.entries(v).filter(([k]) => !POISON.has(k)).map(([k, x]) => [k, clean(x, depth + 1)]));
+  };
+  return p && typeof p === "object" && !Array.isArray(p) ? (clean(p, 0) as Record<string, unknown>) : {};
+}
 
 export type AgentDoc = Agent;
 export type NodeDoc = WNode;

@@ -1,10 +1,10 @@
 // Server AETHER: HTTP statico (build del client) + WebSocket autoritativo.
 import { createServer, type IncomingMessage } from "node:http";
 import { readFile, stat } from "node:fs/promises";
-import { extname, join, normalize } from "node:path";
+import { extname, join, normalize, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { WebSocketServer, type WebSocket } from "ws";
-import { Store } from "./db.ts";
+import { hashPass, Store } from "./db.ts";
 import { Game, type AgentDoc } from "./game.ts";
 import { installAdmin } from "./admin.ts";
 import { installSocial } from "./social.ts";
@@ -31,7 +31,7 @@ import { installTurf } from "./turf.ts";
 import { installLeaks } from "./leaks.ts";
 import { installLongOps } from "./longops.ts";
 import type { AdminSession } from "../shared/admin.ts";
-import type { ClientMsg, Faction, ServerMsg } from "../shared/types.ts";
+import type { ClientMsg, Faction, NodeView, ServerMsg } from "../shared/types.ts";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const DIST = join(ROOT, "dist");
@@ -80,7 +80,16 @@ const MIME: Record<string, string> = {
 };
 
 const http = createServer(async (req, res) => {
-  const url = new URL(req.url ?? "/", "http://x");
+  // un indirizzo malformato («/%ff», «//») non deve far cadere il server
+  let url: URL;
+  let pathname: string;
+  try {
+    url = new URL(req.url ?? "/", "http://x");
+    pathname = decodeURIComponent(url.pathname);
+  } catch {
+    res.writeHead(400).end();
+    return;
+  }
   if (url.pathname === "/health") {
     res.writeHead(200, { "content-type": "application/json" });
     // per la landing e il bot di Balthasar: numeri, mai nomi
@@ -99,9 +108,9 @@ const http = createServer(async (req, res) => {
     );
     return;
   }
-  let path = normalize(decodeURIComponent(url.pathname)).replace(/^(\.\.[/\\])+/, "");
+  const path = normalize(pathname).replace(/^(\.\.[/\\])+/, "");
   let file = join(DIST, path);
-  if (!file.startsWith(DIST)) {
+  if (file.includes("\0") || (file !== DIST && !file.startsWith(DIST + sep))) {
     res.writeHead(403).end();
     return;
   }
@@ -125,7 +134,8 @@ const http = createServer(async (req, res) => {
 });
 
 // Un messaggio del client è un comando di poche centinaia di byte: niente di più grande passa.
-const wss = new WebSocketServer({ server: http, path: "/ws", maxPayload: 16 * 1024 });
+// Lo stato si comprime (è JSON ripetitivo: circa un quinto); i messaggi piccoli no.
+const wss = new WebSocketServer({ server: http, path: "/ws", maxPayload: 16 * 1024, perMessageDeflate: { threshold: 1024, zlibDeflateOptions: { level: 3 }, serverNoContextTakeover: true, clientNoContextTakeover: true } });
 const HANDLE_RE = /^[A-Za-z0-9_\-]{3,16}$/;
 
 // ------------------------------------------------------------ difese per un server su internet
@@ -163,6 +173,12 @@ class Limiter {
   add(key: string) {
     this.hits.set(key, [...this.recent(key), Date.now()]);
   }
+  /** Toglie l'ultimo: il tentativo era buono. */
+  forgive(key: string) {
+    const list = this.recent(key).slice(0, -1);
+    if (list.length) this.hits.set(key, list);
+    else this.hits.delete(key);
+  }
   wait(key: string) {
     const list = this.recent(key);
     return list.length ? Math.ceil((list[0]! + this.windowMs - Date.now()) / 60_000) : 0;
@@ -175,8 +191,31 @@ const badLogins = new Limiter(() => (DEV ? 1e6 : game.num("loginFails")), 15 * 6
 const signups = new Limiter(() => (DEV ? 1e6 : game.num("signupsPerHour")), 60 * 60_000);
 
 // ------------------------------------------------------------ connessioni aperte (per il pannello)
-type Conn = { ws: WebSocket; ip: string; since: number; msgs: number; agentId: string | null };
+type Conn = {
+  ws: WebSocket;
+  ip: string;
+  since: number;
+  msgs: number;
+  agentId: string | null;
+  alive: boolean; // ha risposto all'ultimo ping
+  delta: boolean; // vuole solo le differenze
+  sent: Map<string, string> | null; // l'ultimo stato mandato, voce per voce (null: ancora niente)
+  sentNodes: Map<string, string>;
+};
 const conns = new Set<Conn>();
+/** Connessioni contemporanee da uno stesso indirizzo (una casa, un'aula). */
+const CONNS_PER_IP = 24;
+// Un telefono che perde il segnale non chiude la connessione: senza un ping resterebbe «in linea» per sempre.
+setInterval(() => {
+  for (const c of conns) {
+    if (!c.alive) {
+      c.ws.terminate();
+      continue;
+    }
+    c.alive = false;
+    c.ws.ping();
+  }
+}, 30_000).unref();
 
 function ipBanned(ip: string) {
   const t = Date.now();
@@ -295,10 +334,16 @@ setInterval(() => {
 wss.on("connection", (ws, req) => {
   let agentId: string | null = null;
   const ip = clientIp(req);
-  const conn: Conn = { ws, ip, since: Date.now(), msgs: 0, agentId: null };
+  const conn: Conn = { ws, ip, since: Date.now(), msgs: 0, agentId: null, alive: true, delta: false, sent: null, sentNodes: new Map() };
+  ws.on("pong", () => (conn.alive = true));
+  ws.on("error", () => ws.terminate());
   if (ipBanned(ip)) {
     send(ws, { t: "auth_err", error: "indirizzo bloccato dall'amministrazione" });
     ws.close(4003, "bloccato");
+    return;
+  }
+  if (!DEV && [...conns].filter((c) => c.ip === ip).length >= CONNS_PER_IP) {
+    ws.close(1013, "troppe connessioni");
     return;
   }
   conns.add(conn);
@@ -306,9 +351,30 @@ wss.on("connection", (ws, req) => {
   let burst = 0;
   let burstAt = Date.now();
 
-  const bind = (id: string, lang?: unknown) => {
+  /** Lascia il posto: se era l'ultima finestra di quell'handle, esce dal Reticolo. */
+  const unbind = () => {
+    if (!agentId) return;
+    const me = game.agents.get(agentId);
+    if (me) me.lastSeen = Date.now();
+    const set = sockets.get(agentId);
+    set?.delete(ws);
+    if (!set?.size) {
+      sockets.delete(agentId);
+      game.online.delete(agentId);
+      if (me) irc.disconnected(me), bbs.hangup(me);
+    }
+    agentId = null;
+    conn.agentId = null;
+  };
+
+  const bind = (id: string, lang?: unknown, delta?: unknown) => {
+    // chi rientra con un altro handle dalla stessa connessione lascia quello di prima
+    if (agentId && agentId !== id) unbind();
     agentId = id;
     conn.agentId = id;
+    conn.delta = delta === true;
+    conn.sent = null;
+    conn.sentNodes.clear();
     // la lingua del giocatore: la sceglie nel client, il server la ricorda per i suoi messaggi
     const a = game.agents.get(id)!;
     const l = lang === "en" ? "en" : lang === "it" ? "it" : undefined;
@@ -324,7 +390,12 @@ wss.on("connection", (ws, req) => {
     game.dirty.add(id);
   };
 
+  let authing = false; // un accesso alla volta: la verifica della chiave non blocca il server
   ws.on("message", (raw) => {
+    // qualunque cosa arrivi dalla rete, al peggio si perde quel messaggio
+    onMessage(raw).catch((err: unknown) => console.error("AETHER · messaggio scartato:", err));
+  });
+  const onMessage = async (raw: unknown) => {
     const now = Date.now();
     if (now - burstAt > 1000) {
       burst = 0;
@@ -338,18 +409,21 @@ wss.on("connection", (ws, req) => {
     } catch {
       return;
     }
+    if (!msg || typeof msg !== "object" || typeof msg.t !== "string") return;
     if (msg.t === "hello") {
+      if (typeof msg.token !== "string") return send(ws, { t: "auth_err", error: "sessione scaduta" });
       const id = store.agentForToken(msg.token);
       if (!id || !game.agents.has(id)) return send(ws, { t: "auth_err", error: "sessione scaduta" });
       const why = gate(game.agents.get(id)!);
       if (why) return send(ws, { t: "auth_err", error: why });
-      bind(id, msg.lang);
+      bind(id, msg.lang, msg.delta);
       send(ws, { t: "auth_ok", token: msg.token });
       return pushState(id, true);
     }
     if (msg.t === "auth") {
-      const handle = String(msg.handle ?? "").trim();
-      const pass = String(msg.pass ?? "");
+      if (authing) return;
+      const handle = typeof msg.handle === "string" ? msg.handle.trim() : "";
+      const pass = typeof msg.pass === "string" ? msg.pass.slice(0, 200) : "";
       if (msg.mode === "register") {
         const reg = String(game.cfg("registrations"));
         if (reg === "closed") return send(ws, { t: "auth_err", error: "iscrizioni chiuse: riprova più avanti" });
@@ -359,12 +433,17 @@ wss.on("connection", (ws, req) => {
         if (!HANDLE_RE.test(handle)) return send(ws, { t: "auth_err", error: "handle: 3-16 caratteri, lettere, numeri, - e _" });
         if (pass.length < 6) return send(ws, { t: "auth_err", error: "chiave: almeno 6 caratteri" });
         const faction: Faction = msg.faction === "blue" ? "blue" : "red";
-        const clash = store.handleTaken(handle) || [...game.agents.values()].some((a) => a.handle.toLowerCase() === handle.toLowerCase());
-        if (clash) return send(ws, { t: "auth_err", error: "handle già in uso" });
+        const taken = () => store.handleTaken(handle) || [...game.agents.values()].some((a) => a.handle.toLowerCase() === handle.toLowerCase());
+        if (taken()) return send(ws, { t: "auth_err", error: "handle già in uso" });
         signups.add(ip);
+        authing = true;
+        const hashed = await hashPass(pass).finally(() => (authing = false));
+        // nel frattempo qualcun altro può aver preso lo stesso handle, o la connessione essersi chiusa
+        if (taken()) return send(ws, { t: "auth_err", error: "handle già in uso" });
+        if (ws.readyState !== ws.OPEN) return;
         const awaiting = reg === "approval";
         const agent = game.createAgent(handle, faction, undefined, awaiting);
-        store.createAccount(handle, pass, agent.id);
+        store.createAccountHashed(handle, hashed, agent.id);
         if (awaiting) {
           agent.awaiting = true;
           agent.lastIp = ip;
@@ -377,12 +456,16 @@ wss.on("connection", (ws, req) => {
         }
         game.flush();
         const token = store.issueToken(agent.id);
-        bind(agent.id, msg.lang);
+        bind(agent.id, msg.lang, msg.delta);
         send(ws, { t: "auth_ok", token });
         return pushState(agent.id, true);
       }
       if (badLogins.blocked(ip)) return send(ws, { t: "auth_err", error: `troppi tentativi sbagliati: riprova fra ${badLogins.wait(ip)} min` });
-      const id = store.verify(handle, pass);
+      // il tentativo si conta prima della verifica: tanti insieme non aggirano il limite
+      badLogins.add(ip);
+      authing = true;
+      const id = await store.verify(handle, pass).finally(() => (authing = false));
+      if (ws.readyState !== ws.OPEN) return;
       // il primo accesso dell'amministratore crea il suo agente
       if (id && !game.agents.has(id) && ADMIN_HANDLES.has(handle.toLowerCase())) game.createStaff(store.accountByHandle(handle)!.handle, id);
       if (id && game.agents.has(id) && ADMIN_HANDLES.has(handle.toLowerCase()) && !game.agents.get(id)!.staff) {
@@ -390,37 +473,29 @@ wss.on("connection", (ws, req) => {
         game.touch("agent", id);
       }
       if (!id || !game.agents.has(id)) {
-        badLogins.add(ip);
         console.warn(`AETHER · accesso rifiutato per «${handle.slice(0, 16)}» da ${ip}`);
         return send(ws, { t: "auth_err", error: "handle o chiave errati" });
       }
+      badLogins.forgive(ip);
       const why = gate(game.agents.get(id)!);
       if (why) return send(ws, { t: "auth_err", error: why });
       const token = store.issueToken(id);
-      bind(id, msg.lang);
+      bind(id, msg.lang, msg.delta);
       send(ws, { t: "auth_ok", token });
       return pushState(id, true);
     }
     if (msg.t === "do") {
       if (!agentId) return send(ws, { t: "res", id: msg.id, ok: false, error: "non autenticato" });
+      if (typeof msg.a !== "string") return;
       const r = game.act(agentId, msg.a, msg.p ?? {});
       send(ws, { t: "res", id: msg.id, ...r });
       pushState(agentId, true);
     }
-  });
+  };
 
   ws.on("close", () => {
     conns.delete(conn);
-    if (!agentId) return;
-    const me = game.agents.get(agentId);
-    if (me) me.lastSeen = Date.now();
-    const set = sockets.get(agentId);
-    set?.delete(ws);
-    if (!set?.size) {
-      sockets.delete(agentId);
-      game.online.delete(agentId);
-      if (me) irc.disconnected(me), bbs.hangup(me);
-    }
+    unbind();
   });
 });
 
@@ -428,23 +503,80 @@ wss.on("connection", (ws, req) => {
 // del giocatore e poi al massimo ogni 3 secondi; negli altri aggiornamenti il client tiene quello che ha.
 const nodesSentAt = new Map<string, number>();
 
+const connsOf = (agentId: string) => [...conns].filter((c) => c.agentId === agentId);
+
+/** Lo stato a chi gioca con quell'handle: intero la prima volta, poi solo le voci e i nodi cambiati. */
 function pushState(agentId: string, full = false) {
-  const conns = sockets.get(agentId);
-  if (!conns?.size) return;
+  if (!sockets.get(agentId)?.size) return;
   const withNodes = full || Date.now() - (nodesSentAt.get(agentId) ?? 0) > 3000;
   const s = game.stateFor(agentId, withNodes);
   if (!s) return;
   if (withNodes) nodesSentAt.set(agentId, Date.now());
-  const payload = JSON.stringify({ t: "state", s } satisfies ServerMsg);
-  for (const ws of conns) if (ws.readyState === ws.OPEN) ws.send(payload);
+  let whole: string | null = null;
+  let parts: Map<string, string> | null = null;
+  let nodeParts: Map<string, string> | null = null;
+  for (const c of connsOf(agentId)) {
+    if (c.ws.readyState !== c.ws.OPEN) continue;
+    // la prima volta (o a chi non vuole le differenze) va tutto
+    if (!c.delta || (!c.sent && !s.nodes)) {
+      c.ws.send((whole ??= JSON.stringify({ t: "state", s } satisfies ServerMsg)));
+      continue;
+    }
+    parts ??= new Map(Object.entries(s).flatMap(([k, v]) => (k === "nodes" || v === undefined ? [] : [[k, JSON.stringify(v)] as const])));
+    if (s.nodes) nodeParts ??= new Map(s.nodes.map((n: NodeView) => [n.id, JSON.stringify(n)]));
+    if (!c.sent) c.ws.send((whole ??= JSON.stringify({ t: "state", s } satisfies ServerMsg)));
+    else {
+      const changed = [...parts].filter(([k, v]) => c.sent!.get(k) !== v).map(([k, v]) => `${JSON.stringify(k)}:${v}`);
+      const gone = [...c.sent.keys()].filter((k) => !parts!.has(k));
+      let msg = `{"t":"delta","s":{${changed.join(",")}}`;
+      if (gone.length) msg += `,"gone":${JSON.stringify(gone)}`;
+      if (nodeParts) {
+        const set = [...nodeParts].filter(([id, v]) => c.sentNodes.get(id) !== v).map(([, v]) => v);
+        const lost = [...c.sentNodes.keys()].filter((id) => !nodeParts!.has(id));
+        if (set.length) msg += `,"nodes":[${set.join(",")}]`;
+        if (lost.length) msg += `,"lost":${JSON.stringify(lost)}`;
+      }
+      c.ws.send(`${msg}}`);
+    }
+    c.sent = parts;
+    if (nodeParts) c.sentNodes = nodeParts;
+  }
   game.dirty.delete(agentId);
+}
+
+/** I moduli che tengono uno stato proprio. */
+const modules = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups };
+function saveAll() {
+  // un modulo che non riesce a salvare non deve impedirlo agli altri
+  for (const [name, m] of Object.entries(modules))
+    try {
+      m.save();
+    } catch (err) {
+      console.error(`AETHER · salvataggio di ${name} fallito:`, err);
+    }
+  game.flush();
+}
+
+/** Un errore ripetuto a ogni battito riempirebbe il registro: lo stesso si scrive al più una volta al minuto. */
+const loggedAt = new Map<string, number>();
+function logOnce(where: string, err: unknown) {
+  const key = `${where} ${String(err)}`;
+  if (Date.now() - (loggedAt.get(key) ?? 0) < 60_000) return;
+  if (loggedAt.size > 200) loggedAt.clear();
+  loggedAt.set(key, Date.now());
+  console.error(`AETHER · errore in ${where}:`, err);
 }
 
 let last = Date.now();
 let tickN = 0;
 setInterval(() => {
   const t = Date.now();
-  game.tick(t - last);
+  // un difetto in un angolo del mondo non deve spegnerlo tutto
+  try {
+    game.tick(t - last);
+  } catch (err) {
+    logOnce("tick", err);
+  }
   last = t;
   tickN += 1;
   // stato ai client: chi ha un'operazione aperta a ogni tick, gli altri al massimo una volta al secondo
@@ -453,71 +585,34 @@ setInterval(() => {
       game.dirty.delete(id);
       continue;
     }
-    if (game.ops.has(id) || tickN % 4 === 0) pushState(id);
+    if (game.ops.has(id) || tickN % 4 === 0)
+      try {
+        pushState(id);
+      } catch (err) {
+        logOnce("stato", err);
+      }
   }
-  if (tickN % FLUSH_TICKS === 0) {
-    irc.save();
-  bbs.save();
-  malware.save();
-  life.save();
-  orgs.save();
-  citizens.save();
-  stocks.save();
-  fence.save();
-  intel.save();
-  law.save();
-  black.save();
-  scars.save();
-  domino.save();
-  nemesis.save();
-  turf.save();
-  longops.save();
-  startups.save();
-    game.flush();
-  }
+  if (tickN % FLUSH_TICKS === 0)
+    try {
+      saveAll();
+    } catch (err) {
+      logOnce("salvataggio", err);
+    }
 }, 250);
 
-process.on("SIGINT", () => {
-  irc.save();
-  bbs.save();
-  malware.save();
-  life.save();
-  orgs.save();
-  citizens.save();
-  stocks.save();
-  fence.save();
-  intel.save();
-  law.save();
-  black.save();
-  scars.save();
-  domino.save();
-  nemesis.save();
-  turf.save();
-  longops.save();
-  startups.save();
-  game.flush();
-  process.exit(0);
-});
-process.on("SIGTERM", () => {
-  irc.save();
-  bbs.save();
-  malware.save();
-  life.save();
-  orgs.save();
-  citizens.save();
-  stocks.save();
-  fence.save();
-  intel.save();
-  law.save();
-  black.save();
-  scars.save();
-  domino.save();
-  nemesis.save();
-  turf.save();
-  longops.save();
-  startups.save();
-  game.flush();
-  process.exit(0);
+for (const sig of ["SIGINT", "SIGTERM"] as const)
+  process.on(sig, () => {
+    saveAll();
+    process.exit(0);
+  });
+// Ultima rete: se qualcosa sfugge, il mondo si salva prima di chiudere (systemd lo riaccende).
+process.on("uncaughtException", (err) => {
+  console.error("AETHER · errore non gestito, salvo e chiudo:", err);
+  try {
+    saveAll();
+  } finally {
+    process.exit(1);
+  }
 });
 
 http.listen(PORT, HOST, () => {

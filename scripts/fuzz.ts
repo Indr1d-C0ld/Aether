@@ -1,0 +1,205 @@
+// Prova a caso: quattro giocatori mandano al motore ogni azione del gioco con parametri veri, sbagliati e ostili, e dopo
+// ogni azione si controlla che il mondo sia ancora sano (crediti interi, finiti e mai negativi, stato serializzabile,
+// nessun errore interno, nessuna azione lenta, nessun prototipo inquinato). Motore in memoria, orologio finto, seme fisso.
+// Uso: node scripts/fuzz.ts [seme] [azioni]     (predefiniti: 1, 20000; esce con 1 se trova qualcosa)
+import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+const seed = Number(process.argv[2] ?? 1);
+const steps = Number(process.argv[3] ?? 20000);
+delete process.env.AETHER_DEV; // come in produzione: niente comandi di prova
+let rs = seed * 2654435761;
+const rnd = () => {
+  rs = (rs + 0x6d2b79f5) | 0;
+  let x = Math.imul(rs ^ (rs >>> 15), 1 | rs);
+  x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+  return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+};
+Math.random = rnd;
+const pick = <T,>(l: readonly T[]): T => l[Math.floor(rnd() * l.length)]!;
+let fake = Date.now();
+Date.now = () => fake;
+
+const { Store } = await import("../server/db.ts");
+const { Game } = await import("../server/game.ts");
+const { installSocial } = await import("../server/social.ts");
+const { installIrc } = await import("../server/irc.ts");
+const { installZones } = await import("../server/zones.ts");
+const { installBio } = await import("../server/bio.ts");
+const { installBbs } = await import("../server/bbs.ts");
+const { installMalware } = await import("../server/malware.ts");
+const { installOrgs } = await import("../server/orgs.ts");
+const { installLife } = await import("../server/life.ts");
+const { installCitizens } = await import("../server/citizens.ts");
+const { installStocks } = await import("../server/stocks.ts");
+const { installFence } = await import("../server/fence.ts");
+const { installStartups } = await import("../server/startups.ts");
+const { installFronts } = await import("../server/fronts.ts");
+const { installIntel } = await import("../server/intel.ts");
+const { installLaw } = await import("../server/law.ts");
+const { installBlackMarket } = await import("../server/blackmarket.ts");
+const { installScars } = await import("../server/scars.ts");
+const { installSurprises } = await import("../server/surprises.ts");
+const { installDomino } = await import("../server/domino.ts");
+const { installNemesis } = await import("../server/nemesis.ts");
+const { installTurf } = await import("../server/turf.ts");
+const { installLeaks } = await import("../server/leaks.ts");
+const { installLongOps } = await import("../server/longops.ts");
+
+const dir = mkdtempSync(join(tmpdir(), "aether-fuzz-"));
+const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
+const social = installSocial(game);
+const irc = installIrc(game, social, () => {});
+const zones = installZones(game);
+installBio(game, zones);
+const bbs = installBbs(game);
+installMalware(game, bbs);
+const orgs = installOrgs(game);
+installLife(game, bbs);
+const citizens = installCitizens(game, zones, orgs);
+installStocks(game, orgs);
+installFence(game);
+installStartups(game, orgs, citizens);
+installFronts(game, orgs);
+installIntel(game, orgs, citizens);
+installLaw(game, orgs);
+installBlackMarket(game, orgs);
+installScars(game, orgs);
+installSurprises(game, orgs);
+installDomino(game, orgs);
+installNemesis(game, orgs);
+installTurf(game, orgs, social);
+installLeaks(game, orgs);
+installLongOps(game, orgs, zones, citizens);
+
+// ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
+const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
+const words = new Set<string>();
+for (const t of src) for (const m of t.matchAll(/(?:case |[!=]== )"([A-Za-z]+)"/g)) words.add(m[1]!);
+const gameSrc = readFileSync("server/game.ts", "utf8");
+const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
+const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
+const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
+const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone"];
+const actions = [...core, ...soc, ...mods, ...mods];
+const cmds = [...words];
+
+const players = ["fuzzA", "fuzzB", "fuzzC", "fuzzD"].map((h, i) => game.createAgent(h, i % 2 ? "blue" : "red", undefined, true));
+const refill = (a: (typeof players)[number]) => {
+  a.credits = 50000;
+  a.xp = 9000;
+  a.heat = 5;
+  a.jailUntil = 0;
+  a.charges = [];
+  Object.assign(a.tools, { proxy: 3, firewall: 3, breaker: 3, monbypass: 3, decrypt: 3, logdel: 3, tracker: 3, wardialer: 3, dict: 3, worm: 3, bdkit: 3, patch: 3, honeypot: 3 });
+  Object.assign(a.hw, { cpu: 5, modem: 5, memory: 5, shield: 4 });
+  for (let i = 0; i < 4; i += 1) game.giveItem(a, game.rollItem([1, 1, 1, 1]));
+};
+players.forEach(refill);
+const nodes = [...game.nodes.values()];
+const relays = nodes.filter((n) => n.kind === "relay").map((n) => n.id);
+for (const a of players) (a.knownNodes = nodes.slice(0, 200).map((n) => n.id)), game.online.add(a.id);
+
+const nasty: unknown[] = [null, undefined, "", " ", 0, -1, 1, 0.5, 1e308, -1e308, NaN, Infinity, "NaN", "1e999", "-5", true, [], {}, [null], { toString: 1 }, { a: 1 }, "__proto__", "constructor", "toString", "hasOwnProperty", "a".repeat(5000), "\u0000", "<b>x</b>", "💥", "%s", 2 ** 53];
+const nums: unknown[] = [1, 2, 3, 5, 10, 50, 100, 250, 500, 1000, 5000, 0.5, 1.7, 100.25, -100, -0.5];
+const keys = ["id", "key", "cmd", "nodeId", "handle", "amount", "price", "reward", "hours", "n", "tool", "hw", "missionId", "answer", "fileId", "password", "chain", "targetIp", "region", "act", "cell", "from", "to", "zone", "bbs", "thread", "area", "text", "title", "name", "body", "goal", "conds", "stake", "choice", "use", "gang", "pid", "query", "q", "recordId", "field", "value", "index", "opId", "city", "code", "mods", "door", "good", "arg", "params", "tag", "motto", "slot", "kind", "file", "pass", "desc", "need", "job", "target", "p"];
+const real = (k: string, a: (typeof players)[number]): unknown => {
+  const op = game.ops.get(a.id);
+  const at = op ? game.nodes.get(op.chain.at(-1)!) : null;
+  switch (k) {
+    case "cmd": case "act": case "use": case "choice": case "goal": case "kind": case "job": return pick(cmds);
+    case "handle": case "target": return pick(players).handle;
+    case "nodeId": return pick(nodes).id;
+    case "id": return pick([pick(nodes).id, [...game.missions.keys()][0], [...game.listings.keys()][0], a.storage[0]?.key, pick(players).id, `p${Math.floor(rnd() * 100)}`]);
+    case "key": return a.storage.length ? pick(a.storage).key : "x";
+    case "missionId": return pick([...game.missions.keys(), "x"]);
+    case "tool": return pick(Object.keys(a.tools));
+    case "hw": return pick(Object.keys(a.hw));
+    case "fileId": return at?.files.length ? pick(at.files).id : "x";
+    case "password": return at && rnd() < 0.7 ? at.password : "x";
+    case "chain": return [...new Set([pick(relays), pick(relays), pick(nodes).id])];
+    case "region": return pick(["eu", "na", "as", "sa", "af", "oc"]);
+    case "zone": return pick(cmds);
+    case "bbs": return pick(["sottosuolo", "corvo", "torre", "falken"]);
+    case "conds": return [pick(["ghost", "notte", "fretta", "esperti"])];
+    case "from": case "to": return pick([a.account, pick(players).account, "00-000000"]);
+    case "amount": case "price": case "reward": case "stake": case "n": case "hours": case "cell": case "index": return pick(nums);
+    default: return pick(["prova", "Lisbona", "1", pick(cmds)]);
+  }
+};
+const bad = new Map<string, { n: number; example: string }>();
+const report = (what: string, example: string) => {
+  const b = bad.get(what);
+  if (b) b.n += 1;
+  else bad.set(what, { n: 1, example: example.slice(0, 260) });
+};
+let current = "";
+console.error = (e: unknown) => {
+  const st = e instanceof Error ? (e.stack ?? String(e)).split("\n") : [String(e)];
+  report(`errore interno: ${st[0]!.slice(0, 120)} ${(st.find((l) => /server\/|shared\//.test(l)) ?? "").trim().replace(/file:.*?(server|shared)\//, "$1/")}`, current);
+};
+const okBy = new Map<string, number>();
+const slow = new Map<string, number>();
+const gain = new Map<string, number>();
+for (let i = 0; i < steps; i += 1) {
+  const a = pick(players);
+  const act = pick(actions);
+  const p: Record<string, unknown> = {};
+  const hostile = rnd();
+  for (const k of keys) if (rnd() < 0.55) p[k] = rnd() < (hostile < 0.4 ? 0.35 : 0.04) ? pick(nasty) : real(k, a);
+  if (mods.includes(act) || rnd() < 0.5) p.cmd = rnd() < 0.95 ? pick(cmds) : pick(nasty);
+  let wire: Record<string, unknown>;
+  try {
+    wire = JSON.parse(JSON.stringify(p)) as Record<string, unknown>; // quello che può arrivare davvero dalla rete
+  } catch {
+    continue;
+  }
+  const show = JSON.stringify(wire, (_, v: unknown) => (typeof v === "string" && v.length > 40 ? v.slice(0, 40) + "…" : v));
+  current = `${a.handle} ${act} ${show}`;
+  const before = players.map((x) => x.credits);
+  const total = before.reduce((x, y) => x + y, 0);
+  const t0 = performance.now();
+  try {
+    const r = game.act(a.id, act, wire);
+    if (r.ok) okBy.set(act, (okBy.get(act) ?? 0) + 1);
+    JSON.stringify(r);
+  } catch (e) {
+    report(`ECCEZIONE non gestita in act: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current);
+  }
+  const ms = performance.now() - t0;
+  if (ms > 60) slow.set(act, Math.max(slow.get(act) ?? 0, Math.round(ms)));
+  for (const [j, x] of players.entries()) {
+    if (!Number.isFinite(x.credits)) report(`crediti non finiti dopo ${act}`, current);
+    else if (x.credits < 0) report(`crediti negativi dopo ${act}`, current);
+    else if (!Number.isInteger(x.credits) && Number.isInteger(before[j]!)) report(`crediti con decimali dopo ${act}`, current);
+    if (![x.xp, x.heat, x.fame, x.ethics].every(Number.isFinite)) report(`xp/calore/fama non finiti dopo ${act}`, current), refill(x), (x.fame = 10), (x.ethics = 0);
+    if (!Number.isFinite(x.credits) || x.credits < 0) x.credits = 50000;
+  }
+  const d = players.reduce((x, y) => x + y.credits, 0) - total;
+  if (d > 0) gain.set(act, Math.max(gain.get(act) ?? 0, Math.round(d)));
+  if (({} as Record<string, unknown>).a !== undefined || Object.keys(Object.prototype).length) report(`prototipo inquinato da ${act}`, current);
+  if (i % 7 === 0) {
+    fake += pick([250, 2000, 20_000]);
+    try {
+      game.tick(250);
+    } catch (e) {
+      report(`ECCEZIONE nel battito: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current);
+    }
+  }
+  if (i % 25 === 0)
+    try {
+      JSON.stringify(game.stateFor(a.id, true));
+    } catch (e) {
+      report(`ECCEZIONE nello stato: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current);
+    }
+  if (i % 1500 === 0) players.forEach(refill);
+}
+rmSync(dir, { recursive: true, force: true });
+const lazy = [...new Set(actions)].filter((x) => !okBy.has(x));
+console.log(`seme ${seed} · ${steps} azioni · mai riuscite: ${lazy.join(" ") || "nessuna"}`);
+if (slow.size) console.log(`lente (ms): ${[...slow].map((x) => x.join(" ")).join(", ")}`);
+console.log(`guadagno più alto in un'azione: ${[...gain].sort((x, y) => y[1] - x[1]).slice(0, 12).map((x) => x.join(" ")).join(", ")}`);
+for (const [k, v] of [...bad].sort((x, y) => y[1].n - x[1].n)) console.log(`FAIL ×${v.n} ${k}\n       ${v.example}`);
+if (!bad.size) console.log("tutto ok");
+process.exit(bad.size ? 1 : 0);

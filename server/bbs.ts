@@ -121,7 +121,8 @@ export function installBbs(game: Game) {
       files: o.files,
     };
   }
-  const def = (id: string): BbsDef | null => BBS.find((b) => b.id === id) ?? (owned[id] ? ownedDef(owned[id]!) : null);
+  // hasOwn: un id come «constructor» esiste su ogni oggetto, ma non è un BBS
+  const def = (id: string): BbsDef | null => BBS.find((b) => b.id === id) ?? (Object.hasOwn(owned, id) ? ownedDef(owned[id]!) : null);
   const board = (id: string) => state.boards[id]!;
   const userOf = (bbs: string, a: AgentDoc) => (board(bbs).users[a.id] ??= { days: 0, lastDay: 0, lastAt: 0, posts: 0, uploads: 0, downloads: 0, kb: 0, usedDay: 0, usedMs: 0, seen: 0, packDay: 0 });
   function levelOf(a: AgentDoc, u: User) {
@@ -854,7 +855,8 @@ export function installBbs(game: Game) {
   /** Moderazione (pannello dell'amministratore). */
   function adminAct(a: string, p: Record<string, unknown>): R {
     if (a === "bbsList") return { ok: true, data: Object.values(owned).map((o) => ({ ...ownView(o), owner: handleOf(o.owner) })) };
-    const o = owned[String(p.id ?? "")];
+    const wanted = String(p.id ?? "");
+    const o = Object.hasOwn(owned, wanted) ? owned[wanted] : undefined;
     if (!o) return { ok: false, error: "BBS sconosciuto" };
     if (a === "bbsReset") {
       o.banner = `\n   ${o.name.toUpperCase()}\n`;

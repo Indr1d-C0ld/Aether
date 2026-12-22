@@ -67,7 +67,7 @@ class Net {
       this.retry = 0;
       this.set({ status: "online" });
       const token = readToken();
-      if (token) this.send({ t: "hello", token, lang });
+      if (token) this.send({ t: "hello", token, lang, delta: true });
     };
     ws.onmessage = (ev) => {
       const msg = JSON.parse(String(ev.data)) as ServerMsg;
@@ -87,6 +87,25 @@ class Net {
           // l'elenco dei nodi arriva a intervalli: quando manca si tiene l'ultimo ricevuto
           this.set({ state: { ...msg.s, nodes: msg.s.nodes ?? this.snap.state?.nodes ?? [] }, receivedAt: performance.now() });
           break;
+        case "delta": {
+          // solo le differenze: quello che non arriva resta lo stesso oggetto, e React non lo ridisegna
+          const old = this.snap.state;
+          if (!old) break;
+          const s = { ...old, ...msg.s } as GameState;
+          for (const k of msg.gone ?? []) delete (s as unknown as Record<string, unknown>)[k];
+          if (msg.nodes || msg.lost) {
+            const fresh = new Map((msg.nodes ?? []).map((n) => [n.id, n]));
+            const lost = new Set(msg.lost);
+            const kept = old.nodes.filter((n) => !lost.has(n.id)).map((n) => {
+              const f = fresh.get(n.id);
+              fresh.delete(n.id);
+              return f ?? n;
+            });
+            s.nodes = [...kept, ...fresh.values()];
+          }
+          this.set({ state: s, receivedAt: performance.now() });
+          break;
+        }
         case "res":
           this.pending.get(msg.id)?.(msg);
           this.pending.delete(msg.id);
@@ -120,7 +139,7 @@ class Net {
 
   auth(mode: "login" | "register", handle: string, pass: string, faction?: Faction) {
     this.set({ authError: null });
-    this.send({ t: "auth", mode, handle, pass, faction, lang });
+    this.send({ t: "auth", mode, handle, pass, faction, lang, delta: true });
   }
 
   logout() {
@@ -134,6 +153,8 @@ class Net {
   do(a: string, p: Record<string, unknown> = {}, quiet = false): Promise<Res> {
     const id = ++this.seq;
     return new Promise((resolve) => {
+      // senza linea la risposta non arriverebbe mai: si dice subito
+      if (this.ws?.readyState !== WebSocket.OPEN) return resolve({ t: "res", id, ok: false, error: "connessione persa" });
       this.pending.set(id, resolve);
       this.send({ t: "do", id, a, p });
     }).then((r) => {

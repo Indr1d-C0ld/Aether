@@ -1,18 +1,28 @@
 #!/usr/bin/env bash
-# Lancia tutti i test, ognuno su un mondo pulito (gli NPC di un mondo condiviso possono falsare i risultati).
-# Uso: scripts/test-all.sh [porta]
+# Lancia tutti i test, ognuno su un server e un mondo suoi (gli NPC di un mondo condiviso possono falsare i risultati),
+# alcuni alla volta su porte diverse.
+# Uso: scripts/test-all.sh [porta di partenza]       JOBS=4 quanti insieme
 cd "$(dirname "$0")/.." || exit 1
-PORT="${1:-7090}"
-TMP="$(mktemp -d)"
-fail=0
-for t in smoke smoke-gateway smoke-market smoke-depth smoke-blue smoke-soc smoke-world smoke-admin smoke-net smoke-zones smoke-grid smoke-rotors smoke-tones smoke-bio smoke-bbs smoke-malware smoke-life smoke-orgs smoke-citizens smoke-stocks smoke-jobs smoke-ownbbs smoke-intel smoke-law smoke-aftermath smoke-session smoke-surprises smoke-domino smoke-nemesis smoke-turf smoke-leaks smoke-longops; do
-  rm -f "$TMP"/w.db*
-  AETHER_DEV=1 AETHER_FAST=1 AETHER_DB="$TMP/w.db" AETHER_PORT="$PORT" node server/main.ts > "$TMP/$t.server.log" 2>&1 &
+export BASE="${1:-7090}" TMP="$(mktemp -d)"
+JOBS="${JOBS:-4}"
+run() {
+  local t="$1" port=$((BASE + $2)) pid
+  export AETHER_DB="$TMP/$t.db"
+  AETHER_DEV=1 AETHER_FAST=1 AETHER_PORT="$port" node server/main.ts > "$TMP/$t.server.log" 2>&1 &
   pid=$!
-  sleep 2
-  if AETHER_DB="$TMP/w.db" node "scripts/$t.ts" "$PORT" > "$TMP/$t.log" 2>&1; then echo "OK    $t"; else echo "FAIL  $t (vedi $TMP/$t.log)"; fail=1; fi
+  for _ in $(seq 100); do curl -s -o /dev/null "http://127.0.0.1:$port/health" && break; sleep 0.1; done
+  if node "scripts/$t.ts" "$port" > "$TMP/$t.log" 2>&1; then echo "OK    $t"; else echo "FAIL  $t (vedi $TMP/$t.log)"; touch "$TMP/fallito"; fi
   grep -E "^FAIL|TypeError|Error:" "$TMP/$t.log" | head -5
+  # un errore nel server conta anche se il test non se n'è accorto
+  if grep -qE "TypeError|RangeError|ReferenceError" "$TMP/$t.server.log"; then echo "FAIL  $t: errori nel server (vedi $TMP/$t.server.log)"; touch "$TMP/fallito"; fi
   kill "$pid" 2>/dev/null
   wait "$pid" 2>/dev/null
-done
-exit $fail
+}
+export -f run
+i=0
+# i più lunghi per primi, così le corsie finiscono insieme
+for t in smoke-world smoke-depth smoke-blue smoke-malware smoke-net smoke-bbs smoke-zones smoke-surprises smoke smoke-gateway smoke-market smoke-soc smoke-admin smoke-grid smoke-rotors smoke-tones smoke-bio smoke-life smoke-orgs smoke-citizens smoke-stocks smoke-jobs smoke-ownbbs smoke-intel smoke-law smoke-aftermath smoke-session smoke-domino smoke-nemesis smoke-turf smoke-leaks smoke-longops smoke-robust; do
+  echo "$t $i"
+  i=$((i + 1))
+done | xargs -P "$JOBS" -L1 bash -c 'run "$0" "$1"'
+[ ! -e "$TMP/fallito" ]

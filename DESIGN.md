@@ -340,6 +340,20 @@ Regola di casa: un minigioco **affianca** la barra, non la sostituisce. Chi non 
 
 Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compatibili con gli indizi): vince nel 99,6% dei casi con lo strumento giusto e nel 97% a mano; breccia pulita 82-88% e 45-66%. Chi clicca a caso vince fra l'1% e il 12%. Un umano sta in mezzo: i numeri vanno riguardati con le partite vere (contatori `mg:grid`, `mg:gridclean`, `mg:gridmanual`, `mg:gridlost` nella panoramica dell'admin).
 
+## La linea (0.29.1)
+
+**Differenze.** Un client che manda `delta: true` con `hello` o `auth` riceve lo stato intero una volta sola; poi messaggi `delta` con le voci dello stato cambiate, i nodi cambiati e quelli tolti. Il server tiene per ogni connessione l'ultimo testo mandato, voce per voce e nodo per nodo. Chi non lo chiede (i test, un client vecchio in cache) riceve lo stato intero come prima. I messaggi oltre 1 KB si comprimono.
+
+| 50 giocatori, un'azione ogni 2 s | Prima | Dopo |
+|---|---|---|
+| Traffico verso ciascuno | 36 KB/s | 2,2 KB/s |
+| 50 iscrizioni insieme | 5,9 s, a mondo fermo | 1,8 s, a mondo in moto |
+| Memoria del server | 163 MB | 279 MB |
+
+**Tenuta.** Fino alla 0.29.0 un messaggio `null`, un token che non era testo o un indirizzo come `/%ff` spegnevano il server, anche senza un account. Ora ogni messaggio e ogni richiesta hanno la loro rete; un errore nel battito o in un salvataggio si registra (al più una volta al minuto) e il mondo continua; un'eccezione sfuggita salva prima di chiudere. I parametri passano da `cleanParams` in `Game.act`. L'hash delle chiavi si calcola fuori dal filo principale. Un ping ogni 30 secondi toglie le connessioni morte; al più 24 connessioni per indirizzo.
+
+**Prove.** `scripts/smoke-robust.ts` (rete) e `scripts/fuzz.ts` (motore: azioni lette dal codice, parametri veri e ostili, crediti mai negativi né frazionari).
+
 ## Due lingue nello stesso mondo (0.29.0)
 
 **Requisito.** Chi gioca in italiano e chi gioca in inglese stanno nello stesso mondo, nello stesso momento. Quindi
@@ -672,7 +686,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 27 novembre 2026 (0.29.0).
+Aggiornato al 22 dicembre 2026 (0.29.1).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

@@ -7,6 +7,27 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.29.1",
+    date: "2026-12-22",
+    title: "Linea più solida e leggera",
+    tags: ["rete"],
+    items: [
+      "Il gioco consuma circa un sedicesimo dei dati di prima: arriva solo ciò che cambia, e compresso. Sul telefono si sente.",
+      "Se qualcuno entra o si iscrive, il mondo non ha più un singhiozzo per gli altri.",
+      "Chi perde il segnale esce dalla linea entro un minuto, invece di restare «in linea» come un fantasma. E un comando dato senza linea lo dice subito.",
+      "Chiuse alcune falle con cui un messaggio malformato poteva spegnere il server.",
+    ],
+    en: {
+      title: "A sturdier, lighter line",
+      items: [
+        "The game uses about a sixteenth of the data it used to: only what changes is sent, and compressed. You will feel it on a phone.",
+        "When someone logs in or signs up, the world no longer hiccups for everyone else.",
+        "Whoever loses signal goes offline within a minute, instead of lingering online like a ghost. And a command given with no line says so at once.",
+        "Closed a few holes through which a malformed message could take the server down.",
+      ],
+    },
+  },
+  {
     v: "0.29.0",
     date: "2026-11-27",
     title: "AETHER anche in inglese",

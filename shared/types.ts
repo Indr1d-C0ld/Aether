@@ -387,8 +387,8 @@ export type IrcEvent =
 // ---- Protocollo WebSocket ----
 
 export type ClientMsg =
-  | { t: "hello"; token: string; lang?: "it" | "en" }
-  | { t: "auth"; mode: "login" | "register"; handle: string; pass: string; faction?: Faction; lang?: "it" | "en" }
+  | { t: "hello"; token: string; lang?: "it" | "en"; delta?: boolean }
+  | { t: "auth"; mode: "login" | "register"; handle: string; pass: string; faction?: Faction; lang?: "it" | "en"; delta?: boolean }
   | { t: "do"; id: number; a: string; p?: Record<string, unknown> };
 
 export type ServerMsg =
@@ -396,6 +396,9 @@ export type ServerMsg =
   | { t: "auth_err"; error: string }
   // `nodes` arriva a intervalli: quando è null il client tiene l'elenco che ha già
   | { t: "state"; s: Omit<GameState, "nodes"> & { nodes: NodeView[] | null } }
+  // solo ciò che è cambiato dall'ultimo invio, per chi l'ha chiesto con `delta`: le voci dello stato in `s`, quelle
+  // sparite in `gone`, i nodi nuovi o cambiati in `nodes` e quelli tolti in `lost`
+  | { t: "delta"; s: Partial<Omit<GameState, "nodes">>; gone?: string[]; nodes?: NodeView[]; lost?: string[] }
   | { t: "res"; id: number; ok: boolean; error?: string; note?: string; data?: unknown }
   | { t: "toast"; text: string; tone: "ok" | "warn" | "bad" | "info" }
   | { t: "irc"; ev: IrcEvent };

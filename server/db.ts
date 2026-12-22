@@ -2,7 +2,16 @@
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
-import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { randomBytes, scrypt, scryptSync, timingSafeEqual } from "node:crypto";
+import { promisify } from "node:util";
+
+const scryptAsync = promisify(scrypt) as (pass: string, salt: string, len: number) => Promise<Buffer>;
+export type PassHash = { salt: string; hash: string };
+/** L'hash di una chiave, fuori dal filo principale: costa un decimo di secondo, e intanto il mondo deve girare. */
+export async function hashPass(pass: string): Promise<PassHash> {
+  const salt = randomBytes(16).toString("hex");
+  return { salt, hash: (await scryptAsync(pass, salt, 32)).toString("hex") };
+}
 
 /** Una sessione scade dopo tanto tempo senza usarla (variabile AETHER_SESSION_DAYS, predefinita 30 giorni). */
 export const TOKEN_TTL_MS = Math.max(1, Number(process.env.AETHER_SESSION_DAYS) || 30) * 86400_000;
@@ -58,7 +67,10 @@ export class Store {
 
   createAccount(handle: string, pass: string, agentId: string) {
     const salt = randomBytes(16).toString("hex");
-    const hash = scryptSync(pass, salt, 32).toString("hex");
+    this.createAccountHashed(handle, { salt, hash: scryptSync(pass, salt, 32).toString("hex") }, agentId);
+  }
+
+  createAccountHashed(handle: string, { salt, hash }: PassHash, agentId: string) {
     this.db.prepare("insert into accounts (handle_key, handle, salt, hash, agent_id) values (?, ?, ?, ?, ?)").run(handle.toLowerCase(), handle, salt, hash, agentId);
   }
 
@@ -66,12 +78,12 @@ export class Store {
     return Boolean(this.db.prepare("select 1 from accounts where handle_key = ?").get(handle.toLowerCase()));
   }
 
-  verify(handle: string, pass: string): string | null {
+  async verify(handle: string, pass: string): Promise<string | null> {
     const row = this.db.prepare("select salt, hash, agent_id from accounts where handle_key = ?").get(handle.toLowerCase()) as
       | { salt: string; hash: string; agent_id: string }
       | undefined;
     if (!row) return null;
-    const got = scryptSync(pass, row.salt, 32);
+    const got = await scryptAsync(pass, row.salt, 32);
     const want = Buffer.from(row.hash, "hex");
     return got.length === want.length && timingSafeEqual(got, want) ? row.agent_id : null;
   }
