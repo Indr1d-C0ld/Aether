@@ -17,23 +17,31 @@ export async function pushHere(): Promise<PushSubscription | null> {
 /** Il servizio push del browser può non rispondere mai: dopo un po' si dice che non è riuscito. */
 const within = <T,>(p: Promise<T>, ms: number) => Promise.race([p, new Promise<never>((_, no) => setTimeout(() => no(new Error("tempo scaduto")), ms))]);
 
-/** Da chiamare solo dopo un tocco: il browser chiede il permesso. */
-export async function pushOn(): Promise<"ok" | "denied" | "fail"> {
+export type PushTry = { r: "ok" | "denied" | "fail"; why?: string };
+
+/** Da chiamare solo dopo un tocco: il browser chiede il permesso. Se non riesce dice a che passo si è fermato. */
+export async function pushOn(): Promise<PushTry> {
+  let step = "permesso";
   try {
-    if ((await Notification.requestPermission()) !== "granted") return "denied";
+    const p = await within(Notification.requestPermission(), 120_000);
+    if (p !== "granted") return { r: "denied", why: p };
+    step = "server";
     const v = (await net.do("push", { cmd: "view" }, true)).data as PushView | undefined;
-    if (!v) return "fail";
-    const r = await within(reg(), 5000);
+    if (!v) return { r: "fail", why: step };
+    step = "service worker";
+    const r = await within(reg(), 8000);
     // una sottoscrizione fatta con un'altra chiave non vale più
-    await (await r.pushManager.getSubscription())?.unsubscribe();
-    const s = await within(r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(v.key) }), 20_000);
-    const res = await net.do("push", { cmd: "on", endpoint: s.endpoint, p256dh: b64(s.getKey("p256dh")), auth: b64(s.getKey("auth")), tz: new Date().getTimezoneOffset() });
-    if (res.ok) return "ok";
+    step = "iscrizione precedente";
+    await (await within(r.pushManager.getSubscription(), 8000))?.unsubscribe();
+    step = "iscrizione";
+    const s = await within(r.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(v.key) }), 30_000);
+    step = "registrazione";
+    const res = await net.do("push", { cmd: "on", endpoint: s.endpoint, p256dh: b64(s.getKey("p256dh")), auth: b64(s.getKey("auth")), tz: new Date().getTimezoneOffset() }, true);
+    if (res.ok) return { r: "ok" };
     await s.unsubscribe();
-    return "fail";
+    return { r: "fail", why: `${step}: ${res.error ?? "?"}` };
   } catch (err) {
-    console.warn("notifiche:", err);
-    return "fail";
+    return { r: "fail", why: `${step}: ${err instanceof Error ? `${err.name} ${err.message}` : String(err)}` };
   }
 }
 

@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.31.0](https://img.shields.io/badge/versione-0.31.0-39ff88)
+![Versione 0.31.1](https://img.shields.io/badge/versione-0.31.1-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -369,6 +369,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.31.1 | 22 dicembre 2026 | Notifiche: un altro servizio di Chrome ammesso, il pannello dice dove si ferma |
 | 0.31.0 | 22 dicembre 2026 | «Mentre non c'eri»: il riassunto al rientro e le notifiche per chi le vuole |
 | 0.30.0 | 22 dicembre 2026 | Guida alla prima missione, schede che si aprono man mano |
 | 0.29.1 | 22 dicembre 2026 | Rete: solo le differenze e compresse, accessi che non fermano il mondo, server che regge messaggi malformati |

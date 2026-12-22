@@ -96,7 +96,7 @@ function PushOffer() {
   }, []);
   if (st === "?" || st === "on" || st === "denied") return null;
   return (
-    <button className="btn" disabled={st === "wait"} onClick={() => (setSt("wait"), void pushOn().then((r) => setSt(r === "ok" ? "on" : r)))}>
+    <button className="btn" disabled={st === "wait"} onClick={() => (setSt("wait"), void pushOn().then(({ r }) => setSt(r === "ok" ? "on" : r)))}>
       {st === "wait" ? "Un momento…" : st === "fail" ? "Riprova ad attivare le notifiche" : "La prossima volta avvisami"}
     </button>
   );
@@ -112,6 +112,7 @@ export function PushPanel() {
   const [view, setView] = useState<PushView | null>(null);
   const [here, setHere] = useState(false);
   const [msg, setMsg] = useState("");
+  const [why, setWhy] = useState("");
   const [busy, setBusy] = useState(false);
   const load = async () => {
     setView(((await net.do("push", { cmd: "view" }, true)).data as PushView | undefined) ?? null);
@@ -121,10 +122,12 @@ export function PushPanel() {
   const flip = async () => {
     setBusy(true);
     setMsg("");
+    setWhy("");
     if (here) await pushOff();
     else {
-      const r = await pushOn();
+      const { r, why: w } = await pushOn();
       setMsg(r === "denied" ? DENIED : r === "fail" ? FAIL : "");
+      setWhy(r === "ok" ? "" : (w ?? ""));
     }
     await load();
     setBusy(false);
@@ -142,7 +145,7 @@ export function PushPanel() {
         {pushSupported() ? (
           <div className="row">
             <button className="btn" disabled={busy} onClick={() => void flip()}>
-              {here ? "Spegni su questo dispositivo" : "Attiva su questo dispositivo"}
+              {busy ? "Un momento…" : here ? "Spegni su questo dispositivo" : "Attiva su questo dispositivo"}
             </button>
             {here ? (
               <button className="btn small" onClick={() => void net.do("push", { cmd: "test" })}>
@@ -154,6 +157,7 @@ export function PushPanel() {
           <p className="faint" style={{ margin: 0, fontSize: 13 }}>Questo browser non le sa ricevere. Su iPhone bisogna prima aggiungere il gioco alla schermata Home.</p>
         )}
         {msg ? <p className="t-amber" style={{ margin: 0, fontSize: 13 }}>{msg}</p> : null}
+        {why ? <p className="faint" data-i18n-skip style={{ margin: 0, fontSize: 12, wordBreak: "break-word" }}>[{why}]</p> : null}
         {view?.devices ? (
           <div className="list" style={{ gap: 4 }}>
             {TOPICS.map((x) => (

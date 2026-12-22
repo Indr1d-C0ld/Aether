@@ -1953,6 +1953,8 @@
   "Il rumore in più accelera il trace per un minuto.": "The extra noise speeds up the trace for a minute.",
   "Il segnalatore chiama casa: il tuo indirizzo arriva ai blu, e il calore sale.": "The canary phones home: your address reaches the blues, and your heat goes up.",
   "Il segnale porta a un relay di cui hai le chiavi. Che cerchino lì.": "The signal leads to a relay you hold the keys to. Let them look there.",
+  "Il servizio di notifiche l'ha accettata: se non compare, guarda i permessi del telefono.": "The notification service accepted it: if it doesn't show up, check your phone's permissions.",
+  "Il servizio di notifiche non l'ha accettata: spegni e riattiva su questo dispositivo.": "The notification service didn't accept it: turn it off and on again on this device.",
   "Il sesto tono": "The sixth tone",
   "il sistema è ancora spento": "the system is still off",
   "il sistema è già in linea": "the system is already online",
@@ -5855,6 +5857,10 @@
   [
    "In disservizio: senza {0} da quando {1} è giù, ancora per {2} h.",
    "Outage: no {0} since {1} went down, for another {2} h."
+  ],
+  [
+   "questo browser usa un servizio di notifiche che non conosco: {0}",
+   "this browser uses a notification service I don't know: {0}"
   ],
   [
    "Si dice che {0} abbia fatto qualcosa che non si racconta: «{1}».",

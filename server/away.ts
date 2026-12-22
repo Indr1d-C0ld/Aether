@@ -111,7 +111,16 @@ export function installAway(game: Game, orgs: Orgs) {
     if (p.cmd === "view") return { ok: true, data: view(a) };
     if (p.cmd === "on") {
       const s: PushSub = { endpoint: String(p.endpoint ?? ""), p256dh: String(p.p256dh ?? ""), auth: String(p.auth ?? "") };
-      if (!pushSubOk(s)) return { ok: false, error: "questo browser usa un servizio di notifiche che non conosco" };
+      if (!pushSubOk(s)) {
+        let host = "indirizzo illeggibile";
+        try {
+          host = new URL(s.endpoint).hostname.slice(0, 80);
+        } catch {
+          /* resta la frase di prima */
+        }
+        console.warn(`AETHER · iscrizione alle notifiche rifiutata: ${host}`);
+        return { ok: false, error: `questo browser usa un servizio di notifiche che non conosco: ${host}` };
+      }
       // un telefono è di un handle solo: chi lo registra lo toglie agli altri
       for (const d of Object.values(state.push)) d.subs = d.subs.filter((x) => x.endpoint !== s.endpoint);
       const d = doc(a);
@@ -136,7 +145,9 @@ export function installAway(game: Game, orgs: Orgs) {
       if (!d?.subs.length) return { ok: false, error: "nessun dispositivo registrato" };
       if (now() - (tested.get(a.id) ?? 0) < 30_000) return { ok: false, error: "aspetta mezzo minuto" };
       tested.set(a.id, now());
-      void deliver(a, a.lang === "en" ? "It works: this is how the Lattice will call you." : "Funziona: il Reticolo ti chiamerà così.", "test", true, d.subs);
+      void deliver(a, a.lang === "en" ? "It works: this is how the Lattice will call you." : "Funziona: il Reticolo ti chiamerà così.", "test", true, d.subs).then((n) =>
+        game.out.toast(a.id, n ? "Il servizio di notifiche l'ha accettata: se non compare, guarda i permessi del telefono." : "Il servizio di notifiche non l'ha accettata: spegni e riattiva su questo dispositivo.", n ? "info" : "warn"),
+      );
       return { ok: true, note: "prova inviata" };
     }
     return { ok: false, error: "comando sconosciuto" };

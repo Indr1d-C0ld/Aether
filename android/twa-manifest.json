@@ -11,7 +11,7 @@
   "navigationDividerColor": "#000000",
   "navigationDividerColorDark": "#000000",
   "backgroundColor": "#05060B",
-  "enableNotifications": false,
+  "enableNotifications": true,
   "startUrl": "/aether/",
   "iconUrl": "https://timrouter.dns.army/aether/art/icon-512.png",
   "maskableIconUrl": "https://timrouter.dns.army/aether/art/icon-512.png",
@@ -20,8 +20,8 @@
     "path": "~/.config/aether-android/aether.keystore",
     "alias": "aether"
   },
-  "appVersionName": "0.28.0",
-  "appVersionCode": 2800,
+  "appVersionName": "0.31.0",
+  "appVersionCode": 3100,
   "shortcuts": [],
   "generatorApp": "aether/android/genera.mjs",
   "webManifestUrl": "https://timrouter.dns.army/aether/manifest.webmanifest",
@@ -43,5 +43,5 @@
   "fileHandlers": [],
   "launchHandlerClientMode": "",
   "displayOverride": [],
-  "appVersion": "0.28.0"
+  "appVersion": "0.31.0"
 }

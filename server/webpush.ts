@@ -11,7 +11,7 @@ const un = (s: string) => Buffer.from(s, "base64url");
  * I servizi push dei browser. L'indirizzo lo manda il client: senza questo elenco chiunque potrebbe far chiamare al
  * server un indirizzo qualsiasi, anche della rete di casa.
  */
-const HOSTS = [/^fcm\.googleapis\.com$/, /^updates\.push\.services\.mozilla\.com$/, /^[a-z0-9-]+\.push\.services\.mozilla\.com$/, /^[a-z0-9-]+\.notify\.windows\.com$/, /^web\.push\.apple\.com$/, /^[a-z0-9-]+\.push\.apple\.com$/];
+const HOSTS = [/^fcm\.googleapis\.com$/, /^jmt17\.google\.com$/ /* lo usa Chrome in alcune versioni */, /^updates\.push\.services\.mozilla\.com$/, /^[a-z0-9-]+\.push\.services\.mozilla\.com$/, /^[a-z0-9-]+\.notify\.windows\.com$/, /^web\.push\.apple\.com$/, /^[a-z0-9-]+\.push\.apple\.com$/];
 export function pushHostOk(endpoint: string) {
   try {
     const u = new URL(endpoint);
@@ -71,8 +71,10 @@ export async function sendPush(v: Vapid, sub: PushSub, payload: object, urgent: 
       body: new Uint8Array(encrypt(sub, JSON.stringify(payload))),
     });
     await r.body?.cancel();
+    if (!r.ok) console.warn(`AETHER · notifica rifiutata da ${new URL(sub.endpoint).hostname}: HTTP ${r.status}`);
     return r.status === 404 || r.status === 410 ? "gone" : r.ok ? "ok" : "fail";
-  } catch {
+  } catch (err) {
+    console.warn(`AETHER · notifica non partita verso ${new URL(sub.endpoint).hostname}: ${String(err)}`);
     return "fail";
   }
 }

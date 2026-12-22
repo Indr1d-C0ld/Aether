@@ -24,7 +24,6 @@ else {
   twa.maskableIconUrl = "https://timrouter.dns.army/aether/art/icon-512.png";
   // solo indicativo: la firma la fa compila.sh, con la chiave in ~/.config/aether-android (fuori dal repository)
   twa.signingKey = { path: "~/.config/aether-android/aether.keystore", alias: "aether" };
-  twa.enableNotifications = false;
   twa.orientation = "any";
   twa.fallbackType = "customtabs";
 }
@@ -35,6 +34,8 @@ twa.appVersionCode = ma * 10000 + mi * 100 + pa;
 twa.generatorApp = "aether/android/genera.mjs";
 // la scorciatoia «impostazioni del sito» va lasciata: senza, la libreria cerca la sua attività all'avvio e l'app si chiude
 twa.enableSiteSettingsShortcut = true;
+// le notifiche del gioco escono a nome dell'app (e non di Chrome), col permesso dell'app
+twa.enableNotifications = true;
 // la libreria delle Trusted Web Activity vuole almeno Android 7 (API 24)
 twa.minSdkVersion = Math.max(24, twa.minSdkVersion ?? 0);
 await twa.saveToFile(conf);

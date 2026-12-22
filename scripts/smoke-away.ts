@@ -29,7 +29,7 @@ const rfc = encrypt(
 check("cifratura identica al vettore dell'RFC 8291", rfc.toString("base64url") === "DGv6ra1nlYgDCS1FRnbzlwAAEABBBP4z9KsN6nGRTbVYI_c7VJSPQTBtkgcy27mlmlMoZIIgDll6e3vCYLocInmYWAmS6TlzAC8wEqKK6PBru3jl7A_yl95bQpu6cVPTpK4Mqgkf1CXztLVBSt2Ks3oZwbuwXPXLWyouBWLVWGNWQexSgSxsj_Qulcy4a-fN");
 check(
   "si parla solo con i servizi push dei browser",
-  pushHostOk("https://fcm.googleapis.com/fcm/send/x") && pushHostOk("https://updates.push.services.mozilla.com/wpush/v2/x") && !["http://fcm.googleapis.com/x", "https://192.168.1.1/x", "https://fcm.googleapis.com.evil.it/x", "https://fcm.googleapis.com:8443/x", "https://a@fcm.googleapis.com/x", "file:///etc/passwd", "x"].some(pushHostOk),
+  pushHostOk("https://fcm.googleapis.com/fcm/send/x") && pushHostOk("https://jmt17.google.com/fcm/send/x") && pushHostOk("https://updates.push.services.mozilla.com/wpush/v2/x") && !["http://fcm.googleapis.com/x", "https://192.168.1.1/x", "https://fcm.googleapis.com.evil.it/x", "https://fcm.googleapis.com:8443/x", "https://a@fcm.googleapis.com/x", "file:///etc/passwd", "x"].some(pushHostOk),
 );
 check("le lettere si ordinano per importanza", awayKind("GATEWAY", "Intrusione nel tuo gateway") === "danger" && awayKind("MERCATO NERO", "Venduto: x") === "money" && awayKind("MERCATO NERO", "Invenduto: x") === "quiet" && awayKind("Vex", "Un favore") === "people" && awayKind("RETICOLO", "Impresa: x") === "quiet" && awayKind("BROKER", "Praxis ti cerca") === "danger");
 

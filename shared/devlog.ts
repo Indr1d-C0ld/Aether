@@ -7,6 +7,14 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.31.1",
+    date: "2026-12-22",
+    title: "Notifiche: più telefoni, risposte più chiare",
+    tags: ["notifiche"],
+    items: ["Alcune versioni di Chrome non riuscivano ad attivare le notifiche. E se qualcosa non va, il pannello nella scheda Feed ora dice a che punto si è fermato."],
+    en: { title: "Notifications: more phones, clearer answers", items: ["Some versions of Chrome could not turn notifications on. And if something goes wrong, the panel in the Feed tab now says where it stopped."] },
+  },
+  {
     v: "0.31.0",
     date: "2026-12-22",
     title: "Mentre non c'eri",

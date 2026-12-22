@@ -43,6 +43,11 @@ Balthasar (`.well-known/assetlinks.json`, installato dal suo `installa.sh`). Se 
 cambia, va aggiornata la sua voce lì, oltre che in `android/assetlinks.json` qui.
 Finché non c'è, l'app funziona lo stesso, ma mostra una sottile barra con l'indirizzo.
 
+## Notifiche
+
+Dalla 0.31.0 l'app ha `enableNotifications` acceso: le notifiche del gioco escono a nome di AETHER, col permesso dell'app
+(Android 13 o più recente lo chiede). Con un'app più vecchia passano da Chrome.
+
 ## Installare sul telefono
 
 Con il debug wireless del telefono (`adb pair`, poi `adb connect`): `adb install -r android/dist/aether-<versione>.apk`.
