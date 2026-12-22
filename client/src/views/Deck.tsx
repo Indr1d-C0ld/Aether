@@ -19,6 +19,7 @@ import { Ranks } from "./Ranks.tsx";
 import { Feed } from "./Feed.tsx";
 import { Career } from "./Career.tsx";
 import { AdminView } from "./Admin.tsx";
+import { Guide, useTabs } from "./Guide.tsx";
 import { IrcView, useIrc } from "./Irc.tsx";
 import { BbsView } from "./Bbs.tsx";
 import { LabPanel } from "./Lab.tsx";
@@ -108,6 +109,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
 
   const irc = useIrc();
   const ctx: DeckCtx = { state, serverNow, route, setRoute, go: setView, selected, setSelected };
+  const tabs = useTabs(ctx, view);
   const unread = state.mail.filter((m) => m.unread).length;
   const mine = state.missions.filter((m) => m.mine).length;
 
@@ -130,6 +132,8 @@ export function Deck({ snap }: { snap: Snapshot }) {
     { id: "feed", label: "Feed", badge: state.intrusions.length ? "!" : undefined, alert: state.intrusions.length > 0 },
     ...(me.admin ? [{ id: "admin" as ViewId, label: "Admin", badge: "★" }] : []),
   ];
+  // chi comincia con la guida trova poche schede, e le altre man mano; una che chiama (o quella aperta) si vede sempre
+  const shown = nav.filter((n) => !tabs.closed.includes(n.id) || n.alert || view === n.id);
 
   return (
     <div className={`deck faction-${me.faction}`}>
@@ -171,9 +175,10 @@ export function Deck({ snap }: { snap: Snapshot }) {
       </header>
 
       <nav className="nav">
-        {nav.map((n) => (
+        {shown.map((n) => (
           <button
             key={n.id}
+            data-view={n.id}
             className={view === n.id ? "on" : ""}
             onClick={() => {
               sfx.click();
@@ -181,12 +186,19 @@ export function Deck({ snap }: { snap: Snapshot }) {
             }}
           >
             {n.label}
-            {n.badge !== undefined ? <span className={`badge ${n.alert ? "alert" : ""}`}>{n.badge}</span> : null}
+            {n.badge !== undefined ? <span className={`badge ${n.alert ? "alert" : ""}`}>{n.badge}</span> : tabs.fresh(n.id) ? <span className="badge new">nuova</span> : null}
           </button>
         ))}
+        {tabs.closed.length ? (
+          <button className="nav-all" onClick={tabs.openAll} title="Le schede si aprono da sole man mano che fai esperienza">
+            Mostra tutte
+          </button>
+        ) : null}
       </nav>
 
       <main className="main">
+        <Guide ctx={ctx} view={view} />
+        {tabs.hint ? <p className="tab-hint">{tabs.hint}</p> : null}
         {state.notice ? <div className={`notice ${state.notice.tone}`}>{state.notice.text}</div> : null}
         {me.jailUntil > serverNow ? <JailScreen ctx={ctx} /> : null}
         {state.intrusions.length && view !== "feed" ? <IntrusionAlert ctx={ctx} /> : null}

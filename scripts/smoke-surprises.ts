@@ -104,6 +104,7 @@ await sleep(2500);
 check("e al riavvio la linea cade", red.state().op === null);
 await connect(red);
 await crack(red);
+await red.act("devGrant", { freeze: 120_000 }); // qui si provano gli imprevisti, non il trace: la connessione resta aperta a lungo
 check("(da admin per le prove che seguono)", red.state().op?.access === "admin");
 await red.force("reboot", 0.99);
 await red.choose("postpone");
@@ -124,10 +125,13 @@ check("ignorarlo costa un trace più rapido per un minuto", /trace corre/.test(r
 
 // ---- un altro intruso: un giocatore
 await connect(pal);
+await pal.act("devGrant", { freeze: 60_000 });
 await red.force("rival", 0.99);
 s = red.state().op?.surprise;
 check("con un giocatore sullo stesso sistema", s?.kind === "rival" && Boolean(pal.state().op));
 await red.choose("kick");
+// chi è fuori riceve lo stato al più una volta al secondo
+for (let i = 0; i < 20 && pal.state().op; i += 1) await sleep(150);
 check("chiudergli la porta lo butta fuori", pal.state().op === null && /Chiudi fuori socio_/.test(red.state().op?.surprise?.result?.text ?? ""));
 
 // ---- i blu
@@ -140,8 +144,8 @@ check("tracciato: l'indirizzo del rosso finisce nella rubrica del blu", blue.sta
 await blue.act("disconnect");
 
 // ---- controllo a campione, linea disturbata, segnalatore
-// il blu ha appena accelerato il trace del rosso: se nel frattempo l'ha preso, si ricollega
-if (!red.state().op) await connect(red);
+// il blu ha appena accelerato il trace del rosso: si riparte da una connessione nuova, col trace da zero
+await connect(red);
 await red.force("patrol", 0.99);
 await red.choose("wait");
 check("controllo a campione: fermarsi ferma anche il trace", red.state().op!.frozenUntil > Date.now() + 8000);

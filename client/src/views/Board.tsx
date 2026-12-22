@@ -3,6 +3,7 @@ import type { MissionView } from "../../../shared/types.ts";
 import { MISSION_LABEL, fmtCr, toolDef } from "../../../shared/rules.ts";
 import { net } from "../net.ts";
 import type { DeckCtx } from "./Deck.tsx";
+import { GuideResume } from "./Guide.tsx";
 import { MOD_INFO, TIER_NAME, rarityColor } from "../../../shared/depth.ts";
 
 export function Board({ ctx }: { ctx: DeckCtx }) {
@@ -39,7 +40,7 @@ function MissionCard({ m, ctx }: { m: MissionView; ctx: DeckCtx }) {
   const missing = m.requires.filter((t) => !me.tools[t]);
   const mins = Math.max(0, Math.round((m.expiresAt - ctx.serverNow) / 60000));
   return (
-    <div className="panel" style={m.mine ? { borderColor: "var(--faction)" } : undefined}>
+    <div className="panel" data-mission={m.id} style={m.mine ? { borderColor: "var(--faction)" } : undefined}>
       <div className="panel-head">
         <span className="label t-fac">
           {MISSION_LABEL[m.type]}
@@ -113,7 +114,7 @@ function MissionCard({ m, ctx }: { m: MissionView; ctx: DeckCtx }) {
               <input value={ip} onChange={(e) => setIp(e.target.value)} placeholder={m.answerHint ?? "risposta"} />
             ) : null}
             <div className="row">
-              <button className="btn primary" onClick={() => void net.do("deliver", { missionId: m.id, answer: ip })} disabled={m.needsAnswer && !ip}>
+              <button className="btn primary" data-guide="deliver" onClick={() => void net.do("deliver", { missionId: m.id, answer: ip })} disabled={m.needsAnswer && !ip}>
                 Consegna
               </button>
               <button
@@ -128,13 +129,15 @@ function MissionCard({ m, ctx }: { m: MissionView; ctx: DeckCtx }) {
               <button className="btn small danger" onClick={() => void net.do("abandon", { missionId: m.id })}>
                 Abbandona
               </button>
+              <GuideResume ctx={ctx} missionId={m.id} />
             </div>
           </div>
         ) : (
           <div className="row">
-            <button className="btn primary" disabled={locked} onClick={() => void net.do("take", { missionId: m.id })}>
+            <button className="btn primary" data-guide="take" disabled={locked} onClick={() => void net.do("take", { missionId: m.id })}>
               {locked ? "Rango insufficiente" : "Accetta"}
             </button>
+            <GuideResume ctx={ctx} missionId={m.id} />
             {missing.length ? <span className="t-amber" style={{ fontSize: 12 }}>ti manca: {missing.map((t) => toolDef(t).name).join(", ")}</span> : null}
           </div>
         )}

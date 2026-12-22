@@ -78,6 +78,7 @@ function Live({ ctx, op, elapsed }: { ctx: DeckCtx; op: OpView; elapsed: number 
           </span>
           <button
             className="btn danger"
+            data-guide="hangup"
             onClick={() => {
               sfx.bad();
               void net.do("disconnect");
@@ -183,7 +184,7 @@ function Live({ ctx, op, elapsed }: { ctx: DeckCtx; op: OpView; elapsed: number 
             {op.grid && target.sec.firewall > 0 ? <FirewallGrid grid={op.grid} level={target.sec.firewall} /> : null}
 
             {canClient ? (
-              <button className="btn primary" onClick={() => void net.do("clientLogin")}>
+              <button className="btn primary" data-guide="client" onClick={() => void net.do("clientLogin")}>
                 Usa le credenziali cliente
               </button>
             ) : null}
@@ -197,7 +198,7 @@ function Live({ ctx, op, elapsed }: { ctx: DeckCtx; op: OpView; elapsed: number 
             )}
 
             {me.faction === "blue" && inside && target.kind !== "relay" ? (
-              <button className="btn" disabled={!tools.patch || running("patch")} onClick={() => run("patch", { mode: "harden" })}>
+              <button className="btn" data-guide="harden" disabled={!tools.patch || running("patch")} onClick={() => run("patch", { mode: "harden" })}>
                 Patch Kit · rinforza il nodo
               </button>
             ) : null}
@@ -311,7 +312,7 @@ function SecCell(props: { name: string; level: number; down: boolean; tool: Tool
         {none ? "assente" : down ? (monitor ? "confuso / inattivo" : "aperto") : "attivo"}
       </div>
       {!none && !down ? (
-        <button className="btn small" style={{ marginTop: 6, width: "100%" }} disabled={!can || busy} onClick={onRun}>
+        <button className="btn small" data-guide={`tool-${props.tool}`} style={{ marginTop: 6, width: "100%" }} disabled={!can || busy} onClick={onRun}>
           {busy ? "in corso…" : !have ? `serve ${toolDef(props.tool).name}` : !can ? `serve v${level}` : monitor ? "Bypass" : "Abbatti"}
         </button>
       ) : null}
@@ -363,7 +364,7 @@ function LoginBox(props: {
         </button>
       </form>
       <div className="row">
-        <button className="btn" disabled={blocked || !haveBreaker || running("breaker")} onClick={() => run("breaker")}>
+        <button className="btn" data-guide="breaker" disabled={blocked || !haveBreaker || running("breaker")} onClick={() => run("breaker")}>
           {haveBreaker ? (running("breaker") ? "Breaker in corso…" : `Password Breaker v${haveBreaker}`) : "Senza Password Breaker"}
         </button>
         <button className="btn" disabled={blocked || !haveDict || running("dict")} onClick={() => run("dict")}>
@@ -409,7 +410,7 @@ function FileRow({ f, op, me, running, run }: { f: FileView; op: OpView; me: Dec
     );
   }
   return (
-    <div className="file-row" style={f.rarity >= 2 || f.loot ? { borderColor: rarityColor(f.rarity) } : undefined}>
+    <div className="file-row" data-file={f.id} style={f.rarity >= 2 || f.loot ? { borderColor: rarityColor(f.rarity) } : undefined}>
       <div>
         <div>
           <span style={{ color: f.rarity ? rarityColor(f.rarity) : undefined }}>{f.name}</span> <span className="faint">{f.size} GQ</span>{" "}
@@ -435,7 +436,7 @@ function FileRow({ f, op, me, running, run }: { f: FileView; op: OpView; me: Dec
             {(me.tools.decrypt ?? 0) < f.encryption ? "A mano" : "Rotori"}
           </button>
         ) : null}
-        <button className="btn small" disabled={locked || copyBusy || have || !op.bypass.firewall} onClick={() => void net.do("copy", { fileId: f.id })}>
+        <button className="btn small" data-guide="copy" disabled={locked || copyBusy || have || !op.bypass.firewall} onClick={() => void net.do("copy", { fileId: f.id })}>
           {have ? "Copiato" : copyBusy ? "Copia…" : f.loot ? "Prendi" : "Copia"}
         </button>
         {op.access === "admin" ? (
@@ -592,8 +593,14 @@ function Logs({ op, ctx, running }: { op: OpView; ctx: DeckCtx; running: (t: str
         <div className="row">
           {canEdit ? (
             <>
+              {me.faction === "red" && logs.some((l) => hot(l) && !l.gap && !sel.has(l.id)) ? (
+                <button className="btn" data-guide="mylines" onClick={() => setSel(new Set([...sel, ...logs.filter((l) => hot(l) && !l.gap).map((l) => l.id)]))}>
+                  Seleziona le mie righe
+                </button>
+              ) : null}
               <button
                 className="btn"
+                data-guide="logdel"
                 disabled={!v || !sel.size || running("logdel")}
                 onClick={() => {
                   void net.do("run", { tool: "logdel", logIds: [...sel] });

@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.29.1](https://img.shields.io/badge/version-0.29.1-39ff88)
+![Version 0.30.0](https://img.shields.io/badge/version-0.30.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -32,6 +32,11 @@ about 4,500 phrases and 1,400 templates. Only IRC stays as people write it. How 
 [DESIGN.md, «Due lingue nello stesso mondo»](DESIGN.md) (in Italian).
 
 ## How it plays
+
+Newcomers are walked through their first job, red or blue, one step at a time with the right control lit up; the other
+tabs open as they gain experience.
+
+![The first mission guide](docs/img/en-guide.jpg)
 
 - **Reds** bounce through relays, take down proxies and firewalls, crack passwords, steal, delete, rewrite and
   sabotage, and must disconnect before the monitor traces them back to their gateway. Then they clean the logs.
@@ -71,7 +76,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (33 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (34 smoke tests,
 each on a fresh world). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

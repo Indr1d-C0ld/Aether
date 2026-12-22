@@ -340,6 +340,18 @@ Regola di casa: un minigioco **affianca** la barra, non la sostituisce. Chi non 
 
 Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compatibili con gli indizi): vince nel 99,6% dei casi con lo strumento giusto e nel 97% a mano; breccia pulita 82-88% e 45-66%. Chi clicca a caso vince fra l'1% e il 12%. Un umano sta in mezzo: i numeri vanno riguardati con le partite vere (contatori `mg:grid`, `mg:gridclean`, `mg:gridmanual`, `mg:gridlost` nella panoramica dell'admin).
 
+## La guida (0.30.0)
+
+**Perché.** Il 22 dicembre 2026 in produzione c'erano 3 iscritti e nessuno in linea: chi entrava trovava sedici schede e una lettera. Prima di altri sistemi serviva un modo di arrivare alla prima paga.
+
+**Passi dedotti, non a copione.** `guideStep(stato, schermo)` in `shared/guide.ts` è una funzione pura: guarda contratto, rimbalzo, connessione, strumenti, archivio e log e dice il passo di adesso, con il selettore del comando da illuminare. Il server ricorda solo `Agent.guide` (`job`, `next`, `off`, e quale contratto). L'aiuto porta al posto giusto (apre una scheda, seleziona un nodo) ma non fa mai la mossa.
+
+**Il nodo di prova.** È condiviso, e un rinforzo altrui (firewall a 2 o più per mezz'ora) bloccava un rosso nuovo con strumenti v1. Al collegamento, per chi è alla prima missione, `tidySchool` toglie spegnimento, allerta e patch altrui e ripristina il file. Il trace corre a × 0,35 e gli imprevisti non scattano. Vale solo su quel nodo e solo fino alla consegna.
+
+**Schede.** `TAB_XP`: a 100 XP mercato, gateway, carriera, classifiche, feed; a 300 Cronaca, IRC, BBS; a 600 crew e persone; a 1000 laboratorio e affari. Una scheda che chiama (duello, menzione, intrusione) si vede comunque. Gli handle di prima della guida (`guide` assente) le hanno tutte. Schede viste e «Mostra tutte» stanno nel browser (`aether.tabs.<id>`).
+
+**Prove.** `scripts/smoke-guide.ts` gioca rosso e blu obbedendo solo alla guida, dopo che altri hanno rovinato i due nodi. Fatto anche con Chromium toccando soltanto l'elemento illuminato: 390 e 1366 pixel, italiano e inglese.
+
 ## La linea (0.29.1)
 
 **Differenze.** Un client che manda `delta: true` con `hello` o `auth` riceve lo stato intero una volta sola; poi messaggi `delta` con le voci dello stato cambiate, i nodi cambiati e quelli tolti. Il server tiene per ogni connessione l'ultimo testo mandato, voce per voce e nodo per nodo. Chi non lo chiede (i test, un client vecchio in cache) riceve lo stato intero come prima. I messaggi oltre 1 KB si comprimono.
@@ -686,7 +698,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 22 dicembre 2026 (0.29.1).
+Aggiornato al 22 dicembre 2026 (0.30.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

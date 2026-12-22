@@ -12,6 +12,7 @@ import { GRID_CLEAN, GRID_FAIL_TRACE, gridClue, gridSpec, type GridView } from "
 import { rollScene, type Objective, type SNode } from "./scenarios.ts";
 import { JOB_CONDS, JOB_GOALS, jobMin, type JobCond } from "../shared/jobs.ts";
 import { localHour, localWeekday } from "../shared/clock.ts";
+import { GUIDE_TRACE, SCHOOL, type GuideState } from "../shared/guide.ts";
 import { specLevel, type SpecId } from "../shared/progress.ts";
 import { WORLD, WORLD_CITIES } from "./worldgen.ts";
 import { CITIES, CIVIL, CLEARANCES, CRIMES, DEGREES, GRADES, PEOPLE, STATUSES, personById, type Person } from "./people.ts";
@@ -204,6 +205,7 @@ type Agent = {
   staff?: boolean; // l'account dell'amministratore: fuori dalle classifiche
   ban?: { until: number; reason: string; by: string; at: number } | null; // until 0 = per sempre
   awaiting?: boolean; // iscrizione in attesa di approvazione
+  guide?: GuideState; // la guida alla prima missione
   lang?: "it" | "en"; // la lingua scelta dal giocatore (per i messaggi del server)
   lastSeen?: number;
   lastIp?: string;
@@ -1917,14 +1919,20 @@ export class Game {
   }
 
   welcome(agent: Agent) {
+    this.firstJob(agent, true);
+  }
+
+  /** Il lavoro di prova, e la guida che lo accompagna. */
+  firstJob(agent: Agent, letter: boolean) {
     if (agent.faction === "red") {
+      if (letter)
       this.mail(
         agent,
         "BROKER",
         "Benvenuto nel Reticolo",
         `Il tuo gateway risponde all'indirizzo ${agent.gatewayIp}. Non darlo a nessuno.\n\nRegole del mestiere:\n1. Dalla MAPPA scegli i relay da attraversare prima del bersaglio. Ogni hop dà al monitor più strada da risalire.\n2. Nel nodo: abbatti proxy e firewall, forza la password, fai il lavoro.\n3. Prima di staccare, cancella dal log le righe con l'IP da cui sei arrivato. Chi le trova risale fino a te.\n4. Consegna il contratto dalla BACHECA.\n\nHo messo in bacheca un lavoro di prova per te.`,
       );
-      this.personalMission(agent, {
+      agent.guide = { stage: "job", mission: this.personalMission(agent, {
         type: "copy",
         nodeId: "halcyon-uni",
         fileId: "syllabus",
@@ -1933,15 +1941,16 @@ export class Game {
         reward: 700,
         xp: 140,
         requires: ["firewall"],
-      });
+      }) };
     } else {
+      if (letter)
       this.mail(
         agent,
         "CERT DEL RETICOLO",
         "Accreditamento SOC",
         `Il tuo terminale è registrato all'indirizzo ${agent.gatewayIp}.\n\nCome lavora un blu:\n1. I contratti dei clienti ti danno credenziali sul nodo: niente password e niente trace.\n2. Nelle CACCE leggi i log del nodo violato e segui gli IP d'origine, relay dopo relay, fino al gateway del colpevole. Poi consegna quell'IP.\n3. Puoi PRESIDIARE un nodo dalla mappa: se un rosso ci entra mentre sei collegato, lo vedi e puoi lanciare un contro-trace.\n4. Il Patch Kit rinforza i nodi e bonifica i relay avvelenati.\n\nIn bacheca trovi un primo incarico.`,
       );
-      this.personalMission(agent, {
+      agent.guide = { stage: "job", mission: this.personalMission(agent, {
         type: "patch",
         nodeId: "lumen-news",
         fileId: null,
@@ -1950,8 +1959,43 @@ export class Game {
         reward: 600,
         xp: 120,
         requires: ["patch"],
-      });
+      }) };
     }
+    this.touch("agent", agent.id);
+  }
+
+  /** È al lavoro di prova, sul nodo di quel lavoro? */
+  inSchool(agent: Agent, nodeId: string) {
+    return agent.guide?.stage === "job" && nodeId === SCHOOL[agent.faction];
+  }
+
+  /**
+   * Il nodo del lavoro di prova è lo stesso per tutti: se qualcuno l'ha spento, rinforzato o svuotato, per chi comincia
+   * torna com'era descritto. Le altre partite ci perdono al più qualche minuto di patch.
+   */
+  tidySchool(agent: Agent, n: WNode) {
+    if (!this.inSchool(agent, n.id)) return;
+    n.offlineUntil = 0;
+    n.alertUntil = 0;
+    if (n.patch && n.patch.by !== agent.id) n.patch = null;
+    const m = this.missions.get(agent.guide!.mission ?? "");
+    const f = n.files.find((x) => x.id === m?.fileId);
+    if (f) (f.deleted = false), (f.deletedAt = null);
+    this.touch("node", n.id);
+  }
+
+  guideAct(agent: Agent, cmd: string) {
+    const g = agent.guide;
+    if (!g) return { ok: false, error: "hai già passato la guida" };
+    const m = this.missions.get(g.mission ?? "");
+    const live = Boolean(m && (m.status === "open" || m.status === "taken"));
+    if (cmd === "off") agent.guide = { ...g, stage: "off" };
+    else if (cmd === "on" && live) agent.guide = { ...g, stage: "job" };
+    // un altro lavoro di prova, se il primo è scaduto o abbandonato: mai dopo averlo consegnato
+    else if (cmd === "again" && g.stage === "job" && !live) this.firstJob(agent, false);
+    else return { ok: false, error: "niente da fare" };
+    this.touch("agent", agent.id);
+    return { ok: true };
   }
 
   // ------------------------------------------------------------ utilità
@@ -2099,6 +2143,7 @@ export class Game {
     };
     this.missions.set(mission.id, mission);
     this.touch("mission", mission.id);
+    return mission.id;
   }
 
   fillBoard() {
@@ -2869,6 +2914,7 @@ export class Game {
       counters: a.counters,
       admin: Boolean(a.staff),
       createdAt: a.createdAt,
+      guide: a.guide ? { ...a.guide, done: this.nodes.get(SCHOOL[a.faction])?.patch?.by === a.id && this.nodes.get(SCHOOL[a.faction])!.patch!.until > now() } : null,
       account: a.account,
       pending: a.pending.map((p) => ({ amount: p.amount, clearAt: p.clearAt, from: p.from })),
       scanUntil: a.scanUntil,
@@ -3030,6 +3076,7 @@ export class Game {
 
   traceRate(op: Op, agent: Agent) {
     let rate = heatTraceFactor(agent.heat);
+    if (this.inSchool(agent, op.chain.at(-1)!)) rate *= GUIDE_TRACE;
     if (op.bypass.monitor) rate *= monitorBypassFactor(op.monitorVersion);
     if (op.boostUntil > now()) rate *= op.boostPower;
     rate *= WARRANT_TRACE[warrantLevel(agent.charges)]! * op.guard * (1 + this.chip(agent, "trace") / 100);
@@ -3292,7 +3339,7 @@ export class Game {
       else if (a === "wardial") this.deed(agent, "wardial", null);
       else if (a === "preside") this.deed(agent, "preside", this.node(String(p.nodeId)));
       else if (a === "deploySensor") this.deed(agent, "sensor", this.node(String(p.nodeId)));
-      if (!["readMail", "dropFile", "take", "abandon", "irc", "ircSync", "grid", "rotor", "tone", "scope", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak"].includes(a)) this.bump(agent, `a:${a}`);
+      if (!["readMail", "dropFile", "take", "abandon", "irc", "ircSync", "guide", "grid", "rotor", "tone", "scope", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak"].includes(a)) this.bump(agent, `a:${a}`);
       if (a === "sys") this.bump(agent, `sys:${String(p.cmd)}`);
       if (a === "connect") {
         const op = this.ops.get(agent.id);
@@ -3572,6 +3619,8 @@ export class Game {
           this.touch("agent", agent.id);
           return { ok: true, note: "dev" };
         }
+        case "guide":
+          return this.guideAct(agent, String(p.cmd ?? ""));
         case "readMail": {
           const m = agent.mail.find((x) => x.id === p.id);
           if (m) m.unread = false;
@@ -3627,6 +3676,7 @@ export class Game {
     if (relays.length > this.hopsMax(agent)) return { ok: false, error: `il modem regge al massimo ${this.hopsMax(agent)} hop` };
     if (target.hidden && !agent.discovered.includes(target.id)) return { ok: false, error: "nodo inesistente" };
     const contracted = [...this.missions.values()].some((m) => m.takenBy === agent.id && m.status === "taken" && m.clientAccess && (m.nodeId === target.id || m.clientNodes?.includes(target.id)));
+    this.tidySchool(agent, target);
     if ((target.offlineUntil ?? 0) > now() && !contracted) return { ok: false, error: "nessuna portante: il sistema è spento" };
     if (target.kind === "registry") return { ok: false, error: "il Registro si interroga dalla mappa, non ci si collega" };
     const unreachable = this.canReach?.(agent, target);
@@ -4696,6 +4746,7 @@ export class Game {
     }
     if (!ok) return { ok: false, error: fail ?? "obiettivo non raggiunto" };
     m.status = "done";
+    if (agent.guide?.mission === m.id && agent.guide.stage === "job") agent.guide = { ...agent.guide, stage: "next" };
     const tier = m.tier ?? 0;
     let pay = m.reward;
     const notes: string[] = [];

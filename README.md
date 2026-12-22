@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.29.1](https://img.shields.io/badge/versione-0.29.1-39ff88)
+![Versione 0.30.0](https://img.shields.io/badge/versione-0.30.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -55,6 +55,14 @@ Il cuore è quello di Uplink, portato all'estremo e reso condiviso.
 ![Il planisfero con il rimbalzo, la ricerca dei nodi e il War Dialer](docs/img/mappa.jpg)
 
 Il server è autorevole: decide tempi, trace ed esiti. Il mondo è persistente e uno solo per tutti.
+
+### La guida
+
+Chi arriva per la prima volta è accompagnato fino alla prima paga: un passo alla volta, con il comando giusto illuminato,
+da rosso o da blu. I passi si deducono dallo stato della partita, quindi reggono errori, stacchi e ricariche. Le schede
+del deck si aprono man mano che si fa esperienza, oppure tutte insieme con «Mostra tutte».
+
+![La guida alla prima missione, dal telefono](docs/img/guida.jpg)
 
 ## Rossi e blu
 
@@ -350,6 +358,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.30.0 | 22 dicembre 2026 | Guida alla prima missione, schede che si aprono man mano |
 | 0.29.1 | 22 dicembre 2026 | Rete: solo le differenze e compresse, accessi che non fermano il mondo, server che regge messaggi malformati |
 | 0.29.0 | 27 novembre 2026 | AETHER anche in inglese: interfaccia, traguardi e testi del mondo, per chi lo sceglie |
 | 0.28.1 | 27 novembre 2026 | Zoom libero sulla mappa: rotella, due dita, pulsanti |
@@ -421,7 +430,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 33 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=6 per sei): circa cinque minuti
+scripts/test-all.sh                 # tutti i 34 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=6 per sei): circa cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-soc.ts 7099      # sala operativa blu: presidi, sensori come prova, analista (AETHER_DEV=1 AETHER_FAST=1)
@@ -500,6 +509,7 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/irc.ts`, `server/irc-text.ts` | ReticoloNet: canali, comandi, bot; MOTD, chiacchiere e voci di corridoio |
 | `server/admin.ts` | Il pannello dell'amministratore |
 | `shared/achievements.ts`, `shared/progress.ts` | Traguardi; specializzazioni |
+| `shared/guide.ts`, `client/src/views/Guide.tsx` | La guida alla prima missione e le schede progressive |
 | `shared/devlog.ts` | Le novità mostrate ai giocatori |
 | `client/src/i18n.ts`, `client/src/i18n/en.json` | La lingua: scelta, catalogo inglese, traduttore dei testi a schermo |
 | `server/worldgen.ts` | Generatore del mondo: circa 550 nodi di 14 tipi su 73 città, datori di lavoro e PC di casa dei cittadini |

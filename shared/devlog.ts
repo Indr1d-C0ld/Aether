@@ -7,6 +7,29 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.30.0",
+    date: "2026-12-22",
+    title: "Una guida per chi comincia",
+    tags: ["nuovi arrivati"],
+    items: [
+      "Chi arriva adesso ha una guida alla prima missione, rossa o blu: dice una cosa alla volta e illumina il comando da toccare. Non gioca al posto tuo, e se stacchi a metà o sbagli strada ritrova il punto da sola. «Faccio da me» la chiude; dalla Bacheca si riapre.",
+      "Al primo lavoro il trace va piano, il tempo di leggere, e il sistema di prova è sempre in ordine, qualunque cosa ci abbiano combinato gli altri.",
+      "Per chi comincia le schede si aprono man mano che fa esperienza, e la prima volta una riga dice a cosa servono. «Mostra tutte» le apre subito. Chi giocava già le ha tutte, come prima.",
+      "Nei log, un pulsante seleziona in un colpo le righe che portano a te.",
+      "Sul telefono la Console non si allarga più oltre lo schermo quando più strumenti lavorano insieme.",
+    ],
+    en: {
+      title: "A guide for newcomers",
+      items: [
+        "Newcomers now get a guide to their first mission, red or blue: it says one thing at a time and lights up the control to tap. It does not play for you, and if you disconnect halfway or take a wrong turn it finds its place again. “I'll manage” closes it; the Board reopens it.",
+        "On your first job the trace goes slowly, long enough to read, and the trial system is always in order, whatever others have done to it.",
+        "For newcomers, tabs open as they gain experience, and the first time a line says what each is for. “Show all” opens them at once. Existing players have them all, as before.",
+        "In the logs, one button selects all the lines that lead to you.",
+        "On a phone the Console no longer grows wider than the screen when several tools are running.",
+      ],
+    },
+  },
+  {
     v: "0.29.1",
     date: "2026-12-22",
     title: "Linea più solida e leggera",

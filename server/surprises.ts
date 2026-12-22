@@ -438,7 +438,7 @@ export function installSurprises(game: Game, orgs: Orgs) {
     for (const id of [...seen.keys()]) if (![...game.ops.values()].some((o) => o.id === id)) seen.delete(id);
     for (const op of auto ? game.ops.values() : []) {
       const a = game.agents.get(op.agentId);
-      if (!a || a.npc || live.has(op.id)) continue;
+      if (!a || a.npc || live.has(op.id) || game.inSchool(a, op.chain.at(-1)!)) continue;
       const s = seen.get(op.id) ?? { last: t, had: false };
       seen.set(op.id, s);
       if (s.had || t - op.connectedAt < SURPRISE_GRACE_S * S || t - s.last < SURPRISE_CHECK_S * S) continue;
@@ -458,7 +458,7 @@ export function installSurprises(game: Game, orgs: Orgs) {
   const prevDeed = game.deed.bind(game);
   game.deed = (agent, d, node) => {
     prevDeed(agent, d, node);
-    if (!auto || d !== "t:copy" || !node || agent.npc || agent.faction !== "red" || !orgs.isOrg(node)) return;
+    if (!auto || d !== "t:copy" || !node || agent.npc || game.inSchool(agent, node.id) || agent.faction !== "red" || !orgs.isOrg(node)) return;
     const op = game.ops.get(agent.id);
     if (!op || (live.has(op.id) && !live.get(op.id)!.resolved)) return;
     if (orgs.org(node).fear >= CANARY_FEAR && rnd() < CANARY_CHANCE) start(op, agent, node, "canary");

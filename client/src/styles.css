@@ -3194,3 +3194,117 @@ table.board tr.you td {
   border-color: var(--green);
   background: rgb(57 255 136 / 0.06);
 }
+
+/* ------------------------------------------------------------ la guida alla prima missione (views/Guide.tsx) */
+.guide {
+  position: sticky;
+  top: -16px;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  align-items: center;
+  margin: -16px -16px 14px;
+  padding: 10px 16px 12px;
+  background: color-mix(in srgb, var(--amber) 9%, var(--deep));
+  border-bottom: 1px solid var(--amber);
+}
+.guide-dots {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 4px;
+}
+.guide-dots i {
+  flex: 1;
+  height: 3px;
+  background: var(--line-hi);
+}
+.guide-dots i.done {
+  background: var(--amber);
+}
+.guide-dots i.now {
+  background: var(--amber);
+  animation: blink 1.2s steps(1) infinite;
+}
+.guide-text b {
+  display: block;
+  font-size: 24px;
+  font-weight: normal;
+  line-height: 1.1;
+  color: var(--amber);
+}
+.guide-text span {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.guide-act {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.guide-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 31;
+  pointer-events: none;
+  opacity: 0;
+  border: 2px solid var(--amber);
+  box-shadow: 0 0 14px var(--amber), inset 0 0 8px color-mix(in srgb, var(--amber) 40%, transparent);
+  animation: guide-pulse 1.4s ease-in-out infinite;
+}
+.map-node[data-hot] {
+  z-index: 6;
+}
+@keyframes guide-pulse {
+  50% {
+    border-color: color-mix(in srgb, var(--amber) 45%, transparent);
+    box-shadow: 0 0 4px var(--amber);
+  }
+}
+.tab-hint {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  font-size: 14px;
+  border-left: 3px solid var(--amber);
+  background: color-mix(in srgb, var(--amber) 6%, transparent);
+}
+.nav .badge.new {
+  background: var(--amber);
+}
+.nav button.nav-all {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--faint);
+}
+@media (max-width: 860px) {
+  /* gli strumenti in corso scorrono nella loro barra: non devono allargare la pagina */
+  .deck {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bottombar {
+    min-width: 0;
+  }
+  .guide {
+    top: -12px;
+    margin: -12px -12px 12px;
+    padding: 8px 12px 10px;
+    grid-template-columns: 1fr;
+  }
+  .guide-text b {
+    font-size: 21px;
+  }
+  .guide-text span {
+    font-size: 13px;
+  }
+  .guide-act {
+    justify-content: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-ring,
+  .guide-dots i.now {
+    animation: none;
+  }
+}

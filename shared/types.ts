@@ -119,6 +119,7 @@ export type AgentView = {
   counters: Record<string, number>; // contatori personali: statistiche e traguardi
   admin: boolean; // è l'account dell'amministratore
   createdAt: number;
+  guide: import("./guide.ts").GuideView | null; // la guida alla prima missione (null: handle di prima della guida)
   account: string; // il tuo conto, per i bonifici
   pending: { amount: number; clearAt: number; from: string }[]; // bonifici rubati non ancora accreditati
   scanUntil: number; // War Dialer in corso

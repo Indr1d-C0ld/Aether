@@ -249,6 +249,7 @@ export function MapView({ ctx, trace }: { ctx: DeckCtx; trace: number | null }) 
               <div key={n.id}>
                 <button
                   className="map-node"
+                  data-node={n.id}
                   style={pos}
                   title={`${n.name} · ${n.org}`}
                   aria-label={`${n.name}, ${n.org}`}
@@ -724,6 +725,7 @@ function NodePanel({ ctx, node }: { ctx: DeckCtx; node: NodeView }) {
             {node.kind === "relay" ? (
               <button
                 className="btn"
+                data-guide="hop"
                 disabled={!inRoute && relays >= max}
                 onClick={() => setRoute(inRoute ? route.filter((id) => id !== node.id) : [...route, node.id])}
               >
@@ -736,7 +738,7 @@ function NodePanel({ ctx, node }: { ctx: DeckCtx; node: NodeView }) {
                 {node.sec.monitor ? `~${Math.round(est)}s${poisoned ? " · relay avvelenato!" : ""}${plan.fee ? ` · ${fmtCr(plan.fee)}` : ""}` : "nessun monitor"}
               </span>
             </div>
-            <button className="btn primary" onClick={connect}>
+            <button className="btn primary" data-guide="connect" onClick={connect}>
               {node.kind === "relay" && !inRoute ? `Collega a ${node.name}` : `Collega${relays ? ` via ${relays - (inRoute ? 1 : 0)} hop` : " diretto"}`}
             </button>
             {me.faction === "blue" && node.kind !== "relay" ? (
