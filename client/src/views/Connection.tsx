@@ -3,6 +3,7 @@ import type { FileView, LogView, OpView, ToolId } from "../../../shared/types.ts
 import { KIND_LABEL, MISSION_LABEL, clockShort, toolDef } from "../../../shared/rules.ts";
 import { net } from "../net.ts";
 import { sfx } from "../audio.ts";
+import { NoteButton } from "./Notes.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 import { Arsenal, LedgerPanel, RecordsPanel } from "./Archive.tsx";
 import { rarityColor, rarityName } from "../../../shared/depth.ts";
@@ -581,12 +582,14 @@ function Logs({ op, ctx, running }: { op: OpView; ctx: DeckCtx; running: (t: str
           {logs.map((l) => (
             <div
               key={l.id}
+              data-log={l.id}
               className={`logrow ${sel.has(l.id) ? "sel" : ""} ${l.gap ? "gap" : ""} ${l.recovered ? "rec" : ""} ${me.faction === "red" && hot(l) ? "hot" : ""}`}
               onClick={() => canEdit && !l.gap && toggle(l.id)}
               role={canEdit ? "button" : undefined}
             >
               <time>{clockShort(l.at)}</time>
               <span style={{ wordBreak: "break-all" }}>{l.text}</span>
+              {me.faction === "blue" && !l.gap ? <NoteButton text={l.text} me={me.id} /> : null}
             </div>
           ))}
         </div>

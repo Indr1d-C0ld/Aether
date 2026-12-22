@@ -1,5 +1,6 @@
 import { clockShort, fmtCr, latticeClock, maxTasks } from "../../../shared/rules.ts";
 import { net } from "../net.ts";
+import { NoteButton } from "./Notes.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 import { ChipsPanel, FamePanel, InventoryPanel, LawPanel, SocPanel } from "./Dossier.tsx";
 
@@ -112,6 +113,7 @@ export function Gateway({ ctx }: { ctx: DeckCtx }) {
                 <div key={l.id} className={`logrow ${l.gap ? "gap" : ""} ${/^(CONNECT|LOGIN|BANK|FILE|SYS cpu|WARN)/.test(l.text) ? "hot" : ""}`}>
                   <time>{clockShort(l.at)}</time>
                   <span style={{ wordBreak: "break-all" }}>{l.text}</span>
+                  {l.gap ? null : <NoteButton text={l.text} me={me.id} />}
                 </div>
               ))}
               {!me.gatewayLogs.length ? <div className="logrow faint">Nessuna attività.</div> : null}

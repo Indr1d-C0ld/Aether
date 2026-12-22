@@ -120,6 +120,7 @@ export type AgentView = {
   admin: boolean; // è l'account dell'amministratore
   createdAt: number;
   away: import("./away.ts").AwayReport | null; // «mentre non c'eri»
+  minority: import("./balance.ts").Minority | null; // il premio alla fazione in minoranza, se c'è
   guide: import("./guide.ts").GuideView | null; // la guida alla prima missione (null: handle di prima della guida)
   account: string; // il tuo conto, per i bonifici
   pending: { amount: number; clearAt: number; from: string }[]; // bonifici rubati non ancora accreditati

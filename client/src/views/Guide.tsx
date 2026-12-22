@@ -2,16 +2,18 @@
 import { useEffect, useRef, useState } from "react";
 import { TAB_HINT, closedTabs, guideStep, type GuideAct } from "../../../shared/guide.ts";
 import { net } from "../net.ts";
+import { useNotes } from "../notes.ts";
 import { sfx } from "../audio.ts";
 import type { DeckCtx, ViewId } from "./Deck.tsx";
 
 export function Guide({ ctx, view }: { ctx: DeckCtx; view: ViewId }) {
-  const step = guideStep(ctx.state, { view, route: ctx.route, selected: ctx.selected });
+  const notes = useNotes(ctx.state.me.id);
+  const step = guideStep(ctx.state, { view, route: ctx.route, selected: ctx.selected, notes });
   if (!step) return null;
   const act = (a: GuideAct) => {
     sfx.click();
     if (a.kind === "go") ctx.go(a.view as ViewId);
-    else if (a.kind === "select") ctx.setSelected(a.node);
+    else if (a.kind === "select") (ctx.setSelected(a.node), ctx.state.me.guide?.stage === "hunt" && ctx.setRoute([]));
     else void net.do("guide", { cmd: a.kind });
   };
   return (
@@ -32,7 +34,7 @@ export function Guide({ ctx, view }: { ctx: DeckCtx; view: ViewId }) {
               {step.actLabel}
             </button>
           ) : null}
-          {step.id !== "next" ? (
+          {step.act?.kind !== "off" ? (
             <button className="btn small" onClick={() => act({ kind: "off" })} title="Puoi riaprirla dalla Bacheca finché non consegni il lavoro di prova">
               Faccio da me
             </button>
@@ -42,6 +44,19 @@ export function Guide({ ctx, view }: { ctx: DeckCtx; view: ViewId }) {
       <Ring selector={step.hot ?? null} step={step.id} />
     </>
   );
+}
+
+/** Gli avvisi non devono coprire il comando illuminato: se ci finiscono sopra, salgono quanto basta. */
+let lift = 0;
+function clearToasts(hot: DOMRect | null) {
+  const box = document.querySelector<HTMLElement>(".toasts");
+  if (!box) return;
+  const r = box.getBoundingClientRect();
+  const over = hot && r.height && r.left < hot.right + 8 && r.right > hot.left - 8 && r.top + lift < hot.bottom + 8 && r.bottom + lift > hot.top - 8;
+  const next = over ? Math.round(r.bottom + lift - hot.top + 14) : 0;
+  if (Math.abs(next - lift) < 2) return;
+  lift = next;
+  box.style.transform = next ? `translateY(${-next}px)` : "";
 }
 
 /** L'anello: segue l'elemento anche se la pagina scorre o si ridisegna, e non intercetta i tocchi. */
@@ -59,17 +74,24 @@ function Ring({ selector, step }: { selector: string | null; step: string }) {
       if (hot !== el) {
         hot?.removeAttribute("data-hot");
         el?.setAttribute("data-hot", "");
+        // nello stesso passo il comando può cambiare (prima l'indirizzo, poi «Consegna»): anche il secondo va portato in vista
+        if (hot && el && hot.dataset.guide !== el.dataset.guide) shown = false;
         hot = el ?? null;
       }
+      // i log scorrono in un riquadro loro: la riga da leggere si porta in mezzo a quello, prima che alla pagina
+      const logs = el?.closest<HTMLElement>(".logs");
+      if (el && logs && !shown) logs.scrollTop += el.getBoundingClientRect().top - logs.getBoundingClientRect().top - logs.clientHeight / 2;
       const r = el?.getBoundingClientRect();
       if (!el || !r || !r.width) {
         box.style.opacity = "0";
+        clearToasts(null);
         return;
       }
       const box0 = el.closest<HTMLElement>(".main, .nav");
       const pane = box0?.getBoundingClientRect();
       const top = el.closest(".main") ? (document.querySelector(".guide")?.getBoundingClientRect().bottom ?? 0) : (pane?.top ?? 0);
-      const inside = !pane || (r.bottom <= pane.bottom + 2 && r.top >= top - 2 && r.left >= pane.left - 2 && r.right <= pane.right + 2);
+      const box1 = logs?.getBoundingClientRect();
+      const inside = !(box1 && r.top + r.height / 2 < box1.top) && !(box1 && r.top + r.height / 2 > box1.bottom) && (!pane || (r.bottom <= pane.bottom + 2 && r.top >= top - 2 && r.left >= pane.left - 2 && r.right <= pane.right + 2));
       // solo il riquadro che lo contiene: scrollIntoView sposterebbe anche la pagina, sul telefono
       if (!inside && !shown && box0 && pane) {
         box0.scrollTop += r.top + r.height / 2 - (top + pane.bottom) / 2;
@@ -78,6 +100,7 @@ function Ring({ selector, step }: { selector: string | null; step: string }) {
       shown = true;
       const pad = r.width < 24 ? 8 : 4;
       box.style.opacity = inside ? "1" : "0";
+      clearToasts(inside ? r : null);
       box.style.transform = `translate(${Math.round(r.left - pad)}px, ${Math.round(r.top - pad)}px)`;
       box.style.width = `${Math.round(r.width + pad * 2)}px`;
       box.style.height = `${Math.round(r.height + pad * 2)}px`;
@@ -85,6 +108,7 @@ function Ring({ selector, step }: { selector: string | null; step: string }) {
     raf = requestAnimationFrame(loop);
     return () => {
       cancelAnimationFrame(raf);
+      clearToasts(null);
       hot?.removeAttribute("data-hot");
     };
   }, [selector, step]);

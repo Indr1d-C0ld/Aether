@@ -105,6 +105,7 @@ const http = createServer(async (req, res) => {
         blue: humans.filter((a) => a.faction === "blue").length,
         live: [...game.ops.keys()].filter((id) => !game.agents.get(id)?.npc).length,
         war: game.meta.war,
+        minority: game.minorityNow(),
         uptime: Math.round(process.uptime()),
       }),
     );

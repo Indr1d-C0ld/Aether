@@ -7,6 +7,27 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.34.0",
+    date: "2026-12-22",
+    title: "A caccia con i blu",
+    tags: ["blu", "guida"],
+    items: [
+      "La guida dei blu ha una seconda missione: la prima caccia. Si legge il log di un sistema violato e si risale, relay dopo relay, fino al gateway di chi è stato. Il colpevole è un abitante vero, e qui sbagliare indirizzo non costa il contratto.",
+      "Il taccuino: accanto alle righe dei log c'è «segna». L'indirizzo ti aspetta sotto la mappa, dove ti mostra di chi è, e in bacheca, pronto da consegnare. Vale per tutte le cacce, e per il log del tuo gateway.",
+      "Chi sta dalla parte con meno giocatori guadagna di più: fino al 25% su ogni contratto consegnato. Il premio cala man mano che le parti si riequilibrano, poi sparisce.",
+      "All'iscrizione nessuna cellula è già scelta: decidi tu, e vedi subito se una delle due è in minoranza.",
+    ],
+    en: {
+      title: "Hunting with the blues",
+      items: [
+        "The blue guide has a second mission: the first hunt. You read the log of a breached system and trace back, relay after relay, to the gateway of whoever did it. The culprit is a real resident, and here a wrong address doesn't cost you the contract.",
+        "The notebook: next to log lines there is “note”. The address waits for you below the map, where it shows you whose it is, and on the board, ready to deliver. It works for every hunt, and for your own gateway's log.",
+        "Whoever is on the side with fewer players earns more: up to 25% on every contract delivered. The bonus shrinks as the sides even out, then disappears.",
+        "When you sign up no cell is picked for you: you decide, and you see at once if one of the two is outnumbered.",
+      ],
+    },
+  },
+  {
     v: "0.33.0",
     date: "2026-12-22",
     title: "Più gioco sul telefono",

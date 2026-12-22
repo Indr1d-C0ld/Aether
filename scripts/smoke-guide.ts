@@ -3,7 +3,8 @@
 // Uso: scripts/test-all.sh
 import WebSocket from "ws";
 import type { GameState, ServerMsg } from "../shared/types.ts";
-import { closedTabs, guideStep, myLines, type GuideUi } from "../shared/guide.ts";
+import { HUNT_PATH, closedTabs, guideStep, myLines, type GuideUi } from "../shared/guide.ts";
+import { minority } from "../shared/balance.ts";
 
 const port = process.argv[2] ?? "7077";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -45,14 +46,14 @@ type Bot = Awaited<ReturnType<typeof bot>>;
 
 /** Fa quello che dice il passo, come farebbe chi tocca il comando illuminato. Torna i passi visti. */
 async function follow(b: Bot, stop?: string) {
-  const ui: GuideUi = { view: "map", route: [], selected: null };
+  const ui: GuideUi = { view: "map", route: [], selected: null, notes: [] };
   const seen: string[] = [];
   const errors: string[] = [];
   let best = 0;
   for (let i = 0; i < 400; i += 1) {
     const s = b.state();
     // come fa il deck: al collegamento la console, allo stacco la mappa
-    if (s.op && ui.view === "map" && ui.route.length + 1 && seen.at(-1) === "connect") ui.view = "conn";
+    if (s.op && ui.view === "map" && ui.route.length + 1 && seen.at(-1)?.startsWith("connect")) ui.view = "conn";
     if (!s.op && ui.view === "conn") (ui.view = "map"), (ui.route = []);
     const st = guideStep(s, ui);
     if (!st) break;
@@ -60,21 +61,27 @@ async function follow(b: Bot, stop?: string) {
     if (st.n < best) errors.push(`${st.id}: torna indietro da ${best} a ${st.n}`);
     best = Math.max(best, st.n);
     if (!st.wait && !st.hot && !st.act) errors.push(`${st.id}: niente da toccare`);
-    if (st.id === stop || st.id === "next") break;
+    if (st.id === stop || st.id === "next" || st.id === "hunted") break;
     const m = s.missions.find((x) => x.id === s.me.guide!.mission);
     let r: Res | null = null;
     if (st.act?.kind === "go") ui.view = st.act.view;
     else if (st.act?.kind === "select") ui.selected = st.act.node;
     else if (st.id === "take") r = await b.act("take", { missionId: m!.id });
     else if (st.id === "hop") ui.route = [...ui.route, ui.selected!];
-    else if (st.id === "connect") r = await b.act("connect", { chain: [...ui.route, ui.selected] });
+    else if (st.id.startsWith("connect")) r = await b.act("connect", { chain: [...ui.route, ui.selected] });
     else if (st.id === "firewall" || st.id === "breaker") r = await b.act("run", { tool: st.id });
     else if (st.id === "copy") r = await b.act("copy", { fileId: "syllabus" });
     else if (st.id === "logs") r = await b.act("run", { tool: "logdel", logIds: myLines(s) });
     else if (st.id === "client") r = await b.act("clientLogin");
     else if (st.id === "harden") r = await b.act("run", { tool: "patch", mode: "harden" });
-    else if (st.id === "leave") r = await b.act("disconnect");
-    else if (st.id === "deliver") r = await b.act("deliver", { missionId: m!.id });
+    else if (st.id.startsWith("read")) {
+      // la riga illuminata, letta com'è scritta: si segna il primo indirizzo
+      const line = s.op!.logs!.find((l) => st.hot!.includes(l.id));
+      const ip = /\d+\.\d+\.\d+\.\d+/.exec(line?.text ?? "")?.[0];
+      if (ip) ui.notes!.push(ip);
+      else errors.push(`${st.id}: la riga non c'è`);
+    } else if (st.id.startsWith("leave")) r = await b.act("disconnect");
+    else if (st.id === "deliver") r = await b.act("deliver", { missionId: m!.id, ...(m!.needsAnswer ? { answer: ui.notes!.at(-1) } : {}) });
     else if (st.wait) await sleep(250);
     else errors.push(`${st.id}: passo senza azione`);
     if (r && !r.ok) errors.push(`${st.id}: ${r.error}`);
@@ -90,7 +97,8 @@ for (const b of [vandal, zealot]) await b.act("devGrant", { xp: 9000, credits: 5
 const breakIn = async (b: Bot, node: string) => {
   await b.act("connect", { chain: ["r-sable", node] });
   await b.act("devGrant", { freeze: 120_000 });
-  await b.act("run", { tool: "firewall" });
+  for (const tool of ["proxy", "firewall"]) await b.act("run", { tool });
+  for (let i = 0; i < 60 && b.state().op?.tasks.some((k) => k.state === "run"); i += 1) await sleep(200);
   await b.act("run", { tool: "breaker" });
   for (let i = 0; i < 120 && b.state().op?.tasks.some((k) => k.state === "run"); i += 1) await sleep(200);
 };
@@ -126,6 +134,47 @@ const blue = await bot("recluta", "blue");
 const b = await follow(blue);
 check(`blu: dalla bacheca alla consegna (${b.seen.join(" → ")})`, b.seen.at(-1) === "next" && b.errors.length === 0);
 for (const e of b.errors) console.log("     ", e);
+
+// ---- blu: la prima caccia
+check("consegnato il primo turno, c'è una caccia da accettare", blue.state().missions.some((m) => m.type === "hunt" && m.id === blue.state().me.guide?.mission && m.status === "open"));
+await blue.act("guide", { cmd: "on" });
+await blue.act("take", { missionId: blue.state().me.guide!.mission });
+const trail = () => blue.state().me.guide!.trail!;
+check("accettata, le prove ci sono su tutti e tre i nodi", trail().map((x) => x.node).join() === HUNT_PATH.join() && trail().every((x) => x.line && x.ip));
+const culprit = trail().at(-1)!.ip;
+// intanto un rosso cancella il log del nodo violato
+await breakIn(vandal, HUNT_PATH[0]!);
+const lines = vandal.state().op!.logs!.filter((l) => !l.gap).map((l) => l.id);
+await vandal.act("run", { tool: "logdel", logIds: lines });
+for (let i = 0; i < 80 && vandal.state().op?.tasks.some((k) => k.state === "run"); i += 1) await sleep(200);
+await vandal.act("disconnect");
+await blue.act("guide", { cmd: "on" }); // si fa ridare lo stato
+check(`(un rosso ha cancellato le prove: ${lines.length} righe)`, lines.length > 0 && !trail()[0]!.line);
+const wrong = await blue.act("deliver", { missionId: blue.state().me.guide!.mission, answer: "1.2.3.4" });
+check("un indirizzo sbagliato qui non costa il contratto", !wrong.ok && blue.state().missions.some((m) => m.id === blue.state().me.guide!.mission && m.mine));
+const cr = blue.state().me.credits;
+const h = await follow(blue);
+check(`caccia: dal log al gateway (${h.seen.join(" → ")})`, h.seen.at(-1) === "hunted" && h.errors.length === 0);
+for (const e of h.errors) console.log("     ", e);
+check("il colpevole è quello vero, pagata e registrata", h.ui.notes!.at(-1) === culprit && blue.state().me.credits > cr && blue.state().me.stats.attributions === 1);
+await blue.act("guide", { cmd: "off" });
+check("finita la caccia la guida non torna", guideStep(blue.state(), h.ui) === null && !(await blue.act("guide", { cmd: "again" })).ok && !(await blue.act("guide", { cmd: "on" })).ok);
+
+// ---- il premio a chi è in minoranza
+check("minoranza: conta la differenza, e sparisce quando le parti si avvicinano", minority(3, 0)?.pct === 25 && minority(3, 1)?.side === "blue" && minority(3, 1)!.pct < 25 && minority(3, 2) === null && minority(0, 0) === null && minority(2, 9)?.side === "red");
+for (let i = 0; i < 4; i += 1) await (await bot(`folla${i}`, "red")).act("devGrant", { xp: 500 });
+let few = blue.state().me.minority;
+for (let i = 0; i < 35 && few?.side !== "blue"; i += 1) {
+  await sleep(1000);
+  await blue.act("guide", { cmd: "off" });
+  few = blue.state().me.minority;
+}
+check(`con più rossi il premio va ai blu (${few?.blue} contro ${few?.red}: +${few?.pct}%)`, few?.side === "blue" && few.pct > 0);
+const late = await bot("tardivo", "blue");
+const base = late.state().missions.find((m) => m.id === late.state().me.guide!.mission)!.reward;
+const c1 = late.state().me.credits;
+await follow(late);
+check("e la consegna lo paga davvero", late.state().me.credits - c1 === Math.round(base * (1 + few!.pct / 100)));
 
 // ---- chi chiude, riapre, abbandona
 const free = await bot("indocile", "red");

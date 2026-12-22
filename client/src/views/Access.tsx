@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { Faction } from "../../../shared/types.ts";
+import type { Minority } from "../../../shared/balance.ts";
 import { net, type Snapshot } from "../net.ts";
 import { drawRain, drawSkyline } from "../pixel.ts";
 import { sfx } from "../audio.ts";
@@ -12,11 +13,24 @@ import { art } from "../art.tsx";
 const ANDROID_APK = "https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk";
 import { DevLog } from "./DevLog.tsx";
 
+/** Chi è in minoranza guadagna di più: lo si dice prima di scegliere. */
+function Few({ few, side }: { few: Minority | null; side: Faction }) {
+  return few?.side === side ? <span className="chip amber few">{`sono in pochi: contratti +${few.pct}%`}</span> : null;
+}
+
 export function Access({ snap }: { snap: Snapshot }) {
   const [mode, setMode] = useState<"register" | "login">("register");
   const [handle, setHandle] = useState("");
   const [pass, setPass] = useState("");
-  const [faction, setFaction] = useState<Faction>("red");
+  const [picked, setFaction] = useState<Faction | null>(null);
+  const faction = picked ?? "red"; // solo per i colori: la cellula la sceglie chi si iscrive
+  const [few, setFew] = useState<Minority | null>(null);
+  useEffect(() => {
+    fetch("health")
+      .then((r) => r.json())
+      .then((h: { minority?: Minority | null }) => setFew(h.minority ?? null))
+      .catch(() => undefined);
+  }, []);
   const sky = useRef<HTMLCanvasElement>(null);
   const [hero, setHero] = useState<"try" | "ok" | "none">("try");
   const heroRef = useRef(hero);
@@ -135,28 +149,30 @@ export function Access({ snap }: { snap: Snapshot }) {
               <div className="list" style={{ gap: 6 }}>
                 <span className="label">Cellula</span>
                 <div className="faction-pick">
-                  <button type="button" className={`faction-card red ${faction === "red" ? "on" : ""}`} onClick={() => setFaction("red")}>
+                  <button type="button" className={`faction-card red ${picked === "red" ? "on" : ""}`} onClick={() => setFaction("red")}>
                     <div className="px t-mag" style={{ fontSize: 26 }}>
                       ROSSO
                     </div>
                     <div className="dim" style={{ fontSize: 13 }}>
                       Intrusione, furto, sabotaggio. Vivi del trace che riesci a battere.
                     </div>
+                    <Few few={few} side="red" />
                   </button>
-                  <button type="button" className={`faction-card blue ${faction === "blue" ? "on" : ""}`} onClick={() => setFaction("blue")}>
+                  <button type="button" className={`faction-card blue ${picked === "blue" ? "on" : ""}`} onClick={() => setFaction("blue")}>
                     <div className="px t-cyan" style={{ fontSize: 26 }}>
                       BLU
                     </div>
                     <div className="dim" style={{ fontSize: 13 }}>
                       Difesa, forensica, caccia. Ogni log dimenticato è un nome.
                     </div>
+                    <Few few={few} side="blue" />
                   </button>
                 </div>
               </div>
             ) : null}
             {snap.authError ? <p className="t-red" style={{ margin: 0 }}>{snap.authError}</p> : null}
-            <button className="btn primary" disabled={busy}>
-              {mode === "register" ? "Apri il canale" : "Rientra nel deck"}
+            <button className="btn primary" disabled={busy || (mode === "register" && !picked)}>
+              {mode === "register" ? (picked ? "Apri il canale" : "Scegli una cellula") : "Rientra nel deck"}
             </button>
             <p className="faint" style={{ margin: 0, fontSize: 12 }}>
               L'handle è pubblico e compare in classifica. La chiave resta sul server, cifrata.

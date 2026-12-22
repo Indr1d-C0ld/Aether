@@ -340,6 +340,16 @@ Regola di casa: un minigioco **affianca** la barra, non la sostituisce. Chi non 
 
 Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compatibili con gli indizi): vince nel 99,6% dei casi con lo strumento giusto e nel 97% a mano; breccia pulita 82-88% e 45-66%. Chi clicca a caso vince fra l'1% e il 12%. Un umano sta in mezzo: i numeri vanno riguardati con le partite vere (contatori `mg:grid`, `mg:gridclean`, `mg:gridmanual`, `mg:gridlost` nella panoramica dell'admin).
 
+## Blu più invitanti (0.34.0)
+
+Tre iscritti, tutti rossi. Le cause trovate: il modulo d'iscrizione aveva il rosso già selezionato, e la guida lasciava i blu prima della caccia, cioè prima di quello che li distingue.
+
+**La prima caccia** (`huntJob`, `plantHunt` in `server/game.ts`; passi in `shared/guide.ts`). Consegnato il primo turno, il blu trova in bacheca una caccia personale. Quando la accetta si scrivono sui nodi di `HUNT_PATH` le stesse righe che lascia ogni intrusione, a nome di un abitante rosso preso a caso; si consegna con le regole delle altre cacce. Differenze, solo qui: le righe non scadono finché serve e tornano a posto se qualcuno le cancella, l'indagine d'ufficio aspetta, un indirizzo sbagliato non fa perdere il contratto (ma il gioco dice che altrove lo farebbe). La guida sa a che punto si è dagli indirizzi segnati.
+
+**Il taccuino** (`client/src/notes.ts`): gli ultimi otto indirizzi segnati, nel browser. Non sceglie la riga al posto di chi gioca: toglie solo la fatica di ricopiarla, che sul telefono era il vero ostacolo delle cacce.
+
+**Premio di minoranza** (`shared/balance.ts`): `25% × (1 − pochi / tanti)`, arrotondato a 5, da due giocatori di differenza in su. Contano gli umani con almeno 100 XP visti negli ultimi 14 giorni. Si applica alla consegna, non alle taglie pagate da altri giocatori. È diverso dai rinforzi dall'estero (`shared/law.ts`), che guardano i punti di guerra delle ultime 24 ore: i due possono sommarsi, fino al 50%. `/health` lo riporta, e la pagina d'iscrizione lo mostra.
+
 ## Il deck sul telefono (0.33.0)
 
 Misurato con Chromium su tutte le 16 schede, durante una connessione (il caso con più barre), prima e dopo:
@@ -745,7 +755,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 22 dicembre 2026 (0.33.0).
+Aggiornato al 22 dicembre 2026 (0.34.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.33.0](https://img.shields.io/badge/versione-0.33.0-39ff88)
+![Versione 0.34.0](https://img.shields.io/badge/versione-0.34.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -62,7 +62,13 @@ Chi arriva per la prima volta è accompagnato fino alla prima paga: un passo all
 da rosso o da blu. I passi si deducono dallo stato della partita, quindi reggono errori, stacchi e ricariche. Le schede
 del deck si aprono man mano che si fa esperienza, oppure tutte insieme con «Mostra tutte».
 
+I blu hanno anche una seconda missione accompagnata, la **prima caccia**: si legge il log di un sistema violato, si segna
+l'indirizzo d'origine sul **taccuino** e si risale relay dopo relay fino al gateway di chi è stato. Il taccuino serve poi in
+tutte le cacce. E la cellula con meno giocatori guadagna di più: fino al 25% su ogni contratto consegnato.
+
 ![La guida alla prima missione, dal telefono](docs/img/guida.jpg)
+
+![La prima caccia dei blu, dal telefono](docs/img/caccia.jpg)
 
 ### Mentre non c'eri
 
@@ -378,6 +384,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.34.0 | 22 dicembre 2026 | La prima caccia dei blu guidata, il taccuino degli indirizzi, il premio alla cellula in minoranza |
 | 0.33.0 | 22 dicembre 2026 | Il deck sul telefono: intestazione su una riga, pulsanti da dito, niente fuori dai bordi |
 | 0.32.0 | 22 dicembre 2026 | Colpi in squadra dal vivo, in tre, con gli abitanti nei posti vuoti |
 | 0.31.1 | 22 dicembre 2026 | Notifiche: un altro servizio di Chrome ammesso, il pannello dice dove si ferma |
@@ -536,7 +543,9 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `shared/achievements.ts`, `shared/progress.ts` | Traguardi; specializzazioni |
 | `server/heist.ts`, `shared/heist.ts`, `client/src/views/Heist.tsx` | Colpi in squadra: ritrovo, giri dal vivo, abitanti come compagni |
 | `server/away.ts`, `server/webpush.ts`, `shared/away.ts` | Il riassunto al rientro; notifiche Web Push senza dipendenze |
-| `shared/guide.ts`, `client/src/views/Guide.tsx` | La guida alla prima missione e le schede progressive |
+| `shared/guide.ts`, `client/src/views/Guide.tsx` | La guida alla prima missione, la prima caccia dei blu e le schede progressive |
+| `shared/balance.ts` | Il premio alla cellula in minoranza |
+| `client/src/notes.ts`, `client/src/views/Notes.tsx` | Il taccuino degli indirizzi |
 | `shared/devlog.ts` | Le novità mostrate ai giocatori |
 | `client/src/i18n.ts`, `client/src/i18n/en.json` | La lingua: scelta, catalogo inglese, traduttore dei testi a schermo |
 | `server/worldgen.ts` | Generatore del mondo: circa 550 nodi di 14 tipi su 73 città, datori di lavoro e PC di casa dei cittadini |

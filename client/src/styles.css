@@ -3689,3 +3689,56 @@ table.board tr.you td {
     pointer-events: none;
   }
 }
+
+/* ------------------------------------------------------------ taccuino degli indirizzi e premio di minoranza */
+.logrow .note-btn {
+  margin-left: auto;
+  flex: none;
+  min-height: 0;
+  padding: 1px 8px;
+  font-size: 12px;
+}
+.logrow .note-btn.on {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+.notes {
+  gap: 6px;
+  margin-top: 6px;
+  font-size: 13px;
+}
+.note {
+  display: inline-flex;
+}
+.note .btn + .btn {
+  border-left: none;
+  padding-inline: 9px;
+}
+.minority {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--amber);
+  background: rgb(255 176 0 / 0.07);
+}
+.minority b {
+  color: var(--amber);
+  font-size: 26px;
+  line-height: 1;
+}
+.faction-pick {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.few {
+  display: inline-block;
+  margin-top: 8px;
+  white-space: normal;
+}
+@media (max-width: 860px) {
+  .logrow .note-btn {
+    min-height: 38px;
+    padding: 4px 12px;
+  }
+}

@@ -3,10 +3,14 @@
 // Il server ricorda solo a che punto è (Agent.guide); il client mostra il passo e illumina il comando da toccare.
 import type { GameState, MissionView } from "./types.ts";
 
-export type GuideStage = "job" | "next" | "off";
-export type GuideState = { stage: GuideStage; mission: string | null };
+export type GuideStage = "job" | "next" | "hunt" | "hunted" | "off";
+/** La caccia di prova dei blu: un'intrusione vera di un abitante, lungo HUNT_PATH. */
+export type HuntState = { mission: string; opId: string; culprit: string; at: number };
+export type GuideState = { stage: GuideStage; mission: string | null; hunt?: HuntState | null };
+/** Una tappa della caccia: dove leggere, quale riga conta e quale indirizzo c'è scritto. */
+export type HuntStop = { node: string; line: string; ip: string };
 /** `done`: il blu ha già rinforzato lui il nodo (che risulti rinforzato non basta: può averlo fatto un altro). */
-export type GuideView = GuideState & { done: boolean };
+export type GuideView = { stage: GuideStage; mission: string | null; done: boolean; trail: HuntStop[] | null };
 
 /** Il trace di chi è alla prima missione corre così: il tempo di leggere. */
 export const GUIDE_TRACE = 0.35;
@@ -14,9 +18,12 @@ export const GUIDE_TRACE = 0.35;
 export const SCHOOL = { red: "halcyon-uni", blue: "lumen-news" } as const;
 /** Due relay pubblici, gratis e sempre sulla mappa, da consigliare per il primo rimbalzo. */
 export const FIRST_RELAYS = ["r-sable", "r-kiln"];
+/** La caccia di prova: il nodo violato, poi i relay da risalire fino al gateway del colpevole. */
+export const HUNT_PATH = ["nord-transit", "r-kiln", "r-sable"];
 
-export type GuideUi = { view: string; route: string[]; selected: string | null };
-export type GuideAct = { kind: "go"; view: string } | { kind: "select"; node: string } | { kind: "again" } | { kind: "off" };
+/** `notes`: gli indirizzi segnati sul taccuino (client/src/notes.ts). */
+export type GuideUi = { view: string; route: string[]; selected: string | null; notes?: string[] };
+export type GuideAct = { kind: "go"; view: string } | { kind: "select"; node: string } | { kind: "again" } | { kind: "on" } | { kind: "off" };
 export type GuideStep = {
   id: string;
   /** a che punto è: quanti dei passi totali sono fatti */
@@ -36,12 +43,14 @@ export type GuideStep = {
 const nav = (view: string) => `.nav [data-view="${view}"]`;
 const RED = 9;
 const BLUE = 6;
+const HUNT = 8;
 
 /** Il passo da fare adesso, o null se la guida è chiusa. */
 export function guideStep(s: GameState, ui: GuideUi): GuideStep | null {
   const g = s.me.guide;
   if (!g || g.stage === "off") return null;
   const red = s.me.faction === "red";
+  if (g.stage === "hunt" || g.stage === "hunted") return huntStep(s, ui, g);
   const of = red ? RED : BLUE;
   if (g.stage === "next")
     return {
@@ -51,10 +60,10 @@ export function guideStep(s: GameState, ui: GuideUi): GuideStep | null {
       title: "Primo lavoro consegnato",
       text: red
         ? "Il giro è sempre questo: contratto, rimbalzo, intrusione, log puliti, consegna. In bacheca ci sono altri lavori: comincia da quelli senza bollini. Con i crediti compri strumenti migliori al Mercato. Le altre schede si aprono man mano che fai esperienza."
-        : "Il giro è questo: incarico, collegamento, lavoro, consegna. In bacheca trovi anche le cacce: si legge il log di un nodo violato e si segue l'IP d'origine, relay dopo relay, fino al colpevole. Le altre schede si aprono man mano che fai esperienza.",
-      hot: ui.view === "board" ? undefined : nav("board"),
-      act: { kind: "off" },
-      actLabel: "Ho capito, chiudi la guida",
+        : "Il giro è questo: incarico, collegamento, lavoro, consegna. Adesso il mestiere vero dei blu, la caccia: qualcuno è appena entrato in un sistema, e i log dicono chi è stato.",
+      hot: red && ui.view !== "board" ? nav("board") : undefined,
+      act: red ? { kind: "off" } : { kind: "on" },
+      actLabel: red ? "Ho capito, chiudi la guida" : "Andiamo a caccia",
     };
   const m = s.missions.find((x) => x.id === g.mission);
   if (!m) return { id: "lost", n: 0, of, title: "Il lavoro di prova è scaduto", text: "Capita. Se vuoi, il Reticolo te ne prepara un altro uguale.", act: { kind: "again" }, actLabel: "Dammene un altro" };
@@ -127,6 +136,77 @@ function blueStep(s: GameState, ui: GuideUi, m: MissionView, of: number): GuideS
   if (op.tasks.some((k) => k.tool === "patch" && k.state === "run")) return { id: "patching", n: 3, of, title: "Patch in corso", text: "Per mezz'ora le difese di questo nodo valgono un livello in più.", wait: true };
   if (!done) return { id: "harden", n: 3, of, title: "Rinforza il nodo", text: "Il Patch Kit chiude i buchi che un rosso userebbe per entrare.", hot: '[data-guide="harden"]' };
   return { id: "leave", n: 4, of, title: "Lavoro finito: stacca", text: "Già che ci sei, guarda il log qui sotto: nelle cacce è lì che si trovano gli indirizzi dei colpevoli.", hot: '[data-guide="hangup"]' };
+}
+
+/** La caccia di prova: si legge un log, si segna l'indirizzo d'origine, ci si va, e si ricomincia. */
+function huntStep(s: GameState, ui: GuideUi, g: GuideView): GuideStep {
+  const of = HUNT;
+  if (g.stage === "hunted")
+    return {
+      id: "hunted",
+      n: of,
+      of,
+      title: "Preso",
+      text: "Ogni caccia è così: log, indirizzo, relay, fino al gateway. Quelle vere hanno fretta, perché i relay dimenticano, e i rossi più bravi cancellano le righe: Forensics le ricostruisce. Un sensore su un nodo le copia prima che spariscano.",
+      act: { kind: "off" },
+      actLabel: "Ho capito, chiudi la guida",
+    };
+  const m = s.missions.find((x) => x.id === g.mission);
+  if (!m) return { id: "lost", n: 0, of, title: "La caccia di prova è scaduta", text: "Capita. Se vuoi, il Reticolo te ne prepara un'altra.", act: { kind: "again" }, actLabel: "Dammene un'altra" };
+  if (!m.mine)
+    return ui.view !== "board"
+      ? { id: "board", n: 0, of, title: "Qualcuno è entrato", text: "La caccia ti aspetta in Bacheca.", hot: nav("board"), act: { kind: "go", view: "board" }, actLabel: "Apri la Bacheca" }
+      : { id: "take", n: 0, of, title: "Accetta la caccia", text: "Devi consegnare un indirizzo: quello del gateway da cui è partito il colpevole.", hot: `[data-mission="${m.id}"] [data-guide="take"]` };
+  const trail = g.trail ?? [];
+  const notes = ui.notes ?? [];
+  // a che punto è: quante tappe di fila ha già segnato sul taccuino
+  let k = 0;
+  while (k < trail.length && notes.includes(trail[k]!.ip)) k += 1;
+  const stop = trail[k];
+  const op = s.op;
+  if (op) {
+    const here = trail.findIndex((x) => x.node === op.targetId);
+    if (here < 0 || here > k) return wrongPlace(ui, of);
+    if (here < k)
+      return {
+        id: `leave${here}`,
+        n: 2 * here + 2,
+        of,
+        title: stop ? "Indirizzo segnato: stacca" : "Questo non è un relay: è casa sua",
+        text: stop ? "Quell'indirizzo è di un relay, e anche lui tiene un log. Si va a leggerlo." : "L'ultimo indirizzo è di un gateway privato: la catena finisce qui. Stacca e consegnalo.",
+        hot: ui.view === "conn" ? '[data-guide="hangup"]' : nav("conn"),
+      };
+    if (ui.view !== "conn") return { id: "conn", n: 2 * k + 1, of, title: "Sei collegato", text: "I log si leggono dalla Console.", hot: nav("conn"), act: { kind: "go", view: "conn" }, actLabel: "Apri la Console" };
+    if (k === 0 && op.access !== "client" && op.access !== "admin") return { id: "client", n: 1, of, title: "Entra con le credenziali", text: "Il cliente te le ha date con il contratto: qui sei atteso.", hot: '[data-guide="client"]' };
+    const from = s.nodes.find((n) => n.id === op.targetId)?.name ?? "";
+    return {
+      id: `read${k}`,
+      n: 2 * k + 1,
+      of,
+      title: k ? "Chi è passato di qui?" : "Leggi il log",
+      text: k
+        ? `Su ${from} passa molta gente. Conta la riga ROUTE che va verso il nodo da cui arrivi, alla stessa ora dell'intrusione: il primo indirizzo è chi c'era prima. Segnalo.`
+        : "La riga CONNECT dice da dove è entrato. Tocca «segna» accanto a quella illuminata: l'indirizzo finisce sul tuo taccuino.",
+      hot: `[data-log="${stop!.line}"] [data-guide="note"]`,
+    };
+  }
+  if (!stop) return ui.view === "board"
+    ? { id: "deliver", n: of - 1, of, title: "Consegna il colpevole", text: "Tocca l'ultimo indirizzo segnato per metterlo nella casella, poi consegna. Di solito, a sbagliarlo, si perde il contratto.", hot: `[data-mission="${m.id}"] [data-guide="deliver"]:not(:disabled), [data-mission="${m.id}"] [data-note="${trail.at(-1)?.ip}"]` }
+    : { id: "back", n: of - 1, of, title: "Torna a riscuotere", text: "I contratti si consegnano dalla Bacheca.", hot: nav("board"), act: { kind: "go", view: "board" }, actLabel: "Apri la Bacheca" };
+  if (ui.view !== "map") return { id: "map", n: 2 * k, of, title: "Scegli la strada", text: "Ci si collega dalla mappa.", hot: nav("map"), act: { kind: "go", view: "map" }, actLabel: "Apri la Mappa" };
+  const target = s.nodes.find((n) => n.id === stop.node);
+  if (ui.selected !== stop.node)
+    return {
+      id: `target${k}`,
+      n: 2 * k,
+      of,
+      title: k ? "Segui l'indirizzo" : "Il sistema violato",
+      text: k ? `${target?.ip} è ${target?.name}. Tocca l'indirizzo sul taccuino, sotto la mappa, e te lo mostra.` : `Si comincia da dove è successo: ${target?.name ?? m.where}.`,
+      hot: k ? `.notes [data-note="${target?.ip}"]` : `[data-node="${stop.node}"]`,
+      act: { kind: "select", node: stop.node },
+      actLabel: `Seleziona ${target?.name ?? m.where}`,
+    };
+  return { id: `connect${k}`, n: 2 * k, of, title: "Collegati", text: k ? "Per leggere il log di un relay non servono permessi." : "Per i clienti si entra dalla porta principale: niente rimbalzo.", hot: '[data-guide="connect"]' };
 }
 
 const FILE = "syllabus";

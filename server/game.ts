@@ -12,7 +12,8 @@ import { GRID_CLEAN, GRID_FAIL_TRACE, gridClue, gridSpec, type GridView } from "
 import { rollScene, type Objective, type SNode } from "./scenarios.ts";
 import { JOB_CONDS, JOB_GOALS, jobMin, type JobCond } from "../shared/jobs.ts";
 import { localHour, localWeekday } from "../shared/clock.ts";
-import { GUIDE_TRACE, SCHOOL, type GuideState } from "../shared/guide.ts";
+import { GUIDE_TRACE, HUNT_PATH, SCHOOL, type GuideState, type HuntStop } from "../shared/guide.ts";
+import { MINORITY_DAYS, MINORITY_XP, minority } from "../shared/balance.ts";
 import { specLevel, type SpecId } from "../shared/progress.ts";
 import { WORLD, WORLD_CITIES } from "./worldgen.ts";
 import { CITIES, CIVIL, CLEARANCES, CRIMES, DEGREES, GRADES, PEOPLE, STATUSES, personById, type Person } from "./people.ts";
@@ -245,6 +246,7 @@ type LogEntry = {
   recovered: boolean;
   mirrors?: string[]; // blu i cui sensori hanno copiato la riga
   origIp?: string | null; // l'IP d'origine com'era quando il sensore l'ha copiata
+  keep?: number; // la caccia di prova: fino a quest'ora la riga non scade
 };
 
 type WNode = Omit<SeedNode, "files" | "records"> & {
@@ -1966,6 +1968,7 @@ export class Game {
 
   /** È al lavoro di prova, sul nodo di quel lavoro? */
   inSchool(agent: Agent, nodeId: string) {
+    if (agent.guide?.stage === "hunt") return HUNT_PATH.includes(nodeId);
     return agent.guide?.stage === "job" && nodeId === SCHOOL[agent.faction];
   }
 
@@ -1974,6 +1977,7 @@ export class Game {
    * torna com'era descritto. Le altre partite ci perdono al più qualche minuto di patch.
    */
   tidySchool(agent: Agent, n: WNode) {
+    if (HUNT_PATH.includes(n.id)) this.plantHunt(agent, n);
     if (!this.inSchool(agent, n.id)) return;
     n.offlineUntil = 0;
     n.alertUntil = 0;
@@ -1984,13 +1988,90 @@ export class Game {
     this.touch("node", n.id);
   }
 
+  /** La seconda missione dei blu: una caccia vera, con un colpevole vero, che aspetta chi impara. */
+  huntJob(agent: Agent) {
+    const node = this.node(HUNT_PATH[0]!)!;
+    const reds = [...this.agents.values()].filter((a) => a.npc && a.faction === "red");
+    if (!reds.length) return false;
+    const id = this.personalMission(agent, {
+      type: "hunt",
+      nodeId: node.id,
+      fileId: null,
+      title: "Prima caccia",
+      brief: `Qualcuno è appena entrato alla ${node.org} e ha copiato un file, passando da due relay. Collegati con le credenziali cliente, leggi il log e segui l'IP d'origine relay dopo relay. Consegna l'indirizzo del gateway da cui è partito.`,
+      reward: 700,
+      xp: 190,
+      requires: [],
+    });
+    agent.guide = { stage: "next", mission: id, hunt: { mission: id, opId: uid("op"), culprit: pick(reds).id, at: 0 } };
+    this.touch("agent", agent.id);
+    return true;
+  }
+
+  /**
+   * Le prove della caccia di prova: le stesse righe che lascia ogni intrusione. Si scrivono quando la si accetta, e si
+   * rimettono a posto se nel frattempo sono scadute o qualcuno le ha cancellate: chi impara non può trovare la catena rotta.
+   */
+  plantHunt(agent: Agent, visit: WNode | null = null) {
+    const h = agent.guide?.hunt;
+    const m = h ? this.missions.get(h.mission) : null;
+    const g = h ? this.agents.get(h.culprit) : null;
+    if (!h || !m || !g || m.status !== "taken" || m.takenBy !== agent.id) return;
+    const t = now();
+    if (t - h.at > 20 * 60_000) h.at = t - 3 * 60_000;
+    const path = HUNT_PATH.map((id) => this.node(id)!);
+    if (visit) (visit.offlineUntil = 0), this.touch("node", visit.id);
+    const file = this.plainFiles(path[0]!)[0]?.name ?? "indice.db";
+    path.forEach((n, i) => {
+      const fromIp = path[i + 1]?.ip ?? g.gatewayIp;
+      const texts = i ? [`ROUTE {FROM} -> ${path[i - 1]!.ip}`] : ["CONNECT from {FROM}", "LOGIN admin from {FROM}", `FILE copy ${file} by admin from {FROM}`];
+      const old = n.logs.filter((l) => l.opId === h.opId);
+      const intact = old.length === texts.length && old.every((l) => l.removed === null && !l.forged && l.fromIp === fromIp && l.at >= h.at);
+      if (intact) for (const l of old) l.keep = t + 3600_000;
+      else {
+        n.logs = n.logs.filter((l) => l.opId !== h.opId);
+        texts.forEach((text, k) => n.logs.push({ id: uid("l"), at: h.at + k * 9_000, text, opId: h.opId, actorId: g.id, fromIp, removed: null, removedAt: null, forged: false, recovered: false, keep: t + 3600_000 }));
+        n.logs.sort((a, b) => a.at - b.at);
+      }
+      this.touch("node", n.id);
+    });
+    // l'indagine d'ufficio aspetta: il colpevole lo trova chi impara
+    this.incidents.set(h.opId, { opId: h.opId, actorId: g.id, nodeId: path[0]!.id, at: h.at, sweepAt: t + 7 * 24 * 3600_000, resolved: false, touched: true });
+    m.incident = { opId: h.opId, nodeId: path[0]!.id };
+    this.touch("incident", h.opId);
+    this.touch("mission", m.id);
+    this.touch("agent", agent.id);
+  }
+
+  /** Le tappe della caccia di prova, per la guida: quale riga conta su ogni nodo. */
+  huntTrail(agent: Agent): HuntStop[] | null {
+    const h = agent.guide?.hunt;
+    if (!h?.at || agent.guide!.stage !== "hunt") return null;
+    return HUNT_PATH.map((id) => {
+      const l = this.nodes.get(id)?.logs.find((x) => x.opId === h.opId && x.removed === null);
+      return { node: id, line: l?.id ?? "", ip: l?.fromIp ?? "" };
+    });
+  }
+
+  /** Quanti giocano davvero da una parte e dall'altra, e il premio a chi è in minoranza. Si rifà il conto ogni mezzo minuto. */
+  minorityNow() {
+    const t = now();
+    if (!this.minorityMemo || t - this.minorityMemo.at > 30_000) {
+      const live = [...this.agents.values()].filter((a) => !a.npc && !a.staff && a.xp >= MINORITY_XP && (this.online.has(a.id) || t - (a.lastSeen ?? a.createdAt) < MINORITY_DAYS * 24 * 3600_000));
+      this.minorityMemo = { at: t, v: minority(live.filter((a) => a.faction === "red").length, live.filter((a) => a.faction === "blue").length) };
+    }
+    return this.minorityMemo.v;
+  }
+  minorityMemo: { at: number; v: ReturnType<typeof minority> } | null = null;
+
   guideAct(agent: Agent, cmd: string) {
     const g = agent.guide;
     if (!g) return { ok: false, error: "hai già passato la guida" };
     const m = this.missions.get(g.mission ?? "");
     const live = Boolean(m && (m.status === "open" || m.status === "taken"));
     if (cmd === "off") agent.guide = { ...g, stage: "off" };
-    else if (cmd === "on" && live) agent.guide = { ...g, stage: "job" };
+    else if (cmd === "on" && live) agent.guide = { ...g, stage: g.hunt ? "hunt" : "job" };
+    else if (cmd === "again" && g.stage === "hunt" && !live && this.huntJob(agent)) agent.guide = { ...agent.guide!, stage: "hunt" };
     // un altro lavoro di prova, se il primo è scaduto o abbandonato: mai dopo averlo consegnato
     else if (cmd === "again" && g.stage === "job" && !live) this.firstJob(agent, false);
     else return { ok: false, error: "niente da fare" };
@@ -2916,7 +2997,8 @@ export class Game {
       admin: Boolean(a.staff),
       createdAt: a.createdAt,
       away: this.awayView?.(a) ?? null,
-      guide: a.guide ? { ...a.guide, done: this.nodes.get(SCHOOL[a.faction])?.patch?.by === a.id && this.nodes.get(SCHOOL[a.faction])!.patch!.until > now() } : null,
+      minority: this.minorityNow(),
+      guide: a.guide ? { stage: a.guide.stage, mission: a.guide.mission, trail: this.huntTrail(a), done: this.nodes.get(SCHOOL[a.faction])?.patch?.by === a.id && this.nodes.get(SCHOOL[a.faction])!.patch!.until > now() } : null,
       account: a.account,
       pending: a.pending.map((p) => ({ amount: p.amount, clearAt: p.clearAt, from: p.from })),
       scanUntil: a.scanUntil,
@@ -3167,7 +3249,7 @@ export class Game {
         if (Math.random() < 0.3) this.noise(n);
         const ttl = n.kind === "relay" ? RELAY_CLASS[n.cls ?? "public"].logMin * 60_000 : LOG_TTL_NODE;
         const before = n.logs.length;
-        n.logs = n.logs.filter((l) => t - l.at < ttl);
+        n.logs = n.logs.filter((l) => t - l.at < ttl || (l.keep ?? 0) > t);
         if (n.logs.length !== before) this.touch("node", n.id);
         // i file cancellati ricompaiono dai backup dopo un'ora
         for (const f of n.files) {
@@ -4518,6 +4600,7 @@ export class Game {
     for (const o of m.objectives ?? []) this.reveal(agent, o.nodeId);
     if (m.limitMin) m.expiresAt = Math.min(m.expiresAt, now() + m.limitMin * 60_000);
     this.touch("mission", m.id);
+    if (agent.guide?.hunt?.mission === m.id) this.plantHunt(agent);
     return { ok: true, note: m.limitMin ? `contratto accettato: hai ${m.limitMin} minuti` : "contratto accettato" };
   }
 
@@ -4591,6 +4674,8 @@ export class Game {
       }
       case "hunt": {
         if (!answer) return { ok: false, error: "inserisci l'IP del gateway colpevole" };
+        const school = agent.guide?.hunt?.mission === m.id;
+        if (school) this.plantHunt(agent);
         const inc = m.incident ? this.incidents.get(m.incident.opId) : null;
         if (!inc) {
           fail = "l'incidente è stato archiviato";
@@ -4618,6 +4703,8 @@ export class Game {
           this.touch("agent", suspect.id);
           if (!suspect.npc) this.mail(suspect, "GUARDIA DEL RETICOLO", `Attribuito · ${node.org}`, `${agent.handle} (cellula blu) ha ricostruito la catena fino a ${ip}. Calore +30, multa ${fmtCr(fine)}.`);
           this.feed(`${agent.handle} attribuisce l'intrusione a ${node.org}: era ${suspect.handle}.`, "blue");
+        } else if (school) {
+          return { ok: false, error: "non è lui. In una caccia vera avresti perso il contratto: rileggi l'ultimo log e riprova." };
         } else {
           m.status = "failed";
           this.touch("mission", m.id);
@@ -4750,7 +4837,12 @@ export class Game {
     }
     if (!ok) return { ok: false, error: fail ?? "obiettivo non raggiunto" };
     m.status = "done";
-    if (agent.guide?.mission === m.id && agent.guide.stage === "job") agent.guide = { ...agent.guide, stage: "next" };
+    // il primo lavoro consegnato: la guida saluta i rossi e propone ai blu la prima caccia
+    if (agent.guide?.mission === m.id && !agent.guide.hunt) {
+      const stage = agent.guide.stage;
+      if (agent.faction === "blue" && this.huntJob(agent)) agent.guide = { ...agent.guide, stage: stage === "job" ? "next" : "off" };
+      else if (stage === "job") agent.guide = { ...agent.guide, stage: "next" };
+    } else if (agent.guide?.hunt?.mission === m.id) agent.guide = { stage: agent.guide.stage === "off" ? "off" : "hunted", mission: m.id, hunt: null };
     const tier = m.tier ?? 0;
     let pay = m.reward;
     const notes: string[] = [];
@@ -4768,6 +4860,11 @@ export class Game {
       pay = Math.round(pay * 1.5);
       agent.buffs.fixer = 0;
       notes.push("parola del fixer +50%");
+    }
+    const few = m.postedBy || agent.staff ? null : this.minorityNow();
+    if (few?.side === agent.faction) {
+      pay = Math.round(pay * (1 + few.pct / 100));
+      notes.push(`cellula in minoranza +${few.pct}%`);
     }
     if (!agent.npc) {
       this.bump(agent, `m:${m.type}`);
@@ -5274,7 +5371,7 @@ export class Game {
         this.feed(`${g.handle} ha rinforzato ${target.org}.`, "blue");
       }
       // i blu NPC chiudono a volte le cacce aperte da più tempo
-      const stale = [...this.missions.values()].find((m) => m.type === "hunt" && m.status === "open" && now() - m.createdAt > 15 * 60_000);
+      const stale = [...this.missions.values()].find((m) => m.type === "hunt" && m.status === "open" && !m.ownerId && now() - m.createdAt > 15 * 60_000);
       if (stale && Math.random() < g.skill) {
         stale.status = "done";
         this.touch("mission", stale.id);

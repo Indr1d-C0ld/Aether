@@ -4,6 +4,7 @@ import { MISSION_LABEL, fmtCr, toolDef } from "../../../shared/rules.ts";
 import { net } from "../net.ts";
 import type { DeckCtx } from "./Deck.tsx";
 import { GuideResume } from "./Guide.tsx";
+import { NoteStrip } from "./Notes.tsx";
 import { HeistPanel } from "./Heist.tsx";
 import { MOD_INFO, TIER_NAME, rarityColor } from "../../../shared/depth.ts";
 
@@ -17,6 +18,16 @@ export function Board({ ctx }: { ctx: DeckCtx }) {
         <h2>Bacheca</h2>
         <span className="dim">{state.me.faction === "red" ? "Lavori dal sottobosco del Reticolo." : "Incarichi da clienti, CERT e assicurazioni."}</span>
       </div>
+      {state.me.minority?.side === state.me.faction ? (
+        <p className="minority">
+          <b className="px">+{state.me.minority.pct}%</b>
+          <span>
+            {state.me.faction === "blue"
+              ? `Nella cellula blu siete in pochi: ${state.me.minority.blue} contro ${state.me.minority.red}. Ogni contratto consegnato paga il ${state.me.minority.pct}% in più, finché le parti non si riequilibrano.`
+              : `Nella cellula rossa siete in pochi: ${state.me.minority.red} contro ${state.me.minority.blue}. Ogni contratto consegnato paga il ${state.me.minority.pct}% in più, finché le parti non si riequilibrano.`}
+          </span>
+        </p>
+      ) : null}
       <section className="list">
         <span className="label">I tuoi contratti ({mine.length}/3)</span>
         {mine.length ? mine.map((m) => <MissionCard key={m.id} m={m} ctx={ctx} />) : <p className="dim">Nessun contratto aperto.</p>}
@@ -115,6 +126,7 @@ function MissionCard({ m, ctx }: { m: MissionView; ctx: DeckCtx }) {
             {m.needsAnswer ? (
               <input value={ip} onChange={(e) => setIp(e.target.value)} placeholder={m.answerHint ?? "risposta"} />
             ) : null}
+            {m.type === "hunt" || m.type === "locate" ? <NoteStrip me={me.id} onPick={setIp} name={(x) => state.nodes.find((n) => n.ip === x)?.name} /> : null}
             <div className="row">
               <button className="btn primary" data-guide="deliver" onClick={() => void net.do("deliver", { missionId: m.id, answer: ip })} disabled={m.needsAnswer && !ip}>
                 Consegna

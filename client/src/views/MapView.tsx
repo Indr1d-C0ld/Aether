@@ -9,6 +9,8 @@ import { net } from "../net.ts";
 import { MAP_H, MAP_STYLES, MAP_VIEWS, MAP_W, RELAY_COLOR, drawMap, loadBaseMap, KIND_COLOR, type MapRect } from "../pixel.ts";
 import { sfx } from "../audio.ts";
 import { Art, art } from "../art.tsx";
+import { NoteStrip } from "./Notes.tsx";
+import { t as tr } from "../i18n.ts";
 import type { DeckCtx } from "./Deck.tsx";
 
 export function MapView({ ctx, trace }: { ctx: DeckCtx; trace: number | null }) {
@@ -288,6 +290,15 @@ export function MapView({ ctx, trace }: { ctx: DeckCtx; trace: number | null }) 
           <div className="row" style={{ marginTop: 6 }}>
             <input value={find} onChange={(e) => setFind(e.target.value)} placeholder="cerca fra i nodi che conosci: nome, organizzazione, città, tipo, IP" style={{ flex: 1, minWidth: 200, minHeight: 32 }} />
           </div>
+          <NoteStrip
+            me={me.id}
+            name={(ip) => state.nodes.find((n) => n.ip === ip)?.name}
+            onPick={(ip) => {
+              const n = state.nodes.find((x) => x.ip === ip);
+              if (n) setSelected(n.id);
+              else net.toast(tr("Non è fra i nodi che conosci: può essere un gateway privato."), "info");
+            }}
+          />
           {find.trim().length >= 2 ? (
             <div className="logs" style={{ maxHeight: 150, marginTop: 4 }}>
               {state.nodes
