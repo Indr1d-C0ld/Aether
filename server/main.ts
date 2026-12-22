@@ -33,6 +33,8 @@ import { installLongOps } from "./longops.ts";
 import { installHeist } from "./heist.ts";
 import { installAway } from "./away.ts";
 import { installRooms } from "./rooms.ts";
+import { installCrowd } from "./crowd.ts";
+import { isResidentHandle } from "./crowd-gen.ts";
 import type { AdminSession } from "../shared/admin.ts";
 import type { ClientMsg, Faction, NodeView, ServerMsg } from "../shared/types.ts";
 
@@ -290,6 +292,7 @@ installLeaks(game, orgs);
 const longops = installLongOps(game, orgs, zones, citizens);
 const heist = installHeist(game, orgs);
 const den = installRooms(game);
+const crowd = installCrowd(game, orgs);
 const away = installAway(game, orgs);
 
 const bbsAdminAct = bbs.adminAct;
@@ -442,7 +445,7 @@ wss.on("connection", (ws, req) => {
         if (!HANDLE_RE.test(handle)) return send(ws, { t: "auth_err", error: "handle: 3-16 caratteri, lettere, numeri, - e _" });
         if (pass.length < 6) return send(ws, { t: "auth_err", error: "chiave: almeno 6 caratteri" });
         const faction: Faction = msg.faction === "blue" ? "blue" : "red";
-        const taken = () => store.handleTaken(handle) || [...game.agents.values()].some((a) => a.handle.toLowerCase() === handle.toLowerCase());
+        const taken = () => isResidentHandle(handle) || store.handleTaken(handle) || [...game.agents.values()].some((a) => a.handle.toLowerCase() === handle.toLowerCase());
         if (taken()) return send(ws, { t: "auth_err", error: "handle già in uso" });
         signups.add(ip);
         authing = true;
@@ -554,7 +557,7 @@ function pushState(agentId: string, full = false) {
 }
 
 /** I moduli che tengono uno stato proprio. */
-const modules = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away, heist, den };
+const modules = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away, heist, den, crowd };
 function saveAll() {
   // un modulo che non riesce a salvare non deve impedirlo agli altri
   for (const [name, m] of Object.entries(modules))

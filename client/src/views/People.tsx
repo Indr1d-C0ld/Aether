@@ -6,12 +6,55 @@ import { COVER_COST, COVER_DAYS, MOLE_COST, MOLE_DAYS } from "../../../shared/lo
 import type { CitizenRow } from "../../../shared/citizens.ts";
 import { fmtCr, NUM_LOCALE } from "../../../shared/rules.ts";
 import { net } from "../net.ts";
+import { CityPanel, FriendsPanel, GathersPanel, NowPanel, StoriesPanel, streetWanted, useCrowd } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 
 type SoulRow = { handle: string; city: string; clock: string; status: "sveglio" | "dorme" | "custodia"; about: string; last: string; ambition: string; progress: number; favor: number; gang: string | null; can: { act: string; label: string; why: string | null }[] };
 type GangRow = { id: string; name: string; side: "red" | "blue"; motto: string; members: string[]; score: number; mine: boolean };
 
+type Tab = "now" | "city" | "stories" | "gather" | "book";
+/** Persone: cosa succede adesso, le strade, le storie, i ritrovi, e la rubrica di chi conosci. */
 export function PeoplePanel({ ctx }: { ctx: DeckCtx }) {
+  const { now } = useCrowd();
+  const [tab, setTab] = useState<Tab>(() => (streetWanted() ? "city" : "now"));
+  const todo = now?.stories.filter((s) => s.opts.some((o) => !o.why)).length ?? 0;
+  const live = now?.gathers.filter((g) => g.live && !g.gone).length ?? 0;
+  const tabs: [Tab, string, number][] = [["now", "Adesso", 0], ["city", "In città", 0], ["stories", "Storie", todo], ["gather", "Ritrovi", live], ["book", "Rubrica", now?.met ?? 0]];
+  return (
+    <div className="list" style={{ gap: 14 }}>
+      <div className="view-title">
+        <div>
+          <h1>Persone</h1>
+          <p className="dim" style={{ margin: 0 }}>
+            Il Reticolo è pieno di gente che ha altro da fare. Ognuno ha un lavoro, degli amici e una giornata che va avanti anche senza di te.
+          </p>
+        </div>
+      </div>
+      <div className="tabs crowd-tabs">
+        {tabs.map(([id, label, n]) => (
+          <button key={id} className={tab === id ? "on" : ""} onClick={() => setTab(id)}>
+            {label}
+            {n ? <span className="tab-n">{n}</span> : null}
+          </button>
+        ))}
+      </div>
+      {!now ? <div className="panel"><div className="panel-body dim">Un attimo…</div></div> : null}
+      {now && tab === "now" ? <NowPanel now={now} ctx={ctx} /> : null}
+      {now && tab === "city" ? <CityPanel now={now} ctx={ctx} /> : null}
+      {now && tab === "stories" ? <StoriesPanel now={now} ctx={ctx} /> : null}
+      {now && tab === "gather" ? <GathersPanel now={now} ctx={ctx} /> : null}
+      {tab === "book" ? (
+        <>
+          {now ? <FriendsPanel now={now} /> : null}
+          <BookPanel ctx={ctx} />
+        </>
+      ) : null}
+    </div>
+  );
+}
+
+/** La rubrica di sempre: chi ti dà la caccia, chi lavora nei sistemi, e la scena. */
+function BookPanel({ ctx }: { ctx: DeckCtx }) {
   const [rows, setRows] = useState<CitizenRow[] | null>(null);
   const load = useCallback(async () => {
     const r = await net.do("cit", { cmd: "list" }, true);
@@ -41,19 +84,11 @@ export function PeoplePanel({ ctx }: { ctx: DeckCtx }) {
   const red = ctx.state.me.faction === "red";
   return (
     <div className="list" style={{ gap: 14 }}>
-      <div className="view-title">
-        <div>
-          <h1>Persone</h1>
-          <p className="dim" style={{ margin: 0 }}>
-            {red ? "Dietro ogni sistema c'è qualcuno con un mutuo, un capo e un segreto. Li conosci leggendo gli organici." : "Dietro ogni sistema c'è qualcuno che può essere comprato o ricattato. Li conosci leggendo gli organici: avvisali prima degli altri."}
-          </p>
-        </div>
-      </div>
       <NemesisPanel ctx={ctx} />
       <LongOpsPanel ctx={ctx} />
       <div className="panel">
         <div className="panel-head">
-          <span className="label">Rubrica</span>
+          <span className="label">Chi lavora nei sistemi</span>
           <span className="faint">{rows?.length ?? 0} persone</span>
         </div>
         <div className="panel-body list">

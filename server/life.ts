@@ -433,14 +433,22 @@ export function installLife(game: Game, bbs: BbsApi) {
   game.onPulse.push(pulse);
 
   // la chat: prima quello che è successo davvero, poi le chiacchiere dell'ora
+  game.lifeStrain = () => currentStrain;
+  game.lifeSay = () => {
+    lastBy = null;
+    const text = game.lifeChat!("main");
+    return text && lastBy ? { by: lastBy, text } : null;
+  };
+  let lastBy: string | null = null;
   game.lifeChat = (lore) => {
     const g = gossip.shift();
-    if (g && now() - g.at < 20 * 60_000) return g.text;
+    if (g && now() - g.at < 20 * 60_000) return (lastBy = g.by), g.text;
     const up = PERSONAS.filter((p) => awake(p) === "sveglio");
     if (!up.length || Math.random() < 0.35) return null;
     const p = pick(up);
     const pool = currentStrain && Math.random() < 0.12 ? CHAT_VIRUS : weekend(p.x) && Math.random() < 0.2 ? CHAT_WEEKEND : CHAT_BY_PART[partAt(p.x)];
     void lore;
+    lastBy = p.handle;
     return fill(pick(pool), p);
   };
 

@@ -94,7 +94,7 @@ export function installBlackMarket(game: Game, orgs: Orgs) {
     prevArrest(agent, reason);
     if (!agent.npc) arrestPoint(2, "dopo una serie di arresti");
   };
-  game.lifeBust = () => arrestPoint(1, "dopo una serie di arresti");
+  game.lifeBust = (w = 1) => arrestPoint(w, "dopo una serie di arresti");
   game.onEmergency = () => startRaid("con lo stato d'emergenza");
   game.blackMult = () => raidModMult(k());
   // il ricettatore paga meno gli 0-day bruciati, e di più exploit, chip e gadget durante una retata

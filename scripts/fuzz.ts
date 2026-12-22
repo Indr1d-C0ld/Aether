@@ -47,6 +47,9 @@ const { installTurf } = await import("../server/turf.ts");
 const { installLeaks } = await import("../server/leaks.ts");
 const { installLongOps } = await import("../server/longops.ts");
 const { installRooms } = await import("../server/rooms.ts");
+const { installCrowd } = await import("../server/crowd.ts");
+const { RESIDENTS } = await import("../server/crowd-gen.ts");
+const { HOW } = await import("../shared/crowd.ts");
 const { autoPlan } = await import("../shared/rooms.ts");
 
 const dir = mkdtempSync(join(tmpdir(), "aether-fuzz-"));
@@ -75,6 +78,7 @@ installTurf(game, orgs, social);
 installLeaks(game, orgs);
 installLongOps(game, orgs, zones, citizens);
 const den = installRooms(game);
+const crowd = installCrowd(game, orgs);
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -84,9 +88,10 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den"];
+const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
+const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
 const denCmds = ["enter", "go", "go", "go", "probe", "leave", "save", "seen"];
 
 const players = ["fuzzA", "fuzzB", "fuzzC", "fuzzD"].map((h, i) => game.createAgent(h, i % 2 ? "blue" : "red", undefined, true));
@@ -164,6 +169,19 @@ for (let i = 0; i < steps; i += 1) {
     if (op && game.nodes.get(op.chain.at(-1)!)?.kind === "gateway") op.access = "admin";
     if (rnd() < 0.1) for (const x of players) x.lastSiphonAt = 0;
   }
+  // la gente: comandi loro, persone e città vere, e ogni tanto abbastanza fiducia da arrivare in fondo
+  if (act === "crowd" && rnd() < 0.8) {
+    p.cmd = pick(crowdCmds);
+    const r = pick(RESIDENTS);
+    const now = p.cmd === "go" || p.cmd === "story" ? (game.act(a.id, "crowd", { cmd: "now" }).data as { gathers: { id: string; live: boolean }[]; stories: { id: string; opts: { id: string }[] }[] }) : null;
+    const st = now?.stories.length ? pick(now.stories) : null;
+    p.id = rnd() < 0.05 ? pick(nasty) : p.cmd === "go" ? (now!.gathers.find((g) => g.live)?.id ?? "x") : p.cmd === "story" ? (st?.id ?? "x") : r.id;
+    p.opt = st?.opts.length ? pick(st.opts).id : "x";
+    p.how = rnd() < 0.05 ? pick(nasty) : p.cmd === "plan" ? pick(["help", "tell"]) : pick(Object.keys(HOW));
+    p.city = rnd() < 0.9 ? r.city : pick(nasty);
+    if (rnd() < 0.3) (crowd.state.know[a.id] ??= {})[r.id] = { t: pick([20, 40, 70, 95]), at: 0 } as never;
+    if (rnd() < 0.05) (crowd.state.went = {}), (crowd.state.handAt = {});
+  }
   let wire: Record<string, unknown>;
   try {
     wire = JSON.parse(JSON.stringify(p)) as Record<string, unknown>; // quello che può arrivare davvero dalla rete
@@ -204,7 +222,7 @@ for (let i = 0; i < steps; i += 1) {
   }
   if (i % 25 === 0)
     try {
-      if (i % 500 === 0) den.save();
+      if (i % 500 === 0) den.save(), crowd.save();
       JSON.stringify(game.stateFor(a.id, true));
     } catch (e) {
       report(`ECCEZIONE nello stato: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current);

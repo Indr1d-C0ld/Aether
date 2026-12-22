@@ -340,6 +340,24 @@ Regola di casa: un minigioco **affianca** la barra, non la sostituisce. Chi non 
 
 Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compatibili con gli indizi): vince nel 99,6% dei casi con lo strumento giusto e nel 97% a mano; breccia pulita 82-88% e 45-66%. Chi clicca a caso vince fra l'1% e il 12%. Un umano sta in mezzo: i numeri vanno riguardati con le partite vere (contatori `mg:grid`, `mg:gridclean`, `mg:gridmanual`, `mg:gridlost` nella panoramica dell'admin).
 
+## La gente (0.36.0)
+
+**Perché.** Il mondo aveva organizzazioni, notizie, bande e una trentina di personaggi, ma tre giocatori lo vedevano quasi vuoto. Serviva qualcuno a ogni ora, con qualcosa da fare che non fosse il giocatore.
+
+**Le persone si calcolano, non si salvano.** `server/crowd-gen.ts` genera da un seme 365 persone nelle 73 città: nome (14 provenienze), handle, età, mestiere, carattere, interessi, posto di lavoro (un nodo vero della città quando ce n'è uno adatto: 162 nodi hanno almeno un dipendente), legami. La giornata è una funzione di persona e giorno: 96 quarti d'ora, raccolti in blocchi, con turni diversi per mestiere (ufficio, negozio, turni, notte, libero), fine settimana, ritrovi e impegni nati dalle storie. Si salva solo quello che cambia: traslochi, lavori persi, custodie, coppie, fiducia, storie in corso. Dopo cinque giorni simulati lo stato pesa meno di 50 kB; nel fuzz la richiesta più lenta ha impiegato 76 ms.
+
+**I momenti** (`server/crowd-text.ts`). Le righe di «Adesso» escono dalle agende: chi cambia attività ne racconta una. La stessa riga vale per tutti i giocatori, e chi non si conosce compare solo col mestiere.
+
+**Parlare.** Otto caratteri, cinque modi di attaccare discorso; se ne mostrano tre, sempre con almeno uno che va bene. Fiducia: +9, +3 o −4, una volta ogni quattro ore. Soglie in `TRUST`: 20 si vede la giornata, 25 si viene presentati, 30 un piacere (che costa 15 di fiducia), 35 si sa del colpo di stanotte, 60 amicizia.
+
+**Le storie** (`server/crowd-stories.ts`). 33 copioni a tappe, con da una a tre persone scelte per mestiere e legami, scelte dei giocatori e tappe che scattano da sole. Gli effetti toccano il mondo: trasloco, licenziamento, nuovo lavoro, custodia, coppia, sciopero, scandalo. Ne restano aperte da 9 a 16; ognuno vede quelle di chi conosce, della sua zona, e sempre le tre più vicine. In cinque giorni senza giocatori ne finiscono circa 130: 50 bene, 25 male, 55 così così.
+
+**Agganci.** I contratti privati prendono come cliente un abitante; il turno di chi fa la guardia sposta la velocità del trace fra 0,95 e 1,15; i colpi degli abitanti riescono, falliscono o finiscono in custodia; su ReticoloNet i nick sono di chi in quel momento è in linea. Più gente c'è in un canale, più si parla (una battuta o uno scambio ogni venti secondi circa con venti persone), e solo se c'è un giocatore ad ascoltare.
+
+**Misura** (`scripts/world-sim.ts`, con e senza gente). Punti guerra, arresti dei personaggi e fiducia nella Guardia restano nella stessa fascia. Una cosa andava corretta: ogni arresto di un abitante contava come quello di un personaggio, e faceva scattare di continuo le retate al mercato nero (72 ore su 120). Ora pesa un quarto: in due prove da cinque giorni le ore di retata sono state 0 e 25, in tre da due giorni nessuna.
+
+**Lingua.** Nessun testo dice se una persona è un uomo o una donna. L'IRC resta in italiano, come il resto delle chiacchiere.
+
 ## Le stanze del gateway (0.35.0)
 
 **Perché.** Difese, log del gateway, rivalsa e notifica d'intrusione esistevano, ma con tre giocatori quasi mai in linea insieme non scattavano mai: nessun abitante attaccava un giocatore. Serviva qualcuno che ci provasse, e qualcosa da decidere prima.
@@ -451,7 +469,7 @@ la lingua è una proprietà di chi guarda, non del mondo: lo stato resta uno, e 
 giocatore che lo legge.
 
 **Fase 1 (0.29.0): il client.** Il codice resta scritto in italiano. Il catalogo `client/src/i18n/en.json` va dalla frase
-italiana a quella inglese: circa 4.500 frasi esatte e 1.400 modelli con parti variabili (`{0}`, `{1}`…, riordinabili), compresi i testi del server.
+italiana a quella inglese: circa 5.800 frasi esatte e 1.800 modelli con parti variabili (`{0}`, `{1}`…, riordinabili), compresi i testi del server.
 Il traduttore (`client/src/i18n.ts`) osserva il DOM con un `MutationObserver` e riscrive testi e attributi (`title`,
 `placeholder`, `aria-label`, `alt`) quando React li scrive o li aggiorna. Regole:
 - React scrive una frase con parti variabili in più nodi di testo vicini («ancora » + «3 h»). Per un elemento che
@@ -776,7 +794,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 22 dicembre 2026 (0.35.0).
+Aggiornato al 22 dicembre 2026 (0.36.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

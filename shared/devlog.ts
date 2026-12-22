@@ -7,6 +7,33 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.36.0",
+    date: "2026-12-22",
+    title: "La gente",
+    tags: ["mondo", "persone", "grafica"],
+    items: [
+      "Il Reticolo è abitato: 365 persone in 73 città, ognuna con un lavoro, degli amici e una giornata che va avanti anche senza di te. Dormono, vanno al lavoro, escono, si collegano, con l'orario della loro città.",
+      "Nella scheda Persone scegli una città e guardi la strada in quel momento: chi c'è, che tempo fa, che ore sono. Tocca qualcuno per parlarci: quello che dice ti fa capire com'è di carattere. Chi si fida ti mostra la sua giornata, ti presenta gli amici e ti fa un piacere.",
+      "Trentatré storie che succedono alle persone, con scelte tue: un debito, un gatto scappato, una band, uno sciopero, una lettera arrivata tardi. Se non fai niente, si decidono da sole.",
+      "Ventotto tipi di ritrovo, dal mercatino dell'elettronica alla corsa all'alba: ci si va per conoscere gente e per tornare con qualcosa.",
+      "Sulla mappa il pulsante «Gente» accende una luce per ogni persona sveglia. Nei sistemi vedi chi è al lavoro: se chi fa la guardia è in pausa, i trace corrono più piano.",
+      "Su ReticoloNet adesso chiacchierano loro: entrano, escono, si rispondono, e se gli scrivi rispondono anche a te. I contratti arrivano da gente vera, con un motivo.",
+      "Dodici serie nuove di traguardi.",
+    ],
+    en: {
+      title: "The people",
+      items: [
+        "The Lattice is inhabited: 365 people in 73 cities, each with a job, some friends and a day that goes on without you. They sleep, go to work, go out and get online, on their own city's time.",
+        "In the People tab, pick a city and look at the street right now: who's there, what the weather is like, what time it is. Tap someone to talk: what they say tells you what they are like. People who trust you show you their day, introduce their friends and do you favors.",
+        "Thirty-three stories that happen to people, with choices for you to make: a debt, a runaway cat, a band, a strike, a letter that arrived late. If you do nothing, they settle themselves.",
+        "Twenty-eight kinds of gathering, from the electronics flea market to the dawn run: go there to meet people, and come back with something.",
+        "On the map, the \"People\" button lights up a dot for everyone who's awake. Inside systems you see who's at work: if the guard is on a break, traces run slower.",
+        "They're the ones chatting on ReticoloNet now: they join, leave and answer each other, and if you write to them they answer you too. Contracts come from real people, with a reason.",
+        "Twelve new achievement series.",
+      ],
+    },
+  },
+  {
     v: "0.35.0",
     date: "2026-12-22",
     title: "Le stanze del gateway",

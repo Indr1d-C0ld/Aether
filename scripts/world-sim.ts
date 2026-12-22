@@ -22,6 +22,7 @@ const { installBio } = await import("../server/bio.ts");
 const { installBbs } = await import("../server/bbs.ts");
 const { installMalware } = await import("../server/malware.ts");
 const { installOrgs } = await import("../server/orgs.ts");
+const { installCrowd } = await import("../server/crowd.ts");
 const { installLife } = await import("../server/life.ts");
 const { installCitizens } = await import("../server/citizens.ts");
 const { installStocks } = await import("../server/stocks.ts");
@@ -78,12 +79,13 @@ installNemesis(game, orgs);
 installTurf(game, orgs, social);
 installLeaks(game, orgs);
 installLongOps(game, orgs, zones, citizens);
+const crowd = process.env.SENZA_GENTE ? null : installCrowd(game, orgs); // SENZA_GENTE=1: il mondo com'era prima, per confronto
 
 // contatori
 const count: Record<string, number> = {};
 const bump = (k: string) => (count[k] = (count[k] ?? 0) + 1);
 const prevBust = game.lifeBust;
-game.lifeBust = () => (bump("abitanti in custodia"), prevBust?.());
+game.lifeBust = (w = 1) => (bump(w < 1 ? "gente in custodia" : "abitanti in custodia"), prevBust?.(w));
 const prevEm = game.onEmergency;
 game.onEmergency = () => (bump("stati d'emergenza"), prevEm?.());
 const prevOrgEvent = game.orgEvent;
@@ -101,11 +103,19 @@ let raidH = 0;
 let scandalH = 0;
 const war0 = { ...game.meta.war };
 
+const taleEnds = { bene: 0, male: 0, "così": 0 };
+const ended = new Set<string>();
+let crowdJobs = 0;
+let lastLog = 0;
 const STEP = 45_000;
 const steps = Math.round((days * 86400_000) / STEP);
 for (let i = 0; i < steps; i += 1) {
   fake += STEP;
   game.tick(STEP);
+  if (crowd && i % 20 === 0) {
+    for (const s of crowd.state.stories) if (s.end && !ended.has(s.id)) (ended.add(s.id), (taleEnds[s.end] += 1));
+    for (const l of crowd.state.log) if (Number(l.id.slice(1)) > lastLog) ((lastLog = Number(l.id.slice(1))), l.tone === "colpo" && (crowdJobs += 1));
+  }
   if (i % 80 === 0) {
     const l = ask("law").data as Law;
     trust.push(l.trust);
@@ -129,6 +139,18 @@ console.log(`  ore di retata: ${raidH} (su ${days * 24})`);
 console.log(`  0-day: freschezza media a fine simulazione ${(black.zerodays.reduce((s, z) => s + z.fresh, 0) / black.zerodays.length).toFixed(2)}`);
 console.log(`  città con presenza: ${turfView.cities.length} · tenute: ${turfView.cities.filter((c) => c.holder).length} (${[...new Set(turfView.cities.filter((c) => c.holder).map((c) => c.holder!.name))].join(", ")}) · contese: ${turfView.cities.filter((c) => c.contested).length}`);
 console.log(`  notizie: ${Object.entries(newsCount).map(([k, v]) => `${k} ${v}`).join(" · ") || "nessuna di quelle contate"}`);
+
+// ---- la gente: storie, traslochi, lavori persi, e chi è in giro adesso
+if (crowd) {
+  const st = crowd.state;
+  const o = Object.values(st.over);
+  const c = ask("crowd", { cmd: "pulse" }).data as { up: number; on: number; all: number; out: number };
+  console.log("\n== LA GENTE");
+  console.log(`  adesso: ${c.up} svegli su ${c.all}, ${c.on} in linea, ${c.out} per strada`);
+  console.log(`  storie finite ${taleEnds.bene + taleEnds.male + taleEnds["così"]} (bene ${taleEnds.bene}, male ${taleEnds.male}, così così ${taleEnds["così"]}), in corso ${st.stories.filter((s) => !s.end).length}`);
+  console.log(`  chi vive altrove ${o.filter((x) => x.city).length} · chi è senza lavoro per una storia ${o.filter((x) => x.trade === "senza").length} · in custodia ${o.filter((x) => (x.jail ?? 0) > fake).length} · coppie nate ${o.filter((x) => x.with).length / 2}`);
+  console.log(`  colpi della gente: ${crowdJobs} · stato salvato: ${(JSON.stringify(st).length / 1024).toFixed(0)} kB`);
+}
 
 // ---- informazioni: quanto rende un giorno di vendite al massimo
 console.log("\n== INFORMAZIONI: un giorno di vendite al massimo");

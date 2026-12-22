@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { NodeKind, NodeView } from "../../../shared/types.ts";
 import type { TurfView } from "../../../shared/turf.ts";
+import type { CrowdPulse } from "../../../shared/crowd.ts";
+import { NodeCrowdBox, openStreet } from "./Crowd.tsx";
 import { KIND_LABEL, KIND_PROFILE, MISSION_LABEL, SCAN_COST, SENSOR_COST, scanFinds, socPresidia, socSensors, REGION_NAME, RELAY_CLASS, WARDIAL_COST, fmtCr, heatTraceFactor, regionAt, routeTrace, type HopInput } from "../../../shared/rules.ts";
 import { DialLog } from "../cinema.tsx";
 import { PART_NAME, clockLabel, dayPart, statusLine } from "../../../shared/clock.ts";
@@ -149,8 +151,30 @@ export function MapView({ ctx, trace }: { ctx: DeckCtx; trace: number | null }) 
         .filter((c) => c.holder || c.contested)
         .map((c) => ({ x: c.x, y: c.y, contested: c.contested, tag: c.holder?.tag ?? "?", color: c.contested ? "#ffb000" : c.holder!.mine ? "#39ff88" : c.holder!.side === "red" ? (c.holder!.npc ? "#ff7a90" : "#ff3355") : c.holder!.npc ? "#8af7ff" : "#2ef2ff" }))
     : [];
-  const sceneRef = useRef({ nodes: drawNodes, route: activeRoute, live: Boolean(op), trace, selected, presiding: me.presiding.map((x) => x.nodeId), view, now: ctx.serverNow, turf: turfMarks });
-  sceneRef.current = { nodes: drawNodes, route: activeRoute, live: Boolean(op), trace, selected, presiding: me.presiding.map((x) => x.nodeId), view, now: ctx.serverNow, turf: turfMarks };
+  // la gente: acceso di partenza, si spegne e si ricorda
+  const [folkOn, setFolkOn] = useState(() => {
+    try {
+      return localStorage.getItem("aether.mapFolk") !== "0";
+    } catch {
+      return true;
+    }
+  });
+  const [folk, setFolk] = useState<CrowdPulse | null>(null);
+  useEffect(() => {
+    try {
+      localStorage.setItem("aether.mapFolk", folkOn ? "1" : "0");
+    } catch {
+      /* ignora */
+    }
+    if (!folkOn) return;
+    const load = () => void net.do("crowd", { cmd: "pulse" }, true).then((r) => r.ok && setFolk(r.data as CrowdPulse));
+    load();
+    const t = window.setInterval(load, 20_000);
+    return () => window.clearInterval(t);
+  }, [folkOn]);
+  const folkMarks = folkOn ? folk : null;
+  const sceneRef = useRef({ nodes: drawNodes, route: activeRoute, live: Boolean(op), trace, selected, presiding: me.presiding.map((x) => x.nodeId), view, now: ctx.serverNow, turf: turfMarks, crowd: folkMarks });
+  sceneRef.current = { nodes: drawNodes, route: activeRoute, live: Boolean(op), trace, selected, presiding: me.presiding.map((x) => x.nodeId), view, now: ctx.serverNow, turf: turfMarks, crowd: folkMarks };
 
   useEffect(() => {
     const c = canvas.current;
@@ -159,7 +183,7 @@ export function MapView({ ctx, trace }: { ctx: DeckCtx; trace: number | null }) 
     let raf = 0;
     const loop = (t: number) => {
       const s = sceneRef.current;
-      drawMap(g, base, { nodes: s.nodes, gateway: gw, route: s.route, live: s.live, traceFrac: s.trace, selected: s.selected, presiding: s.presiding, view: s.view, t, now: s.now, turf: s.turf });
+      drawMap(g, base, { nodes: s.nodes, gateway: gw, route: s.route, live: s.live, traceFrac: s.trace, selected: s.selected, presiding: s.presiding, view: s.view, t, now: s.now, turf: s.turf, crowd: s.crowd });
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -346,7 +370,15 @@ export function MapView({ ctx, trace }: { ctx: DeckCtx; trace: number | null }) 
             <button className={`btn small ${turfOn ? "primary" : ""}`} onClick={() => setTurfOn(!turfOn)} title="Chi tiene le città: crew dei giocatori e bande degli abitanti">
               Territori
             </button>
+            <button className={`btn small ${folkOn ? "primary" : ""}`} onClick={() => setFolkOn(!folkOn)} title="Un lumino per ogni persona sveglia, azzurro se è in linea; gli archi sono telefonate">
+              Gente
+            </button>
           </div>
+          {folkOn && folk ? (
+            <button className="folk-line" onClick={() => ctx.go("people")}>
+              <i className="live-dot" /> <span style={{ color: "#ffc86e" }}>{folk.up} svegli</span> · <span style={{ color: "#78f6ff" }}>{folk.on} in linea</span> · <span>{folk.out} per strada</span>
+            </button>
+          ) : null}
           {turfOn && turf ? (
             <div className="faint" style={{ fontSize: 12, marginTop: 4 }}>
               {turf.mine ? (turf.held.length ? `La tua crew tiene ${turf.held.join(", ")}. ` : "La tua crew non tiene ancora nessuna città. ") : "Non sei in una crew: le città le tengono gli altri. "}
@@ -705,6 +737,17 @@ function NodePanel({ ctx, node }: { ctx: DeckCtx; node: NodeView }) {
             {node.mineBackdoor ? <span className="chip green">tuo backdoor</span> : null}
             {node.wardens.length ? <span className="chip fac">presidio: {node.wardens.join(", ")}</span> : null}
           </div>
+        ) : null}
+
+        {node.kind !== "relay" && node.kind !== "gateway" && node.kind !== "registry" ? (
+          <>
+            <NodeCrowdBox nodeId={node.id} />
+            {node.city ? (
+              <button className="btn small" style={{ justifySelf: "start" }} onClick={() => openStreet(ctx, node.city)}>
+                La strada, a {node.city}
+              </button>
+            ) : null}
+          </>
         ) : null}
 
         {node.kind === "registry" ? (

@@ -1,7 +1,9 @@
 // ReticoloNet: una rete IRC come quelle del 1996, dentro il gioco. Canali, query, operatori, bot,
 // netsplit, DCC. I comandi di gioco (pagare, scambiare oggetti, sfidare, gestire la crew) passano
 // dai gesti di server/social.ts: la chat non ha poteri suoi, è un altro modo di chiedere le stesse cose.
-import type { Game, AgentDoc } from "./game.ts";
+import type { Game, AgentDoc, CrowdUser } from "./game.ts";
+import { answer, chatLine, dialog, type Ctx } from "./irc-crowd.ts";
+import { tradeById } from "../shared/crowd.ts";
 import type { Social } from "./social.ts";
 import { fmtCr, levelOf, rankOf } from "../shared/rules.ts";
 import { EXPLOITS, fameTier } from "../shared/depth.ts";
@@ -75,6 +77,62 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
     for (const c of publicChans()) if (c.name !== "#reticolo" && Math.random() < 0.45) c.users.set(n, "");
     if (a.xp > 2000) chan(pick(["#gibson", "#wopr"]))!.users.set(n, "");
   }
+
+  // ---------------------------------------------------------------- la gente in linea
+  /** Chi è collegato adesso: gli abitanti delle città (con la loro scheda) e i trenta della scena (senza). */
+  const folk = new Map<string, CrowdUser | null>();
+  const hangouts = (nick: string, side: "red" | "blue" | "any") => {
+    const h = hash(nick);
+    const open = ["#reticolo", "#cyberia", "#2600", "#warez", "#mercato", "#aiuto"].filter((_, i) => (i === 0 ? h % 10 < 6 : (h >> (i * 3)) % 10 < 3));
+    if (side === "red" && h % 2) open.push("#rossi");
+    if (side === "blue" && h % 3) open.push("#blu");
+    return open.length ? open : ["#cyberia"];
+  };
+  /** Entrano quando la loro agenda dice che sono in linea, escono quando fanno altro. */
+  function syncFolk() {
+    if (!game.on("npcActive")) return;
+    const want = new Map<string, { u: CrowdUser | null; side: "red" | "blue" | "any" }>();
+    for (const p of game.lifePeople?.() ?? []) if (p.awake) want.set(p.handle, { u: null, side: p.side });
+    for (const u of game.crowdOnline?.() ?? []) want.set(u.handle, { u, side: u.side });
+    const changed = new Set<Chan>();
+    for (const nick of [...folk.keys()]) {
+      if (want.has(nick)) continue;
+      const why = pick(QUIT_MSGS);
+      for (const c of chans.values())
+        if (c.users.has(nick)) {
+          if (members(c).length) line(c, nick, "quit", why);
+          c.users.delete(nick);
+          changed.add(c);
+        }
+      folk.delete(nick);
+      bots.delete(nick);
+    }
+    for (const [nick, { u, side }] of want) {
+      if (folk.has(nick)) {
+        folk.set(nick, u);
+        continue;
+      }
+      if (bots.has(nick) || anyHuman(nick)) continue; // un fantasma o un giocatore con lo stesso nick: resta lui
+      folk.set(nick, u);
+      addBot(nick, `~${nick.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 8)}@${pick(["ppp", "dialup", "slip", "cable"])}-${hash(nick) % 250}.${(u?.city ?? "reticolo").toLowerCase().normalize("NFD").replace(/[^a-z]/g, "")}.net`);
+      for (const name of hangouts(nick, side)) {
+        const c = chan(name);
+        if (!c || c.users.has(nick)) continue;
+        c.users.set(nick, "");
+        if (members(c).length) line(c, nick, "join", bots.get(nick)!.host);
+        changed.add(c);
+      }
+    }
+    for (const c of changed) pushChan(c);
+  }
+  const orgNames = () => [...game.nodes.values()].filter((n) => !n.hidden && !n.inner && !["home", "relay", "gateway"].includes(n.kind));
+  const ctxOf = (c: Chan | null, me: string): Ctx => {
+    const names = c ? [...c.users.keys()].filter((n) => n !== me && folk.has(n)) : [];
+    return { org: pick(orgNames()).org, relay: pick([...game.nodes.values()].filter((n) => n.kind === "relay")).name, virus: game.lifeStrain?.() ?? null, gossip: game.crowdGossip?.() ?? null, other: names.length ? pick(names) : "Ohm" };
+  };
+  const folkIn = (c: Chan) => [...c.users.keys()].map((n) => folk.get(n)).filter((u): u is CrowdUser => Boolean(u));
+  setInterval(syncFolk, 45_000).unref();
+  setTimeout(syncFolk, 1500).unref();
 
   // ---------------------------------------------------------------- consegna
   const members = (c: Chan) => humans().filter((a) => c.users.has(a.handle));
@@ -291,7 +349,8 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
         const t = anyHuman(n) ?? [...game.agents.values()].find((x) => x.npc && x.handle.toLowerCase() === n.toLowerCase()) ?? null;
         if (!t && !b) return err(`${n}: No such nick/channel`);
         if (!t) {
-          tell(a, `${b} è ${bots.get(b!)!.host} * servizio di ReticoloNet`, where);
+          const u = folk.get(b!);
+          tell(a, folk.has(b!) ? `${b} è ${bots.get(b!)!.host} * ${u ? `${tradeById.get(u.trade)?.label ?? "?"}, ${u.city}, le ${u.clock} ora sua` : "habitué di ReticoloNet"}` : `${b} è ${bots.get(b!)!.host} * servizio di ReticoloNet`, where);
           return fine(`${b} usa ${SERVER} · Fine di /WHOIS`);
         }
         const crew = t.npc ? null : social.crewOfAgent(t);
@@ -550,6 +609,11 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
     }
     if (bot === ORACLE) return reply(rumor(a));
     if (bot === SERVICE) return reply("Servizio canali di ReticoloNet. I canali si aprono con /join, gli operatori li gestiscono con /op /kick /ban /topic.");
+    const u = folk.get(bot);
+    if (u) {
+      const k = game.crowdPm?.(a, bot);
+      return reply(answer(u, text, k?.trust ?? 0, k?.first ?? true, ctxOf(null, bot)), 1500 + text.length * 30);
+    }
     if (bot === NEWS) return reply("Rilancio le notizie del feed in #reticolo. Non rispondo alle query.");
     reply(pick(SNARK));
   }
@@ -619,24 +683,53 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
     const here = [...c.users.keys()].filter((n) => bots.has(n) && ![SERVICE, XDCC, NEWS, ORACLE].includes(n));
     if (!here.length) return;
     const named = here.find((n) => t.toLowerCase().includes(n.toLowerCase()));
-    if (named) return void botSay(c, named, `${a.handle}: ${pick(SNARK)}`, 1500 + Math.random() * 2500);
+    const speak = (n: string) => {
+      const u = folk.get(n);
+      return u ? answer(u, t, 0, false, ctxOf(c, n)) : pick(SNARK);
+    };
+    if (named) return void botSay(c, named, `${a.handle}: ${speak(named)}`, 1500 + Math.random() * 2500);
     if (/\b(ciao|salve|hola|hi|hello|buonasera|buongiorno|re)\b/i.test(t) && Math.random() < 0.6) return void botSay(c, pick(here), pick(GREETINGS).replace("{n}", a.handle), 1200 + Math.random() * 2500);
-    if (/\?$/.test(t) && Math.random() < 0.3) return void botSay(c, pick(here), pick(SNARK), 2000 + Math.random() * 3000);
+    if ((/\?$/.test(t) && Math.random() < 0.5) || Math.random() < 0.15) {
+      const n = pick(here);
+      return void botSay(c, n, `${Math.random() < 0.5 ? `${a.handle}: ` : ""}${speak(n)}`, 2000 + Math.random() * 3000);
+    }
     if (Math.random() < 0.08) botSay(c, pick(here), pick(CHATTER[c.lore ?? "chat"] ?? CHATTER.chat!), 2500 + Math.random() * 4000);
   }
 
-  // chiacchiere di fondo, notizie e netsplit: solo se c'è qualcuno ad ascoltare
-  setInterval(() => {
-    if (!humans().length || !game.on("chatEnabled")) return;
-    const cs = [...chans.values()].filter((c) => members(c).length && !c.crew);
-    if (!cs.length || Math.random() < 0.35) return;
-    const c = pick(cs);
+  // chiacchiere di fondo, notizie e netsplit: solo se c'è qualcuno ad ascoltare.
+  // Più gente c'è in un canale, più si parla: con venti persone una battuta o uno scambio ogni venti secondi circa.
+  const fresh = (c: Chan, make: () => string) => {
+    for (let i = 0; i < 6; i += 1) {
+      const t = make();
+      if (!c.log.slice(-80).some((l) => l.text === t)) return t;
+    }
+    return null;
+  };
+  function murmur(c: Chan) {
+    // la gente parla fra sé: una riga di chi è in canale, o uno scambio di battute fra due o tre
+    const us = folkIn(c).sort(() => Math.random() - 0.5);
+    const lore = c.only ?? c.lore ?? "main";
+    if (us.length >= 2 && Math.random() < 0.35) {
+      for (const l of dialog(us.slice(0, 3), ctxOf(c, us[0]!.handle))) setTimeout(() => c.users.has(l.nick) && botSay(c, l.nick, l.text, 0), l.wait).unref();
+      return;
+    }
+    if (us.length && Math.random() < 0.7) {
+      const t = fresh(c, () => chatLine(us[0]!, lore, ctxOf(c, us[0]!.handle)));
+      return void (t && botSay(c, us[0]!.handle, t, 0));
+    }
+    // e i trenta della scena raccontano quello che hanno fatto davvero
+    const l = c.only ? null : game.lifeSay?.();
+    if (l && c.users.has(l.by)) return void botSay(c, l.by, l.text, 0);
     const here = [...c.users.keys()].filter((n) => bots.has(n) && ![SERVICE, XDCC, NEWS, ORACLE].includes(n));
     if (!here.length) return;
     const pool = c.only ? CHATTER[c.only]! : (CHATTER[c.lore ?? "main"] ?? CHATTER.main!);
-    const alive = c.only ? null : (game.lifeChat?.(c.lore ?? "main") ?? null);
-    botSay(c, pick(here), alive ?? pick(pool), 0);
-  }, 38_000).unref();
+    const t = fresh(c, () => pick(pool));
+    if (t) botSay(c, pick(here), t, 0);
+  }
+  setInterval(() => {
+    if (!humans().length || !game.on("chatEnabled")) return;
+    for (const c of chans.values()) if (!c.crew && members(c).length && Math.random() < Math.min(0.55, 0.12 + folkIn(c).length * 0.025)) murmur(c);
+  }, 12_000).unref();
   setInterval(() => {
     if (!humans().length || Math.random() < 0.5) return;
     const victims = npcs.filter(() => Math.random() < 0.5).slice(0, 4);

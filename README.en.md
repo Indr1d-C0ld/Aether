@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.35.0](https://img.shields.io/badge/version-0.35.0-39ff88)
+![Version 0.36.0](https://img.shields.io/badge/version-0.36.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -28,7 +28,7 @@ page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/relea
 The game is played in **Italian** or **English**, and players who picked either language share the same world at the
 same time. The server writes in Italian; each English client translates what it shows (interface, rules, achievements,
 and everything the world writes: mail, notifications, contracts, the Chronicle, residents, BBSes) with a catalog of
-about 4,500 phrases and 1,400 templates. Only IRC stays as people write it. How it works:
+about 5,800 phrases and 1,800 templates. Only IRC stays as people write it. How it works:
 [DESIGN.md, «Due lingue nello stesso mondo»](DESIGN.md) (in Italian).
 
 ## How it plays
@@ -71,6 +71,19 @@ something someone actually did. Trust in the Lattice Guard rises and falls; scan
 one supplier to its clients, gangs fighting over turf, a personal nemesis on the blue side, moles and undercover
 operations that run while you're offline.
 
+### 365 people with their own day
+
+The Lattice is home to **365 people in 73 cities**. Each has a job (often in a system you can break into), a character,
+hobbies, friends and old scores, and a day that goes on without you, on their own city's time. Pick a city and look at the street
+right now; tap someone and find the right way to talk to them. People who trust you show you their day, introduce their
+friends and do you favors. There are 33 multi-step stories to get involved in (or not: they settle themselves), 28 kinds of
+gathering, contracts requested by people with a name and a reason, guards whose breaks make traces run slower, and
+an IRC network where the residents are the ones chatting.
+
+![A street in Paris, in the evening, under the snow](docs/img/en-street.jpg)
+
+![A person: character, day, friends](docs/img/en-person.jpg)
+
 When you come back after an hour or more, a summary tells you what happened: account and heat, trouble, people, turf,
 news. You can also opt in to notifications, per device: encrypted, a few a day, never at night, with no details on the
 lock screen.
@@ -79,10 +92,10 @@ lock screen.
 
 ![The Chronicle: news, law and checks](docs/img/en-chronicle.jpg)
 
-![People: your nemesis, long operations, the phone book](docs/img/en-people.jpg)
+![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **ReticoloNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 788 achievements in 197 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 836 achievements in 209 series.
 
 ## Quick start
 
@@ -96,7 +109,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (37 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (38 smoke tests,
 each on a fresh world). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

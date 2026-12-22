@@ -28,6 +28,7 @@ import { BbsView } from "./Bbs.tsx";
 import { LabPanel } from "./Lab.tsx";
 import { WorldPanel } from "./World.tsx";
 import { PeoplePanel } from "./People.tsx";
+import { PersonHost } from "./Crowd.tsx";
 import { StocksPanel } from "./Stocks.tsx";
 import { SocialView } from "./Social.tsx";
 
@@ -246,6 +247,8 @@ export function Deck({ snap }: { snap: Snapshot }) {
         )}
       </main>
 
+      {/* la scheda di una persona si apre da ogni schermata: mappa, strada, storie */}
+      <PersonHost ctx={ctx} />
       <CinemaLayer state={state} traceFrac={trace?.frac ?? null} serverNow={serverNow} />
 
       <footer className="bottombar">

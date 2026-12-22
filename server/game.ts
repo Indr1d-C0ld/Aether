@@ -268,6 +268,8 @@ type WNode = Omit<SeedNode, "files" | "records"> & {
   activity: number;
 };
 
+/** Una persona collegata a ReticoloNet in questo momento. */
+export type CrowdUser = { id: string; handle: string; name: string; side: "red" | "blue" | "any"; city: string; clock: string; trade: string; temper: string; hour: number; weather: string; hobbies: string[]; job: string | null };
 type Mission = {
   id: string;
   faction: Faction;
@@ -304,6 +306,7 @@ type Mission = {
   ledgerId?: string;
   clientNodes?: string[]; // nodi su cui il contratto dà credenziali cliente
   objectives?: Objective[]; // operazioni a tappe: cosa va fatto dopo aver accettato
+  clientPid?: string; // il cliente, se è uno della gente (server/crowd.ts)
   scene?: string; // il copione da cui nasce
   limitMin?: number; // tempo massimo dall'accettazione
 };
@@ -1557,7 +1560,20 @@ export class Game {
   }
 
   /** Applica la scala globale delle ricompense ai contratti generati (non alle taglie né ai contratti di prova). */
+  private lastClient: { pid: string; name: string; why: string } | null = null;
+  /** Chi paga: più di una volta su due è una persona vera, con un mestiere e una città. */
+  clientFor(faction: Faction): string {
+    this.lastClient = Math.random() < 0.6 ? (this.crowdClient?.(faction) ?? null) : null;
+    return this.lastClient?.name ?? pick(faction === "red" ? CLIENTS_RED : CLIENTS_BLUE);
+  }
+
   priced<T extends Mission | null>(m: T): T {
+    const c = this.lastClient;
+    if (m && c && !m.clientPid && m.brief.includes(c.name)) {
+      m.clientPid = c.pid;
+      m.brief = `${m.brief}\n${c.why}`;
+      this.lastClient = null;
+    }
     if (m && !m.postedBy && !m.ownerId) {
       m.reward = Math.round((m.reward * REWARD_SCALE * this.num("rewardMult")) / 10) * 10;
       m.xp = Math.round(m.xp * this.num("xpMult"));
@@ -1617,7 +1633,7 @@ export class Game {
     m.answer = p.lid;
     m.recordId = p.id;
     m.title = `Chi è? Fascicolo ${m.id.slice(-4).toUpperCase()}`;
-    m.brief = `${cap(pick(faction === "red" ? CLIENTS_RED : CLIENTS_BLUE))} cerca una persona, ma non ne conosce il nome. Si sa che ${clues.map((c) => c.text).join("; ")}. Incrocia anagrafe, casellario, atenei e banche, e consegna il suo ID Reticolo: compare solo in anagrafe.`;
+    m.brief = `${cap(this.clientFor(faction))} cerca una persona, ma non ne conosce il nome. Si sa che ${clues.map((c) => c.text).join("; ")}. Incrocia anagrafe, casellario, atenei e banche, e consegna il suo ID Reticolo: compare solo in anagrafe.`;
     m.reward = 900 + clues.length * 260;
     m.xp = 130;
     m.tier = 1;
@@ -1641,7 +1657,7 @@ export class Game {
     m.toAcct = b.number;
     m.amount = amount;
     m.title = `Bonifico fantasma: ${fmtCr(amount)}`;
-    m.brief = `${cap(pick(CLIENTS_RED))} vuole che ${fmtCr(amount)} passino dal conto di ${personById.get(a.personId)?.name ?? a.holder ?? "un correntista"} (presso ${bank.org}) al conto ${b.number}. Il numero del conto di partenza cercalo negli archivi della banca. Paga se alla consegna il movimento non è stato stornato: le banche indagano in fretta.`;
+    m.brief = `${cap(this.clientFor("red"))} vuole che ${fmtCr(amount)} passino dal conto di ${personById.get(a.personId)?.name ?? a.holder ?? "un correntista"} (presso ${bank.org}) al conto ${b.number}. Il numero del conto di partenza cercalo negli archivi della banca. Paga se alla consegna il movimento non è stato stornato: le banche indagano in fretta.`;
     m.reward += 400 + Math.round(amount * 0.15);
     m.requires = this.secRequires(bank);
     this.addMods(m);
@@ -1654,7 +1670,7 @@ export class Game {
     const node = pick(nodes);
     const m = this.baseMission("red", "purge", node);
     m.title = `Terra bruciata: ${node.org}`;
-    m.brief = `${cap(pick(CLIENTS_RED))} vuole vedere ${node.org} in ginocchio: cancella ogni file dal loro server. Tutti. I backup li rimetteranno in piedi, ma non oggi.`;
+    m.brief = `${cap(this.clientFor("red"))} vuole vedere ${node.org} in ginocchio: cancella ogni file dal loro server. Tutti. I backup li rimetteranno in piedi, ma non oggi.`;
     m.reward += 900 + this.plainFiles(node).length * 260;
     m.xp += 80;
     m.minXp = Math.max(m.minXp, 550);
@@ -1703,7 +1719,7 @@ export class Game {
     m.answer = p.account;
     m.recordId = p.id;
     m.title = `I conti di ${p.name}`;
-    m.brief = `${cap(pick(faction === "red" ? CLIENTS_RED : CLIENTS_BLUE))} vuole sapere dove tiene i soldi ${p.name} (nat${p.sex === "f" ? "a" : "o"} nel ${p.born}, ${p.job}). Non si sa in quale banca: prova dai suoi archivi, dal suo PC di casa, o chiedi in giro. Consegna il numero di conto.`;
+    m.brief = `${cap(this.clientFor(faction))} vuole sapere dove tiene i soldi ${p.name} (nat${p.sex === "f" ? "a" : "o"} nel ${p.born}, ${p.job}). Non si sa in quale banca: prova dai suoi archivi, dal suo PC di casa, o chiedi in giro. Consegna il numero di conto.`;
     m.reward = 1200 + this.tierOf(bank) * 300;
     m.xp = 140;
     m.tier = Math.min(2, this.tierOf(bank));
@@ -1731,7 +1747,7 @@ export class Game {
     m.answer = holder.name;
     m.ledgerId = led.id;
     m.title = `Segui ${fmtCr(amount)}`;
-    m.brief = `Dal conto ${a.number} di ${src.org} sono usciti ${fmtCr(amount)} alle ${hhmm(led.at)}. ${cap(pick(faction === "red" ? CLIENTS_RED : CLIENTS_BLUE))} vuole sapere chi li ha incassati. Leggi il registro dei movimenti, poi cerca l'intestatario del conto di arrivo nella sua banca. Consegna nome e cognome.`;
+    m.brief = `Dal conto ${a.number} di ${src.org} sono usciti ${fmtCr(amount)} alle ${hhmm(led.at)}. ${cap(this.clientFor(faction))} vuole sapere chi li ha incassati. Leggi il registro dei movimenti, poi cerca l'intestatario del conto di arrivo nella sua banca. Consegna nome e cognome.`;
     m.reward = 1300 + this.tierOf(src) * 300;
     m.xp = 150;
     m.minXp = 200;
@@ -1751,7 +1767,7 @@ export class Game {
     m.recordId = rec.id;
     m.value = crime;
     m.title = `Fai arrestare ${rec.name}`;
-    m.brief = `${cap(pick(CLIENTS_RED))} vuole ${rec.name} fuori dai giochi. Nel casellario di ${pd.org} dagli dei precedenti per «${crime}» e metti lo stato su «ricercato»: al resto pensa la polizia. Paga se alla consegna il fascicolo è ancora così.`;
+    m.brief = `${cap(this.clientFor("red"))} vuole ${rec.name} fuori dai giochi. Nel casellario di ${pd.org} dagli dei precedenti per «${crime}» e metti lo stato su «ricercato»: al resto pensa la polizia. Paga se alla consegna il fascicolo è ancora così.`;
     m.reward += 900;
     m.xp += 60;
     m.requires = this.secRequires(pd);
@@ -1765,7 +1781,7 @@ export class Game {
     const node = pick(nodes);
     const m = this.baseMission("red", "sabotage", node);
     m.title = `Spegni ${node.org}`;
-    m.brief = `${cap(pick(CLIENTS_RED))} ha bisogno che ${node.org} resti al buio per qualche minuto: entra da admin e spegni il sistema. Ti butterà fuori anche lui, quindi pulisci il log prima.`;
+    m.brief = `${cap(this.clientFor("red"))} ha bisogno che ${node.org} resti al buio per qualche minuto: entra da admin e spegni il sistema. Ti butterà fuori anche lui, quindi pulisci il log prima.`;
     m.reward += 700;
     m.xp += 50;
     m.minXp = Math.max(m.minXp, 200);
@@ -1784,7 +1800,7 @@ export class Game {
     const m = this.baseMission("red", "copy", node);
     m.fileId = file.id;
     m.title = `Dal PC di ${who?.name ?? "qualcuno"}`;
-    m.brief = `${cap(pick(CLIENTS_RED))} vuole ${file.name} dal computer di casa di ${who?.name}. Nessuno lo sorveglia, ma non è su nessun elenco: l'indirizzo lo dà una compagnia telefonica a chi sa chiedere, e la password è di quelle che si indovinano conoscendo la persona.`;
+    m.brief = `${cap(this.clientFor("red"))} vuole ${file.name} dal computer di casa di ${who?.name}. Nessuno lo sorveglia, ma non è su nessun elenco: l'indirizzo lo dà una compagnia telefonica a chi sa chiedere, e la password è di quelle che si indovinano conoscendo la persona.`;
     m.reward = 900 + file.value * 120;
     m.xp = 110;
     m.tier = 1;
@@ -2302,7 +2318,7 @@ export class Game {
     const snode = (n: WNode): SNode => ({ id: n.id, org: n.org, name: n.name, kind: n.kind, sub: n.sub, city: n.city, tier: this.tierOf(n), bio: this.bioKind?.(n) ?? undefined, files: this.plainFiles(n).map((f) => ({ id: f.id, name: f.name })), inner: (() => { const i = [...this.nodes.values()].find((x) => x.inner === n.id); return i ? { id: i.id, org: i.org } : undefined; })() });
     const sc = rollScene(faction, {
       pick,
-      client: cap(pick(faction === "red" ? CLIENTS_RED : CLIENTS_BLUE)),
+      client: cap(this.clientFor(faction)),
       any: (minTier = 0) => targets.filter((n) => this.tierOf(n) >= minTier).map(snode),
       nodes: (kind, minTier = 0, sub) => (kind === "relay" ? relays : kind === "home" ? homes : targets).filter((n) => n.kind === kind && this.tierOf(n) >= minTier && (!sub || n.sub === sub)).map(snode),
     }, only);
@@ -2341,7 +2357,7 @@ export class Game {
     const hidden = [...this.nodes.values()].filter((n) => n.hidden);
     const targets = this.openTargets();
     const relays = [...this.nodes.values()].filter((n) => n.kind === "relay");
-    const client = pick(CLIENTS_RED);
+    const client = this.clientFor("red");
     if (Math.random() < 0.3) return this.rollSceneMission("red");
     const kind = Math.random();
     if (kind < 0.1) return this.rollProfile("red");
@@ -2443,7 +2459,7 @@ export class Game {
 
   rollBlue(): Mission | null {
     const targets = this.openTargets();
-    const client = pick(CLIENTS_BLUE);
+    const client = this.clientFor("blue");
     // cacce, ripristini, recuperi e storni nascono da quello che fanno i rossi; qui i lavori ordinari
     if (Math.random() < 0.3) return this.rollSceneMission("blue");
     const kindB = Math.random();
@@ -3430,7 +3446,7 @@ export class Game {
       else if (a === "wardial") this.deed(agent, "wardial", null);
       else if (a === "preside") this.deed(agent, "preside", this.node(String(p.nodeId)));
       else if (a === "deploySensor") this.deed(agent, "sensor", this.node(String(p.nodeId)));
-      if (!["readMail", "dropFile", "take", "abandon", "irc", "ircSync", "guide", "grid", "rotor", "tone", "scope", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "away", "push", "heist", "den"].includes(a)) this.bump(agent, `a:${a}`);
+      if (!["readMail", "dropFile", "take", "abandon", "irc", "ircSync", "guide", "grid", "rotor", "tone", "scope", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "away", "push", "heist", "den", "crowd"].includes(a)) this.bump(agent, `a:${a}`);
       if (a === "sys") this.bump(agent, `sys:${String(p.cmd)}`);
       if (a === "connect") {
         const op = this.ops.get(agent.id);
@@ -3467,6 +3483,9 @@ export class Game {
   lifeAdmin: ((a: Agent, n: WNode) => void) | null = null;
   lifeStaffed: ((n: WNode) => string | null) | null = null;
   lifeChat: ((lore: string) => string | null) | null = null;
+  /** Una riga di chiacchiera con chi la dice, per i canali. */
+  lifeSay: (() => { by: string; text: string } | null) | null = null;
+  lifeStrain: (() => string | null) | null = null;
   /** Un giocatore fa qualcosa che a un abitante piace (o no): cambia il rapporto. */
   lifeFavor: ((a: Agent, handle: string, delta: number) => void) | null = null;
   /** Gli abitanti svegli, per chi vuole vendergli o comprargli qualcosa (server/intel.ts). */
@@ -3488,7 +3507,7 @@ export class Game {
   /** Moltiplicatore dei prezzi dei moduli del Laboratorio (le retate li fanno salire). */
   blackMult: (() => number) | null = null;
   /** Un abitante finito in custodia (server/life.ts). */
-  lifeBust: (() => void) | null = null;
+  lifeBust: ((w?: number) => void) | null = null;
   /** È appena scattato lo stato d'emergenza (server/orgs.ts). */
   onEmergency: (() => void) | null = null;
   nodeMarks: ((n: WNode) => import("../shared/scars.ts").NodeMarks) | null = null;
@@ -3534,6 +3553,12 @@ export class Game {
   /** Un habitué blu ripulisce un sistema da un ceppo selvatico. */
   mwCure: (() => { org: string; name: string } | null) | null = null;
   mwXp: ((a: Agent) => number) | null = null;
+  // la gente (server/crowd.ts)
+  crowdClient: ((side: Faction) => { pid: string; name: string; why: string } | null) | null = null;
+  crowdDone: ((agent: Agent, pid: string) => void) | null = null;
+  crowdOnline: (() => CrowdUser[]) | null = null;
+  crowdPm: ((agent: Agent, handle: string) => { name: string; trust: number; first: boolean } | null) | null = null;
+  crowdGossip: (() => { who: string; city: string; text: string; tone: string } | null) | null = null;
   /** Il riassunto di quello che è successo mentre era via (server/away.ts). */
   awayView: ((a: Agent) => import("../shared/away.ts").AwayReport | null) | null = null;
   onPulse: (() => void)[] = [];
@@ -4844,6 +4869,7 @@ export class Game {
     }
     if (!ok) return { ok: false, error: fail ?? "obiettivo non raggiunto" };
     m.status = "done";
+    if (m.clientPid) this.crowdDone?.(agent, m.clientPid);
     // il primo lavoro consegnato: la guida saluta i rossi e propone ai blu la prima caccia
     if (agent.guide?.mission === m.id && !agent.guide.hunt) {
       const stage = agent.guide.stage;

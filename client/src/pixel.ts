@@ -236,6 +236,8 @@ export type MapScene = {
   now?: number;
   /** territori: un alone per città, del colore di chi la tiene */
   turf?: { x: number; y: number; color: string; tag: string; contested: boolean }[];
+  /** la gente: per città quanti sono svegli e quanti in linea, e chi si sta chiamando adesso */
+  crowd?: { cities: { x: number; y: number; up: number; on: number; all: number }[]; calls: { x1: number; y1: number; x2: number; y2: number }[] } | null;
 };
 
 export function drawMap(g: CanvasRenderingContext2D, base: HTMLCanvasElement, s: MapScene) {
@@ -281,6 +283,39 @@ export function drawMap(g: CanvasRenderingContext2D, base: HTMLCanvasElement, s:
   const zoom = MAP_W / v.w;
   const byId = new Map(s.nodes.map((n) => [n.id, n]));
   const inView = (p: { x: number; y: number }) => p.x >= v.x - 2 && p.x <= v.x + v.w + 2 && p.y >= v.y - 2 && p.y <= v.y + v.h + 2;
+  // la gente: un lumino per persona sveglia intorno alla sua città (ambra), azzurro se è in linea; tremano come finestre
+  if (s.crowd) {
+    s.crowd.cities.forEach((c, k) => {
+      if (!inView(c)) return;
+      const p = T(c);
+      const spread = 3 + zoom * 2.4;
+      for (let i = 0; i < c.up; i += 1) {
+        const a = hash(k, i, 7) * Math.PI * 2;
+        const d = spread * (0.45 + hash(k, i, 11) * 0.75);
+        const flick = Math.sin(s.t / (500 + hash(k, i, 13) * 900) + i * 2 + k);
+        const net = i < c.on;
+        g.fillStyle = net ? `rgba(120, 246, 255, ${(0.55 + flick * 0.35).toFixed(2)})` : `rgba(255, 200, 110, ${(0.5 + flick * 0.28).toFixed(2)})`;
+        const size = zoom >= 3 ? 2 : 1;
+        g.fillRect(Math.round(p.x + Math.cos(a) * d), Math.round(p.y + Math.sin(a) * d * 0.8), size, size);
+      }
+    });
+    // le chiamate: un puntino che corre lungo un arco, e l'arco appena accennato
+    s.crowd.calls.forEach((c, k) => {
+      const a = T({ x: c.x1, y: c.y1 });
+      const b = T({ x: c.x2, y: c.y2 });
+      const len = Math.hypot(b.x - a.x, b.y - a.y);
+      if (len < 6) return;
+      const up = Math.min(26, len * 0.22);
+      const at = (u: number) => [Math.round(a.x + (b.x - a.x) * u), Math.round(a.y + (b.y - a.y) * u - Math.sin(u * Math.PI) * up)] as const;
+      const n = Math.min(60, Math.round(len / 3));
+      g.fillStyle = "rgba(120, 246, 255, 0.16)";
+      for (let i = 1; i < n; i += 1) g.fillRect(...at(i / n), 1, 1);
+      const u = (s.t / (2600 + k * 340) + k * 0.37) % 2; // va e torna: uno parla, l'altro risponde
+      const [x, y] = at(u < 1 ? u : 2 - u);
+      g.fillStyle = "#d6ffff";
+      g.fillRect(x, y, 2, 1);
+    });
+  }
   // territori: un anello per città, del colore di chi la tiene; tratteggiato ambra se è contesa
   for (const c of s.turf ?? []) {
     if (!inView(c)) continue;

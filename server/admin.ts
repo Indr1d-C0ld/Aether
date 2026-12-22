@@ -1,6 +1,7 @@
 // Il pannello dell'amministratore: regolazioni del mondo, account, accessi, messaggi, manutenzione,
 // statistiche. Ogni azione passa da Game.act («admin.<azione>»), è riservata agli account staff
 // e finisce nel registro (meta.audit). main.ts fornisce quello che sta fuori dal mondo: le connessioni.
+import { isResidentHandle } from "./crowd-gen.ts";
 import { statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import type { Game, AgentDoc } from "./game.ts";
@@ -323,7 +324,7 @@ export function installAdmin(game: Game, net: NetHooks) {
       const h = String(p.handle ?? "").trim();
       if (!HANDLE_RE.test(h)) return { ok: false, error: "handle: 3-16 caratteri, lettere, numeri, - e _" };
       if (net.adminHandles.has(h.toLowerCase()) && !a.staff) return { ok: false, error: "handle riservato" };
-      if (humans().some((x) => x.id !== a.id && x.handle.toLowerCase() === h.toLowerCase()) || (game.store.accountByHandle(h)?.agentId ?? a.id) !== a.id) return { ok: false, error: "handle già in uso" };
+      if (isResidentHandle(h) || humans().some((x) => x.id !== a.id && x.handle.toLowerCase() === h.toLowerCase()) || (game.store.accountByHandle(h)?.agentId ?? a.id) !== a.id) return { ok: false, error: "handle già in uso" };
       const old = a.handle;
       a.handle = h;
       game.store.renameAccount(a.id, h);

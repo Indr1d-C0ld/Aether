@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.35.0](https://img.shields.io/badge/versione-0.35.0-39ff88)
+![Versione 0.36.0](https://img.shields.io/badge/versione-0.36.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -27,6 +27,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Rossi e blu](#rossi-e-blu)
 - [Operazioni a tappe](#operazioni-a-tappe)
 - [Dentro i sistemi](#dentro-i-sistemi)
+- [La gente](#la-gente)
 - [ReticoloNet](#reticolonet)
 - [Crew, duelli e scambi](#crew-duelli-e-scambi)
 - [Il mondo](#il-mondo)
@@ -213,7 +214,7 @@ Quello che fai resta, e il mondo ci ragiona sopra.
 
 ![La Cronaca: la fiducia nella Guardia, la guerra delle ultime 24 ore e le notizie vere](docs/img/cronaca.jpg)
 
-![Persone: la tua nemesi, una talpa al lavoro, la rubrica di chi conosci e le crew degli abitanti](docs/img/persone.jpg)
+![La Rubrica, in Persone: la tua nemesi, una talpa al lavoro e chi conosci nei sistemi](docs/img/persone.jpg)
 
 ![Affari: la copertura e il listino di Borsa](docs/img/affari.jpg)
 
@@ -282,6 +283,44 @@ Il terzo sono i **toni della Blue Box**: mentre il War Dialer compone, un fischi
 una sequenza di toni DTMF da ripetere sul tastierino, per tre giri sempre più lunghi. Chi li azzecca chiude subito la scansione
 con 2 nodi in più e più probabilità di trovare un nodo segreto; chi sbaglia paga 300 CR di interurbana.
 
+## La gente
+
+Il Reticolo è abitato da **365 persone in 73 città**. Ognuna ha un mestiere (33 in tutto), un posto di lavoro che quando si può
+è un sistema vero della mappa, un carattere, degli interessi, amici, parenti e vecchi conti. E ha una **giornata**, diversa ogni
+giorno, che va avanti anche quando nessuno guarda: sveglia, strada, turno, pausa, una partita a scacchi per modem, il cinema,
+il letto. L'ora è quella della loro città.
+
+![La strada all'Avana, di pomeriggio, con chi c'è in questo momento](docs/img/citta.jpg)
+
+![La strada a Parigi, di sera, mentre nevica](docs/img/citta-notte.jpg)
+
+La scheda **Persone** ha cinque pagine:
+
+- **Adesso**: quante persone sono sveglie, in linea e per strada, e che cosa stanno facendo, una riga alla volta.
+- **In città**: la strada di una delle 73 città, disegnata sul momento, con l'ora, il tempo che fa e le persone che ci sono.
+- **Storie**: 33 vicende a tappe che capitano agli abitanti. Chi gioca può metterci le mani, con soldi, con una parola o con un
+  lavoro vero in bacheca; se nessuno fa niente, si decidono da sole. Il finale resta: c'è chi trasloca, chi perde il posto, chi
+  si mette insieme.
+- **Ritrovi**: 28 tipi, a giorni e orari fissi, in posti diversi. Nella tua città sono gratis, altrove paghi il viaggio.
+- **Rubrica**: chi conosci, le operazioni lunghe, le crew.
+
+![Una persona: il carattere, la giornata, chi frequenta](docs/img/scheda-persona.jpg)
+
+**Parlare** non è un menu di domande: dalla prima frase si capisce che tipo è, e si sceglie come rispondere. Con la fiducia
+arrivano la giornata di quella persona, i suoi amici, e i **piaceri**: chi lavora alla compagnia telefonica rallenta i trace per
+due ore, chi sta in un ufficio presta un badge per un giorno, chi scrive fa girare il tuo nome.
+
+![Tre storie in corso, con le scelte possibili](docs/img/storie.jpg)
+
+Tutto questo tocca il resto del gioco. I **contratti** arrivano da persone con un nome, un mestiere e un motivo. In un
+**sistema** si vede chi è al lavoro: se chi fa la guardia è in pausa i trace corrono un po' più piano. Qualche abitante prepara
+un **colpo** per conto suo: un rosso può dare una mano, un blu avvisare la Guardia. E sulla mappa il pulsante «Gente» accende
+una luce per ogni persona sveglia, con gli archi delle telefonate.
+
+![Mappa dell'Europa con una luce per ogni persona sveglia](docs/img/mappa-gente.jpg)
+
+![Adesso: che cosa sta facendo la gente](docs/img/adesso.jpg)
+
 ## ReticoloNet
 
 Dentro il deck c'è una rete IRC come quelle del 1996: è lì che i giocatori si parlano, trattano e si sfidano.
@@ -289,7 +328,8 @@ Dentro il deck c'è una rete IRC come quelle del 1996: è lì che i giocatori si
 - Canali pubblici (`#reticolo`, `#mercato`, `#2600`, `#warez`, `#cyberia`), di cellula (`#rossi`, `#blu`), di crew, e un paio che non compaiono in `/list`.
 - Query private, operatori di canale, topic, `/whois`, `/away`, `/ignore`, CTCP, MOTD in ASCII, netsplit.
 - Bot: l'**Oracolo** distribuisce voci di corridoio (`!voce`), e ogni tanto il numero di un nodo che non è su nessun elenco;
-  **Lumen** rilancia le notizie del mondo; **XDCC-Kestrel** regala un pacchetto al giorno; gli handle NPC chiacchierano.
+  **Lumen** rilancia le notizie del mondo; **XDCC-Kestrel** regala un pacchetto al giorno; a chiacchierare sono gli abitanti: entrano ed escono quando la loro giornata lo prevede,
+  si rispondono fra loro, e a chi gli scrive rispondono.
 - La chat è parte del gioco: `/paga nick importo`, `/dcc send nick n [prezzo]` per passare file, exploit, chip e gadget,
   `/sfida nick posta`, `/crew …`.
 
@@ -375,7 +415,7 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **788 traguardi**: 197 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **836 traguardi**: 209 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
 ![Carriera: livello, specializzazioni e traguardi](docs/img/carriera.jpg)
 
@@ -408,6 +448,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.36.0 | 22 dicembre 2026 | La gente: 365 persone con una giornata vera, le strade delle città, 33 storie, 28 tipi di ritrovo, l'IRC abitata da loro |
 | 0.35.0 | 22 dicembre 2026 | Le stanze del gateway: la pianta la disponi tu, i rivali ci provano, restano le registrazioni |
 | 0.34.2 | 22 dicembre 2026 | Il riquadro delle notifiche in cima al Feed, e istruzioni giuste per l'app Android |
 | 0.34.1 | 22 dicembre 2026 | Il premio di minoranza conta tutti gli iscritti |
@@ -488,7 +529,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 37 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=6 per sei): circa cinque minuti
+scripts/test-all.sh                 # tutti i 38 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=6 per sei): circa cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-soc.ts 7099      # sala operativa blu: presidi, sensori come prova, analista (AETHER_DEV=1 AETHER_FAST=1)
@@ -566,6 +607,9 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `shared/grid.ts`, `client/src/views/FirewallGrid.tsx` | La griglia del firewall (la logica sta in `server/game.ts`, il segreto non lascia il server) |
 | `server/zones.ts`, `shared/zones.ts` | Sottosistemi dei nodi, credenziali del personale, posta interna, reti interne |
 | `server/social.ts` | Crew, duelli, scambi e crediti fra giocatori |
+| `server/crowd.ts`, `server/crowd-gen.ts`, `server/crowd-text.ts`, `server/crowd-stories.ts`, `shared/crowd.ts` | La gente: 365 persone generate da un seme, agende, legami, momenti, storie, ritrovi, piaceri |
+| `client/src/views/Crowd.tsx`, `client/src/street-art.ts`, `client/src/faces.ts` | La scheda Persone: la strada disegnata sul momento, le facce, la scheda di una persona |
+| `server/irc-crowd.ts` | Che cosa dicono gli abitanti su ReticoloNet, e come rispondono |
 | `server/irc.ts`, `server/irc-text.ts` | ReticoloNet: canali, comandi, bot; MOTD, chiacchiere e voci di corridoio |
 | `server/admin.ts` | Il pannello dell'amministratore |
 | `shared/achievements.ts`, `shared/progress.ts` | Traguardi; specializzazioni |
