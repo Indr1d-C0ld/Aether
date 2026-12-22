@@ -73,10 +73,15 @@ check("non due volte in un giorno", !(await red.cit("bribe", { id: emp.id })).ok
 // licenziata: diventa una fonte
 row = rowOf(await red.cit("dev", { id: emp.id, set: { fired: firm.id, firedAt: Date.now() } }));
 check("licenziata: ex dipendente, pronta a parlare", row.role === "ex dipendente" && row.fired === firm.org && row.can.some((c) => c.act === "source"));
+// il sistemista ha cambiato la password da poco: la fonte deve sapere quella di adesso, non quella di partenza
+const rootNow = async (root?: string) => ((await red.cit("dev", { id: emp.id, node: firm.id, root })).data as { root: string }).root;
+const pw0 = await rootNow("ZEFIRO-9-NUOVA");
 const mail0 = red.state().mail.length;
 check("la fonte parla", (await red.cit("source", { id: emp.id })).ok);
 await sleep(1200);
-check("e scrive quello che sa: operatore e mezza password di root", red.state().mail.length === mail0 + 1 && /utenza operatore/.test(red.state().mail[0]!.body) && red.state().mail[0]!.body.includes(firm.password.slice(0, 2)));
+// i difensori del mondo possono cambiarla ancora proprio adesso: vale quella di prima o quella di dopo
+const pws = [pw0, await rootNow()];
+check("e scrive quello che sa: operatore e mezza password di root", red.state().mail.length === mail0 + 1 && /utenza operatore/.test(red.state().mail[0]!.body) && pws.some((w) => red.state().mail[0]!.body.includes(`«${w.slice(0, Math.ceil(w.length / 2))}»`)));
 
 // i blu: mettere in guardia
 const d = await blue.cit("dev", { id: emp.id, meet: true, set: { fired: null, debt: 6000, cd: {} } });

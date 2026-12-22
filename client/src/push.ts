@@ -4,6 +4,20 @@ import { net } from "./net.ts";
 
 export const pushSupported = () => import.meta.env.PROD && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
 
+/** Aperto dall'app Android: la prima pagina arriva con il suo nome come provenienza. */
+const fromApp = document.referrer.startsWith("android-app://");
+/**
+ * Perché il permesso è negato, e dove si cambia. Dentro l'app Android conta il permesso dell'app, ma il browser che la fa
+ * girare lo rilegge solo quando la riapre; e se l'ha aperta come una pagina qualsiasi (con la barra dell'indirizzo) non lo
+ * guarda nemmeno.
+ */
+export function deniedText(): string {
+  if (!fromApp) return "Il browser ha il permesso negato: si cambia dalle impostazioni del sito.";
+  return matchMedia("(display-mode: browser)").matches
+    ? "AETHER si è aperto come una pagina del browser, e così gli avvisi non passano. Chiudilo e riaprilo dalla sua icona: la barra con l'indirizzo deve sparire."
+    : "Gli avvisi sono spenti per l'app. Nelle impostazioni del telefono apri App, AETHER, Notifiche e consentile; poi chiudi AETHER e riaprilo dalla sua icona.";
+}
+
 const bytes = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0));
 const b64 = (b: ArrayBuffer | null) => (b ? btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "") : "");
 const reg = () => navigator.serviceWorker.ready;

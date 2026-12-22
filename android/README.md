@@ -48,6 +48,14 @@ Finché non c'è, l'app funziona lo stesso, ma mostra una sottile barra con l'in
 Dalla 0.31.0 l'app ha `enableNotifications` acceso: le notifiche del gioco escono a nome di AETHER, col permesso dell'app
 (Android 13 o più recente lo chiede). Con un'app più vecchia passano da Chrome.
 
+Se il gioco dice che il permesso è negato (visto il 22 dicembre 2026 su un Oukitel WP56, dove l'app gira in Brave):
+
+1. nelle impostazioni del telefono, App → AETHER → Notifiche, consentirle;
+2. chiudere AETHER e riaprirlo dalla sua icona. Il browser rilegge il permesso dell'app solo quando la apre;
+3. la barra dell'indirizzo non deve vedersi. Se c'è, il browser ha aperto AETHER come una pagina qualsiasi e usa il suo
+   permesso, non quello dell'app: è successo ripartendo a browser spento. Si chiude AETHER, lasciando acceso il browser, e
+   lo si riapre.
+
 ## Installare sul telefono
 
 Con il debug wireless del telefono (`adb pair`, poi `adb connect`): `adb install -r android/dist/aether-<versione>.apk`.

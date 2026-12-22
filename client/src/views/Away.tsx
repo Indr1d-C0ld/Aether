@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import type { AwayItem, PushPrefs, PushView } from "../../../shared/away.ts";
 import { fmtCr } from "../../../shared/rules.ts";
 import { net } from "../net.ts";
-import { pushHere, pushOff, pushOn, pushSupported } from "../push.ts";
+import { deniedText, pushHere, pushOff, pushOn, pushSupported } from "../push.ts";
 import { focusMail } from "./Mail.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 
@@ -85,18 +85,19 @@ export function AwayCard({ ctx }: { ctx: DeckCtx }) {
   );
 }
 
-const DENIED = "Il browser ha il permesso negato: si cambia dalle impostazioni del sito.";
 const FAIL = "Non è riuscito: riprova, o prova con un altro browser.";
 
 /** Nel riassunto, a chi non le ha: è il momento in cui se ne capisce l'utilità. */
 function PushOffer() {
-  const [st, setSt] = useState<"?" | "off" | "wait" | "on" | "denied" | "fail">("?");
+  const [st, setSt] = useState<"?" | "off" | "wait" | "on" | "denied" | "refused" | "fail">("?");
   useEffect(() => {
     if (pushSupported()) void pushHere().then((s) => setSt(s ? "on" : Notification.permission === "denied" ? "denied" : "off"));
   }, []);
   if (st === "?" || st === "on" || st === "denied") return null;
+  // negato proprio adesso: sparire in silenzio sembrerebbe un guasto
+  if (st === "refused") return <p className="t-amber" style={{ margin: 0, fontSize: 13 }}>{deniedText()}</p>;
   return (
-    <button className="btn" disabled={st === "wait"} onClick={() => (setSt("wait"), void pushOn().then(({ r }) => setSt(r === "ok" ? "on" : r)))}>
+    <button className="btn" disabled={st === "wait"} onClick={() => (setSt("wait"), void pushOn().then(({ r }) => setSt(r === "ok" ? "on" : r === "denied" ? "refused" : r)))}>
       {st === "wait" ? "Un momento…" : st === "fail" ? "Riprova ad attivare le notifiche" : "La prossima volta avvisami"}
     </button>
   );
@@ -108,7 +109,8 @@ const TOPICS: { id: keyof PushPrefs; label: string; hint: string }[] = [
   { id: "money", label: "Conti", hint: "vendite, bonifici, taglie" },
 ];
 
-export function PushPanel() {
+/** `onLater`: il riquadro è in cima al Feed perché le notifiche sono spente, e lo si può rimandare in fondo. */
+export function PushPanel({ onLater }: { onLater?: () => void }) {
   const [view, setView] = useState<PushView | null>(null);
   const [here, setHere] = useState(false);
   const [msg, setMsg] = useState("");
@@ -126,7 +128,7 @@ export function PushPanel() {
     if (here) await pushOff();
     else {
       const { r, why: w } = await pushOn();
-      setMsg(r === "denied" ? DENIED : r === "fail" ? FAIL : "");
+      setMsg(r === "denied" ? deniedText() : r === "fail" ? FAIL : "");
       setWhy(r === "ok" ? "" : (w ?? ""));
     }
     await load();
@@ -150,6 +152,10 @@ export function PushPanel() {
             {here ? (
               <button className="btn small" onClick={() => void net.do("push", { cmd: "test" })}>
                 Manda una prova
+              </button>
+            ) : onLater ? (
+              <button className="btn small" onClick={onLater}>
+                Non ora
               </button>
             ) : null}
           </div>

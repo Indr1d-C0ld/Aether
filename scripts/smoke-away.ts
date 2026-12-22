@@ -147,7 +147,9 @@ check("un'assenza breve non merita un riassunto", a.state().me.away === null);
 
 // ---- notte, permesso tolto, un telefono per handle
 await a.act("push", { cmd: "prefs", money: true });
-await a.act("push", { cmd: "on", ...sub, tz: (new Date().getUTCHours() - 3) * 60 });
+// un fuso in cui adesso sono le 3, fra -12 e +11 ore: oltre le 14 il server lo scarta, e di sera il test falliva
+const night = (((new Date().getUTCHours() - 3 + 12) % 24) - 12) * 60;
+await a.act("push", { cmd: "on", ...sub, tz: night });
 await a.bye();
 await pal.act("pay", { handle: A, amount: 100 });
 await sleep(300);

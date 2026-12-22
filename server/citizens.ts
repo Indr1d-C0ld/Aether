@@ -137,7 +137,10 @@ export function installCitizens(game: Game, zones: Zones, orgs: Orgs) {
       if (!p) return { ok: false, error: "chi?" };
       Object.assign(cit(p), q.set ?? {});
       if (q.meet) meet(a, [p]);
-      return { ok: true, data: { row: row(a, p), affair: affairOf(p)?.id ?? null } };
+      // la password di un nodo cambia mentre il mondo gira: i test la chiedono (o la cambiano) invece di fidarsi di quella iniziale
+      const n = game.nodes.get(String(q.node ?? ""));
+      if (n && typeof q.root === "string") n.password = q.root;
+      return { ok: true, data: { row: row(a, p), affair: affairOf(p)?.id ?? null, root: n?.password ?? null } };
     }
     const p = PEOPLE.find((x) => x.id === q.id);
     if (!p || !contacts(a).includes(p.id)) return { ok: false, error: "non la conosci: i nomi si leggono negli organici" };

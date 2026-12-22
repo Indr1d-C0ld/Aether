@@ -62,11 +62,13 @@ async function solve(waste = 0) {
 await sleep(400);
 await act("devGrant", { tools: { firewall: 1, proxy: 3, monbypass: 3 }, credits: 50000 });
 const nodes = state!.nodes!;
+// collegati direttamente il monitor arriva in 4 secondi: con la macchina carica scattava a metà test. Tre relay danno tempo.
+const via = (id: string) => ({ chain: ["r-lantern", "r-kiln", "r-sable", id] });
 const pick = (lvl: number) => nodes.find((n) => n.sec.firewall === lvl && n.kind !== "relay" && n.kind !== "gateway")!;
 
 // 1. firewall del proprio livello: griglia normale
 const n1 = pick(1);
-check("collegamento", (await act("connect", { chain: [n1.id] })).ok);
+check("collegamento", (await act("connect", via(n1.id))).ok);
 check("la griglia si apre", (await act("grid", { act: "open" })).ok);
 await sleep(200);
 const spec = gridSpec(1, false);
@@ -82,7 +84,7 @@ await act("disconnect");
 // 2. firewall sopra la versione: a mano, con una sonda in meno
 const n2 = pick(2);
 await act("devGrant", { cool: true });
-check("collegamento a un firewall L2 con la v1", (await act("connect", { chain: [n2.id] })).ok);
+check("collegamento a un firewall L2 con la v1", (await act("connect", via(n2.id))).ok);
 check("il Firewall Bypass v1 non basta", !(await act("run", { tool: "firewall" })).ok);
 check("ma la griglia a mano si apre", (await act("grid", { act: "open" })).ok);
 await sleep(200);
@@ -99,7 +101,7 @@ await act("disconnect");
 // 3. due livelli sopra: nemmeno a mano
 const n3 = pick(3);
 await act("devGrant", { cool: true });
-await act("connect", { chain: [n3.id] });
+await act("connect", via(n3.id));
 check("firewall L3 con la v1: troppo fitto", !(await act("grid", { act: "open" })).ok);
 await act("disconnect");
 

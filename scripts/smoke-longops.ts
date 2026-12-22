@@ -73,8 +73,12 @@ check("la talpa costa, e l'operazione parte", st.ok && red.state().me.credits ==
 const m0 = red.state().mail.length;
 v = await red.tick(0.2);
 check("primo esito: la password dell'operatore, per posta", red.state().mail.length > m0 && /l'operatore/.test(red.state().mail[0]!.subject));
+// i difensori del mondo possono cambiare la password mentre il test gira: vale quella di prima o quella di dopo
+const rootNow = async () => ((await red.act("cit", { cmd: "dev", id: emp.id, node: firm.id })).data as { root: string }).root;
+const pw0 = await rootNow();
 v = await red.tick(0.4);
-check("poi mezza password di root", /root/.test(red.state().mail[0]!.subject) && red.state().mail[0]!.body.includes(firm.password.slice(0, 2)));
+const pws = [pw0, await rootNow()];
+check("poi mezza password di root", /root/.test(red.state().mail[0]!.subject) && pws.some((w) => red.state().mail[0]!.body.includes(`«${w.slice(0, 2)}`)));
 const s0 = red.state().me.storage.length;
 v = await red.tick(0.7);
 check("poi una copia di un file", red.state().me.storage.length === s0 + 1 && red.state().me.storage.some((x) => x.nodeId === firm.id));

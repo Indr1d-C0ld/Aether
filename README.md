@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.34.1](https://img.shields.io/badge/versione-0.34.1-39ff88)
+![Versione 0.34.2](https://img.shields.io/badge/versione-0.34.2-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -384,6 +384,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.34.2 | 22 dicembre 2026 | Il riquadro delle notifiche in cima al Feed, e istruzioni giuste per l'app Android |
 | 0.34.1 | 22 dicembre 2026 | Il premio di minoranza conta tutti gli iscritti |
 | 0.34.0 | 22 dicembre 2026 | La prima caccia dei blu guidata, il taccuino degli indirizzi, il premio alla cellula in minoranza |
 | 0.33.0 | 22 dicembre 2026 | Il deck sul telefono: intestazione su una riga, pulsanti da dito, niente fuori dai bordi |

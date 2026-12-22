@@ -7,6 +7,23 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.34.2",
+    date: "2026-12-22",
+    title: "Notifiche più facili da accendere",
+    tags: ["telefono"],
+    items: [
+      "Finché sono spente, il riquadro delle notifiche sta in cima al Feed, non più sotto tutto l'elenco. Con «Non ora» torna in fondo.",
+      "Se il permesso è negato, nell'app Android il gioco dice dove accenderlo davvero: nelle impostazioni del telefono, e poi AETHER va chiuso e riaperto.",
+    ],
+    en: {
+      title: "Notifications are easier to turn on",
+      items: [
+        "While they are off, the notifications panel sits at the top of the Feed, no longer below the whole list. “Not now” sends it back down.",
+        "If permission is denied, in the Android app the game tells you where to really turn it on: in the phone's settings, and then AETHER has to be closed and reopened.",
+      ],
+    },
+  },
+  {
     v: "0.34.1",
     date: "2026-12-22",
     title: "Il premio di minoranza conta tutti",

@@ -87,6 +87,8 @@ const hops = ["r-lantern", "r-kiln", "r-sable"];
 let ip = "";
 for (const h of hops) {
   await vic.do("connect", { chain: [h] });
+  // lo stato arriva subito dopo la risposta: con la macchina carica può metterci più dell'attesa fissa
+  for (let i = 0; i < 100 && !vic.state!.op; i += 1) await sleep(50);
   const route = vic.state!.op!.logs!.filter((l) => l.text.startsWith("ROUTE")).map((l) => l.text);
   ip = route.at(-1)!.split(" ")[1]!;
   await vic.do("disconnect");
