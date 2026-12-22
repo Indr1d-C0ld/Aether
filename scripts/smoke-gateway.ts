@@ -61,6 +61,8 @@ await sleep(400);
 await red.do("devGrant", { xp: 300, credits: 3000 });
 await red.do("connect", { chain: ["r-sable"], targetIp: vic.state!.me.gatewayIp });
 await vic.do("devGrant", { xp: 300, credits: 5000 });
+// qui si prova il resto: le stanze hanno il loro test (smoke-rooms)
+await vic.do("den", { cmd: "save", plan: { cells: Array(15).fill(null), vault: 1 } });
 console.log("  victim credits before", vic.state!.me.credits);
 
 await red.do("buyTool", { tool: "proxy" });

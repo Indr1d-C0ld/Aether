@@ -7,6 +7,29 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.35.0",
+    date: "2026-12-22",
+    title: "Le stanze del gateway",
+    tags: ["gateway", "difesa", "grafica"],
+    items: [
+      "Per arrivare ai tuoi conti ora bisogna attraversare le tue stanze. Le disponi tu, nella scheda Gateway: sensori, grate, esche di cartone, specchi, telecamere, e dietro quale porta sta la cassaforte. Più Difese, più punti da spendere. C'è anche il collaudo.",
+      "I rivali ci provano, anche quando non sei collegato. Se restano chiusi dentro ti pagano, e ne scopri l'indirizzo; se arrivano in fondo prendono al massimo 600 CR, e hai un giorno per la rivalsa. Chi torna è più attento.",
+      "Di ogni tentativo resta la registrazione: la riguardi stanza per stanza.",
+      "Quando sei tu a entrare nel gateway di un altro, le stanze sono le sue. Da fuori senti solo se una stanza tace, ronza o scotta. Hai due sonde e una chiave: allarme a 100, e sei preso.",
+      "Tre serie nuove di traguardi.",
+    ],
+    en: {
+      title: "The gateway rooms",
+      items: [
+        "To reach your accounts, intruders now have to cross your rooms. You lay them out in the Gateway tab: sensors, grates, cardboard decoys, mirrors, cameras, and which door hides the vault. More Defenses, more points to spend. You can test the layout too.",
+        "Rivals will try, even while you're offline. If they get locked in, they pay you and you learn their address; if they make it to the end they take 600 CR at most, and you have a day for payback. Those who come back are more careful.",
+        "Every attempt leaves a recording: watch it again, room by room.",
+        "When you're the one breaking into someone else's gateway, the rooms are theirs. From outside you can only tell whether a room is silent, humming or hot. You have two probes and one key: if the alarm hits 100, you're caught.",
+        "Three new achievement series.",
+      ],
+    },
+  },
+  {
     v: "0.34.2",
     date: "2026-12-22",
     title: "Notifiche più facili da accendere",

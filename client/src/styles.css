@@ -3522,6 +3522,187 @@ table.board tr.you td {
   }
 }
 
+/* ------------------------------------------------------------ le stanze del gateway (views/Rooms.tsx) */
+.rooms {
+  display: grid;
+  grid-template-columns: minmax(0, 0.55fr) repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  max-width: 760px;
+}
+.room {
+  position: relative;
+  display: block;
+  padding: 0;
+  aspect-ratio: 4 / 3;
+  background: none;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.room img,
+.room-in img,
+.room-tool img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+}
+.room .room-who {
+  position: absolute;
+  inset: 0;
+}
+button.room {
+  cursor: pointer;
+}
+button.room:hover,
+button.room:focus-visible {
+  border-color: var(--faction);
+}
+.room.can {
+  border-color: var(--faction);
+  box-shadow: 0 0 0 1px var(--faction);
+}
+.room.lit {
+  border-color: var(--line-hi);
+}
+.room.dark > img:first-child {
+  filter: brightness(0.5) saturate(0.6);
+}
+.room.far > img:first-child {
+  filter: brightness(0.45) saturate(0.3);
+}
+.room-in {
+  display: grid;
+  place-items: center;
+  color: var(--faint);
+  font-family: var(--pixel);
+  font-size: 26px;
+  overflow: hidden;
+}
+.room-in img {
+  width: 190%;
+  height: auto;
+  max-width: none;
+}
+.room-tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(136px, 1fr));
+  gap: 6px;
+  max-width: 880px;
+}
+.room-tool {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 0 8px;
+  align-items: center;
+  padding: 5px;
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  background: var(--deep);
+  border: 1px solid var(--line);
+  cursor: pointer;
+}
+.room-tool img {
+  grid-row: 1 / 3;
+  height: auto;
+}
+.room-tool .faint {
+  font-size: 12px;
+}
+.room-tool.on {
+  border-color: var(--faction);
+  box-shadow: inset 0 0 0 1px var(--faction);
+}
+.room-say {
+  margin: 0;
+  min-height: 2.6em;
+  font-size: 14px;
+}
+.room-hear {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin: 0;
+  font-size: 14px;
+}
+.room-gauges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 22px;
+  font-size: 14px;
+}
+.room-play {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  max-width: 760px;
+}
+.room-alarm {
+  display: grid;
+  grid-template-columns: auto 1fr 3.2em;
+  gap: 10px;
+  align-items: center;
+}
+.room-alarm .meter {
+  height: 12px;
+}
+.room-alarm b {
+  text-align: right;
+}
+.room-tape {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 0 4px 8px;
+  border-left: 2px solid var(--line);
+  font-size: 14px;
+}
+.room-tape.new {
+  border-left-color: var(--amber);
+}
+.room-foe {
+  margin-right: 14px;
+}
+@media (max-width: 860px) {
+  .rooms {
+    gap: 3px;
+    grid-template-columns: minmax(0, 0.3fr) repeat(6, minmax(0, 1fr));
+  }
+  .room {
+    aspect-ratio: 1;
+  }
+  .room img {
+    object-fit: cover;
+  }
+  .room-in img {
+    width: 330%;
+  }
+  .room-tools {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .room-tool {
+    grid-template-columns: 20px minmax(0, 1fr);
+    gap: 3px 4px;
+    padding: 5px 4px;
+  }
+  .room-tool img {
+    grid-row: 2;
+  }
+  .room-tool > span:not(.faint) {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .room-tool .faint {
+    white-space: nowrap;
+  }
+  .room-modes .btn {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+}
+
 /* ------------------------------------------------------------ il deck sul telefono */
 .top-heat {
   min-width: 120px;

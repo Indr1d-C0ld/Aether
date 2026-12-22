@@ -340,6 +340,27 @@ Regola di casa: un minigioco **affianca** la barra, non la sostituisce. Chi non 
 
 Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compatibili con gli indizi): vince nel 99,6% dei casi con lo strumento giusto e nel 97% a mano; breccia pulita 82-88% e 45-66%. Chi clicca a caso vince fra l'1% e il 12%. Un umano sta in mezzo: i numeri vanno riguardati con le partite vere (contatori `mg:grid`, `mg:gridclean`, `mg:gridmanual`, `mg:gridlost` nella panoramica dell'admin).
 
+## Le stanze del gateway (0.35.0)
+
+**Perché.** Difese, log del gateway, rivalsa e notifica d'intrusione esistevano, ma con tre giocatori quasi mai in linea insieme non scattavano mai: nessun abitante attaccava un giocatore. Serviva qualcuno che ci provasse, e qualcosa da decidere prima.
+
+**Regole** (`shared/rooms.ts`, le stesse per server, schermo e simulatore). 3 file × 5 colonne, poi 3 porte. Ogni stanza costa 9 di allarme, più il modulo; una porta sbagliata 18; a 100 si è presi. Ci si sposta di una fila per volta; due sonde, una chiave che dimezza il rumore di una stanza. Punti: `5 + 3 × Difese`. L'unico vincolo sulla pianta è la **via più pulita** (l'allarme di chi sapesse già tutto e usasse bene la chiave): non può superare 80. Le prime versioni limitavano le trappole per colonna, ma una scacchiera di grate restava comunque impassabile; il vincolo sul risultato chiude tutti i casi insieme, ed è un numero che si può mostrare a chi dispone.
+
+**Chi ci prova** (`server/rooms.ts`). I rivali rossi della rete, dopo la protezione dei nuovi (200 XP): ogni 7–15 ore, 22–26 dopo un furto, al massimo tre volte durante la stessa assenza. Bravura propria, più 0,05 per ogni volta che quel giocatore li ha presi (fino a 0,15); chi ha già provato è più probabile che torni. Derubato: 6% del conto, 600 CR al massimo. Preso: 250 CR più la bravura, 60 XP, indirizzo in rubrica. Il furto passa da `registerIncident` come ogni altro, ma la rivalsa e le righe dei log durano 24 ore invece di 40 minuti, e la strada usa solo relay che la vittima ha sulla mappa.
+
+**Assalto di un giocatore.** Serve l'admin; `siphon` è rifiutato finché non si è passati, tranne con le stanze vuote. Al client arrivano solo i segnali della colonna davanti e ciò che si è già visto. La pianta è fotografata all'ingresso. I gateway degli abitanti cambiano disposizione ogni settimana.
+
+**Misura** (`scripts/rooms-sim.ts`, 1.500 corse per riga; intrusi presi, fra bravura 0,3 e 0,7):
+
+| Difese | Punti | Stanze vuote | Di serie | Studiata | Giocatore attento contro quella di serie |
+|---|---|---|---|---|---|
+| 1 | 8 | 0% | 9–13% | 19–42% | 3% |
+| 2 | 11 | 0% | 21–27% | 48–59% | 14% |
+| 3 | 14 | 0% | 20–36% | 55–72% | 20% |
+| 5 | 20 | 0% | 31–49% | 67–90% | 56% |
+
+«Studiata» è la migliore fra molte piante provate contro quel tipo di intruso: è un tetto, non la media di chi gioca.
+
 ## Blu più invitanti (0.34.0)
 
 Tre iscritti, tutti rossi. Le cause trovate: il modulo d'iscrizione aveva il rosso già selezionato, e la guida lasciava i blu prima della caccia, cioè prima di quello che li distingue.
@@ -755,7 +776,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 22 dicembre 2026 (0.34.2).
+Aggiornato al 22 dicembre 2026 (0.35.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

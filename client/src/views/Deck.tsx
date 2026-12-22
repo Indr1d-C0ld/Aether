@@ -130,7 +130,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
     { id: "board", label: "Bacheca", badge: mine || undefined, alert: state.heist.room?.phase === "play" },
     { id: "mail", label: "Posta", badge: unread || undefined },
     { id: "shop", label: "Mercato" },
-    { id: "gateway", label: "Gateway" },
+    { id: "gateway", label: "Gateway", badge: state.den.tapes.filter((x) => !x.seen).length || undefined },
     { id: "ranks", label: "Classifiche" },
     { id: "irc", label: "IRC", badge: irc.unread ? (irc.unread > 99 ? "99+" : irc.unread) : undefined, alert: irc.hl },
     { id: "bbs", label: "BBS" },

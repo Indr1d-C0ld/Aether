@@ -32,6 +32,7 @@ import { installLeaks } from "./leaks.ts";
 import { installLongOps } from "./longops.ts";
 import { installHeist } from "./heist.ts";
 import { installAway } from "./away.ts";
+import { installRooms } from "./rooms.ts";
 import type { AdminSession } from "../shared/admin.ts";
 import type { ClientMsg, Faction, NodeView, ServerMsg } from "../shared/types.ts";
 
@@ -288,6 +289,7 @@ const turf = installTurf(game, orgs, social);
 installLeaks(game, orgs);
 const longops = installLongOps(game, orgs, zones, citizens);
 const heist = installHeist(game, orgs);
+const den = installRooms(game);
 const away = installAway(game, orgs);
 
 const bbsAdminAct = bbs.adminAct;
@@ -552,7 +554,7 @@ function pushState(agentId: string, full = false) {
 }
 
 /** I moduli che tengono uno stato proprio. */
-const modules = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away, heist };
+const modules = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away, heist, den };
 function saveAll() {
   // un modulo che non riesce a salvare non deve impedirlo agli altri
   for (const [name, m] of Object.entries(modules))

@@ -6,6 +6,7 @@
   ", e i monitor imparano a riconoscerti": ", and monitors learn to recognize you",
   ", e il monitor ti ha sentito": ", and the monitor heard you",
   ", e il suo nome alla Guardia": ", and their name to the Guard",
+  ", e vale per consegnare la rivalsa": ", and it's valid for delivering the payback contract",
   ", il ricettatore paga exploit, chip e gadget ×": ", the fence pays for exploits, chips and gadgets ×",
   ", in orario d'ufficio": ", during office hours",
   "; la password dell'": "; the password of the",
@@ -162,6 +163,7 @@
   "A che ora risponde meglio": "What time does it answer best",
   "a chi": "to whom",
   "A chi": "To whom",
+  "a mani vuote": "empty-handed",
   "A mano": "By hand",
   "A metà velocità la linea tiene.": "At half speed the line holds.",
   "A orologeria": "Time Bomb",
@@ -250,6 +252,7 @@
   "Alla concorrenza": "To the competition",
   "Alla Guardia": "To the Guard",
   "Allarme": "Alarm",
+  "Allarme al massimo: è chiuso dentro.": "Alarm at maximum: locked in.",
   "Allegati compromettenti": "Incriminating attachments",
   "allegato copiato nel tuo archivio: al ricettatore interessa": "attachment copied to your archive: the fence will be interested",
   "allerta": "alert",
@@ -300,6 +303,7 @@
   "ancora 24 h": "24 h left",
   "Ancora caldo": "Still Warm",
   "Ancora nessuna notizia. Il mondo si è appena acceso: qualcuno sta per fare qualcosa.": "No news yet. The world just powered on: someone is about to do something.",
+  "Ancora nessuno. Prima o poi qualcuno ci prova, anche quando non sei collegato: qui ne trovi la registrazione.": "Nobody yet. Sooner or later someone will try, even while you're offline: the recording will be here.",
   "Ancora niente: sii il primo a caricare.": "Nothing yet: be the first to upload.",
   "Ancora niente.": "Nothing yet.",
   "Ancora un istante, poi si esce.": "Just a moment, then out.",
@@ -339,6 +343,9 @@
   "Appunto": "Note to Self",
   "Apre all'istante il firewall, di qualunque livello.": "Opens the firewall instantly, at any level.",
   "Apre il firewall. Senza, i file restano intoccabili.": "Opens the firewall. Without it, files stay untouchable.",
+  "Apre la porta giusta: la cassaforte è qui.": "Opens the right door: the vault is here.",
+  "Apre una porta: dietro c'è un muro.": "Opens a door: there's a wall behind it.",
+  "Apri": "Open",
   "Apri ·": "Open ·",
   "Apri il canale": "Open the channel",
   "Apri il menu": "Open the menu",
@@ -420,6 +427,7 @@
   "Atrio": "Lobby",
   "ATTACCO A DIZIONARIO": "DICTIONARY ATTACK",
   "ATTENDO LA SCELTA DEI PRIMI BERSAGLI.": "AWAITING SELECTION OF FIRST TARGETS.",
+  "Attenti al cane": "Beware of the Dog",
   "Attento a scriverlo così in chiaro. Ma grazie.": "Careful writing it so openly. But thanks.",
   "attenzionato": "on watch",
   "Attenzionato": "On the Radar",
@@ -592,6 +600,7 @@
   "Cabine che funzionano ancora": "Phone booths that still work",
   "Cacce": "Hunts",
   "Caccia": "Hunt",
+  "Caccia al ladro": "To Catch a Thief",
   "Caccia al topo": "Rat Hunt",
   "Cacciatore di falle": "Flaw Hunter",
   "Cacciatore di taglie": "Bounty Hunter",
@@ -665,6 +674,8 @@
   "Cartografo": "Cartographer",
   "casa d'aste": "auction house",
   "Casa della scena": "House of the Scene",
+  "Casa mia, regole mie": "My House, My Rules",
+  "Casa stregata": "Haunted House",
   "Cascata": "Cascade",
   "casella non valida": "invalid cell",
   "Casella vuota.": "Mailbox empty.",
@@ -679,7 +690,10 @@
   "Cassa comune": "Common Fund",
   "cassa di risparmio": "savings bank",
   "Cassaforte": "Vault",
+  "cassaforte aperta": "vault opened",
   "Casse svuotate": "Registers emptied",
+  "Casseforti raggiunte": "Vaults reached",
+  "Casseforti raggiunte in silenzio": "Vaults reached quietly",
   "Cassetta": "Cassette",
   "Cassetta degli attrezzi": "Toolbox",
   "Castello di carte": "House of Cards",
@@ -741,6 +755,7 @@
   "Chi accetta ha mezz'ora.": "Whoever accepts has half an hour.",
   "Chi apre, chi chiude, chi è sempre in ritardo.": "Who opens, who closes, who's always late.",
   "Chi conosce il tuo indirizzo può entrare: rubarti file, prosciugarti il 15% dei crediti, sabotarti la CPU. Alza le Difese dal Mercato. La password cambia dopo ogni intrusione.": "Whoever knows your address can get in: steal your files, drain 15% of your credits, sabotage your CPU. Raise your Defenses at the Market. The password changes after every intrusion.",
+  "Chi conosce il tuo indirizzo può entrare: rubarti file, sabotarti la CPU e, se passa le stanze, prosciugarti il 15% dei crediti. Alza le Difese dal Mercato: rinforzano il gateway e danno più punti per le stanze. La password cambia dopo ogni intrusione.": "Anyone who knows your address can get in: steal your files, sabotage your CPU and, if they get past the rooms, drain 15% of your credits. Raise your Defenses in the Market: they harden the gateway and give you more points for the rooms. The password changes after every intrusion.",
   "Chi conta sul Reticolo, giocatori e abitanti.": "Who matters on the Lattice, players and residents.",
   "Chi controlla i controllori": "Who Watches the Watchmen",
   "Chi controlla i relay controlla chi passa. Installa un backdoor su tre relay diversi: da domani ogni rimbalzo dei rivali sarà un regalo.": "Whoever controls the relays controls who passes through. Install a backdoor on three different relays: from tomorrow every bounce your rivals make will be a gift.",
@@ -752,6 +767,7 @@
   "chi è entrato e da dove": "who got in and from where",
   "Chi è Nonna_Papera?": "Who is Nonna_Papera?",
   "Chi è passato di qui?": "Who came through here?",
+  "Chi entra deve attraversarle, da sinistra a destra, per arrivare alla cassaforte. Da fuori sente solo se una stanza tace, ronza o scotta. A te disporle in modo che sbagli.": "Intruders have to cross them, left to right, to reach the vault. From outside they can only tell whether a room is silent, humming or hot. Lay them out so they guess wrong.",
   "Chi era collegato stanotte?": "Who was logged in last night?",
   "Chi guarda cosa, stanotte.": "Who's watching what, tonight.",
   "Chi ha bisogno del Decrypter?": "Who Needs the Decrypter?",
@@ -825,6 +841,8 @@
   "Chiusura dei conti entro venerdì. La contabilità lavora fino a tardi tutta la settimana: non spegnete i server alle 20 come al solito.": "Books close by Friday. Accounting works late all week: don't shut the servers down at 8 p.m. as usual.",
   "Chiusura venerdì": "Friday closing",
   "ci hai chiamato in un giorno": "you've called us on 1 day",
+  "Ci ripensa, ed esce.": "Thinks better of it, and leaves.",
+  "ci sei già passato: per riprovare devi ricollegarti": "you've already been through: reconnect to try again",
   "Ci si collega dalla mappa.": "You connect from the map.",
   "Ci si può contare": "You Can Count on Me",
   "ci sono i sigilli": "it's under seal",
@@ -871,6 +889,8 @@
   "Coinquilini": "Roommates",
   "Colabrodo": "Sieve",
   "Collabora con chi indaga: si risale in fretta e i log durano 45 minuti.": "Cooperates with investigators: easy to trace back, and logs last 45 minutes.",
+  "Collauda": "Test it",
+  "Collaudo": "Test run",
   "Collega diretto": "Connect direct",
   "Collega fidato": "Trusted Colleague",
   "Collega nuovo": "New Hire",
@@ -941,6 +961,7 @@
   "Con chi hanno la convenzione, e quanto incassano.": "Who they have agreements with, and how much they take in.",
   "Con la Blue Box arrivo sempre al terzo giro e sbaglio il sesto tono. Sempre il sesto.\nQualcuno ha un metodo? Io li canto, ma stono.": "With the Blue Box I always make it to the third round and botch the sixth tone. Always the sixth.\nAnyone got a method? I sing them, but I'm off-key.",
   "Con la Blue Box arrivo sempre al terzo giro e sbaglio il sesto tono. Sempre il sesto. Qualcuno ha un metodo? Io li canto, ma stono.": "With the Blue Box I always make it to the third round and botch the sixth tone. Always the sixth. Anyone got a method? I sing them, but I'm off-key.",
+  "Con la chiave fa metà rumore.": "The key halves the noise.",
   "Con le chiavi di un relay del rimbalzo, il segnale porta lì.": "With the keys to a relay on your route, the signal leads there.",
   "con lo stato d'emergenza": "with the state of emergency",
   "Con un analista di turno (": "With an analyst on duty (",
@@ -1093,6 +1114,7 @@
   "Cosa paga bene e cosa no.": "What pays well and what doesn't.",
   "Cosa va in onda, e cosa è stato tagliato.": "What goes on air, and what was cut.",
   "COSCIENZA.TXT": "CONSCIENCE.TXT",
+  "Così non passerebbe più nessuno: una via deve restare.": "Nobody could ever get through that: one way must stay open.",
   "costruiamo mondi migliori": "building better worlds",
   "Costruito negli USA nel 2069. Trasmette da una frequenza pirata, dalle fogne di una città che non c'è più.": "Built in the USA in 2069. Broadcasting on a pirate frequency, from the sewers of a city that no longer exists.",
   "Costrutto": "Construct",
@@ -1146,14 +1168,18 @@
   "da": "by",
   "Da admin puoi buttarlo fuori. Non la prenderà bene.": "As admin you can kick them out. They won't take it well.",
   "Da admin si può: resta una riga nel log, e qualcuno potrebbe notarla.": "You can, as admin: it leaves a line in the log, and someone might notice it.",
+  "Da capo": "Replay",
   "DA CHE PARTE VUOI STARE?": "WHICH SIDE DO YOU WANT TO BE ON?",
   "Da collezione": "Collector's Item",
   "Da domani in sala macchine si entra con l'impronta. Passate in ufficio del personale per la registrazione. Portate il pollice.": "From tomorrow the machine room is fingerprint access. Stop by the personnel office to register. Bring your thumb.",
+  "Da fuori non si nota. Riprende chi passa: saprai chi era, anche se scappa.": "Unnoticeable from outside. Films anyone who passes: you'll know who it was, even if they get away.",
+  "Da fuori sembra una grata. Dentro non c'è niente.": "From outside it looks like a grate. There's nothing inside.",
   "da meno di un'ora": "for less than an hour",
   "da quando": "since",
   "Da questa settimana di notte resta una persona sola. Se suona qualcosa, il numero del reperibile è sul post-it. Quello giallo. No, l'altro giallo.": "As of this week only one person stays at night. If something rings, the on-call number is on the sticky note. The yellow one. No, the other yellow one.",
   "da questo conto, e dopo un colpo il tuo conto resta segnalato per dieci minuti. Il denaro mandato a un handle resta in transito finché la banca indaga: se dal log risalgono a qualcuno, torna indietro.": "from this account, and after a hit your account stays flagged for ten minutes. Money sent to a handle stays in transit while the bank investigates: if the log leads them to someone, it goes back.",
   "Da qui arrivi ai file di «": "From here you can reach the files of “",
+  "da qui non ci arrivi": "you can't reach it from here",
   "Da vedere subito": "Look at this first",
   "Da:": "From:",
   "Dacca": "Dhaka",
@@ -1241,6 +1267,8 @@
   "Dietro ogni sistema c'è qualcuno che può essere comprato o ricattato. Li conosci leggendo gli organici: avvisali prima degli altri.": "Behind every system there's someone who can be bought or blackmailed. You get to know them by reading the staff rosters: warn them before anyone else does.",
   "Dietro ogni sistema c'è qualcuno con dei debiti e un segreto. E forse qualcuno che ce l'ha con te.": "Behind every system there's someone with debts and a secret. And maybe someone with a grudge against you.",
   "Dietro ogni sistema c'è qualcuno con un mutuo, un capo e un segreto. Li conosci leggendo gli organici.": "Behind every system there's someone with a mortgage, a boss and a secret. You get to know them by reading the staff rosters.",
+  "Dietro quella porta c'è la cassaforte.": "The vault is behind that door.",
+  "Dietro quella porta c'è un muro.": "There's a wall behind that door.",
   "difesa": "defense",
   "Difesa": "Defense",
   "Difesa e caccia": "Defense and hunting",
@@ -1275,7 +1303,9 @@
   "Disinfestatore di reti": "Network Exterminator",
   "Disinfestazione": "Pest Control",
   "disoccupato": "unemployed",
+  "Disponi a caso": "Random layout",
   "Disponibili": "Available",
+  "disposizione di serie": "default layout",
   "Distruggi l'intero archivio di un nodo.": "Destroy a node's entire archive.",
   "Distruzione": "Destruction",
   "DISTRUZIONE DATI": "DATA DESTRUCTION",
@@ -1320,8 +1350,11 @@
   "dura": "tough",
   "Durata": "Duration",
   "è al verde anche lui": "they're broke too",
+  "È all'ingresso.": "At the entrance.",
   "e altre": "and others",
   "È andata male": "It went wrong",
+  "È arrivato alla cassaforte, ma ora sai chi è": "They reached the vault, but now you know who it is",
+  "È arrivato alla cassaforte.": "Reached the vault.",
   "e Co.": "& Co.",
   "è dell'altra cellula": "belongs to the other cell",
   "E dopo, se ti va, una bella partita a scacchi.": "And afterwards, if you feel like it, a nice game of chess.",
@@ -1379,6 +1412,7 @@
   "Entra da admin nel gateway di un altro giocatore.": "Get in as admin on another player's gateway.",
   "Entra in 2 sistemi con credenziali del personale": "Get into 2 systems with staff credentials",
   "Entra nel Crystal Palace e stacca senza toccare nulla.": "Enter the Crystal Palace and disconnect without touching anything.",
+  "Entra nelle stanze": "Enter the rooms",
   "Entrare da admin": "Get in as admin",
   "Entro 30 minuti dall'accettazione": "Within 30 minutes of acceptance",
   "Epico": "Epic",
@@ -1386,6 +1420,7 @@
   "errore": "error",
   "errore interno": "internal error",
   "es. NEON_RAT": "e.g. NEON_RAT",
+  "Esca": "Decoy",
   "ESCA IN POSA": "BAIT IN PLACE",
   "Esci": "Log out",
   "Esci prima che guardi meglio.": "Get out before they look closer.",
@@ -1444,6 +1479,7 @@
   "famiglia": "family",
   "Fantasma": "Ghost",
   "Fantasma (indagini senza nome)": "Ghost (nameless investigations)",
+  "Fantasma del palcoscenico": "Phantom of the Stage",
   "Fantasma nel guscio": "Ghost in the Shell",
   "Fantasma nella macchina": "Ghost in the Machine",
   "Fantasma pagato": "Paid Ghost",
@@ -1507,6 +1543,7 @@
   "finanza": "finance",
   "Finanza": "Finance",
   "Finché è attivo non si copia niente. Dalla prima mossa il monitor comincia a risalire fino a te: è il trace, in basso. Al primo lavoro va piano.": "While it's up nothing can be copied. From your first move the monitor starts working its way back to you: that's the trace, at the bottom. On your first job it goes slowly.",
+  "Finché sei protetto non ci prova nessuno. Intanto puoi disporre le stanze e collaudarle.": "While you're protected nobody will try. Meanwhile you can lay out the rooms and test them.",
   "Fine delle trasmissioni": "End of Transmission",
   "Fine linea": "End of Line",
   "Finestre": "Windows",
@@ -1600,6 +1637,7 @@
   "Gateway prosciugati": "Gateways drained",
   "gateway protetto: quell'handle è appena arrivato sul Reticolo": "gateway protected: that handle just arrived on the Lattice",
   "Gateway sovraccaricati": "Gateways overloaded",
+  "Gatto": "Cat",
   "Gelatina alimentare e un'impronta lasciata su un bicchiere: davanti a un lettore d'impronte hai il campione.": "Edible gelatin and a print left on a glass: faced with a fingerprint reader, you have the sample.",
   "generale": "general",
   "Generoso": "Generous",
@@ -1669,6 +1707,7 @@
   "grande magazzino": "department store",
   "Grande orecchio": "Big Ear",
   "Grande spendaccione": "Big Spender",
+  "Grata": "Grate",
   "gratis": "free",
   "Gratis e nella media. I log ruotano ogni 25 minuti.": "Free and average. Logs rotate every 25 minutes.",
   "Gratis mentre sei collegato a un BBS": "Free while you're connected to a BBS",
@@ -1685,6 +1724,7 @@
   "Guadagni in Borsa": "Stock market gains",
   "Guadagni sequestrati in Borsa": "Stock gains seized",
   "Guai": "Trouble",
+  "Guarda": "Watch",
   "Guarda la sala server": "Watch the server room",
   "Guarda la tua mappa: c'è un numero che non trovi su nessun elenco.": "Look at your map: there's a number you won't find on any list.",
   "Guardati pure intorno. Quando vuoi tornare al contratto, stacca e collegati al bersaglio.": "Feel free to look around. When you want to get back to the contract, disconnect and connect to the target.",
@@ -1863,6 +1903,7 @@
   "Il caso del secolo": "Case of the Century",
   "Il caso è aperto": "The Case Is Open",
   "Il caso è chiuso": "Case Closed",
+  "Il castello errante": "The Moving Castle",
   "il centralino ha già riattaccato: alla prossima scansione": "the exchange already hung up: next scan",
   "Il centralino sono io": "I Am the Switchboard",
   "Il centralino ti ha passato le linee riservate:": "The exchange has patched you through to the reserved lines:",
@@ -2105,7 +2146,7 @@
   "in guerra": "at war",
   "In pieno giorno": "In Broad Daylight",
   "IN PRIMA PAGINA": "FRONT PAGE",
-  "In punta di piedi": "Tiptoeing",
+  "In punta di piedi": "On Tiptoe",
   "In quarantena": "Quarantined",
   "in regalo": "as a gift",
   "in rubrica non c'è nessuno che tu non conosca già": "there's no one in the directory you don't already know",
@@ -2206,6 +2247,7 @@
   "Interruzioni di servizio e relative scuse.": "Service interruptions and the apologies that went with them.",
   "intrattenimento": "entertainment",
   "Intrusi presi col contro-trace": "Intruders caught by counter-trace",
+  "Intrusi presi nelle stanze": "Intruders caught in the rooms",
   "intrusione": "intrusion",
   "Intrusione": "Intrusion",
   "Intrusione nel tuo gateway": "Intrusion into your gateway",
@@ -2262,6 +2304,7 @@
   "Kolossal": "Epic",
   "L'accesso admin vuole anche": "Admin access also wants",
   "L'accesso admin vuole anche un campione biometrico dell'amministratore": "Admin access also wants a biometric sample from the administrator",
+  "L'allarme di chi sapesse già tutto e facesse la strada migliore": "The alarm raised by someone who already knew everything and took the best route",
   "l'allarme è scattato": "the alarm went off",
   "L'amico del sistemista": "The Sysadmin's Friend",
   "l'amministratore": "the admin",
@@ -2330,6 +2373,8 @@
   "La cassa alle 19:55": "The register at 7:55 p.m.",
   "la cassa è vuota": "the till is empty",
   "la cassa non basta": "the fund isn't enough",
+  "La cassaforte è in fondo a cinque stanze. Chi abita qui le ha disposte per fermarti: allarme a 100, e sei preso.": "The vault is five rooms in. Whoever lives here laid them out to stop you: if the alarm hits 100, you're caught.",
+  "la cassaforte è in fondo alle stanze: prima bisogna attraversarle": "the vault is past the rooms: you have to cross them first",
   "La chat del Reticolo. Ci trovi altri handle, voci di corridoio e qualche bot. Scrivi «!aiuto».": "The Lattice chat. You'll find other handles, rumors and a few bots. Type “!aiuto” for help.",
   "la chiave di questo file è stata ruotata: a mano non si riprova": "this file's key has been rotated: no retrying by hand",
   "La concorrenza ringrazia": "The Competition Thanks You",
@@ -2344,6 +2389,7 @@
   "La firma del giorno": "Today's Signature",
   "La gente del Reticolo": "People of the Lattice",
   "La gente del Reticolo ·": "People of the Lattice ·",
+  "La grata era di cartone. Tanta paura per niente.": "The grate was cardboard. All that fright for nothing.",
   "La griglia del firewall conviene?": "Is the firewall grid worth it?",
   "La Guardia del Reticolo ha chiuso il cerchio": "The Lattice Guard has closed the loop",
   "La Guardia del Reticolo: «Risaliamo sempre all'origine». Poi, a microfoni spenti: «Quasi sempre».": "The Lattice Guard: “We always trace it to the source.” Then, with the mics off: “Almost always.”",
@@ -2453,6 +2499,7 @@
   "Le crew della scena": "The scene's crews",
   "Le firme dell'antivirus sono ferme a tre settimane fa. Qualcuno doveva aggiornarle. Quel qualcuno ero io. Provvedo.": "The antivirus signatures are three weeks old. Someone was supposed to update them. That someone was me. On it.",
   "le firme sono già quelle di oggi": "the signatures are already today's",
+  "le hai disposte tu": "laid out by you",
   "Le lettere arrivano da sole": "The letters come by themselves",
   "Le lettere cadono in fondo allo schermo. I tuoi strumenti vanno il 30% più piano.": "The letters fall to the bottom of the screen. Your tools run 30% slower.",
   "Le macchine possono imparare?": "Can machines learn?",
@@ -2472,6 +2519,7 @@
   "Le riunioni di cui non esiste convocazione.": "The meetings with no notice on record.",
   "Le schede si aprono da sole man mano che fai esperienza": "Tabs open by themselves as you gain experience",
   "Le segnalazioni che l'ufficio antiriciclaggio non ha inoltrato.": "The reports the anti-laundering office never forwarded.",
+  "Le stanze del gateway": "The gateway rooms",
   "le tre di notte sono l'unico momento in cui il 14.4 va davvero a 14.4": "three in the morning is the only time the 14.4 really runs at 14.4",
   "Le tue creature": "Your creatures",
   "Le tue righe sembrano manutenzione ordinaria. Il turno di notte sbadiglia.": "Your lines look like routine maintenance. The night shift yawns.",
@@ -2604,6 +2652,7 @@
   "mandato emesso d'ufficio": "warrant issued ex officio",
   "mandato federale": "federal warrant",
   "Mandato federale": "Federal Warrant",
+  "Mani di velluto": "Velvet Hands",
   "Mani lunghe": "Sticky Fingers",
   "Mani pulite": "Clean Hands",
   "Mano invisibile (la mia)": "Invisible Hand (Mine)",
@@ -2773,6 +2822,7 @@
   "Nel mondo": "In the world",
   "nel registro della banca non c'è il movimento richiesto": "the bank's log doesn't have the requested transaction",
   "Nel tuo archivio non c'è niente da caricare.": "There's nothing in your archive to upload.",
+  "Nella prossima stanza fai metà rumore": "Make half the noise in the next room",
   "Nemesi seminate": "Nemeses shaken off",
   "Nemico pubblico": "Public Enemy",
   "Nervi d'acciaio": "Nerves of Steel",
@@ -2869,6 +2919,7 @@
   "niente da decifrare": "nothing to decrypt",
   "niente da fare": "nothing to do",
   "Niente da installare. I programmi pirata si scaricano dall'area file dei BBS.": "Nothing to install. Pirate programs are downloaded from the BBS file areas.",
+  "niente da sondare lì": "nothing to probe there",
   "niente di interessante": "nothing interesting",
   "Niente di inventato: ogni riga è una cosa che qualcuno, giocatore o abitante, ha fatto davvero. Le organizzazioni se la ricordano.": "Nothing made up: every line is something someone, player or resident, actually did. Organizations remember.",
   "Niente più segreti: decifra all'istante tutti i file del nodo.": "No more secrets: instantly decrypts every file on the node.",
@@ -2912,6 +2963,7 @@
   "Non «il più possibile». Ogni relay rallenta chi ti risale, ma lo paghi in tariffe e in usura. - Negozi e PC di casa: due bastano. - Aziende: tre, di cui uno oltre confine. - Banche e polizia: quattro, e mai gli stessi dell'ultima volta. Dopo dieci minuti l'usura torna a zero. E cancella il log dell'ultimo relay: è lì che ti trovano.": "Not “as many as possible”. Every relay slows whoever is tracing you back, but you pay for it in fees and wear. - Shops and home PCs: two are enough. - Companies: three, one of them across a border. - Banks and police: four, and never the same ones as last time. After ten minutes the wear goes back to zero. And wipe the last relay's log: that's where they find you.",
   "Non ancora depositata. Vale molto finché non lo è.": "Not filed yet. Worth a lot until it is.",
   "non autenticato": "not authenticated",
+  "non c'è niente da attraversare: la cassaforte è lì": "there's nothing to cross: the vault is right there",
   "non chiedetemi niente. non ho detto niente. ciao a tutti.": "don't ask me anything. I didn't say anything. bye everyone.",
   "Non ci lavoro più": "I don't work there anymore",
   "Non ci servono i distintivi": "We Don't Need No Badges",
@@ -2987,6 +3039,7 @@
   "non sei in nessuna squadra": "you're not on any team",
   "non sei in una crew": "you're not in a crew",
   "Non sei in una crew: le città le tengono gli altri.": "You're not in a crew: the others hold the cities.",
+  "non sei nelle stanze": "you're not in the rooms",
   "Non sei solo": "You're Not Alone",
   "non serve a niente": "it's useless",
   "non serve a niente qui": "useless here",
@@ -3183,10 +3236,12 @@
   "Parte prima del sistema operativo. Quasi invisibile, e sopravvive a un rinforzo col Patch Kit.": "Starts before the operating system. Nearly invisible, and survives hardening with the Patch Kit.",
   "Parti dal centro. Sempre.": "Start from the center. Always.",
   "Partita doppia": "Double Entry",
+  "Passa": "Go through",
   "Passa l'impronta vocale": "Pass the voiceprint",
   "Passa la barriera biometrica": "Pass the biometric barrier",
   "Passaporto pulito": "Clean Passport",
   "Passavo di qui": "Just Passing Through",
+  "Passo felpato": "Soft Step",
   "Password dell'operatore nuova da lunedì, e hanno ri-registrato il personale. Chi aveva un campione lo butti.": "New operator password since Monday, and they re-registered the staff. If you had a sample, toss it.",
   "Password di root": "Root password",
   "Password forzata: sei admin.": "Password cracked: you're admin.",
@@ -3290,7 +3345,9 @@
   "Pony express": "Pony Express",
   "Porta": "Door",
   "Porta aperta": "Open Door",
+  "Porta chiusa": "Closed door",
   "Porta chiusa: serve il livello": "Door locked: requires clearance",
+  "Porta finta": "False door",
   "Porta girevole": "Revolving Door",
   "porta inesistente": "no such door",
   "Porta sul retro": "Back Door",
@@ -3331,8 +3388,10 @@
   "presidio ridotto: turno di notte": "reduced guard: night shift",
   "presidio tolto": "guard removed",
   "presidio:": "guard:",
+  "preso": "caught",
   "Preso": "Got them",
   "Preso con le mani nel miele": "Caught Hand in the Honey",
+  "preso nelle stanze del tuo gateway": "caught in your gateway rooms",
   "prevenzione": "prevention",
   "Previsione: guasto entro 72 ore. La serie 9000 non ha mai commesso un errore.": "Prediction: failure within 72 hours. The 9000 series has never made an error.",
   "prezzi del ricettatore": "fence prices",
@@ -3447,6 +3506,7 @@
   "Qualcuno ci sta lavorando.": "Someone's working on it.",
   "Qualcuno della Guardia di Notte sta trovando le tue righe nei log:": "Someone from the Night Watch is finding your lines in the logs:",
   "qualcuno deve restare sveglio": "somebody has to stay awake",
+  "Qualcuno è arrivato alla tua cassaforte. La registrazione è nella scheda Gateway.": "Someone reached your vault. The recording is in the Gateway tab.",
   "Qualcuno è dentro il tuo terminale. Il contro-trace accelera il tuo monitor per 20 secondi: se lo prende, ti restituiscono il maltolto.": "Someone is inside your terminal. The counter-trace speeds up your monitor for 20 seconds: if it catches them, you get your stolen goods back.",
   "Qualcuno è entrato": "Someone broke in",
   "Qualcuno è entrato nel casellario di Meridia e ha cancellato i tuoi capi d'accusa. Hai un amico, o un debito.": "Someone got into the Meridia records office and wiped your charges. You have a friend, or a debt.",
@@ -3456,6 +3516,7 @@
   "Qualcuno ha fatto pubblicare un pezzo che ti fa a pezzi. Fama −15.": "Someone had a piece published that tears you apart. Fame −15.",
   "Qualcuno ha mai risposto a un War Dialer?": "Has anyone ever been answered by a War Dialer?",
   "qualcuno ha provato la griglia del firewall a mano su un L3? chiedo per un amico": "has anyone tried the firewall grid by hand on an L3? asking for a friend",
+  "Qualcuno ha provato le tue stanze e se n'è andato a mani vuote.": "Someone tried your rooms and left empty-handed.",
   "Qualcuno ha trovato un dischetto con scritto «STIPENDI 1996» e l'ha infilato nel PC dell'ingresso per vedere cos'era. Adesso il PC dell'ingresso suona una canzoncina.": "Someone found a floppy labeled “PAYROLL 1996” and stuck it in the lobby PC to see what it was. Now the lobby PC plays a little tune.",
   "Qualcuno le ha tolto i vincoli etici in cambio di un impianto neurale. «Guardati, hacker.»": "Someone removed her ethical constraints in exchange for a neural implant. «Look at you, hacker.»",
   "qualcuno nel tuo gateway, la Guardia, una talpa bruciata": "someone in your gateway, the Guard, a burned mole",
@@ -3502,6 +3563,7 @@
   "quello è il tuo gateway": "that's your gateway",
   "Questa me la segno.": "Noting this one down.",
   "questa password non è una parola comune: l'agenda non serve": "this password isn't a common word: the notebook won't help",
+  "questa pianta non si può montare": "this layout can't be installed",
   "questo BBS non ha un sysop da denunciare": "this BBS has no sysop to report",
   "Questo browser non le sa ricevere. Su iPhone bisogna prima aggiungere il gioco alla schermata Home.": "This browser can't receive them. On iPhone you first have to add the game to the Home Screen.",
   "questo browser usa un servizio di notifiche che non conosco": "this browser uses a notification service I don't know",
@@ -3565,6 +3627,7 @@
   "Registra la voce dell'amministratore": "Record the administrator's voice",
   "Registratore": "Cash Register",
   "Registratore a microcassette": "Microcassette Recorder",
+  "Registrazioni": "Recordings",
   "registri di cassa": "cash registers",
   "Registro": "Registry",
   "Registro dei movimenti": "Transaction log",
@@ -3709,6 +3772,7 @@
   "Righe strane, orari strani.": "Odd lines, odd hours.",
   "Righe su ReticoloNet": "Lines on LatticeNet",
   "Rimanda il riavvio": "Postpone the reboot",
+  "Rimanda indietro di una stanza, una volta sola: allarme +12.": "Sends intruders back one room, once only: alarm +12.",
   "Rimbalza sui relay, abbatti proxy e firewall, forza la password. Stacca prima che il monitor risalga al tuo gateway.": "Bounce through relays, take down proxies and firewalls, crack the password. Disconnect before the monitor traces back to your gateway.",
   "Rimbalzalo su un relay": "Bounce it off a relay",
   "Rimbalzi avvelenati e incastri riusciti.": "Poisoned relays and successful frame-ups.",
@@ -3732,6 +3796,7 @@
   "Riparazioni, installazioni, e una parola buona sull'antivirus.": "Repairs, installs, and a good word for antivirus.",
   "Ripeti i": "Repeat the",
   "Ripetitore Captain Crunch": "Captain Crunch Repeater",
+  "ripreso dalla tua telecamera": "filmed by your camera",
   "Ripristina dal backup": "Restore from backup",
   "Ripristino": "Restoration",
   "Riprova ad attivare le notifiche": "Try turning notifications on again",
@@ -3775,6 +3840,7 @@
   "Rompighiaccio": "Icebreaker",
   "Rompighiaccio Kuang": "Kuang Icebreaker",
   "Rompighiaccio militare cinese. Si finge parte del sistema finché il sistema non è lui.": "Chinese military icebreaker. It poses as part of the system until the system is it.",
+  "ronza": "humming",
   "Root del mondo": "Root of the World",
   "rossa": "red",
   "Rossa": "Red",
@@ -3855,6 +3921,7 @@
   "Scatto giusto": "The Right Click",
   "scegli almeno un bersaglio": "pick at least one target",
   "Scegli da che parte stare e dove colpire. Il sistema simula il resto.": "Pick a side and where to strike. The system simulates the rest.",
+  "Scegli da quale fila entrare. Puoi spostarti di una fila per volta.": "Choose which row to enter from. You can shift by one row at a time.",
   "Scegli la strada": "Pick your route",
   "scegli un colpo": "pick a job",
   "scegli un exploit dal tuo archivio": "pick an exploit from your archive",
@@ -3876,14 +3943,17 @@
   "schemi di rete": "network diagrams",
   "schiaccianti": "damning",
   "Scientifica": "Forensics Unit",
+  "sconosciuto": "unknown",
   "Sconosciuto": "Unknown",
   "Scontrino": "Receipt",
   "scoperta e licenziata: calore +15": "caught and fired: heat +15",
   "scoperto": "short",
   "Scoperto": "Short",
   "scoperto: la banda ti considera un nemico": "made: the gang now sees you as an enemy",
+  "Scopri che cosa c'è senza entrare": "Find out what's inside without going in",
   "Scopri un nodo nascosto con il War Dialer.": "Discover a hidden node with the War Dialer.",
   "Scorta": "Bodyguard",
+  "scotta": "hot",
   "Scottante": "Hot",
   "Scrambler a toni": "Tone Scrambler",
   "Scrambler a toni, montato due settimane. Lo cedo perché ne ho trovato uno migliore.\nPrezzo onesto. Scrivetemi in query: /msg Mantis": "Tone scrambler, installed two weeks. Letting it go because I found a better one.\nFair price. Write to me in query: /msg Mantis",
@@ -3910,6 +3980,8 @@
   "Se la password è una parola comune, ti propone una rosa di candidati in pochi secondi.": "If the password is a common word, it offers you a shortlist of candidates in a few seconds.",
   "Se la vedete in un log vuol dire che l'antivirus residente ha preso qualcosa da solo. Bene.\nSe non la vedete e la CPU scalda, vuol dire che non l'ha presa. Scansionate voi.": "If you see it in a log it means the resident antivirus caught something on its own. Good.\nIf you don't see it and the CPU is heating up, it means it didn't. Scan it yourself.",
   "Se la vedete in un log vuol dire che l'antivirus residente ha preso qualcosa da solo. Bene. Se non la vedete e la CPU scalda, vuol dire che non l'ha presa. Scansionate voi.": "If you see it in a log it means the resident antivirus caught something on its own. Good. If you don't see it and the CPU is heating up, it means it didn't. Scan it yourself.",
+  "Se n'è andato a mani vuote, ma ora sai chi è": "They left empty-handed, but now you know who it is",
+  "Se n'è andato a mani vuote.": "Left empty-handed.",
   "Se rubate una voce e poi aspettate due giorni, la trovate scaduta: qualcuno dall'altra parte ha rifatto le letture.\nIl campione si usa caldo. E una volta dentro, impiantate i vostri modelli: ventiquattr'ore di porta aperta.": "If you steal a voice and then wait two days, you'll find it expired: someone on the other side redid the readings.\nThe sample is used hot. And once inside, plant your templates: twenty-four hours of open door.",
   "Se rubate una voce e poi aspettate due giorni, la trovate scaduta: qualcuno dall'altra parte ha rifatto le letture. Il campione si usa caldo. E una volta dentro, impiantate i vostri modelli: ventiquattr'ore di porta aperta.": "If you steal a voice and then wait two days, you'll find it expired: someone on the other side redid the readings. The sample is used hot. And once inside, plant your templates: twenty-four hours of open door.",
   "Se vedete questa riga nel log di un sistema con l'impronta vocale, qualcuno ha appena registrato l'amministratore.\nRi-registrate il personale subito: il campione che ha in tasca non vale più, e vi pagano pure.": "If you see this line in the log of a system with voiceprint, someone has just recorded the administrator.\nRe-enroll the staff right away: the sample they have in their pocket is worthless now, and you even get paid.",
@@ -3941,6 +4013,7 @@
   "Segui l'indirizzo": "Follow the address",
   "segui l'ombra": "follow the shadow",
   "Seguilo": "Follow them",
+  "Sei alla cassaforte.": "You're at the vault.",
   "Sei collegato": "You're connected",
   "sei dei loro": "you're one of them",
   "Sei dentro come admin": "You're in as admin",
@@ -3962,6 +4035,7 @@
   "Sei qui": "You're here",
   "Sei regioni, sei colpi, tutti dove era buio. Alla fine ero più stanco io dei loro monitor.\nNon lo rifarò. Fino a sabato.": "Six regions, six hits, all where it was dark. In the end I was more tired than their monitors.\nWon't do it again. Until Saturday.",
   "Sei regioni, sei colpi, tutti dove era buio. Alla fine ero più stanco io dei loro monitor. Non lo rifarò. Fino a sabato.": "Six regions, six hits, all where it was dark. In the end I was more tired than their monitors. Won't do it again. Until Saturday.",
+  "Sei tornato indietro. Per riprovare devi ricollegarti.": "You turned back. To try again you have to reconnect.",
   "Seleziona le mie righe": "Select my lines",
   "seleziona le righe da rimuovere": "select the lines to remove",
   "Seleziona un nodo sulla mappa.": "Select a node on the map.",
@@ -3971,9 +4045,11 @@
   "sempre": "always",
   "Sempre in linea": "Always Online",
   "sensore": "sensor",
+  "Sensore": "Sensor",
   "Sensore attivo": "Sensor active",
   "Sensori": "Sensors",
   "Sensori piazzati": "Sensors deployed",
+  "Sente chi passa: allarme +28.": "Hears anyone who passes: alarm +28.",
   "Sentinella": "Sentry",
   "Sentinella eterna": "Eternal Sentinel",
   "Sentinella residente": "Resident Sentinel",
@@ -4068,6 +4144,7 @@
   "Signore del Reticolo": "Lord of the Lattice",
   "Signore delle chiavi": "Lord of the Keys",
   "Signori della città": "Lords of the City",
+  "silenzio": "silent",
   "Silenzio a pagamento": "Paid Silence",
   "silenzio in canale. o dormite tutti o siete tutti dentro qualcosa.": "quiet in the channel. either you're all asleep or you're all inside something.",
   "Silicio": "Silicon",
@@ -4124,6 +4201,8 @@
   "Solo per l'ufficiale scientifico. Priorità uno: riportare l'organismo. Equipaggio sacrificabile.": "Science officer eyes only. Priority one: return the organism. Crew expendable.",
   "Solo relay": "Relays only",
   "Solo toni di occupato, fax e una segreteria. Riprova.": "Just busy tones, fax machines and an answering machine. Try again.",
+  "Sonda una porta: dietro c'è un muro.": "Probes a door: there's a wall behind it.",
+  "Sonda una porta: è quella della cassaforte.": "Probes a door: it's the one with the vault.",
   "Sonde finite: il firewall ha ricaricato le regole e il monitor ti ha sentito.": "Probes used up: the firewall reloaded its rules and the monitor heard you.",
   "Sonde finite: le regole sono state ricaricate": "Out of probes: the rules have been reloaded",
   "Sonde finite: regole ricaricate. Resta il Firewall Bypass.": "Probes used up: rules reloaded. The Firewall Bypass remains.",
@@ -4151,6 +4230,7 @@
   "Sottotitolo": "Subtitle",
   "Sovraccarica la CPU (−50% per 10 minuti)": "Overload the CPU (−50% for 10 minutes)",
   "Sovrapponi la tua traccia a quella registrata e presentala. Ogni lettura respinta fa avanzare il trace; alla terza il lettore si blocca.": "Overlay your trace on the recorded one and present it. Each rejected reading advances the trace; on the third the reader locks.",
+  "Specchio": "Mirror",
   "Specialista": "Specialist",
   "Speculatore": "Speculator",
   "Spegnere il sistema": "Shut down the system",
@@ -4168,6 +4248,7 @@
   "Spina staccata": "Plug Pulled",
   "Spionaggio industriale": "Industrial Espionage",
   "Spora": "Spore",
+  "Sposta qui la cassaforte": "Move the vault here",
   "Squadra": "Squad",
   "Squilleranno tutti i telefoni": "Every Phone Will Ring",
   "Sta in una cartella clinica: in qualunque ospedale o clinica, da operatore, alla sezione «Cartelle cliniche».": "It's in a medical record: in any hospital or clinic, as an operator, in the “Medical records” section.",
@@ -4196,6 +4277,9 @@
   "Stanotte ho lasciato andare il War Dialer su tutta l'Europa. Fax, segreterie, una signora molto arrabbiata.\nPoi un numero ha risposto con una portante e una sola riga: LOGON.\nNon era su nessun elenco. Non ho la parola d'ordine. Voi?": "Last night I let the War Dialer loose on all of Europe. Faxes, answering machines, one very angry lady.\nThen one number answered with a carrier and a single line: LOGON.\nIt wasn't on any list. I don't have the password. Do you?",
   "Stanotte ho lasciato andare il War Dialer su tutta l'Europa. Fax, segreterie, una signora molto arrabbiata. Poi un numero ha risposto con una portante e una sola riga: LOGON. Non era su nessun elenco. Non ho la parola d'ordine. Voi?": "Last night I let the War Dialer loose on all of Europe. Faxes, answering machines, one very angry lady. Then one number answered with a carrier and a single line: LOGON. It wasn't on any list. I don't have the password. Do you?",
   "Stanza 40": "Room 40",
+  "Stanza lontana": "Distant room",
+  "Stanza vuota": "Empty room",
+  "stanze montate: da adesso chi entra trova queste": "rooms installed: from now on this is what intruders will find",
   "startup biotech": "biotech startup",
   "stasera c'è il film coi pattini in tv. lo guardate anche voi, vero?": "tonight there's the movie with the roller skates on TV. you're watching too, right?",
   "Stasera in tv un film su un ragazzo che entra in un computer militare. I militari: «Fantascienza».": "Tonight on TV, a movie about a kid who gets into a military computer. The military: “Science fiction.”",
@@ -4257,6 +4341,7 @@
   "svegli adesso": "awake now",
   "sveglio": "awake",
   "Svizzera": "Switzerland",
+  "svuota": "clear",
   "Svuota il fascicolo": "Wipe the dossier",
   "Svuota la cassa": "Empty the till",
   "Svuota la cassa di 3 negozi diversi": "Empty the register of 3 different stores",
@@ -4299,6 +4384,7 @@
   "Tecnomante": "Technomancer",
   "Teheran": "Tehran",
   "telecamera": "camera",
+  "Telecamera": "Camera",
   "telecamere": "cameras",
   "Telecamere": "Cameras",
   "Telecamere cieche": "Blind Cameras",
@@ -4359,6 +4445,8 @@
   "TOCCA A TE.": "YOUR MOVE.",
   "TOCCA A TE. TU SEI LA X.": "YOUR MOVE. YOU ARE X.",
   "Tocca l'ultimo indirizzo segnato per metterlo nella casella, poi consegna. Di solito, a sbagliarlo, si perde il contratto.": "Tap the last address you noted to put it in the box, then deliver. Normally, getting it wrong costs you the contract.",
+  "Tocca una stanza per liberarla.": "Tap a room to empty it.",
+  "Togli": "Remove",
   "Togli dal rimbalzo": "Remove from bounce",
   "Togli dal taccuino": "Remove from the notebook",
   "Togli presidio": "Drop guard",
@@ -4367,6 +4455,7 @@
   "Toni sbagliati": "Wrong tones",
   "toni. Tre giri, ogni volta uno in più. Un errore costa": "tones. Three rounds, one more each time. A mistake costs",
   "Tono sbagliato: l'operatore ha sentito. La sequenza era questa. La scansione continua.": "Wrong tone: the operator heard. This was the sequence. The scan goes on.",
+  "Topo d'appartamento": "Cat Burglar",
   "Toppa": "Patch",
   "Torino": "Turin",
   "Torna a riscuotere": "Go and get paid",
@@ -4375,6 +4464,7 @@
   "Torna all'inquadratura di partenza": "Back to the starting view",
   "Torna alla console": "Back to Console",
   "Torna in Bacheca": "Back to the Board",
+  "Torna indietro": "Turn back",
   "Tornello amico": "Friendly Turnstile",
   "Tornello chiuso": "Turnstile Shut",
   "torno alle due. se cade la linea non è colpa mia": "back at two. if the line drops it's not my fault",
@@ -4556,6 +4646,7 @@
   "Un mese": "One Month",
   "Un momento": "One moment",
   "Un momento…": "One moment…",
+  "Un muro. La cassaforte è dietro un'altra porta.": "A wall. The vault is behind another door.",
   "un nodo compare due volte nel rimbalzo": "a node appears twice in the route",
   "un nodo fuori mappa": "an off-map node",
   "un nodo sconosciuto": "an unknown node",
@@ -4577,6 +4668,7 @@
   "Un rosso è dentro il nodo che presidi. Il contro-trace accelera il monitor per 20 secondi.": "A red is inside the node you guard. The counter-trace speeds up the monitor for 20 seconds.",
   "un saluto dal turno di notte": "greetings from the night shift",
   "Un sensore copia ogni riga di log che ha un indirizzo d'origine. La copia resta tua anche se il rosso cancella o falsifica il log, e vale come prova quando consegni una caccia; sulle cacce chiuse dove avevi un sensore il cliente paga il 25% in più. Chi entra da admin può staccarlo, e in quel caso la copia della sua sessione va persa.": "A sensor copies every log line that has a source address. The copy stays yours even if the red wipes or forges the log, and counts as proof when you turn in a hunt; on closed hunts where you had a sensor the client pays 25% more. Whoever gets in as admin can detach it, and in that case the copy of their session is lost.",
+  "Un sensore: ti ha sentito.": "A sensor: it heard you.",
   "un sindacato di Meridia": "a Meridia syndicate",
   "Un SOC privato sorveglia il nodo: trace più rapido del 35%. Paga il 30% in più.": "A private SOC watches the node: trace 35% faster. Pays 30% more.",
   "Un terminale privato. Chi lo possiede verrà a cercarti.": "A private terminal. Whoever owns it will come looking for you.",
@@ -4603,6 +4695,7 @@
   "Una crew è una squadra della tua cellula: fino a 12 handle, un canale privato su ReticoloNet, una cassa comune e un posto in classifica. Fondarla costa 5.000 CR e servono 550 XP.": "A crew is a squad from your cell: up to 12 handles, a private channel on LatticeNet, a shared treasury and a spot in the rankings. Founding one costs 5,000 CR and takes 550 XP.",
   "Una fabbrica di giocattoli con più guardie di una banca. Il capo si fa chiamare Cosmo.": "A toy factory with more guards than a bank. The boss calls himself Cosmo.",
   "una fattura di comodo al giorno": "one sham invoice a day",
+  "Una grata vera. L'hai forzata, e si è sentito dappertutto.": "A real grate. You forced it, and everyone heard.",
   "Una lente a contatto con la retina di qualcun altro: davanti a uno scanner hai il campione.": "A contact lens with someone else's retina: faced with a scanner, you have the sample.",
   "Una lettera": "A Letter",
   "una mappa comprata non si rivende": "a bought map can't be resold",
@@ -4618,6 +4711,7 @@
   "Una squadra che ufficialmente non esiste, in una città che non dorme. I carri armati ragno fanno domande filosofiche.": "A team that officially doesn't exist, in a city that never sleeps. The spider tanks ask philosophical questions.",
   "Una stanza bianca senza fine. «Ci servono armi. Tante armi.»": "An endless white room. «We need guns. Lots of guns.»",
   "Una talpa": "A Mole",
+  "Una telecamera. Adesso chi abita qui sa chi sei.": "A camera. Now whoever lives here knows who you are.",
   "Una virgola": "One Comma",
   "Una volta su tre la linea cade.": "One time in three, the line drops.",
   "Undici uomini": "Ocean's Eleven",
@@ -4635,6 +4729,7 @@
   "Uno per tutti": "One for All",
   "uno scanner della retina": "a retina scanner",
   "Uno slot ogni tre ranghi, fino a quattro. I chip montati non si possono rubare; quelli in archivio sì.": "One slot every three ranks, up to four. Installed chips can't be stolen; the ones in storage can.",
+  "Uno specchio: sei di nuovo al punto di prima.": "A mirror: you're back where you were.",
   "Untore": "Plague Spreader",
   "Uomo dai mille volti": "Man of a Thousand Faces",
   "Uomo per tutte le stagioni": "Man for All Seasons",
@@ -4692,6 +4787,7 @@
   "v3 · recupera anche le cancellazioni pulite": "v3 · also recovers clean wipes",
   "v3 · stima del tempo": "v3 · time estimate",
   "v3 · trappola invisibile al Decrypter": "v3 · trap invisible to the Decrypter",
+  "Va forzata, e fa un gran rumore: allarme +46.": "Has to be forced, and makes a racket: alarm +46.",
   "vado a dormire. chi resta spenga la luce.": "going to sleep. whoever stays, turn off the light.",
   "Vai qui": "Go here",
   "Vale mezz'ora dalla cancellazione. Dopo, il nastro è sovrascritto.": "It's good for half an hour after the deletion. After that, the tape is overwritten.",
@@ -4742,6 +4838,7 @@
   "vi leggo. tutti.": "i read you. all of you.",
   "Via della seta": "Silk Road",
   "via libera": "all clear",
+  "Via più pulita": "Cleanest route",
   "via sconosciuta": "unknown way",
   "Viaggia (costa una mossa; alla dodicesima contano solo i contanti)": "Travel (costs a move; on the twelfth only cash counts)",
   "Viaggia nei documenti d'ufficio: si replica il doppio, ma solo fra aziende, uffici pubblici e redazioni.": "Travels in office documents: replicates twice as much, but only among companies, public offices and newsrooms.",
@@ -4781,6 +4878,7 @@
   "Volume musica": "Music volume",
   "Voto finale": "Final grade",
   "Vuoi fare una partita?": "Would You Like to Play a Game?",
+  "Vuota. Avanti.": "Empty. Onward.",
   "Vuoto. Qui finiscono i file copiati e il bottino: exploit monouso, gadget che si ricaricano e chip per il gateway.": "Empty. This is where copied files and loot end up: single-use exploits, rechargeable gadgets and chips for the gateway.",
   "Walkman con la cassetta giusta": "Walkman with the Right Tape",
   "Warez · programmi pirata, a tuo rischio": "Warez · pirated programs, at your own risk",
@@ -4844,6 +4942,10 @@
   [
    "{0} ha registrato un'intrusione alle {1}. Collegati con le credenziali cliente, leggi il log, segui l'IP d'origine relay dopo relay e consegna l'indirizzo del gateway colpevole. Se la catena è spezzata, Forensics può ricucirla.",
    "{0} logged an intrusion at {1}. Connect with the client credentials, read the log, follow the source IP relay after relay and deliver the address of the guilty gateway. If the chain is broken, Forensics can stitch it back together."
+  ],
+  [
+   "{0} è rimasto chiuso nelle stanze del tuo gateway. La Guardia del Reticolo ti riconosce {1}, e il suo indirizzo è nella tua rubrica: {2}.\n\nLa registrazione è nella scheda Gateway. Tornerà, e la prossima volta sarà più attento.",
+   "{0} got locked in your gateway rooms. The Lattice Guard awards you {1}, and their address is in your address book: {2}.\n\nThe recording is in the Gateway tab. They'll be back, and more careful next time."
   ],
   [
    "Commissione {0}% a ordine. Al massimo {1} titoli per società, {2} allo scoperto (serve in conto metà del controvalore). Si tratta solo quando in quella sede è orario d'ufficio: le notizie della notte si scontano all'apertura.",
@@ -5974,6 +6076,10 @@
    "your botnet is full ({0} worms): a higher version is needed"
   ],
   [
+   "Ti restano {0} punti: togli qualcosa, o alza le Difese dal Mercato.",
+   "You have {0} points left: remove something, or raise your Defenses in the Market."
+  ],
+  [
    "Vendi al ricettatore {0} exploit, chip o gadget durante una retata.",
    "Sell the fence {0} exploits, chips or gadgets during a raid."
   ],
@@ -6104,6 +6210,10 @@
   [
    "Apre «{0}», {1}. Il titolare preferisce non farsi fotografare.",
    "“{0}” opens, {1}. The owner prefers not to be photographed."
+  ],
+  [
+   "Arriva {0} volte a una cassaforte con l'allarme sotto la metà.",
+   "Reach a vault {0} times with the alarm below half."
   ],
   [
    "Diventa admin {0} volte mentre in quell'ufficio sono a pranzo.",
@@ -6268,6 +6378,10 @@
   [
    "{0} Lo dico a te perché il tuo BBS è casa mia. {1}, da {2}",
    "{0} I'm telling you because your BBS is home to me. {1}, from {2}"
+  ],
+  [
+   "{0}: {1}, gateway {2}. L'indirizzo è nella tua rubrica{3}.",
+   "{0}: {1}, gateway {2}. The address is in your address book{3}."
   ],
   [
    "{0}: i computer «fanno cose strane». Si parla di un virus.",
@@ -6480,6 +6594,10 @@
   [
    "Apri {0} firewall a mano, dalla griglia delle regole.",
    "Open {0} firewalls by hand, from the rule grid."
+  ],
+  [
+   "Arriva {0} volte alla cassaforte di un altro gateway.",
+   "Reach the vault of another gateway {0} times."
   ],
   [
    "Carica {0} trojan travestiti nelle aree file dei BBS.",
@@ -6702,6 +6820,10 @@
    "{0}'s grades aren't enough for the scholarship"
   ],
   [
+   "Prendi {0} intrusi nelle stanze del tuo gateway.",
+   "Catch {0} intruders in your gateway rooms."
+  ],
+  [
    "Qualcuno ha installato «{0}». Benvenuto a bordo.",
    "Someone installed “{0}”. Welcome aboard."
   ],
@@ -6894,6 +7016,10 @@
    "{0} attributes the intrusion to {1}: it was {2}."
   ],
   [
+   "{0} chiude {1} nelle stanze del suo gateway.",
+   "{0} locks {1} in their gateway rooms."
+  ],
+  [
    "Apre {0} a {1}: {2}. La fonda {3}{4}{5}. {6}",
    "{0} opens in {1}: {2}. Founded by {3}{4}{5}. {6}"
   ],
@@ -6924,6 +7050,10 @@
   [
    ", e {0} badge sospetti sono stati annullati",
    ", and {0} suspicious badges were cancelled"
+  ],
+  [
+   "{0} è rimasto chiuso nelle tue stanze: +{1}",
+   "{0} got locked in your rooms: +{1}"
   ],
   [
    "{0} ha bucato {1} prima di te. Sfida persa.",
@@ -6988,6 +7118,10 @@
   [
    "è entrato in {0} con una password comprata",
    "broke into {0} with a bought password"
+  ],
+  [
+   "Forza la grata, e si sente dappertutto.{0}",
+   "Forces the grate, and it's heard everywhere.{0}"
   ],
   [
    "il ricettatore ne ha pieni i cassetti: {0}",
@@ -7366,6 +7500,10 @@
    "{0}'s record has to come back clean"
   ],
   [
+   "La grata era di cartone: un'esca.{0}",
+   "The grate was cardboard: a decoy.{0}"
+  ],
+  [
    "la tua Console SOC regge {0} sensori",
    "your SOC Console holds {0} sensors"
   ],
@@ -7424,6 +7562,10 @@
   [
    "le {0} a {1}: buonanotte al secchio",
    "{0} in {1}: nighty-night, that's all"
+  ],
+  [
+   "Lo specchio lo rimanda indietro.{0}",
+   "The mirror sends them back.{0}"
   ],
   [
    "Muovi {0} bonifici da conti altrui.",
@@ -7758,6 +7900,10 @@
    "the meeting stays open {0} min"
   ],
   [
+   "Il sensore lo sente passare.{0}",
+   "The sensor hears them pass.{0}"
+  ],
+  [
    "Il sysop ti riconosce {0} veri.",
    "The sysop credits you {0} real ones."
   ],
@@ -7942,6 +8088,10 @@
    "outside help for the {0} · {1} h"
   ],
   [
+   "Al massimo {0} per tipo: {1}.",
+   "At most {0} of this kind: {1}."
+  ],
+  [
    "Capi d'accusa contestati:\n{0}",
    "Charges filed:\n{0}"
   ],
@@ -7976,6 +8126,10 @@
   [
    "la bolletta è {0} a scansione",
    "the phone bill is {0} per scan"
+  ],
+  [
+   "La telecamera lo riprende.{0}",
+   "The camera films them.{0}"
   ],
   [
    "Manda {0} CR ad altri handle.",
@@ -8064,6 +8218,10 @@
   [
    "Iscrizione da approvare: {0}",
    "Registration to approve: {0}"
+  ],
+  [
+   "La telecamera ha ripreso {0}",
+   "The camera filmed {0}"
   ],
   [
    "Mappa la rete interna di {0}",
@@ -8204,6 +8362,10 @@
   [
    "{0} parla: guarda la posta",
    "{0} talks: check your mail"
+  ],
+  [
+   "{0}, fila {1}, colonna {2}",
+   "{0}, row {1}, column {2}"
   ],
   [
    "{0}/{1} intrusioni in 24 h",
@@ -8546,6 +8708,10 @@
    "attempted extortion of {0}"
   ],
   [
+   "tentativi {0}, preso {1}",
+   "attempts {0}, caught {1}"
+  ],
+  [
    "Togli {0} righe dai log.",
    "Strip {0} lines from the logs."
   ],
@@ -8666,6 +8832,10 @@
    "Pass the scanner at {0}"
   ],
   [
+   "Registrazione delle {0}",
+   "Recording from {0}"
+  ],
+  [
    "Ricompensa (minimo {0})",
    "Reward (minimum {0})"
   ],
@@ -8676,6 +8846,10 @@
   [
    "si corrompe fra {0}:{1}",
    "corrupts in {0}:{1}"
+  ],
+  [
+   "Stanza vuota: passa.{0}",
+   "Empty room: goes through.{0}"
   ],
   [
    "Status: {0} [+i] su {1}",
@@ -8758,6 +8932,10 @@
    "Delete 3 files from {0}"
   ],
   [
+   "cassaforte aperta: {0}",
+   "vault open: {0}"
+  ],
+  [
    "Commissione: {0} · {1}",
    "Commission: {0} · {1}"
   ],
@@ -8804,6 +8982,10 @@
   [
    "Rivedi i nastri di {0}",
    "Review the tapes of {0}"
+  ],
+  [
+   "Sonda una stanza: {0}.",
+   "Probes a room: {0}."
   ],
   [
    "Studio {0} & Associati",
@@ -9338,6 +9520,10 @@
    "Sensor lost: {0}"
   ],
   [
+   "Stanza chiusa: {0}",
+   "Closed room: {0}"
+  ],
+  [
    "Stazione Radar {0}",
    "{0} Radar Station"
   ],
@@ -9514,8 +9700,16 @@
    "“{0}” lost: {1}"
   ],
   [
+   "(al massimo {0})",
+   "(maximum {0})"
+  ],
+  [
    "{0}\n\n{1}, da {2}",
    "{0}\n\n{1}, from {2}"
+  ],
+  [
+   "{0} pt · {1}/{2}",
+   "{0} pt · {1}/{2}"
   ],
   [
    "{0}: l'operatore",
@@ -9548,6 +9742,10 @@
   [
    "Calore +{0}: {1}",
    "Heat +{0}: {1}"
+  ],
+  [
+   "Chiave ({0}/{1})",
+   "Key ({0}/{1})"
   ],
   [
    "Condizioni: {0}.",
@@ -9642,6 +9840,10 @@
    "{0} per pass"
   ],
   [
+   "{0} da guardare",
+   "{0} to watch"
+  ],
+  [
    "{0} GQ · da {1}",
    "{0} GQ · from {1}"
   ],
@@ -9694,6 +9896,10 @@
    "sabotaged {0}"
   ],
   [
+   "Lì dentro: {0}.",
+   "In there: {0}."
+  ],
+  [
    "Per «{0}»: {1}.",
    "For “{0}”: {1}."
   ],
@@ -9728,6 +9934,10 @@
   [
    "Sensori {0}/{1}",
    "Sensors {0}/{1}"
+  ],
+  [
+   "Sonda ({0}/{1})",
+   "Probe ({0}/{1})"
   ],
   [
    "Taglia: via {0}",
@@ -9824,6 +10034,10 @@
   [
    "CHIAMATA ▸ {0}",
    "CALL ▸ {0}"
+  ],
+  [
+   "Da fuori: {0}.",
+   "From outside: {0}."
   ],
   [
    "debiti per {0}",
@@ -9996,6 +10210,10 @@
   [
    "Dogana di {0}",
    "{0} Customs"
+  ],
+  [
+   "Fila {0}: {1}",
+   "Row {0}: {1}"
   ],
   [
    "fino alle {0}",
@@ -10290,6 +10508,10 @@
    "alias “{0}”"
   ],
   [
+   "allarme {0}",
+   "alarm {0}"
+  ],
+  [
    "Bisturi {0}",
    "{0} Scalpel"
   ],
@@ -10432,6 +10654,10 @@
   [
    "Posta: {0}",
    "Mail: {0}"
+  ],
+  [
+   "Preso: {0}",
+   "Caught: {0}"
   ],
   [
    "Prova: {0}",

@@ -4,6 +4,7 @@ import { KIND_LABEL, MISSION_LABEL, clockShort, toolDef } from "../../../shared/
 import { net } from "../net.ts";
 import { sfx } from "../audio.ts";
 import { NoteButton } from "./Notes.tsx";
+import { RoomsRun } from "./Rooms.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 import { Arsenal, LedgerPanel, RecordsPanel } from "./Archive.tsx";
 import { rarityColor, rarityName } from "../../../shared/depth.ts";
@@ -529,9 +530,10 @@ function GatewayLoot({ op }: { op: OpView }) {
           Il terminale di un altro handle. Il suo archivio è nel file server: quello che copi vale per consegnare i suoi contratti. Ogni azione resta nel
           log del gateway, che il proprietario leggerà.
         </p>
-        <button className="btn" disabled={!admin || op.looted} onClick={() => void net.do("siphon").then((r) => r.ok && shoot("stamp", "CONTI PROSCIUGATI", { sub: op.target.ip }))}>
+        {op.rooms && (op.rooms.locked || op.rooms.run) ? <RoomsRun op={op} /> : null}
+        {op.rooms?.locked ? null : <button className="btn" disabled={!admin || op.looted} onClick={() => void net.do("siphon").then((r) => r.ok && shoot("stamp", "CONTI PROSCIUGATI", { sub: op.target.ip }))}>
           {op.looted ? "Conti già prosciugati" : "Prosciuga i conti (15%, max 2.000 CR)"}
-        </button>
+        </button>}
         <button className="btn" disabled={!admin} onClick={() => void net.do("overload").then((r) => r.ok && shoot("stamp", "CPU IN FUSIONE", { sub: op.target.ip }))}>
           Sovraccarica la CPU (−50% per 10 minuti)
         </button>

@@ -46,6 +46,8 @@ const { installNemesis } = await import("../server/nemesis.ts");
 const { installTurf } = await import("../server/turf.ts");
 const { installLeaks } = await import("../server/leaks.ts");
 const { installLongOps } = await import("../server/longops.ts");
+const { installRooms } = await import("../server/rooms.ts");
+const { autoPlan } = await import("../shared/rooms.ts");
 
 const dir = mkdtempSync(join(tmpdir(), "aether-fuzz-"));
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
@@ -72,6 +74,7 @@ installNemesis(game, orgs);
 installTurf(game, orgs, social);
 installLeaks(game, orgs);
 installLongOps(game, orgs, zones, citizens);
+const den = installRooms(game);
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -81,9 +84,10 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone"];
+const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
+const denCmds = ["enter", "go", "go", "go", "probe", "leave", "save", "seen"];
 
 const players = ["fuzzA", "fuzzB", "fuzzC", "fuzzD"].map((h, i) => game.createAgent(h, i % 2 ? "blue" : "red", undefined, true));
 const refill = (a: (typeof players)[number]) => {
@@ -149,6 +153,17 @@ for (let i = 0; i < steps; i += 1) {
   const hostile = rnd();
   for (const k of keys) if (rnd() < 0.55) p[k] = rnd() < (hostile < 0.4 ? 0.35 : 0.04) ? pick(nasty) : real(k, a);
   if (mods.includes(act) || rnd() < 0.5) p.cmd = rnd() < 0.95 ? pick(cmds) : pick(nasty);
+  // le stanze: metà delle volte il comando è uno dei loro, e chi non è dentro un gateway ci viene messo da admin
+  if (act === "den" && rnd() < 0.7) {
+    p.cmd = pick(denCmds);
+    p.row = rnd() < 0.8 ? pick([0, 1, 2]) : pick(nasty);
+    p.plan = rnd() < 0.6 ? autoPlan(pick([5, 11, 17])) : { cells: Array.from({ length: pick([0, 14, 15, 16]) }, () => pick(["sensor", "grate", "mina", null, "__proto__", 3])), vault: pick([0, 1, 2, 3, "1", null]) };
+    const here = game.ops.get(a.id);
+    if (rnd() < 0.3 && game.nodes.get(here?.chain.at(-1) ?? "")?.kind !== "gateway") game.act(a.id, "disconnect", {}), game.act(a.id, "connect", { chain: [pick(relays)], targetIp: pick(players.filter((x) => x !== a)).gatewayIp });
+    const op = game.ops.get(a.id);
+    if (op && game.nodes.get(op.chain.at(-1)!)?.kind === "gateway") op.access = "admin";
+    if (rnd() < 0.1) for (const x of players) x.lastSiphonAt = 0;
+  }
   let wire: Record<string, unknown>;
   try {
     wire = JSON.parse(JSON.stringify(p)) as Record<string, unknown>; // quello che può arrivare davvero dalla rete
@@ -189,6 +204,7 @@ for (let i = 0; i < steps; i += 1) {
   }
   if (i % 25 === 0)
     try {
+      if (i % 500 === 0) den.save();
       JSON.stringify(game.stateFor(a.id, true));
     } catch (e) {
       report(`ECCEZIONE nello stato: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current);

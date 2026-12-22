@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.34.2](https://img.shields.io/badge/versione-0.34.2-39ff88)
+![Versione 0.35.0](https://img.shields.io/badge/versione-0.35.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -295,6 +295,30 @@ Dentro il deck c'è una rete IRC come quelle del 1996: è lì che i giocatori si
 
 ![ReticoloNet: il canale principale, con bot, feed e lista dei nick](docs/img/irc.jpg)
 
+## Le stanze del gateway
+
+Fra chi entra nel tuo gateway e i tuoi conti ci sono **quindici stanze**, e le disponi tu: tre file da cinque, da attraversare
+da sinistra a destra, e in fondo tre porte di cui una sola è quella della cassaforte. Chi entra può spostarsi di una fila per
+volta, e da fuori sente soltanto se la stanza davanti **tace, ronza o scotta**.
+
+| Modulo | Costo | Da fuori | Che cosa fa |
+|---|---|---|---|
+| Sensore | 1 | ronza | allarme +28 |
+| Grata | 2 | scotta | va forzata: allarme +46 |
+| Esca | 1 | scotta | niente: è di cartone |
+| Specchio | 2 | ronza | rimanda indietro di una stanza, una volta |
+| Telecamera | 2 | tace | riprende chi passa: saprai chi era |
+
+I punti da spendere crescono con le Difese (8 al primo livello, 20 al quinto), e una via deve restare sempre passabile.
+**I rivali ci provano**, anche mentre non sei collegato: ad allarme 100 restano chiusi dentro, ti pagano e ne scopri
+l'indirizzo; se arrivano in fondo prendono al massimo 600 CR, e per la rivalsa hai un giorno. Chi è già stato preso torna più
+attento. Di ogni tentativo resta la **registrazione**, da riguardare stanza per stanza. E quando sei tu a entrare nel gateway di
+un altro, giocatore o abitante, le stanze sono le sue: hai due sonde, una chiave e la scelta di tornare indietro.
+
+![Le stanze del gateway: la pianta da disporre](docs/img/stanze.jpg)
+
+<img src="docs/img/assalto.jpg" width="320" alt="L'assalto alle stanze di un altro, dal telefono">
+
 ## Colpi in squadra
 
 Dalla Bacheca si organizzano lavori in tre, dal vivo: colpi per i rossi, retate per i blu. **Ognuno vede una cosa sola**: la
@@ -351,7 +375,7 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **776 traguardi**: 194 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **788 traguardi**: 197 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
 ![Carriera: livello, specializzazioni e traguardi](docs/img/carriera.jpg)
 
@@ -384,6 +408,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.35.0 | 22 dicembre 2026 | Le stanze del gateway: la pianta la disponi tu, i rivali ci provano, restano le registrazioni |
 | 0.34.2 | 22 dicembre 2026 | Il riquadro delle notifiche in cima al Feed, e istruzioni giuste per l'app Android |
 | 0.34.1 | 22 dicembre 2026 | Il premio di minoranza conta tutti gli iscritti |
 | 0.34.0 | 22 dicembre 2026 | La prima caccia dei blu guidata, il taccuino degli indirizzi, il premio alla cellula in minoranza |
@@ -463,10 +488,11 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 36 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=6 per sei): circa cinque minuti
+scripts/test-all.sh                 # tutti i 37 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=6 per sei): circa cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-soc.ts 7099      # sala operativa blu: presidi, sensori come prova, analista (AETHER_DEV=1 AETHER_FAST=1)
+node scripts/rooms-sim.ts             # stanze del gateway: quanti intrusi restano presi, per Difese e disposizione (senza server)
 node scripts/heist-sim.ts             # colpi in squadra: quanto riesce e quanto paga ciascun tipo di squadra (senza server)
 node scripts/economy.ts             # economia: ricompense per grado, CR/ora, ore per salire di livello (senza server)
 node scripts/world-sim.ts 7          # il mondo da solo per 7 giorni simulati: retate, scandali, aiuti, territori, effetti domino
@@ -544,6 +570,7 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/admin.ts` | Il pannello dell'amministratore |
 | `shared/achievements.ts`, `shared/progress.ts` | Traguardi; specializzazioni |
 | `server/heist.ts`, `shared/heist.ts`, `client/src/views/Heist.tsx` | Colpi in squadra: ritrovo, giri dal vivo, abitanti come compagni |
+| `server/rooms.ts`, `shared/rooms.ts`, `client/src/views/Rooms.tsx`, `client/src/rooms-art.ts` | Le stanze del gateway: pianta, rivali, registrazioni, assalti; i disegni sono generati dal codice |
 | `server/away.ts`, `server/webpush.ts`, `shared/away.ts` | Il riassunto al rientro; notifiche Web Push senza dipendenze |
 | `shared/guide.ts`, `client/src/views/Guide.tsx` | La guida alla prima missione, la prima caccia dei blu e le schede progressive |
 | `shared/balance.ts` | Il premio alla cellula in minoranza |

@@ -8,6 +8,7 @@ import { DEFAULT_SETTINGS, type AuditRow, type IpBan, type Settings } from "../s
 import type { Store } from "./db.ts";
 import { TONE_BONUS_FINDS, TONE_FAIL_COST, TONE_KEYS, TONE_ROUNDS, TONE_WINDOW_MS, type ToneView } from "../shared/tones.ts";
 import { ROTOR_CLEAN, ROTOR_FAIL_TRACE, ROTOR_FREEZE_MS, ROTOR_SYMBOLS, rotorScore, rotorSpec, type RotorView } from "../shared/rotors.ts";
+import { emptyPlan } from "../shared/rooms.ts";
 import { GRID_CLEAN, GRID_FAIL_TRACE, gridClue, gridSpec, type GridView } from "../shared/grid.ts";
 import { rollScene, type Objective, type SNode } from "./scenarios.ts";
 import { JOB_CONDS, JOB_GOALS, jobMin, type JobCond } from "../shared/jobs.ts";
@@ -356,6 +357,7 @@ type Op = {
   rotor?: { fileId: string; code: number[]; guesses: { g: number[]; exact: number; near: number }[]; tries: number; state: "open" | "won" | "lost"; manual: boolean };
   rotorLost?: string[]; // file su cui la chiave è stata ruotata: a mano non si riprova
   grid?: { side: number; hidden: number[]; found: number[]; probed: number[]; probes: number; state: "open" | "won" | "lost"; manual: boolean };
+  rooms?: { plan: import("../shared/rooms.ts").Plan; run: import("../shared/rooms.ts").Run; steps: import("../shared/rooms.ts").Step[] }; // la corsa nelle stanze di un gateway
   zoneUsed: string[]; // azioni dei sottosistemi già usate in questa connessione
 };
 
@@ -2936,6 +2938,7 @@ export class Game {
       duels: [],
       trades: [],
       heist: { room: null, open: [], restUntil: 0 },
+      den: { plan: emptyPlan(), budget: 0, saved: false, tapes: [], foes: [], guarded: false },
       ...(this.socialView?.(me) ?? {}),
       notice: String(this.cfg("motd") ?? "").trim() ? { text: String(this.cfg("motd")).trim(), tone: this.cfg("motdTone") as "info" | "warn" | "bad" } : null,
     };
@@ -3152,6 +3155,7 @@ export class Game {
       zones: [],
       grid: this.gridView(op),
       rotor: this.rotorView(op, target),
+      rooms: null,
       bio: null,
       infections: [],
       ...(this.opExtra?.(op, me, target) ?? {}),
@@ -3426,7 +3430,7 @@ export class Game {
       else if (a === "wardial") this.deed(agent, "wardial", null);
       else if (a === "preside") this.deed(agent, "preside", this.node(String(p.nodeId)));
       else if (a === "deploySensor") this.deed(agent, "sensor", this.node(String(p.nodeId)));
-      if (!["readMail", "dropFile", "take", "abandon", "irc", "ircSync", "guide", "grid", "rotor", "tone", "scope", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "away", "push", "heist"].includes(a)) this.bump(agent, `a:${a}`);
+      if (!["readMail", "dropFile", "take", "abandon", "irc", "ircSync", "guide", "grid", "rotor", "tone", "scope", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "away", "push", "heist", "den"].includes(a)) this.bump(agent, `a:${a}`);
       if (a === "sys") this.bump(agent, `sys:${String(p.cmd)}`);
       if (a === "connect") {
         const op = this.ops.get(agent.id);
@@ -5228,12 +5232,22 @@ export class Game {
     return { op, target, victim } as const;
   }
 
+  /** Le stanze del gateway (server/rooms.ts): vero se la cassaforte è ancora da raggiungere. */
+  roomsLocked: ((op: Op, victim: Agent) => boolean) | null = null;
+
+  /** Perché i conti di questo gateway non si possono svuotare adesso, o null. */
+  siphonBlock(op: Op, victim: Agent): string | null {
+    if (op.looted) return "conti già prosciugati in questa sessione";
+    if (now() - victim.lastSiphonAt < SIPHON_COOLDOWN) return "conti già svuotati di recente: il denaro è stato messo al sicuro";
+    return victim.credits * SIPHON_SHARE < 1 ? "conti vuoti" : null;
+  }
+
   siphon(agent: Agent) {
     const g = this.gatewayAdmin(agent);
     if ("error" in g) return { ok: false, error: g.error };
     const { op, target, victim } = g;
-    if (op.looted) return { ok: false, error: "conti già prosciugati in questa sessione" };
-    if (now() - victim.lastSiphonAt < SIPHON_COOLDOWN) return { ok: false, error: "conti già svuotati di recente: il denaro è stato messo al sicuro" };
+    const why = this.siphonBlock(op, victim) ?? (this.roomsLocked?.(op, victim) ? "la cassaforte è in fondo alle stanze: prima bisogna attraversarle" : null);
+    if (why) return { ok: false, error: why };
     const amount = Math.min(SIPHON_MAX, Math.round(victim.credits * SIPHON_SHARE));
     if (amount <= 0) return { ok: false, error: "conti vuoti" };
     victim.credits -= amount;

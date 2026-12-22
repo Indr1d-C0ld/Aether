@@ -336,6 +336,8 @@ export type OpView = {
   bbsDeface?: { name: string; owner: string } | null;
   /** un imprevisto in corso (server/surprises.ts) */
   surprise?: import("./surprises.ts").SurpriseView | null;
+  /** le stanze di un gateway privato: chiuse finché non ci si entra, poi la corsa */
+  rooms: { locked: boolean; run: import("./rooms.ts").RunView | null } | null;
   rotor: import("./rotors.ts").RotorView | null; // i rotori del Decrypter, se c'è una chiave sul banco
 };
 
@@ -360,6 +362,7 @@ export type GameState = {
   duels: DuelView[];
   trades: TradeView[];
   heist: import("./heist.ts").HeistView; // i colpi in squadra
+  den: import("./rooms.ts").DenView; // le stanze del tuo gateway
 };
 
 export type CrewView = {

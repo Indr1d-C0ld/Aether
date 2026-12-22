@@ -2,6 +2,7 @@ import { clockShort, fmtCr, latticeClock, maxTasks } from "../../../shared/rules
 import { net } from "../net.ts";
 import { NoteButton } from "./Notes.tsx";
 import type { DeckCtx } from "./Deck.tsx";
+import { DenPanel } from "./Rooms.tsx";
 import { ChipsPanel, FamePanel, InventoryPanel, LawPanel, SocPanel } from "./Dossier.tsx";
 
 export function Gateway({ ctx }: { ctx: DeckCtx }) {
@@ -17,6 +18,7 @@ export function Gateway({ ctx }: { ctx: DeckCtx }) {
         </span>
       </div>
       <div className="grid2">
+        <DenPanel ctx={ctx} />
         <div className="panel">
           <div className="panel-head">
             <span className="label">Identità</span>
@@ -66,7 +68,7 @@ export function Gateway({ ctx }: { ctx: DeckCtx }) {
             <p className="faint" style={{ margin: "8px 0 0", fontSize: 12 }}>
               {me.xp < me.protectedUntilXp
                 ? `Finché non arrivi a ${me.protectedUntilXp} XP il tuo gateway è protetto, e tu non puoi attaccare quelli altrui.`
-                : "Chi conosce il tuo indirizzo può entrare: rubarti file, prosciugarti il 15% dei crediti, sabotarti la CPU. Alza le Difese dal Mercato. La password cambia dopo ogni intrusione."}
+                : "Chi conosce il tuo indirizzo può entrare: rubarti file, sabotarti la CPU e, se passa le stanze, prosciugarti il 15% dei crediti. Alza le Difese dal Mercato: rinforzano il gateway e danno più punti per le stanze. La password cambia dopo ogni intrusione."}
             </p>
           </div>
         </div>
