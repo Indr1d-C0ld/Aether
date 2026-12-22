@@ -348,7 +348,7 @@ Tre iscritti, tutti rossi. Le cause trovate: il modulo d'iscrizione aveva il ros
 
 **Il taccuino** (`client/src/notes.ts`): gli ultimi otto indirizzi segnati, nel browser. Non sceglie la riga al posto di chi gioca: toglie solo la fatica di ricopiarla, che sul telefono era il vero ostacolo delle cacce.
 
-**Premio di minoranza** (`shared/balance.ts`): `25% × (1 − pochi / tanti)`, arrotondato a 5, da due giocatori di differenza in su. Contano gli umani con almeno 100 XP visti negli ultimi 14 giorni. Si applica alla consegna, non alle taglie pagate da altri giocatori. È diverso dai rinforzi dall'estero (`shared/law.ts`), che guardano i punti di guerra delle ultime 24 ore: i due possono sommarsi, fino al 50%. `/health` lo riporta, e la pagina d'iscrizione lo mostra.
+**Premio di minoranza** (`shared/balance.ts`): `25% × (1 − pochi / tanti)`, arrotondato a 5, da due giocatori di differenza in su. Contano tutti gli iscritti umani non sospesi, e chi guarda esclude se stesso: con 3 rossi e 0 blu il primo blu legge +25% e, entrato, ha +25%; il secondo +15%. La 0.34.0 contava solo chi aveva 100 XP ed era passato negli ultimi 14 giorni, ma con tre iscritti il premio restava spento proprio quando serviva. Il rovescio: handle finti dall'altra parte lo alzano, fino al 25%; se la gente cresce si può tornare a contare gli attivi. Si applica alla consegna, non alle taglie pagate da altri giocatori. È diverso dai rinforzi dall'estero (`shared/law.ts`), che guardano i punti di guerra delle ultime 24 ore: i due possono sommarsi, fino al 50%. `/health` lo riporta, e la pagina d'iscrizione lo mostra.
 
 ## Il deck sul telefono (0.33.0)
 
@@ -755,7 +755,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 22 dicembre 2026 (0.34.0).
+Aggiornato al 22 dicembre 2026 (0.34.1).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

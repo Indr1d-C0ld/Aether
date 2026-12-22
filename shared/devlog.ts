@@ -7,6 +7,23 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.34.1",
+    date: "2026-12-22",
+    title: "Il premio di minoranza conta tutti",
+    tags: ["blu"],
+    items: [
+      "Per il premio alla cellula con meno giocatori contano tutti gli iscritti, non più solo chi ha giocato di recente.",
+      "Ognuno guarda quanti compagni ha, senza contare se stesso: chi si iscrive trova proprio il premio che ha letto prima di scegliere.",
+    ],
+    en: {
+      title: "The outnumbered bonus counts everyone",
+      items: [
+        "The bonus for the cell with fewer players now counts everyone who signed up, not just those who played recently.",
+        "Each player looks at how many mates they have, leaving themselves out: whoever signs up gets exactly the bonus they read before choosing.",
+      ],
+    },
+  },
+  {
     v: "0.34.0",
     date: "2026-12-22",
     title: "A caccia con i blu",

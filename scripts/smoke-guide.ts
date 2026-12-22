@@ -162,15 +162,14 @@ check("finita la caccia la guida non torna", guideStep(blue.state(), h.ui) === n
 
 // ---- il premio a chi è in minoranza
 check("minoranza: conta la differenza, e sparisce quando le parti si avvicinano", minority(3, 0)?.pct === 25 && minority(3, 1)?.side === "blue" && minority(3, 1)!.pct < 25 && minority(3, 2) === null && minority(0, 0) === null && minority(2, 9)?.side === "red");
-for (let i = 0; i < 4; i += 1) await (await bot(`folla${i}`, "red")).act("devGrant", { xp: 500 });
-let few = blue.state().me.minority;
-for (let i = 0; i < 35 && few?.side !== "blue"; i += 1) {
-  await sleep(1000);
-  await blue.act("guide", { cmd: "off" });
-  few = blue.state().me.minority;
-}
-check(`con più rossi il premio va ai blu (${few?.blue} contro ${few?.red}: +${few?.pct}%)`, few?.side === "blue" && few.pct > 0);
+check("il primo che arriva trova il premio che ha letto, e i compagni lo abbassano", minority(3, 1, "blue")?.pct === minority(3, 0)?.pct && minority(3, 1, "blue")?.blue === 1 && minority(3, 2, "blue")!.pct < 25 && minority(3, 3, "blue") === null && minority(3, 3, "red") === null);
+// iscritti e basta: contano anche se non hanno ancora giocato
+for (let i = 0; i < 4; i += 1) await bot(`folla${i}`, "red");
+const poster = ((await (await fetch(`http://127.0.0.1:${port}/health`)).json()) as { minority: ReturnType<typeof minority> }).minority;
+check(`con più rossi il premio va ai blu, e si legge prima di iscriversi (+${poster?.pct}%)`, poster?.side === "blue" && poster.pct > 0);
 const late = await bot("tardivo", "blue");
+const few = late.state().me.minority;
+check(`appena entrato trova quel premio (${few?.blue} contro ${few?.red}: +${few?.pct}%)`, few?.side === "blue" && few.pct === poster!.pct && few.blue === poster!.blue + 1);
 const base = late.state().missions.find((m) => m.id === late.state().me.guide!.mission)!.reward;
 const c1 = late.state().me.credits;
 await follow(late);

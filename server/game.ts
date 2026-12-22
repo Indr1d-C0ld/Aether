@@ -13,7 +13,7 @@ import { rollScene, type Objective, type SNode } from "./scenarios.ts";
 import { JOB_CONDS, JOB_GOALS, jobMin, type JobCond } from "../shared/jobs.ts";
 import { localHour, localWeekday } from "../shared/clock.ts";
 import { GUIDE_TRACE, HUNT_PATH, SCHOOL, type GuideState, type HuntStop } from "../shared/guide.ts";
-import { MINORITY_DAYS, MINORITY_XP, minority } from "../shared/balance.ts";
+import { minority } from "../shared/balance.ts";
 import { specLevel, type SpecId } from "../shared/progress.ts";
 import { WORLD, WORLD_CITIES } from "./worldgen.ts";
 import { CITIES, CIVIL, CLEARANCES, CRIMES, DEGREES, GRADES, PEOPLE, STATUSES, personById, type Person } from "./people.ts";
@@ -2053,16 +2053,19 @@ export class Game {
     });
   }
 
-  /** Quanti giocano davvero da una parte e dall'altra, e il premio a chi è in minoranza. Si rifà il conto ogni mezzo minuto. */
-  minorityNow() {
+  /** Il premio a chi è in minoranza, visto da un giocatore o (senza) da chi sta per iscriversi. */
+  minorityNow(agent: Agent | null = null) {
     const t = now();
-    if (!this.minorityMemo || t - this.minorityMemo.at > 30_000) {
-      const live = [...this.agents.values()].filter((a) => !a.npc && !a.staff && a.xp >= MINORITY_XP && (this.online.has(a.id) || t - (a.lastSeen ?? a.createdAt) < MINORITY_DAYS * 24 * 3600_000));
-      this.minorityMemo = { at: t, v: minority(live.filter((a) => a.faction === "red").length, live.filter((a) => a.faction === "blue").length) };
+    const memo = this.minorityMemo;
+    if (!memo || t - memo.at > 30_000 || memo.size !== this.agents.size) {
+      const n = { red: 0, blue: 0 };
+      for (const a of this.agents.values()) if (!a.npc && !a.staff && !this.banned(a)) n[a.faction] += 1;
+      this.minorityMemo = { at: t, size: this.agents.size, ...n };
     }
-    return this.minorityMemo.v;
+    const { red, blue } = this.minorityMemo!;
+    return minority(red, blue, agent && !agent.staff ? agent.faction : null);
   }
-  minorityMemo: { at: number; v: ReturnType<typeof minority> } | null = null;
+  minorityMemo: { at: number; size: number; red: number; blue: number } | null = null;
 
   guideAct(agent: Agent, cmd: string) {
     const g = agent.guide;
@@ -2997,7 +3000,7 @@ export class Game {
       admin: Boolean(a.staff),
       createdAt: a.createdAt,
       away: this.awayView?.(a) ?? null,
-      minority: this.minorityNow(),
+      minority: this.minorityNow(a),
       guide: a.guide ? { stage: a.guide.stage, mission: a.guide.mission, trail: this.huntTrail(a), done: this.nodes.get(SCHOOL[a.faction])?.patch?.by === a.id && this.nodes.get(SCHOOL[a.faction])!.patch!.until > now() } : null,
       account: a.account,
       pending: a.pending.map((p) => ({ amount: p.amount, clearAt: p.clearAt, from: p.from })),
@@ -4861,7 +4864,7 @@ export class Game {
       agent.buffs.fixer = 0;
       notes.push("parola del fixer +50%");
     }
-    const few = m.postedBy || agent.staff ? null : this.minorityNow();
+    const few = m.postedBy || agent.staff ? null : this.minorityNow(agent);
     if (few?.side === agent.faction) {
       pay = Math.round(pay * (1 + few.pct / 100));
       notes.push(`cellula in minoranza +${few.pct}%`);

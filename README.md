@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.34.0](https://img.shields.io/badge/versione-0.34.0-39ff88)
+![Versione 0.34.1](https://img.shields.io/badge/versione-0.34.1-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -64,7 +64,7 @@ del deck si aprono man mano che si fa esperienza, oppure tutte insieme con «Mos
 
 I blu hanno anche una seconda missione accompagnata, la **prima caccia**: si legge il log di un sistema violato, si segna
 l'indirizzo d'origine sul **taccuino** e si risale relay dopo relay fino al gateway di chi è stato. Il taccuino serve poi in
-tutte le cacce. E la cellula con meno giocatori guadagna di più: fino al 25% su ogni contratto consegnato.
+tutte le cacce. E la cellula con meno iscritti guadagna di più: fino al 25% su ogni contratto consegnato.
 
 ![La guida alla prima missione, dal telefono](docs/img/guida.jpg)
 
@@ -384,6 +384,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.34.1 | 22 dicembre 2026 | Il premio di minoranza conta tutti gli iscritti |
 | 0.34.0 | 22 dicembre 2026 | La prima caccia dei blu guidata, il taccuino degli indirizzi, il premio alla cellula in minoranza |
 | 0.33.0 | 22 dicembre 2026 | Il deck sul telefono: intestazione su una riga, pulsanti da dito, niente fuori dai bordi |
 | 0.32.0 | 22 dicembre 2026 | Colpi in squadra dal vivo, in tre, con gli abitanti nei posti vuoti |
