@@ -53,7 +53,7 @@ export function ZonesPanel({ op }: { op: OpView }) {
             >
               <span className="zone-icon">{ICON[z.id] ?? "▣"}</span>
               <span className="px zone-name">{z.name}</span>
-              <span className={z.open ? "t-green" : "t-red"} style={{ fontSize: 11 }}>
+              <span className={z.open ? "t-green" : "t-red"} style={{ fontSize: 12 }}>
                 {z.open ? "aperto" : `serve: ${CLEARANCE[z.need]}`}
               </span>
             </button>

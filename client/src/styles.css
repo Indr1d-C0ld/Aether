@@ -448,7 +448,7 @@ select:focus {
   font-weight: normal;
 }
 .topbar .stat span {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--faint);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -1048,7 +1048,7 @@ table.board tr.you td {
     bottom: 120px;
   }
   .map-label {
-    font-size: 11px;
+    font-size: 12px;
   }
   .archive {
     grid-template-columns: 1fr;
@@ -1199,7 +1199,7 @@ table.board tr.you td {
 }
 .cine-foot {
   margin-top: 4px;
-  font-size: 11px;
+  font-size: 12px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1945,7 +1945,7 @@ table.board tr.you td {
   flex: 1;
 }
 .irc-win-n {
-  font-size: 11px;
+  font-size: 12px;
   color: #04050a;
   background: currentcolor;
   padding: 0 4px;
@@ -1955,7 +1955,7 @@ table.board tr.you td {
 }
 .irc-nicks-head {
   padding: 3px 8px;
-  font-size: 11px;
+  font-size: 12px;
   color: #6f80ad;
   border-bottom: 1px solid #26335c;
 }
@@ -2290,7 +2290,7 @@ table.board tr.you td {
 }
 .mailbox-from {
   color: var(--dim);
-  font-size: 11px;
+  font-size: 12px;
 }
 .mailbox-msg {
   display: grid;
@@ -2478,7 +2478,7 @@ table.board tr.you td {
   border: 1px solid var(--line);
   background: var(--panel);
   color: var(--dim);
-  font-size: 11px;
+  font-size: 12px;
   height: 24px;
   cursor: pointer;
   padding: 0;
@@ -3345,7 +3345,7 @@ table.board tr.you td {
   display: block;
 }
 .away-item .faint {
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* ------------------------------------------------------------ i colpi in squadra (views/Heist.tsx) */
@@ -3519,5 +3519,173 @@ table.board tr.you td {
   .heist-path .btn {
     padding-top: 5px;
     padding-bottom: 5px;
+  }
+}
+
+/* ------------------------------------------------------------ il deck sul telefono */
+.top-heat {
+  min-width: 120px;
+}
+.top-heat .meter {
+  margin-top: 6px;
+}
+.top-clock {
+  margin-left: auto;
+}
+.top-tools {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.top-menu {
+  display: none;
+}
+@media (max-width: 860px) {
+  /* una riga: crediti, calore e il menu; il resto quando serve */
+  .topbar {
+    gap: 8px 14px;
+    padding: 4px 10px;
+  }
+  .topbar .brand {
+    font-size: 22px;
+  }
+  .topbar .stat b {
+    font-size: 19px;
+  }
+  .topbar .top-heat {
+    flex: 1;
+    min-width: 70px;
+  }
+  .topbar .top-heat .meter {
+    margin-top: 4px;
+    height: 6px;
+  }
+  .topbar .top-menu {
+    display: inline-flex;
+    order: 1;
+    width: 44px;
+    min-height: 38px;
+    padding: 0;
+    font-size: 20px;
+  }
+  .topbar .top-extra,
+  .topbar .top-extra.stat:nth-of-type(2) {
+    display: none;
+  }
+  .topbar.open .top-extra {
+    display: flex;
+    order: 2;
+    margin-left: 0;
+  }
+  .topbar.open .top-extra.stat:nth-of-type(2) {
+    display: flex;
+  }
+  .topbar.open .top-tools {
+    flex-wrap: wrap;
+    gap: 6px;
+    width: 100%;
+    padding-bottom: 4px;
+  }
+  .top-clock:not(.top-extra) {
+    margin-left: 0;
+  }
+  /* la guerra sta in Cronaca: qui lo spazio serve al gioco */
+  .tracebar.idle {
+    display: none;
+  }
+  .tracebar {
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+  .tracebar .px {
+    min-width: 0 !important;
+  }
+  /* gli strumenti già finiti hanno detto quello che dovevano */
+  .tasks .task.done {
+    display: none;
+  }
+  .tasks:not(:has(.task:not(.done))) {
+    display: none;
+  }
+  .nav {
+    padding: 3px;
+  }
+  .nav button {
+    min-height: 44px;
+  }
+  /* niente si allarga oltre lo schermo */
+  .list,
+  .grid2,
+  .panel-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .list > *,
+  .panel {
+    min-width: 0;
+  }
+  /* un dito è largo: almeno 40 pixel, o 36 dove i pulsanti sono tanti e vicini */
+  .btn,
+  .btn.small,
+  .lab-mod-pick,
+  .lab-mod .btn.small,
+  .irc-input input,
+  .mail-item {
+    min-height: 40px;
+  }
+  .map-kind,
+  .tabs button,
+  .irc-wins button {
+    min-height: 36px;
+  }
+  .map-kind {
+    padding: 0 10px;
+  }
+  .logrow {
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+  .linklike {
+    padding: 9px 2px;
+  }
+  label:has(input[type="checkbox"]) {
+    display: inline-block;
+    padding: 7px 0;
+  }
+  input[type="checkbox"] {
+    min-height: 0;
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+  }
+  .panel-head {
+    flex-wrap: wrap;
+  }
+  .btn {
+    max-width: 100%;
+  }
+  .map-zoom button {
+    width: 38px;
+    height: 38px;
+  }
+  /* il calore degli altri è l'ultima cosa che serve: al nome serve spazio */
+  table.ranks :is(th, td):nth-child(5) {
+    display: none;
+  }
+  table.board th,
+  table.board td {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  /* gli avvisi: due alla volta, senza coprire mezza schermata */
+  .toasts .toast {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+  .toasts .toast:nth-last-child(n + 3) {
+    display: none;
+  }
+  .toasts {
+    bottom: 104px;
+    pointer-events: none;
   }
 }

@@ -425,7 +425,7 @@ function Accounts({ ctx, focus, setFocus }: { ctx: DeckCtx; focus: string | null
               <span className={a.faction === "red" ? "t-mag" : "t-cyan"}>{a.handle}</span>
               {a.staff ? <span className="chip red">admin</span> : null}
               {a.status !== "attivo" ? <span className={`chip ${a.status === "bannato" ? "red" : "amber"}`}>{a.status}</span> : null}
-              <span className="faint" style={{ marginLeft: "auto", fontSize: 11 }}>
+              <span className="faint" style={{ marginLeft: "auto", fontSize: 12 }}>
                 {a.online ? "online" : ago(a.lastSeen, ctx.serverNow)}
               </span>
             </button>

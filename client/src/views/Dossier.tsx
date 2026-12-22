@@ -23,7 +23,7 @@ export function ChipsPanel({ ctx }: { ctx: DeckCtx }) {
           c ? (
             <div key={i} className="spread item-row" style={{ borderColor: rarityColor(c.rarity) }}>
               <span style={{ minWidth: 0 }}>
-                <span style={{ color: rarityColor(c.rarity) }}>{c.name}</span> <span className="faint" style={{ fontSize: 11 }}>{rarityName(c.rarity)}</span>
+                <span style={{ color: rarityColor(c.rarity) }}>{c.name}</span> <span className="faint" style={{ fontSize: 12 }}>{rarityName(c.rarity)}</span>
                 <div className="t-green" style={{ fontSize: 12 }}>
                   {describeEffects(c.effects)}
                 </div>
@@ -67,7 +67,7 @@ export function InventoryPanel({ ctx }: { ctx: DeckCtx }) {
               <div key={f.key} className="spread item-row" style={{ borderColor: r ? rarityColor(r) : undefined }}>
                 <span style={{ minWidth: 0 }}>
                   <span style={{ color: r ? rarityColor(r) : undefined }}>{f.name}</span>{" "}
-                  <span className="faint" style={{ fontSize: 11 }}>
+                  <span className="faint" style={{ fontSize: 12 }}>
                     {f.item ? f.item.kind : "dati"} · {rarityName(r)} · {f.size} GQ{f.fresh !== undefined ? ` · ${freshLabel(f.fresh)}` : ""}
                   </span>
                   <div className="faint" style={{ fontSize: 12 }}>

@@ -33,7 +33,7 @@ export function Ranks({ ctx }: { ctx: DeckCtx }) {
       <p className="dim" style={{ margin: 0 }}>{t.hint}</p>
       <div className="panel">
         <div className="panel-body" style={{ overflowX: "auto" }}>
-          <table className="board">
+          <table className="board ranks">
             <thead>
               <tr>
                 <th>#</th>
@@ -50,8 +50,8 @@ export function Ranks({ ctx }: { ctx: DeckCtx }) {
                   <td>
                     {r.npc ? <Art src={art.npc(r.handle)} size={24} className="npc-face" /> : null}
                     <span className={r.faction === "red" ? "t-mag" : "t-cyan"}>{r.handle}</span> {r.crew ? <span className="faint">[{r.crew}]</span> : null}{" "}
-                    {r.npc ? <span className="faint" style={{ fontSize: 11 }}>npc</span> : r.online ? <span className="t-green" style={{ fontSize: 11 }}>● online</span> : null}
-                    <div className="faint" style={{ fontSize: 11 }}>
+                    {r.npc ? <span className="faint" style={{ fontSize: 12 }}>npc</span> : r.online ? <span className="t-green" style={{ fontSize: 12 }}>● online</span> : null}
+                    <div className="faint" style={{ fontSize: 12 }}>
                       {r.fameTitle}
                       {r.warrant >= 2 ? <span className="t-red"> · ricercato</span> : null}
                     </div>

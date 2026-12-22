@@ -183,7 +183,7 @@ function AchCard({ t, v, tiers, next }: { t: Track; v: number; tiers: boolean[];
           <div className="px" style={{ fontSize: 20, lineHeight: 1.1, color: done ? TIER_COLOR[3] : undefined }}>
             {t.names[tier]}
           </div>
-          <div className="faint" style={{ fontSize: 11 }}>
+          <div className="faint" style={{ fontSize: 12 }}>
             {ACH_CAT[t.cat]} · {done ? "completata" : `grado ${TIER_NAME[tier]} · +${TIER_FAME[tier]} fama`}
           </div>
         </div>
@@ -197,7 +197,7 @@ function AchCard({ t, v, tiers, next }: { t: Track; v: number; tiers: boolean[];
       <div className="meter" style={{ height: 6 }}>
         <i style={{ width: `${frac * 100}%`, background: done ? TIER_COLOR[3] : TIER_COLOR[tier] }} />
       </div>
-      <div className="spread faint" style={{ fontSize: 11 }}>
+      <div className="spread faint" style={{ fontSize: 12 }}>
         <span>{t.money ? fmtCr(v) : fmt(v)}</span>
         <span>{done ? "tutti i gradi" : `obiettivo ${fmtGoal(t, goal)}`}</span>
       </div>

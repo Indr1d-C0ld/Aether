@@ -59,12 +59,12 @@ export function SocialView({ ctx }: { ctx: DeckCtx }) {
                       </td>
                       <td>
                         <span className={c.faction === "red" ? "t-mag" : "t-cyan"}>[{c.tag}]</span> {c.name}
-                        {c.motto ? <div className="faint" style={{ fontSize: 11 }}>«{c.motto}»</div> : null}
+                        {c.motto ? <div className="faint" style={{ fontSize: 12 }}>«{c.motto}»</div> : null}
                       </td>
                       <td className="dim">{c.leader}</td>
                       <td>
                         {c.members.length}
-                        <span className="t-green" style={{ fontSize: 11 }}> · {c.members.filter((m) => m.online).length} online</span>
+                        <span className="t-green" style={{ fontSize: 12 }}> · {c.members.filter((m) => m.online).length} online</span>
                       </td>
                       <td className="px" style={{ fontSize: 20 }}>
                         {c.score.toLocaleString(NUM_LOCALE)}

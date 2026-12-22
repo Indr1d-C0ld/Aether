@@ -7,6 +7,25 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.33.0",
+    date: "2026-12-22",
+    title: "Più gioco sul telefono",
+    tags: ["telefono"],
+    items: [
+      "L'intestazione sta su una riga: crediti e calore sempre in vista, il resto (rango, ora, lingua, audio, uscita) nel menu «≡». Con la barra della guerra tolta e gli strumenti finiti che si fanno da parte, al gioco resta molto più schermo.",
+      "I pulsanti sono tutti abbastanza grandi per un dito, dai filtri della mappa alle righe dei log. Laboratorio, classifiche e crew non escono più dai bordi.",
+      "La scheda aperta si porta da sola in vista nella barra in basso, e gli avvisi sono al massimo due alla volta.",
+    ],
+    en: {
+      title: "More game on your phone",
+      items: [
+        "The header takes one line: credits and heat always in view, the rest (rank, time, language, audio, log out) in the “≡” menu. With the war bar gone and finished tools stepping aside, the game gets much more of the screen.",
+        "Every button is now big enough for a finger, from the map filters to the log lines. Lab, rankings and crew no longer run off the edge.",
+        "The open tab scrolls into view by itself in the bottom bar, and notices show two at a time at most.",
+      ],
+    },
+  },
+  {
     v: "0.32.0",
     date: "2026-12-22",
     title: "Colpi in squadra",

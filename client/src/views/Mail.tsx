@@ -35,7 +35,7 @@ export function Mail({ ctx }: { ctx: DeckCtx }) {
             >
               <div className="spread">
                 <span className="t-fac" style={{ fontSize: 12 }}>{x.from}</span>
-                <span className="faint" style={{ fontSize: 11 }}>{latticeClock(x.at).slice(11, 16)}</span>
+                <span className="faint" style={{ fontSize: 12 }}>{latticeClock(x.at).slice(11, 16)}</span>
               </div>
               <div>{x.subject}</div>
             </button>

@@ -147,7 +147,7 @@ export function LabPanel({ ctx }: { ctx: DeckCtx }) {
                 {SLOTS.map((s) => (
                   <div key={s} className="lab-slot">
                     <span className="label">{SLOT_NAME[s]}</span>
-                    <span className="faint" style={{ fontSize: 11 }}>{SLOT_DESC[s]}</span>
+                    <span className="faint" style={{ fontSize: 12 }}>{SLOT_DESC[s]}</span>
                     {MODULES.filter((d) => d.slot === s).map((d) => {
                       const n = have.get(d.code) ?? 0;
                       const free = d.price === 0;

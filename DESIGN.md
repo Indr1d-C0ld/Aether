@@ -340,6 +340,19 @@ Regola di casa: un minigioco **affianca** la barra, non la sostituisce. Chi non 
 
 Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compatibili con gli indizi): vince nel 99,6% dei casi con lo strumento giusto e nel 97% a mano; breccia pulita 82-88% e 45-66%. Chi clicca a caso vince fra l'1% e il 12%. Un umano sta in mezzo: i numeri vanno riguardati con le partite vere (contatori `mg:grid`, `mg:gridclean`, `mg:gridmanual`, `mg:gridlost` nella panoramica dell'admin).
 
+## Il deck sul telefono (0.33.0)
+
+Misurato con Chromium su tutte le 16 schede, durante una connessione (il caso con più barre), prima e dopo:
+
+| | 390×780 prima | dopo | 360×640 prima | dopo |
+|---|---|---|---|---|
+| Altezza per il gioco | 506 px | 637 px | 326 px | 497 px |
+| Intestazione | 136 px | 49 px | 176 px | 49 px |
+| Comandi più bassi di 36 px | 214 su 384 | 0 | 215 su 380 | 0 |
+| Schede che sbordano di lato | 3 | 0 | 3 | 0 |
+
+Regole, sotto gli 860 pixel (in fondo a `styles.css`): ciò che serve sempre resta nell'intestazione, il resto nel menu; pulsanti alti almeno 40 pixel, 36 dove sono tanti e vicini; ogni griglia a colonna unica usa `minmax(0, 1fr)`, perché con `1fr` un contenuto lungo allarga la pagina; nessun testo sotto i 12 pixel, tranne le scritte della mappa. Se la linea cade, l'avviso esce dal menu e si vede.
+
 ## Colpi in squadra (0.32.0)
 
 **Idea.** Il multiplayer era quasi tutto indiretto (log, mercato, territori). Qui tre persone fanno la stessa cosa nello stesso momento. A tenerle insieme è l'informazione divisa: a ogni giro tre vie, ciascuna con guardia, serratura e bottino, e ogni posto ne vede una sola. Il server manda a ciascuno soltanto la sua (`HeistPathView`).
@@ -732,7 +745,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 22 dicembre 2026 (0.32.0).
+Aggiornato al 22 dicembre 2026 (0.33.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

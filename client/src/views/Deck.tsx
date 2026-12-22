@@ -58,6 +58,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
   const [view, setView] = useState<ViewId>("map");
   const [route, setRoute] = useState<string[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
+  const [menu, setMenu] = useState(false); // sul telefono: rango, ora e comandi stanno in un menu
   const op = state.op;
   const t = useFrame(true, op ? 20 : state.heist.room?.phase === "play" ? 8 : 2);
   const elapsed = t - snap.receivedAt;
@@ -110,6 +111,13 @@ export function Deck({ snap }: { snap: Snapshot }) {
     }
   }, [t, trace]);
 
+  // sul telefono la barra delle schede scorre: quella aperta si porta in vista
+  useEffect(() => {
+    const bar = document.querySelector<HTMLElement>(".nav");
+    const b = bar?.querySelector<HTMLElement>(".on");
+    if (bar && b && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: b.offsetLeft - bar.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+  }, [view]);
+
   const irc = useIrc();
   const ctx: DeckCtx = { state, serverNow, route, setRoute, go: setView, selected, setSelected };
   const tabs = useTabs(ctx, view);
@@ -140,13 +148,13 @@ export function Deck({ snap }: { snap: Snapshot }) {
 
   return (
     <div className={`deck faction-${me.faction}`}>
-      <header className="topbar">
+      <header className={`topbar ${menu ? "open" : ""}`}>
         <div className="brand t-fac">AETHER</div>
-        <div className="stat">
+        <div className="stat top-extra">
           <span>{me.faction === "red" ? "Cellula rossa" : "Cellula blu"}</span>
           <b className="t-fac">{me.handle}</b>
         </div>
-        <div className="stat">
+        <div className="stat top-extra">
           <span title={`Fama: ${me.fameTitle}`}>Rango</span>
           <b>
             <span className="faint" title="Livello">{me.level}</span> {me.rank}
@@ -160,21 +168,26 @@ export function Deck({ snap }: { snap: Snapshot }) {
             <Rolling value={me.credits} format={fmtCr} />
           </b>
         </div>
-        <div className="stat" style={{ minWidth: 120 }}>
+        <div className="stat top-heat">
           <span>Calore {me.heat}</span>
           <div className="meter seg" style={{ marginTop: 6, color: me.heat > 70 ? "var(--red)" : me.heat > 40 ? "var(--amber)" : "var(--green)" }}>
             <i style={{ width: `${me.heat}%` }} />
           </div>
         </div>
-        <div className="stat" style={{ marginLeft: "auto" }}>
+        <div className={`stat top-clock ${snap.status === "online" ? "top-extra" : "t-red"}`}>
           <span>{snap.status === "online" ? "carrier ok" : "carrier perso"}</span>
           <b className="dim">{latticeClock(serverNow)}</b>
         </div>
-        <LangToggle />
-        <AudioToggles />
-        <button className="btn small" onClick={() => void pushOff(true).finally(() => net.logout())}>
-          Esci
+        <button className="btn small top-menu" aria-expanded={menu} aria-label={menu ? "Chiudi il menu" : "Apri il menu"} onClick={() => setMenu(!menu)}>
+          {menu ? "×" : "≡"}
         </button>
+        <div className="top-tools top-extra">
+          <LangToggle />
+          <AudioToggles />
+          <button className="btn small" onClick={() => void pushOff(true).finally(() => net.logout())}>
+            Esci
+          </button>
+        </div>
       </header>
 
       <nav className="nav">
@@ -185,6 +198,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
             className={view === n.id ? "on" : ""}
             onClick={() => {
               sfx.click();
+              setMenu(false);
               setView(n.id);
             }}
           >
@@ -298,7 +312,7 @@ function TraceBar({ op, trace }: { op: OpView; trace: ReturnType<typeof traceNow
 function IdleBar({ state }: { state: GameState }) {
   const total = state.war.red + state.war.blue || 1;
   return (
-    <div className="tracebar">
+    <div className="tracebar idle">
       <span className="label">Guerra</span>
       <div className="meter" style={{ height: 10 }}>
         <i style={{ width: `${(state.war.red / total) * 100}%`, background: "var(--magenta)", boxShadow: "none" }} />
