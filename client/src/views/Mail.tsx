@@ -1,11 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { latticeClock } from "../../../shared/rules.ts";
 import { net } from "../net.ts";
 import type { DeckCtx } from "./Deck.tsx";
 
+/** La lettera da aprire arrivando da un'altra scheda (il riassunto al rientro). */
+let wanted: string | null = null;
+export const focusMail = (id: string) => void (wanted = id);
+
 export function Mail({ ctx }: { ctx: DeckCtx }) {
   const mail = ctx.state.mail;
-  const [open, setOpen] = useState<string | null>(mail[0]?.id ?? null);
+  const [open, setOpen] = useState<string | null>(wanted ?? mail[0]?.id ?? null);
+  useEffect(() => {
+    if (wanted && mail.some((x) => x.id === wanted && x.unread)) void net.do("readMail", { id: wanted });
+    wanted = null;
+    // solo all'apertura della scheda
+  }, []);
   const m = mail.find((x) => x.id === open) ?? null;
   return (
     <div className="list" style={{ gap: 14 }}>

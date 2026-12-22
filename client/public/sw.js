@@ -1,7 +1,7 @@
 // Service worker minimale: cache dello shell per l'avvio offline della PWA.
 // Il gioco resta online (WebSocket), ma l'interfaccia si apre anche senza rete.
 // Gli indirizzi partono dall'ambito del service worker: il gioco può stare sotto un percorso (es. /aether/).
-const CACHE = "aether-v3";
+const CACHE = "aether-v4";
 const BASE = new URL(self.registration.scope).pathname;
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll([BASE, `${BASE}manifest.webmanifest`, `${BASE}icon.svg`])));
@@ -24,5 +24,25 @@ self.addEventListener("fetch", (e) => {
         return res;
       })
       .catch(() => caches.match(e.request).then((r) => r ?? caches.match(BASE))),
+  );
+});
+
+// Le notifiche (server/away.ts): arrivano solo a chi le ha attivate, quando non è collegato.
+self.addEventListener("push", (e) => {
+  let m = {};
+  try {
+    m = e.data.json();
+  } catch {
+    /* un messaggio illeggibile mostra comunque qualcosa: il browser lo pretende */
+  }
+  e.waitUntil(self.registration.showNotification(m.title || "AETHER", { body: m.body || "Il Reticolo ti chiama.", tag: m.tag || "aether", renotify: true, icon: `${BASE}art/icon-192.png`, badge: `${BASE}art/icon-192.png` }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  e.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((all) => {
+      const open = all.find((c) => new URL(c.url).pathname.startsWith(BASE));
+      return open ? open.focus() : self.clients.openWindow(BASE);
+    }),
   );
 });

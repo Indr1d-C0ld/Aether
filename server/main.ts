@@ -30,6 +30,7 @@ import { installNemesis } from "./nemesis.ts";
 import { installTurf } from "./turf.ts";
 import { installLeaks } from "./leaks.ts";
 import { installLongOps } from "./longops.ts";
+import { installAway } from "./away.ts";
 import type { AdminSession } from "../shared/admin.ts";
 import type { ClientMsg, Faction, NodeView, ServerMsg } from "../shared/types.ts";
 
@@ -284,6 +285,7 @@ const nemesis = installNemesis(game, orgs);
 const turf = installTurf(game, orgs, social);
 installLeaks(game, orgs);
 const longops = installLongOps(game, orgs, zones, citizens);
+const away = installAway(game, orgs);
 
 const bbsAdminAct = bbs.adminAct;
 installAdmin(game, {
@@ -361,7 +363,7 @@ wss.on("connection", (ws, req) => {
     if (!set?.size) {
       sockets.delete(agentId);
       game.online.delete(agentId);
-      if (me) irc.disconnected(me), bbs.hangup(me);
+      if (me) irc.disconnected(me), bbs.hangup(me), away.leave(me);
     }
     agentId = null;
     conn.agentId = null;
@@ -382,7 +384,9 @@ wss.on("connection", (ws, req) => {
       a.lang = l;
       game.touch("agent", id);
     }
-    onLogin(game.agents.get(id)!, ip);
+    // la prima finestra che si apre: è un rientro
+    if (!game.online.has(id)) away.back(a, a.lastSeen ?? 0);
+    onLogin(a, ip);
     // la rete IRC parte quando il client la chiede (ircSync), per non mandare arretrati a chi non la apre
     if (!sockets.has(id)) sockets.set(id, new Set());
     sockets.get(id)!.add(ws);
@@ -545,7 +549,7 @@ function pushState(agentId: string, full = false) {
 }
 
 /** I moduli che tengono uno stato proprio. */
-const modules = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups };
+const modules = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away };
 function saveAll() {
   // un modulo che non riesce a salvare non deve impedirlo agli altri
   for (const [name, m] of Object.entries(modules))
@@ -602,6 +606,8 @@ setInterval(() => {
 
 for (const sig of ["SIGINT", "SIGTERM"] as const)
   process.on(sig, () => {
+    // chi è in linea esce adesso: al riavvio il riassunto riparte da qui
+    for (const id of game.online) away.leave(game.agents.get(id)!);
     saveAll();
     process.exit(0);
   });

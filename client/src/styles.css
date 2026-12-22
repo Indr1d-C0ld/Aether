@@ -3308,3 +3308,42 @@ table.board tr.you td {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------ mentre non c'eri (views/Away.tsx) */
+.away {
+  margin-bottom: 16px;
+  border-color: var(--faction);
+}
+.away.hot {
+  border-color: var(--red);
+}
+.away-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px 20px;
+}
+.away-cols p {
+  margin: 6px 0 0;
+  font-size: 13px;
+}
+.away-item {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 6px 8px;
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  background: none;
+  border: 1px solid var(--line);
+}
+.away-item:hover:not(:disabled) {
+  border-color: var(--faction);
+}
+.away-item span {
+  display: block;
+}
+.away-item .faint {
+  font-size: 11px;
+}

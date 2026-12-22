@@ -20,6 +20,8 @@ import { Feed } from "./Feed.tsx";
 import { Career } from "./Career.tsx";
 import { AdminView } from "./Admin.tsx";
 import { Guide, useTabs } from "./Guide.tsx";
+import { AwayCard } from "./Away.tsx";
+import { pushOff } from "../push.ts";
 import { IrcView, useIrc } from "./Irc.tsx";
 import { BbsView } from "./Bbs.tsx";
 import { LabPanel } from "./Lab.tsx";
@@ -169,7 +171,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
         </div>
         <LangToggle />
         <AudioToggles />
-        <button className="btn small" onClick={() => net.logout()}>
+        <button className="btn small" onClick={() => void pushOff(true).finally(() => net.logout())}>
           Esci
         </button>
       </header>
@@ -198,6 +200,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
 
       <main className="main">
         <Guide ctx={ctx} view={view} />
+        {op || view === "mail" ? null : <AwayCard ctx={ctx} />}
         {tabs.hint ? <p className="tab-hint">{tabs.hint}</p> : null}
         {state.notice ? <div className={`notice ${state.notice.tone}`}>{state.notice.text}</div> : null}
         {me.jailUntil > serverNow ? <JailScreen ctx={ctx} /> : null}

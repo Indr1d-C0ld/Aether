@@ -340,6 +340,19 @@ Regola di casa: un minigioco **affianca** la barra, non la sostituisce. Chi non 
 
 Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compatibili con gli indizi): vince nel 99,6% dei casi con lo strumento giusto e nel 97% a mano; breccia pulita 82-88% e 45-66%. Chi clicca a caso vince fra l'1% e il 12%. Un umano sta in mezzo: i numeri vanno riguardati con le partite vere (contatori `mg:grid`, `mg:gridclean`, `mg:gridmanual`, `mg:gridlost` nella panoramica dell'admin).
 
+## Mentre non c'eri (0.31.0)
+
+**Il riassunto** (`server/away.ts`, regole in `shared/away.ts`). Quasi tutto ciò che capita a chi è scollegato arriva già per posta, quindi non serve un registro nuovo: all'uscita si fotografano conto, calore, fama e città della crew; al rientro, dopo almeno un'ora (`AWAY_MIN`), si confrontano, si ordinano le lettere nuove (`awayKind`: guai, persone, conti; il resto si tace) e si aggiungono fino a quattro notizie della Cronaca, prima quelle con l'handle dentro. Resta finché non lo si chiude; una seconda assenza lo allunga. Un arresto del servizio scatta la fotografia a chi è in linea.
+
+**Le notifiche.** Web Push scritto con `node:crypto` (`server/webpush.ts`): cifratura RFC 8291, provata contro il vettore dello standard, e firma VAPID; la chiave nasce al primo uso e sta nel database. Scelte:
+- solo per chi le attiva, per dispositivo, e solo mentre non è collegato; guai e persone di partenza, conti a richiesta;
+- fra due dello stesso tipo almeno 10 minuti (guai), un'ora (persone), tre ore (conti); al più 6 al giorno; dalle 23 alle 8 dell'ora di chi gioca, niente;
+- il testo dice che è successo qualcosa, non cosa: sta sulla schermata di blocco. Lo compone il server nella lingua del giocatore, perché il service worker non ha il catalogo;
+- l'indirizzo del servizio lo manda il client, quindi il server parla solo con i servizi dei browser (`pushHostOk`): altrimenti chiunque gli farebbe chiamare un indirizzo della rete di casa;
+- un dispositivo è di un handle solo; uscendo si toglie; un 404 o 410 lo cancella.
+
+**Da verificare su un telefono vero.** `smoke-away` consegna a un finto servizio che decifra e controlla la firma, e Chromium mostra la notifica dal service worker; l'iscrizione ai servizi veri non si prova senza finestra. Nell'app Android (TWA) le notifiche passano dal permesso di Chrome: `enableNotifications` è spento.
+
 ## La guida (0.30.0)
 
 **Perché.** Il 22 dicembre 2026 in produzione c'erano 3 iscritti e nessuno in linea: chi entrava trovava sedici schede e una lettera. Prima di altri sistemi serviva un modo di arrivare alla prima paga.
@@ -698,7 +711,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 22 dicembre 2026 (0.30.0).
+Aggiornato al 22 dicembre 2026 (0.31.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

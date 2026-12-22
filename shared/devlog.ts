@@ -7,6 +7,23 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.31.0",
+    date: "2026-12-22",
+    title: "Mentre non c'eri",
+    tags: ["notifiche"],
+    items: [
+      "Dopo un'ora o più di assenza, al rientro trovi un riassunto: quanto è cambiato il conto e il calore, i guai per primi, chi ti ha scritto, i territori presi o persi dalla crew, le notizie che ti riguardano. Un tocco apre la lettera; «Ho visto» lo chiude. Se non lo leggi si allunga, non si perde.",
+      "Se vuoi, il gioco ti avvisa anche sul telefono o sul computer quando non sei collegato: si attiva dal riassunto o dalla scheda Feed, un dispositivo alla volta. Scegli fra guai, persone e conti. Poche al giorno, mai di notte, e senza dettagli sulla schermata di blocco.",
+    ],
+    en: {
+      title: "While you were away",
+      items: [
+        "After an hour or more away you come back to a summary: how your account and heat have changed, trouble first, who wrote to you, turf your crew won or lost, and the news that concerns you. A tap opens the letter; “Got it” closes it. If you don't read it, it grows instead of getting lost.",
+        "If you like, the game can also notify you on your phone or computer when you're offline: turn it on from the summary or the Feed tab, one device at a time. Choose among trouble, people and accounts. A few a day, never at night, and no details on the lock screen.",
+      ],
+    },
+  },
+  {
     v: "0.30.0",
     date: "2026-12-22",
     title: "Una guida per chi comincia",

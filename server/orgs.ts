@@ -347,6 +347,8 @@ export function installOrgs(game: Game) {
   };
 
   return {
+    /** Le notizie da un certo momento, dalla più recente. */
+    newsSince: (t: number) => state.news.filter((n) => n.at > t).reverse(),
     news,
     /** I concorrenti di un'organizzazione. */
     rivalsOf: (n: NodeDoc) => Object.keys(org(n).rivals).filter((id) => game.nodes.get(id)),

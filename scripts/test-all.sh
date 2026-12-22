@@ -8,7 +8,7 @@ JOBS="${JOBS:-4}"
 run() {
   local t="$1" port=$((BASE + $2)) pid
   export AETHER_DB="$TMP/$t.db"
-  AETHER_DEV=1 AETHER_FAST=1 AETHER_PORT="$port" node server/main.ts > "$TMP/$t.server.log" 2>&1 &
+  AETHER_DEV=1 AETHER_FAST=1 AETHER_PORT="$port" AETHER_PUSH_TEST="http://127.0.0.1:$((port + 1000))" node server/main.ts > "$TMP/$t.server.log" 2>&1 &
   pid=$!
   for _ in $(seq 100); do curl -s -o /dev/null "http://127.0.0.1:$port/health" && break; sleep 0.1; done
   if node "scripts/$t.ts" "$port" > "$TMP/$t.log" 2>&1; then echo "OK    $t"; else echo "FAIL  $t (vedi $TMP/$t.log)"; touch "$TMP/fallito"; fi
@@ -21,7 +21,7 @@ run() {
 export -f run
 i=0
 # i più lunghi per primi, così le corsie finiscono insieme
-for t in smoke-world smoke-depth smoke-blue smoke-malware smoke-net smoke-bbs smoke-zones smoke-surprises smoke smoke-gateway smoke-market smoke-soc smoke-admin smoke-grid smoke-rotors smoke-tones smoke-bio smoke-life smoke-orgs smoke-citizens smoke-stocks smoke-jobs smoke-ownbbs smoke-intel smoke-law smoke-aftermath smoke-session smoke-domino smoke-nemesis smoke-turf smoke-leaks smoke-longops smoke-robust smoke-guide; do
+for t in smoke-world smoke-depth smoke-blue smoke-malware smoke-net smoke-bbs smoke-zones smoke-surprises smoke smoke-gateway smoke-market smoke-soc smoke-admin smoke-grid smoke-rotors smoke-tones smoke-bio smoke-life smoke-orgs smoke-citizens smoke-stocks smoke-jobs smoke-ownbbs smoke-intel smoke-law smoke-aftermath smoke-session smoke-domino smoke-nemesis smoke-turf smoke-leaks smoke-longops smoke-robust smoke-guide smoke-away; do
   echo "$t $i"
   i=$((i + 1))
 done | xargs -P "$JOBS" -L1 bash -c 'run "$0" "$1"'

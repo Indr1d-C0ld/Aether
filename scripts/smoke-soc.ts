@@ -120,6 +120,8 @@ console.log("== IL ROSSO STACCA IL SENSORE");
 await redIn();
 await red.do("alter", { recordId: recs[0]!.id, field: "grade", value: f.value });
 await red.do("sweepSensors");
+// lo 0-day è già servito una volta: con l'usura (server/blackmarket.ts) potrebbe trovare la falla chiusa
+await red.do("black", { dev: true, uses: { scrub: 0 } });
 await red.do("devGrant", { exploit: "scrub" });
 await sleep(1200);
 await red.do("useItem", { key: red.state!.me.storage.find((s) => s.item?.code === "scrub")!.key });

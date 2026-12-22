@@ -2914,6 +2914,7 @@ export class Game {
       counters: a.counters,
       admin: Boolean(a.staff),
       createdAt: a.createdAt,
+      away: this.awayView?.(a) ?? null,
       guide: a.guide ? { ...a.guide, done: this.nodes.get(SCHOOL[a.faction])?.patch?.by === a.id && this.nodes.get(SCHOOL[a.faction])!.patch!.until > now() } : null,
       account: a.account,
       pending: a.pending.map((p) => ({ amount: p.amount, clearAt: p.clearAt, from: p.from })),
@@ -3339,7 +3340,7 @@ export class Game {
       else if (a === "wardial") this.deed(agent, "wardial", null);
       else if (a === "preside") this.deed(agent, "preside", this.node(String(p.nodeId)));
       else if (a === "deploySensor") this.deed(agent, "sensor", this.node(String(p.nodeId)));
-      if (!["readMail", "dropFile", "take", "abandon", "irc", "ircSync", "guide", "grid", "rotor", "tone", "scope", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak"].includes(a)) this.bump(agent, `a:${a}`);
+      if (!["readMail", "dropFile", "take", "abandon", "irc", "ircSync", "guide", "grid", "rotor", "tone", "scope", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "away", "push"].includes(a)) this.bump(agent, `a:${a}`);
       if (a === "sys") this.bump(agent, `sys:${String(p.cmd)}`);
       if (a === "connect") {
         const op = this.ops.get(agent.id);
@@ -3443,6 +3444,8 @@ export class Game {
   /** Un habitué blu ripulisce un sistema da un ceppo selvatico. */
   mwCure: (() => { org: string; name: string } | null) | null = null;
   mwXp: ((a: Agent) => number) | null = null;
+  /** Il riassunto di quello che è successo mentre era via (server/away.ts). */
+  awayView: ((a: Agent) => import("../shared/away.ts").AwayReport | null) | null = null;
   onPulse: (() => void)[] = [];
   // barriere biometriche (server/bio.ts)
   bioKind: ((n: WNode) => string | null) | null = null;
