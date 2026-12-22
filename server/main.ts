@@ -30,6 +30,7 @@ import { installNemesis } from "./nemesis.ts";
 import { installTurf } from "./turf.ts";
 import { installLeaks } from "./leaks.ts";
 import { installLongOps } from "./longops.ts";
+import { installHeist } from "./heist.ts";
 import { installAway } from "./away.ts";
 import type { AdminSession } from "../shared/admin.ts";
 import type { ClientMsg, Faction, NodeView, ServerMsg } from "../shared/types.ts";
@@ -285,6 +286,7 @@ const nemesis = installNemesis(game, orgs);
 const turf = installTurf(game, orgs, social);
 installLeaks(game, orgs);
 const longops = installLongOps(game, orgs, zones, citizens);
+const heist = installHeist(game, orgs);
 const away = installAway(game, orgs);
 
 const bbsAdminAct = bbs.adminAct;
@@ -549,7 +551,7 @@ function pushState(agentId: string, full = false) {
 }
 
 /** I moduli che tengono uno stato proprio. */
-const modules = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away };
+const modules = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away, heist };
 function saveAll() {
   // un modulo che non riesce a salvare non deve impedirlo agli altri
   for (const [name, m] of Object.entries(modules))
@@ -589,7 +591,7 @@ setInterval(() => {
       game.dirty.delete(id);
       continue;
     }
-    if (game.ops.has(id) || tickN % 4 === 0)
+    if (game.ops.has(id) || heist.live(id) || tickN % 4 === 0)
       try {
         pushState(id);
       } catch (err) {

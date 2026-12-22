@@ -26,6 +26,7 @@
   ". Se cade, cadono anche loro.": ". If it falls, they fall too.",
   ". Si stufa se resti tranquillo (calore sotto 15) per un giorno intero": ". They give up if you lie low (heat below 15) for a full day",
   ". Vuole": ". Wants",
+  "· abitante": "· resident",
   "· adesso": "· right now",
   "· blocco": "· block",
   "· buono ancora": "· still good for",
@@ -37,6 +38,7 @@
   "· contro-trace ×": "· counter-trace ×",
   "· da": "· by",
   "· dalle": "· since",
+  "· distratto": "· distracted",
   "· fama": "· fame",
   "· finisce fra": "· ends in",
   "· firma pubblicata": "· signature published",
@@ -117,6 +119,8 @@
   "× di recente (−": "× recently (−",
   "▬ la tua": "▬ yours",
   "▬ registrata": "▬ recorded",
+  "▲ Buona": "▲ Good",
+  "▼ Pessima": "▼ Awful",
   "● rotore allineato · ○ simbolo giusto sul rotore sbagliato. Un simbolo può ripetersi.": "● rotor aligned · ○ right symbol on the wrong rotor. A symbol can repeat.",
   "☾ notte": "☾ night",
   "♪ musica": "♪ music",
@@ -243,6 +247,7 @@
   "Alla chiusura c'è dentro l'incasso della giornata. Al mattino il fondo cassa e basta. Non serve una laurea.": "At closing it holds the whole day's takings. In the morning, just the float. You don't need a degree.",
   "Alla concorrenza": "To the competition",
   "Alla Guardia": "To the Guard",
+  "Allarme": "Alarm",
   "Allegati compromettenti": "Incriminating attachments",
   "allegato copiato nel tuo archivio: al ricettatore interessa": "attachment copied to your archive: the fence will be interested",
   "allerta": "alert",
@@ -370,6 +375,7 @@
   "Aree messaggi": "Message areas",
   "Aree messaggi (al massimo": "Message areas (at most",
   "Argento": "Silver",
+  "Ariete": "Battering ram",
   "armamenti": "arms",
   "Armonica": "Harmonic",
   "ARRESTATO": "ARRESTED",
@@ -407,6 +413,7 @@
   "Atene": "Athens",
   "ateneo": "university",
   "Ateneo storico. Sicurezza da manuale del 2031.": "Historic university. Textbook 2031 security.",
+  "Atrio": "Lobby",
   "ATTACCO A DIZIONARIO": "DICTIONARY ATTACK",
   "ATTENDO LA SCELTA DEI PRIMI BERSAGLI.": "AWAITING SELECTION OF FIRST TARGETS.",
   "Attento a scriverlo così in chiaro. Ma grazie.": "Careful writing it so openly. But thanks.",
@@ -467,6 +474,7 @@
   "Banco di assemblaggio ·": "Assembly bench ·",
   "Banco RAM 4 GQ": "4 GQ RAM Bank",
   "Banco RAM 8 GQ": "8 GQ RAM Bank",
+  "Banda affiatata": "Tight-Knit Gang",
   "banda sconosciuta": "unknown gang",
   "Bandiera": "Flag",
   "bar di cowboy della console": "console cowboy bar",
@@ -547,7 +555,9 @@
   "Borsa nera": "Black Market",
   "borsa valori": "stock exchange",
   "Botnet che rende": "Botnet That Pays",
+  "bottino": "loot",
   "Bottino": "Loot",
+  "bottino doppio, e rumore": "double loot, and noise",
   "Bozza della fusione ostile con Cobalt Dynamics.": "Draft of the hostile merger with Cobalt Dynamics.",
   "Bozza di un articolo non ancora pubblicato.": "Draft of an article not yet published.",
   "Bravo. La prossima volta mettilo in loop prima, non all'ottanta.": "Nice. Next time loop it earlier, not at eighty.",
@@ -677,8 +687,10 @@
   "Caveau": "Vault",
   "Caveau dati": "Data vault",
   "Caveau dati di una farmaceutica. Quello che custodisce pesa più di quanto una testa possa portare.": "Data vault of a pharmaceutical company. What it holds weighs more than a head can carry.",
+  "Cavedio": "Light shaft",
   "Cavia": "Guinea Pig",
   "Cavo": "Cable",
+  "Ce l'avete fatta": "You made it",
   "Celebre": "Famous",
   "Cellula": "Cell",
   "cellula blu": "blue cell",
@@ -764,6 +776,7 @@
   "Chiama": "Call",
   "Chiama il sysop": "Page the sysop",
   "Chiama l'amministratore e registra": "Call the admin and record",
+  "chiama un handle": "call a handle",
   "Chiamate ai BBS": "BBS calls",
   "Chiami da": "Calling from",
   "Chiamo da un 2400 preso usato, ci metto un quarto d'ora a leggere la bacheca. Ma ci sono.\nCellula rossa, da tre settimane. Ancora nessun arresto, toccando ferro.": "Calling from a secondhand 2400, takes me a quarter of an hour to read the board. But I'm here.\nRed cell, three weeks now. No arrests yet, knock on wood.",
@@ -873,11 +886,13 @@
   "Colpi di scena": "Plot twists",
   "Colpi in orario d'ufficio": "Office-hours hits",
   "Colpi in pausa pranzo": "Lunch-break hits",
+  "Colpi in squadra": "Team heists",
   "Colpi nel fine settimana": "Weekend hits",
   "Colpi riusciti": "Successful Hits",
   "Colpo di scena": "Plot Twist",
   "Colpo di spugna": "Wiped Clean",
   "Colpo grosso": "Big Score",
+  "Colpo impossibile": "Impossible score",
   "Colpo sicuro": "Sure Shot",
   "Coltellino svizzero": "Swiss Army Knife",
   "Comandi di sistema": "System commands",
@@ -927,6 +942,7 @@
   "concessionaria": "car dealer",
   "Concorrenti": "Competitors",
   "Condizione": "Condition",
+  "Condotti": "Vents",
   "Confermo dall'Asia: qui è già domani, e funziona ancora.": "Confirming from Asia: it's already tomorrow here, and it still works.",
   "Confermo, anche dalle mie parti.": "Confirmed, same here.",
   "Confermo. Provato ieri sera, è andata esattamente così.": "Confirmed. Tried it last night, it went exactly like that.",
@@ -1170,6 +1186,7 @@
   "Debito iscritto": "Registered debt",
   "deceduto": "deceased",
   "deceduto in reparto": "died on the ward",
+  "decide chi ha organizzato": "whoever set it up decides",
   "Decifra": "Decrypt",
   "Decifra i file sul posto. La versione deve eguagliare la cifratura.": "Decrypts files on the spot. The version must match the encryption.",
   "Decifra lì un file": "Decrypt a file there",
@@ -1184,6 +1201,7 @@
   "Denaro": "Money",
   "Denaro in transito": "Money in transit",
   "denunciare è roba da blu": "reporting is a blue thing",
+  "Depistaggio": "Decoy",
   "Depistalo ·": "Throw them off ·",
   "Deposito codici": "Code depot",
   "deseleziona": "deselect",
@@ -1237,6 +1255,8 @@
   "Dischetto trovato nel parcheggio": "Floppy found in the parking lot",
   "Disco d'identità": "Identity Disc",
   "Disco Zip": "Zip Disk",
+  "discrete": "decent",
+  "discreto": "decent",
   "discussione chiusa: troppo lunga": "thread closed: too long",
   "discussione inesistente": "no such thread",
   "disegna le insegne ANSI di mezza scena": "draws the ANSI signs for half the scene",
@@ -1259,6 +1279,7 @@
   "Diventa admin su un PC di casa": "Become admin on a home PC",
   "Diventa autocosciente alle 2:14 del mattino, ora della costa est. Per ora risponde ancora al login.": "Becomes self-aware at 2:14 a.m. Eastern time. For now it still answers the login.",
   "diventare élite su un BBS": "become elite on a BBS",
+  "Diversivo": "Diversion",
   "Dizionari lanciati": "Dictionaries run",
   "Dizionario": "Dictionary",
   "documenti aziendali": "corporate documents",
@@ -1280,14 +1301,17 @@
   "Dove il sole non sorge mai": "Where the Sun Never Rises",
   "Dublino": "Dublin",
   "Due colonne: quella vera e quella per il fisco. Differiscono di parecchio.": "Two columns: the real one and the one for the tax man. They differ quite a bit.",
+  "due varchi in più, e rumore": "two more gates, and noise",
   "Duecento abbonati, un armadio di modem e un tecnico solo.": "Two hundred subscribers, a cabinet of modems and a single technician.",
   "Duellante": "Duelist",
   "Duelli persi": "Duels lost",
   "Duelli vinti": "Duels won",
   "Duello": "Duel",
+  "dura": "tough",
   "Durata": "Duration",
   "è al verde anche lui": "they're broke too",
   "e altre": "and others",
+  "È andata male": "It went wrong",
   "e Co.": "& Co.",
   "è dell'altra cellula": "belongs to the other cell",
   "E dopo, se ti va, una bella partita a scacchi.": "And afterwards, if you feel like it, a nice game of chess.",
@@ -1393,6 +1417,7 @@
   "Faccio il turno di notte per un cliente che non posso nominare. Leggo qui per capire come ragionate. Se vi serve sapere come si legge un log dall'altra parte, chiedete.": "I work the night shift for a client I can't name. I read here to understand how you think. If you ever need to know how a log reads from the other side, ask.",
   "Faccio un censimento. Io un 14.4 esterno con le lucine, che è metà del motivo per cui l'ho comprato.\nDite marca, velocità e quante volte al giorno cade la linea.": "Taking a census. I have an external 14.4 with the little lights, which is half the reason I bought it.\nPost brand, speed and how many times a day your line drops.",
   "Faccio un censimento. Io un 14.4 esterno con le lucine, che è metà del motivo per cui l'ho comprato. Dite marca, velocità e quante volte al giorno cade la linea.": "Taking a census. I have an external 14.4 with the little lights, which is half the reason I bought it. Post brand, speed and how many times a day your line drops.",
+  "facile": "easy",
   "Fai 3 ricerche negli archivi": "Run 3 archive searches",
   "Fai da te": "DIY",
   "Falla arrivare da sola su 3 sistemi": "Let it reach 3 systems on its own",
@@ -1515,6 +1540,7 @@
   "Forse non nota niente. Se nota, il trace accelera.": "Maybe they notice nothing. If they do, the trace speeds up.",
   "Forse se ne va. Forse no.": "Maybe they leave. Maybe not.",
   "Fortificatore": "Fortifier",
+  "Forza": "Force it",
   "Forza la password": "Crack the password",
   "Forza la password admin un carattere alla volta. Rumoroso: ogni carattere costa CPU.": "Cracks the admin password one character at a time. Noisy: every character costs CPU.",
   "Forzatura": "Forced Entry",
@@ -1538,6 +1564,7 @@
   "funziona solo dentro un gateway": "only works inside a gateway",
   "Funziona. Ma una volta sola: poi cambiano tutto.": "It works. But only once: then they change everything.",
   "funzionario pubblico": "civil servant",
+  "fuori all'ultimo momento": "out at the last moment",
   "fuori canale ·": "off-channel ·",
   "Fuori dalla mappa": "Off the Map",
   "Fuori è buio, il modem è caldo, e ho finito le cose da leggere.\nQualcuno ha un file di testo nuovo? Qualsiasi cosa. Anche le istruzioni di una lavatrice.": "It's dark outside, the modem is warm, and I've run out of things to read.\nAnyone got a new text file? Anything. Even washing machine instructions.",
@@ -1545,6 +1572,7 @@
   "Fuori orario risponde la segreteria. Chi l'ha registrata dicendo anche il numero interno della sala macchine è pregato di rifarla.": "After hours the answering machine picks up. Whoever recorded it while also giving out the machine room's extension is asked to redo it.",
   "Fuori porta": "Day Trip",
   "fuori registro": "off the books",
+  "fuori, puliti": "out, clean",
   "furtivita": "stealth",
   "furtività": "stealth",
   "Furtività": "Stealth",
@@ -1613,6 +1641,7 @@
   "giustizia": "justice",
   "Giustizia e rischio": "Justice and risk",
   "Giustiziere": "Vigilante",
+  "gli altri vi hanno portati fuori": "the others got you out",
   "Gli autori sono ignoti.": "The perpetrators are unknown.",
   "Gli esperimenti dell'ultimo mese, con i risultati veri.": "Last month's experiments, with the real results.",
   "gli incastri sono lavoro da rossi": "frame-ups are reds' work",
@@ -1649,6 +1678,7 @@
   "Guarda la tua mappa: c'è un numero che non trovi su nessun elenco.": "Look at your map: there's a number you won't find on any list.",
   "Guardati pure intorno. Quando vuoi tornare al contratto, stacca e collegati al bersaglio.": "Feel free to look around. When you want to get back to the contract, disconnect and connect to the target.",
   "Guardi cosa fa e dove va: impari qualcosa, ma potrebbe accorgersene.": "You watch what they do and where they go: you learn something, but they might notice.",
+  "guardia": "guard",
   "Guardia del Reticolo": "Lattice Guard",
   "GUARDIA DEL RETICOLO": "LATTICE GUARD",
   "GUARDIA DI FINANZA": "TAX POLICE",
@@ -1685,6 +1715,7 @@
   "Hack/Phreak Radio «Hard Harry»": "Hack/Phreak Radio “Hard Harry”",
   "Hai attraversato un relay avvelenato (": "You crossed a poisoned relay (",
   "hai cambiato bandiera da meno di un giorno: aspetta": "you switched sides less than a day ago: wait",
+  "hai già chiamato abbastanza gente": "you've called enough people already",
   "hai già cinque offerte aperte": "you already have five open offers",
   "hai già il migliore": "you already have the best",
   "hai già passato la guida": "you're past the guide already",
@@ -1949,6 +1980,7 @@
   "Il Ricettatore": "The Fence",
   "il ricettatore non tocca i carichi dei corrieri": "the fence won't touch couriers' cargo",
   "Il ritorno": "The Return",
+  "Il ritrovo si è sciolto: è passato troppo tempo.": "The meeting broke up: too much time went by.",
   "Il rumore giusto: strumenti una volta e mezza più veloci per 30 secondi.": "The right noise: tools one and a half times faster for 30 seconds.",
   "Il rumore in più accelera il trace per un minuto.": "The extra noise speeds up the trace for a minute.",
   "Il segnalatore chiama casa: il tuo indirizzo arriva ai blu, e il calore sale.": "The canary phones home: your address reaches the blues, and your heat goes up.",
@@ -1997,6 +2029,7 @@
   "Il tuo Monitor Bypass rileva": "Your Monitor Bypass detects",
   "Il tuo Monitor Bypass rileva un sensore su questo nodo.": "Your Monitor Bypass detects a sensor on this node.",
   "Il tuo nome è in un fascicolo: i monitor ti risalgono il 10% più in fretta.": "Your name is in a dossier: monitors trace you 10% faster.",
+  "Il tuo posto:": "Your seat:",
   "Il tuo RAT ti apre la porta: sei dentro come operatore.": "Your RAT opens the door: you're in as an operator.",
   "Il tuo terminale. Ha un indirizzo e un log: se qualcuno ci entra, lo vedi qui.": "Your terminal. It has an address and a log: if someone gets in, you see it here.",
   "Il tuo worm è al lavoro qui": "Your worm is at work here",
@@ -2062,6 +2095,7 @@
   "in regalo": "as a gift",
   "in rubrica non c'è nessuno che tu non conosca già": "there's no one in the directory you don't already know",
   "in sciopero": "on strike",
+  "In tre si fa prima": "Three Hands Are Faster",
   "in ufficio": "at the office",
   "In vendita": "For sale",
   "in vita": "alive",
@@ -2192,6 +2226,7 @@
   "Ipocondriaco no": "Not a Hypochondriac",
   "Ippocrate": "Hippocrates",
   "irreperibile": "untraceable",
+  "Irruzione": "Entry",
   "iscrizione in attesa di approvazione dell'amministratore": "registration pending administrator approval",
   "iscrizione ricevuta: l'amministratore deve approvarla prima che tu possa entrare": "registration received: the administrator must approve it before you can get in",
   "Iscrizioni": "Sign-ups",
@@ -2211,6 +2246,7 @@
   "Kolossal": "Epic",
   "L'accesso admin vuole anche": "Admin access also wants",
   "L'accesso admin vuole anche un campione biometrico dell'amministratore": "Admin access also wants a biometric sample from the administrator",
+  "l'allarme è scattato": "the alarm went off",
   "L'amico del sistemista": "The Sysadmin's Friend",
   "l'amministratore": "the admin",
   "L'amministratore è in linea": "The admin is online",
@@ -2260,10 +2296,12 @@
   "l'uno": "each",
   "L'uomo nell'ombra": "The Man in the Shadows",
   "L'uovo del cuculo": "The Cuckoo's Egg",
+  "l'uscita è ancora chiusa": "the exit is still closed",
   "La banca dei cartelli e dei ministri. Sicurezza di primo livello.": "The bank of cartels and ministers. Top-tier security.",
   "La banca della gente comune: stipendi, mutui, pensioni. Sicurezza onesta, niente di più.": "The bank of ordinary people: paychecks, mortgages, pensions. Honest security, nothing more.",
   "La banca vince sempre": "The Bank Always Wins",
   "La bancarella": "The stall",
+  "La banda degli onesti": "Honor Among Thieves",
   "La barra ci mette otto secondi. La griglia, se la so leggere, tre. E se mi avanzano due sonde non resta nemmeno la riga nel log.\nQualcuno la usa a mano sopra la propria versione?": "The bar takes me eight seconds. The grid, if I can read it, three. And if I have two probes left over, there's not even a line left in the log.\nDoes anyone use it by hand on top of their own version?",
   "La barra ci mette otto secondi. La griglia, se la so leggere, tre. E se mi avanzano due sonde non resta nemmeno la riga nel log. Qualcuno la usa a mano sopra la propria versione?": "The bar takes me eight seconds. The grid, if I can read it, three. And if I have two probes left over, there's not even a line left in the log. Does anyone use it by hand on top of their own version?",
   "la barriera è già aperta": "the barrier is already open",
@@ -2290,6 +2328,7 @@
   "La griglia del firewall conviene?": "Is the firewall grid worth it?",
   "La Guardia del Reticolo ha chiuso il cerchio": "The Lattice Guard has closed the loop",
   "La Guardia del Reticolo: «Risaliamo sempre all'origine». Poi, a microfoni spenti: «Quasi sempre».": "The Lattice Guard: “We always trace it to the source.” Then, with the mics off: “Almost always.”",
+  "la guardia di quella via se ne va": "the guard on that way leaves",
   "la Guardia lo conosce già": "the Guard already knows it",
   "la linea cade ogni venti minuti, lei no": "the line drops every twenty minutes, but not them",
   "la linea della sicurezza è muta: allerta spenta": "the security line is dead: alert off",
@@ -2318,6 +2357,8 @@
   "La sequenza di un colpo pulito, passo per passo.": "The sequence of a clean hit, step by step.",
   "La serratura sono io": "I Am the Lock",
   "La sessione è scaduta: rientra con handle e chiave.": "Your session has expired: log back in with handle and passkey.",
+  "la squadra si è sciolta": "the team fell apart",
+  "La stangata": "The Sting",
   "La strada è pronta. Quando sei dentro si apre la Console.": "The route is ready. Once you're in, the Console opens.",
   "la taglia è su di te": "the bounty is on you",
   "La talpa è bruciata": "The mole is burned",
@@ -2331,6 +2372,7 @@
   "La tua nemesi": "Your nemesis",
   "La tua riga sul muro": "Your line on the wall",
   "La tua taglia è in bacheca.": "Your bounty is on the Board.",
+  "la vedetta di quella via se ne va": "the sentry on that way leaves",
   "La velocità dipende dal modem. Guarda il trace: se arriva in fondo, ti hanno preso.": "Speed depends on your modem. Watch the trace: if it reaches the end, they've got you.",
   "la voce": "the voice",
   "Labirinto": "Labyrinth",
@@ -2350,6 +2392,7 @@
   "Lancia contro-trace": "Launch counter-trace",
   "Lancia un'analisi forense": "Run a forensic analysis",
   "lasci correre": "you let it ride",
+  "Lasci la squadra? Un abitante prende il tuo posto e non prendi niente.": "Leave the team? A resident takes your seat and you get nothing.",
   "lasci perdere": "you let it go",
   "Lasci perdere: non è il tuo lavoro, stanotte.": "You let it go: it's not your job tonight.",
   "Lascia": "Leave",
@@ -2365,8 +2408,11 @@
   "lavora per te": "works for you",
   "Lavora solo quando nel fuso del sistema è notte: di giorno non esiste.": "Works only when it's night in the system's time zone: by day it doesn't exist.",
   "Lavorano anche quando sei scollegato.": "They work even when you're offline.",
+  "Lavoretto": "Small job",
+  "Lavori con altri giocatori": "Jobs with other players",
   "Lavori dal sottobosco del Reticolo.": "Jobs from the Lattice underworld.",
   "Lavori difficili": "Hard Jobs",
+  "Lavori in squadra riusciti": "Team jobs pulled off",
   "Lavori su di lui invece che sul sistema: forse scopri chi è.": "You work on them instead of the system: you might find out who they are.",
   "Lavoro da casa": "Working from home",
   "Lavoro finito: stacca": "Job done: disconnect",
@@ -2519,6 +2565,7 @@
   "MADRE": "MOTHER",
   "Maestro": "Master",
   "magazziniere": "warehouse worker",
+  "Magazzino": "Warehouse",
   "mai chiamato": "never called",
   "Mai esistita": "Never Existed",
   "Mai esistito": "Never Happened",
@@ -2562,6 +2609,7 @@
   "Me lo segno. La settimana scorsa mi è successa una cosa simile.": "Noting that down. Something similar happened to me last week.",
   "meccanico": "mechanic",
   "Mecenate": "Patron",
+  "media": "medium",
   "Mediatore: ancora": "Broker:",
   "Medica": "Medical",
   "Medici fuoriusciti da un ospedale più grande, con i pazienti al seguito.": "Doctors who left a bigger hospital, patients in tow.",
@@ -2574,6 +2622,7 @@
   "memoria piena": "memory full",
   "meno di un'ora": "less than an hour",
   "meno maiuscole, più upload": "fewer caps, more uploads",
+  "Mensa": "Canteen",
   "Mensa aziendale": "Company Cafeteria",
   "Mente al sistema operativo: i processi non ci sono, i file non ci sono, tu non ci sei.": "Lies to the operating system: the processes aren't there, the files aren't there, you aren't there.",
   "Mentre non c'eri": "While you were away",
@@ -2611,6 +2660,7 @@
   "Mettila in guardia": "Warn her",
   "mezzo patchato": "half patched",
   "Mi avete convinto: compro l'antivirus.": "You've convinced me: I'm buying the antivirus.",
+  "Mi fido di te": "I Trust You",
   "Mi hanno dato un'utenza ospite.": "They gave me a guest account.",
   "Mi hanno offerto il doppio per passare i progetti alla concorrenza. Ti mando la bozza del contratto: dimmi che ne pensi.": "They offered me double to hand the designs to the competition. I'm sending you the draft contract: tell me what you think.",
   "Mi hanno spostata, o lasciata a casa. Da qui non vedo più niente.": "They moved me, or let me go. I can't see anything from here anymore.",
@@ -2643,11 +2693,13 @@
   "modem occupato": "modem busy",
   "modifiche salvate": "changes saved",
   "Moduli trovati": "Modules found",
+  "Molla tutto": "Bail out",
   "Mondo": "World",
   "MONITOR · FEED IN LOOP": "MONITOR · LOOPED FEED",
   "Monitor confusi": "Monitors fooled",
   "Monopolio": "Monopoly",
   "Monta": "Install",
+  "Montacarichi": "Freight lift",
   "Montréal": "Montreal",
   "moroso": "in arrears",
   "Mosca": "Moscow",
@@ -2724,6 +2776,7 @@
   "Nessun file.": "No files.",
   "Nessun focolaio in questo momento.": "No outbreaks right now.",
   "nessun giornale vuole pubblicarlo": "no paper wants to publish it",
+  "nessun handle con quel nome": "no handle by that name",
   "nessun imprevisto in corso": "no twist in progress",
   "nessun monitor": "no monitor",
   "nessun monitor attivo su questo nodo": "no monitor active on this node",
@@ -2767,6 +2820,7 @@
   "nessuna tua riga nel log": "none of your lines in the log",
   "nessuna utenza con quel nome": "no line under that name",
   "nessuno": "none",
+  "Nessuno": "Nobody",
   "Nessuno è chi dice di essere": "Nobody Is Who They Say They Are",
   "Nessuno è passato di qui": "Nobody Came Through Here",
   "Nessuno è pulito": "Nobody's Clean",
@@ -2846,6 +2900,7 @@
   "Non è bravura: è ordine. Proxy, firewall, dentro, bonifico, log, fuori. Sempre in quest'ordine, sempre con gli stessi tempi.\nChi improvvisa lascia la riga CONNECT. Chi lascia la riga CONNECT riceve posta dal distretto.": "It's not skill: it's order. Proxy, firewall, in, transfer, log, out. Always in that order, always with the same timing.\nWhoever improvises leaves the CONNECT line. Whoever leaves the CONNECT line gets mail from the precinct.",
   "Non è bravura: è ordine. Proxy, firewall, dentro, bonifico, log, fuori. Sempre in quest'ordine, sempre con gli stessi tempi. Chi improvvisa lascia la riga CONNECT. Chi lascia la riga CONNECT riceve posta dal distretto.": "It's not skill: it's order. Proxy, firewall, in, transfer, log, out. Always in that order, always with the same timing. Whoever improvises leaves the CONNECT line. Whoever leaves the CONNECT line gets mail from the precinct.",
   "non è cascato nel depistaggio": "didn't fall for the decoy",
+  "non è della tua cellula": "not in your cell",
   "non è il suo indirizzo": "that's not their address",
   "non è il tuo mestiere": "it's not your line of work",
   "non è la persona giusta. Il cliente ha chiuso il contratto.": "not the right person. The client closed the contract.",
@@ -2882,6 +2937,7 @@
   "non la conosci: i nomi si leggono negli organici": "you don't know her: names are read off the staff lists",
   "non lette": "unread",
   "non ne hai": "you have none",
+  "non ne hai più": "you have none left",
   "Non nota niente.": "They notice nothing.",
   "non ora": "not now",
   "Non per iscritto, di solito": "Not in writing, usually",
@@ -2903,6 +2959,7 @@
   "non scrive mai prima di mezzanotte": "never posts before midnight",
   "non sei collegato": "you're not connected",
   "non sei in custodia": "you're not in custody",
+  "non sei in nessuna squadra": "you're not on any team",
   "non sei in una crew": "you're not in a crew",
   "Non sei in una crew: le città le tengono gli altri.": "You're not in a crew: the others hold the cities.",
   "Non sei solo": "You're Not Alone",
@@ -2917,6 +2974,7 @@
   "Non si replica: si traveste. È l'unico vettore che puoi caricare su un BBS come se fosse un programma pirata.": "It doesn't replicate: it disguises itself. The only vector you can upload to a BBS as if it were a pirated program.",
   "non si smonta hardware a connessione aperta": "can't unmount hardware with a connection open",
   "non siete abbastanza amici": "you're not close enough",
+  "non siete ancora dentro": "you're not inside yet",
   "Non sono d'accordo su niente, ma è scritto bene.": "I disagree with everything, but it's well written.",
   "Non sono d'accordo, ma è scritto bene.": "I disagree, but it's well written.",
   "non stai cercando la retina di nessuno: prima trova uno scanner": "you're not after anyone's retina: find a scanner first",
@@ -3185,7 +3243,9 @@
   "pizzeria a domicilio (30 minuti o è gratis)": "pizza delivery (30 minutes or it's free)",
   "Platino": "Platinum",
   "Plusvalenza": "Capital Gain",
+  "poche": "little",
   "Pochi soldi, idee costose, e un brevetto in arrivo.": "Little money, expensive ideas, and a patent on the way.",
+  "poco": "little",
   "poliambulatorio": "outpatient clinic",
   "Polimorfico": "Polymorphic",
   "Polimorfico o rootkit?": "Polymorphic or rootkit?",
@@ -3222,6 +3282,7 @@
   "Posta": "Mail",
   "posta fra 100 e 20.000 CR": "stake between 100 and 20,000 CR",
   "Posta interna": "Internal Mail",
+  "posto occupato": "seat taken",
   "Power Glove modificato": "Modified Power Glove",
   "pranzo": "lunch",
   "Praticante": "Practitioner",
@@ -3317,6 +3378,9 @@
   "prova di uno scandalo": "proof of a scandal",
   "prova inviata": "test sent",
   "provato, pulito": "tested, clean",
+  "prove": "evidence",
+  "Prove": "Evidence",
+  "prove doppie, e rumore": "double evidence, and noise",
   "Prove finite: chiave ruotata. Resta il Decrypter.": "Attempts used up: key rotated. The Decrypter remains.",
   "Prove finite: la chiave è stata ruotata": "Out of tries: the key has been rotated",
   "Prove finite: la chiave è stata ruotata e il monitor ti ha sentito.": "Attempts used up: the key was rotated and the monitor heard you.",
@@ -3386,6 +3450,7 @@
   "quel file non ha niente di speciale": "that file is nothing special",
   "quel gateway è ancora protetto": "that gateway is still protected",
   "quel modulo non si compra": "that module isn't for sale",
+  "quel ritrovo non c'è più": "that meeting is gone",
   "quell'handle è appena arrivato: il giudice non firma": "that handle just arrived: the judge won't sign",
   "quell'indirizzo non è più suo": "that address is no longer theirs",
   "Quella cosa": "That thing",
@@ -3457,6 +3522,7 @@
   "Recupero": "Recovery",
   "Regali agli abitanti": "Gifts to residents",
   "Regali avvelenati": "Poisoned Gifts",
+  "Regia": "Lookout",
   "Regione da scandagliare": "Region to scan",
   "Regioni": "Regions",
   "Regioni in cui hai operato": "Regions you operated in",
@@ -3511,6 +3577,7 @@
   "resti zitto": "you stay quiet",
   "Retata": "Crackdown",
   "retata · ancora": "crackdown · for",
+  "Retate in squadra": "Team raids",
   "rete": "network",
   "Rete": "Network",
   "Rete classificata": "Classified network",
@@ -3565,6 +3632,7 @@
   "Ricattatore": "Blackmailer",
   "Ricatti": "Blackmails",
   "Ricatti con uno scandalo": "Scandal blackmails",
+  "ricco": "rich",
   "Ricco": "Rich",
   "ricerca": "research",
   "ricerca di laboratorio": "lab research",
@@ -3703,6 +3771,7 @@
   "sala giochi": "arcade",
   "Sala giochi": "Arcade",
   "sala LAN": "LAN parlor",
+  "Sala macchine": "Machine room",
   "Sala operativa": "Ops room",
   "sala server inquadrata": "server room on camera",
   "Saldatore": "Solderer",
@@ -3727,6 +3796,7 @@
   "Scade presto, paga il 40% in più.": "Expires soon, pays 40% more.",
   "Scadenza trimestrale": "Quarterly deadline",
   "scaduta senza vincitore": "expired with no winner",
+  "Scala di servizio": "Service stairs",
   "Scambi (DCC)": "Trades (DCC)",
   "Scambi conclusi": "Trades completed",
   "Scambio": "Switch",
@@ -3746,12 +3816,14 @@
   "Scansioni del War Dialer": "War Dialer scans",
   "scarica l'APK": "download the APK",
   "Scassinatore": "Safecracker",
+  "Scasso": "Locks",
   "Scatola di Setec Astronomy": "Setec Astronomy Box",
   "Scatola nera di Setec": "Setec's Black Box",
   "Scatto giusto": "The Right Click",
   "scegli almeno un bersaglio": "pick at least one target",
   "Scegli da che parte stare e dove colpire. Il sistema simula il resto.": "Pick a side and where to strike. The system simulates the rest.",
   "Scegli la strada": "Pick your route",
+  "scegli un colpo": "pick a job",
   "scegli un exploit dal tuo archivio": "pick an exploit from your archive",
   "Scegli un fascicolo dall'elenco.": "Pick a dossier from the list.",
   "scegli un file presente sul nodo": "pick a file present on the node",
@@ -3768,6 +3840,7 @@
   "Schedatore": "Cataloger",
   "Schede telefoniche": "Phone cards",
   "schemi di rete": "network diagrams",
+  "schiaccianti": "damning",
   "Scientifica": "Forensics Unit",
   "Sconosciuto": "Unknown",
   "Scontrino": "Receipt",
@@ -3841,11 +3914,14 @@
   "sei già dentro": "you're already in",
   "sei già dentro con quel livello": "you're already in at that level",
   "sei già in una crew": "you're already in a crew",
+  "sei già in una squadra": "you're already on a team",
   "Sei gradi di separazione": "Six Degrees of Separation",
   "Sei guest: puoi leggere il log. Per cancellarlo o installare backdoor serve la password admin.": "You're a guest: you can read the log. Deleting it or installing backdoors takes the admin password.",
   "Sei in arresto": "You're under arrest",
   "sei in custodia: aspetta, o paga la cauzione": "you're in custody: wait, or pay bail",
   "Sei in prima pagina": "You're on the front page",
+  "sei nel mezzo di un colpo in squadra": "you're in the middle of a team heist",
+  "Sei qui": "You're here",
   "Sei regioni, sei colpi, tutti dove era buio. Alla fine ero più stanco io dei loro monitor.\nNon lo rifarò. Fino a sabato.": "Six regions, six hits, all where it was dark. In the end I was more tired than their monitors.\nWon't do it again. Until Saturday.",
   "Sei regioni, sei colpi, tutti dove era buio. Alla fine ero più stanco io dei loro monitor. Non lo rifarò. Fino a sabato.": "Six regions, six hits, all where it was dark. In the end I was more tired than their monitors. Won't do it again. Until Saturday.",
   "Seleziona le mie righe": "Select my lines",
@@ -3856,6 +3932,7 @@
   "Seminato": "Shaken Off",
   "sempre": "always",
   "Sempre in linea": "Always Online",
+  "sensore": "sensor",
   "Sensore attivo": "Sensor active",
   "Sensori": "Sensors",
   "Sensori piazzati": "Sensors deployed",
@@ -3877,6 +3954,7 @@
   "Senza traccia": "No Trace",
   "senza traccia +50%": "no trace +50%",
   "sequenza incompleta": "incomplete sequence",
+  "Sequestra tutto": "Seize it all",
   "sera": "evening",
   "Serie positiva": "Hot Streak",
   "serve almeno un'area messaggi": "at least one message area is required",
@@ -3924,6 +4002,7 @@
   "si collega dall'ufficio, quando il capo è in riunione": "logs on from the office, when the boss is in a meeting",
   "si collega solo prima di andare al lavoro": "only logs on before going to work",
   "si dice che abbia dei debiti. Per saperne di più serve un'indagine.": "rumor has it there are debts. To know more you need an investigation.",
+  "si è fatto giorno": "dawn broke",
   "Si è mosso da solo": "It Moved on Its Own",
   "Si impiantano dalla Console, da admin. I cavalli di Troia si caricano anche nell'area file di un BBS, travestiti da programma pirata.": "Plant them from the Console, as admin. Trojans can also be uploaded to a BBS file area, disguised as a pirate program.",
   "si presidiano solo i nodi bersaglio": "only target nodes can be guarded",
@@ -3934,12 +4013,15 @@
   "Si scrive quello che si è visto, non quello che si sospetta. Ora, nodo, riga del log.": "You write what you saw, not what you suspect. Time, node, log line.",
   "si sfida (e si è sfidati) da 200 XP in su": "you can challenge (and be challenged) from 200 XP up",
   "si usa durante una connessione": "use it during a connection",
+  "Si va": "Let's go",
+  "Si va, con gli abitanti": "Let's go, with residents",
   "Sì, ma poi aggiorna le firme, che se no è tutto inutile.": "Yes, but then update the signatures, otherwise it's all pointless.",
   "Sì, ma solo con trace lento. Se sbagli, il monitor fa un balzo: non è gratis.": "Yes, but only with a slow trace. If you get it wrong, the monitor jumps: it's not free.",
   "Sicario digitale": "Digital Hitman",
   "Sicurezza": "Security",
   "sicurezza e finanza": "security and finance",
   "sicurezza privata": "private security",
+  "siete già dentro": "you're already inside",
   "Sifone": "Siphon",
   "Sigla": "Tag",
   "SIGLA": "TAG",
@@ -3972,6 +4054,7 @@
   "So cosa hai fatto": "I Know What You Did",
   "So tutto di tutti": "I Know Everyone's Business",
   "SOC ATTIVO": "SOC ACTIVE",
+  "Soci": "Partners",
   "sociale": "social",
   "Socio": "Member",
   "Soffiata": "Tip-Off",
@@ -4139,6 +4222,7 @@
   "Svuota il fascicolo": "Wipe the dossier",
   "Svuota la cassa": "Empty the till",
   "Svuota la cassa di 3 negozi diversi": "Empty the register of 3 different stores",
+  "Svuota tutto": "Empty it all",
   "sysop del Nido": "sysop of the Nest",
   "sysop del Sottosuolo": "sysop of the Underground",
   "sysop della Torre, dorme poco": "sysop of the Tower, sleeps little",
@@ -4175,6 +4259,7 @@
   "tecnico radio, risponde sempre con una guida": "radio tech, always answers with a how-to",
   "Tecnomante": "Technomancer",
   "Teheran": "Tehran",
+  "telecamera": "camera",
   "telecamere": "cameras",
   "Telecamere": "Cameras",
   "Telecamere cieche": "Blind Cameras",
@@ -4200,6 +4285,7 @@
   "Testimoni, scontrini, un turno di lavoro mai fatto. Calore −25.": "Witnesses, receipts, a work shift you never worked. Heat −25.",
   "Testo d'esame di crittografia avanzata, versione non pubblicata.": "Advanced cryptography exam, unpublished version.",
   "Testo dello sfregio": "Defacement text",
+  "Tetto": "Roof",
   "ti detesta": "detests you",
   "Ti fermi. Dodici secondi dopo il turno di notte è passato oltre.": "You stop. Twelve seconds later the night shift has moved on.",
   "ti ha attaccato ed è stato tracciato": "attacked you and was traced",
@@ -4245,6 +4331,7 @@
   "Torna all'area": "Back to area",
   "Torna all'inquadratura di partenza": "Back to the starting view",
   "Torna alla console": "Back to Console",
+  "Torna in Bacheca": "Back to the Board",
   "Tornello amico": "Friendly Turnstile",
   "Tornello chiuso": "Turnstile Shut",
   "torno alle due. se cade la linea non è colpa mia": "back at two. if the line drops it's not my fault",
@@ -4292,6 +4379,8 @@
   "Tre mesi di posta del consiglio di amministrazione.": "Three months of board mail.",
   "Tre miliardi di vite in un pomeriggio. I sopravvissuti lo chiameranno in un altro modo.": "Three billion lives in one afternoon. The survivors will call it something else.",
   "Tre Mini, quattro milioni in lingotti e un ingorgo che deve durare esattamente quanto serve. Prendi il controllo di tre reti di servizi pubblici diverse. «Dovevate solo far saltare le porte!»": "Three Minis, four million in gold bars and a traffic jam that has to last exactly as long as needed. Take control of three different utility networks. «You were only supposed to blow the bloody doors off!»",
+  "Tre posti, il covo di una banda, e ognuno vede una cosa sola. Si vince parlandosi. I posti vuoti li prendono gli abitanti.": "Three seats, a gang's hideout, and each of you sees only one thing. You win by talking. Residents take the empty seats.",
+  "Tre posti, un sistema fisico da svuotare, e ognuno vede una cosa sola. Si vince parlandosi. I posti vuoti li prendono gli abitanti.": "Three seats, a physical site to empty, and each of you sees only one thing. You win by talking. Residents take the empty seats.",
   "Tre scrivanie, un modem nuovo e molto entusiasmo.": "Three desks, a new modem and a lot of enthusiasm.",
   "Trecentoventi gigabyte": "Three Hundred Twenty Gigabytes",
   "tredici anni, il modem è del padre": "thirteen years old, the modem is dad's",
@@ -4307,6 +4396,7 @@
   "troppi messaggi": "too many messages",
   "troppi movimenti in una sessione: il terminale si è bloccato": "too many transactions in one session: the terminal locked up",
   "Troppo tardi: il segnale è partito prima. Il tuo indirizzo è arrivato ai blu.": "Too late: the signal went out first. Your address reached the blues.",
+  "troppo tardi: siete già dentro": "too late: you're already inside",
   "Trovata la falla": "Flaw Found",
   "Trovato qualcosa": "Found Something",
   "Trovi la macchina che conta davvero, e per 15 minuti puoi raggiungerla passando da qui.": "You find the machine that really matters, and for 15 minutes you can reach it by going through here.",
@@ -4352,6 +4442,7 @@
   "Tutto tranquillo. Per ora.": "All quiet. For now.",
   "Tuttofare": "Jack of All Trades",
   "Uccellino muto": "Silent Bird",
+  "Uffici": "Offices",
   "uffici aperti": "offices open",
   "uffici chiusi": "offices closed",
   "uffici pubblici, forze dell'ordine, militari": "public offices, law enforcement, military",
@@ -4386,6 +4477,8 @@
   "Un collaudo andato storto, e la versione per la stampa.": "A test that went wrong, and the press release version.",
   "Un collettivo vuole una dimostrazione: quattro tipi di sistema diversi violati dalla stessa mano. Una banca vale quanto una pizzeria: conta la varietà. «Hack the planet!»": "A collective wants a demonstration: four different types of system breached by the same hand. A bank counts the same as a pizzeria: variety is what matters. «Hack the planet!»",
   "un colpo": "a hit",
+  "un colpo andato male": "a heist gone wrong",
+  "un colpo in squadra": "a team heist",
   "Un colpo raccontato male è un mandato scritto bene. Niente nomi, niente indirizzi, niente date.": "A heist told badly is a warrant written well. No names, no addresses, no dates.",
   "Un computer di casa. Nessuno lo sorveglia, e qualcuno ci tiene cose che non dovrebbe.": "A home computer. Nobody watches it, and somebody keeps things on it they shouldn't.",
   "un concorrente": "a competitor",
@@ -4412,6 +4505,7 @@
   "Un giornalista aspetta in un parcheggio sotterraneo. «Segui il denaro», dice sempre. Portagli due allegati compromettenti presi dalla posta di due organizzazioni diverse.": "A journalist is waiting in an underground parking garage. «Follow the money,» he always says. Bring him two incriminating attachments taken from the mail of two different organizations.",
   "Un handle e il suo gateway. Buona finché quello non cambia indirizzo.": "A handle and its gateway. Good until it changes address.",
   "Un handle finisce sotto inchiesta per un'intrusione che non ha fatto (solo rossi).": "A handle ends up under investigation for an intrusion they didn't commit (reds only).",
+  "Un lavoro in squadra": "A team job",
   "Un lavoro su misura: scegli il sistema, cosa va fatto e come. Più condizioni metti, più deve pagare. Lo vede in bacheca la cellula che scegli.": "A custom job: pick the system, what needs doing and how. The more conditions you set, the more it has to pay. The cell you choose sees it on the Board.",
   "un lettore d'impronte": "a fingerprint reader",
   "un macro virus vive nei documenti d'ufficio: non qui": "a macro virus lives in office documents: not here",
@@ -4495,6 +4589,7 @@
   "Uno dei blu, non sparate": "One of the blues, don't shoot",
   "Uno di loro": "One of Them",
   "uno dice che dopo il modem fa cose strane": "one says it does weird things after the modem",
+  "Uno per tutti": "One for All",
   "uno scanner della retina": "a retina scanner",
   "Uno slot ogni tre ranghi, fino a quattro. I chip montati non si possono rubare; quelli in archivio sì.": "One slot every three ranks, up to four. Installed chips can't be stolen; the ones in storage can.",
   "Untore": "Plague Spreader",
@@ -4508,6 +4603,8 @@
   "Usa la CPU di notte per conto tuo. Rende poco, dura a lungo.": "Uses the CPU at night on your behalf. Pays little, lasts long.",
   "Usa le credenziali cliente": "Use client credentials",
   "usato": "used",
+  "Usciamo adesso": "Let's get out",
+  "Uscita": "Exit",
   "Uscita pulita: nel log del bersaglio non deve restare nessuna riga leggibile che porti a chi lo fa.": "Clean exit: no readable line leading to whoever did it can remain in the target's log.",
   "uscito da scuola, modem acceso. cosa mi sono perso?": "out of school, modem on. what did I miss?",
   "USER: guest · PASS: guest · funziona più spesso di quanto credete": "USER: guest · PASS: guest · works more often than you think",
@@ -4553,6 +4650,7 @@
   "v3 · stima del tempo": "v3 · time estimate",
   "v3 · trappola invisibile al Decrypter": "v3 · trap invisible to the Decrypter",
   "vado a dormire. chi resta spenga la luce.": "going to sleep. whoever stays, turn off the light.",
+  "Vai qui": "Go here",
   "Vale mezz'ora dalla cancellazione. Dopo, il nastro è sovrascritto.": "It's good for half an hour after the deletion. After that, the tape is overwritten.",
   "valida": "valid",
   "Validata. E cambia modem: con quello il trace arriva prima dei tuoi pacchetti.": "Validated. And change modem: with that one the trace gets there before your packets.",
@@ -4561,8 +4659,16 @@
   "variante": "variant",
   "Variante B": "Variant B",
   "Varsavia": "Warsaw",
+  "Vecchi complici": "Old Accomplices",
   "vecchia: va rimappata": "stale: needs remapping",
   "Vecchio PAS universitario, mai dismesso.": "Old university PAS, never decommissioned.",
+  "vedetta": "sentry",
+  "Vedi il bottino. Se siete insieme, lo prendi.": "You see the loot. If you're together, you take it.",
+  "Vedi le guardie. Copri la via dove passano gli altri.": "You see the guards. Cover the way the others take.",
+  "Vedi le porte. La via la apri tu.": "You see the doors. You open the way.",
+  "Vedi le prove. Se siete insieme, le raccogli.": "You see the evidence. If you're together, you collect it.",
+  "Vedi le serrature. La via la apri tu.": "You see the locks. You open the way.",
+  "Vedi le vedette. Copri la via dove passano gli altri.": "You see the sentries. Cover the way the others take.",
   "velocità degli strumenti": "tool speed",
   "velocità del trace": "trace speed",
   "velocità di copia": "copy speed",
@@ -4592,6 +4698,8 @@
   "Vettoriale, lo stile del deck.": "Vector, the deck's own style.",
   "vi leggo. tutti.": "i read you. all of you.",
   "Via della seta": "Silk Road",
+  "via libera": "all clear",
+  "via sconosciuta": "unknown way",
   "Viaggia (costa una mossa; alla dodicesima contano solo i contanti)": "Travel (costs a move; on the twelfth only cash counts)",
   "Viaggia nei documenti d'ufficio: si replica il doppio, ma solo fra aziende, uffici pubblici e redazioni.": "Travels in office documents: replicates twice as much, but only among companies, public offices and newsrooms.",
   "videonoleggio": "video rental",
@@ -5307,6 +5415,10 @@
    "{0}, {1}: {2} opens as usual. In the teller lines they talk about the virus of the week."
   ],
   [
+   "Colpo in squadra a {0}: tre persone dentro, nessuno le ha viste uscire. Si fanno i nomi di {1}.",
+   "Team heist at {0}: three people in, nobody saw them leave. The names going around are {1}."
+  ],
+  [
    "I log di {0} portano al tuo gateway, ma tu lì non c'eri. Qualcuno ti ha incastrato. Calore +20.",
    "The logs of {0} lead to your gateway, but you weren't there. Someone framed you. Heat +20."
   ],
@@ -5381,6 +5493,10 @@
   [
    "Borsa di {0} in apertura: salgono i produttori di modem, scendono le compagnie telefoniche.",
    "{0} stock exchange at the open: modem makers rise, phone companies fall."
+  ],
+  [
+   "Ho un lavoro da fare in tre e pensavo a te. Il ritrovo è in Bacheca, ancora per {0} minuti.",
+   "I have a job for three and thought of you. The meeting is on the Board, for another {0} minutes."
   ],
   [
    "{0} ha saldato un conto vecchio. Non dice con chi, ma qualcuno stanotte ha perso il sonno.",
@@ -5671,6 +5787,10 @@
    "For the {0} file: their system answers at {1} ({2}). {3}\n\n{4}"
   ],
   [
+   "Retata riuscita vicino a {0}: tre agenti, un covo in meno. C'erano {1}.",
+   "Successful raid near {0}: three agents, one hideout fewer. {1} were there."
+  ],
+  [
    "Segui la notte: in {0} giorni diversi, colpisci al buio in tre regioni.",
    "Follow the night: on {0} different days, strike in the dark in three regions."
   ],
@@ -5753,6 +5873,10 @@
   [
    "la tua Console SOC regge {0} presid{1}: toglierne uno, o potenziarla",
    "your SOC Console holds {0} guard post(s): remove one, or upgrade it"
+  ],
+  [
+   "Porta a termine {0} lavori in squadra con almeno un altro giocatore.",
+   "Pull off {0} team jobs with at least one other player."
   ],
   [
    "Ripeti {0} volte tutti i toni con la Blue Box durante una scansione.",
@@ -5841,6 +5965,10 @@
   [
    "{0} ti lascia il suo badge: per 24 ore entri in {1} da operatore",
    "{0} hands you their badge: for 24 hours you get into {1} as an operator"
+  ],
+  [
+   "{0}, {1}: {2} su 3 insieme. Varchi +{3}, {4} +{5}, allarme +{6}.",
+   "{0}, {1}: {2} of 3 together. Gates +{3}, {4} +{5}, alarm +{6}."
   ],
   [
    "Era {0}. Il suo indirizzo è in rubrica, e il suo trace accelera.",
@@ -6065,6 +6193,10 @@
   [
    "Un indirizzo digitato a mano: {0} ({1}). È sulla tua mappa.",
    "An address typed by hand: {0} ({1}). It's on your map."
+  ],
+  [
+   "{0} cerca compagni per un lavoro in squadra: è in Bacheca.",
+   "{0} is looking for partners for a team job: it's on the Board."
   ],
   [
    "{0} ha portato a termine la tua taglia e ha incassato {1}.",
@@ -6433,6 +6565,10 @@
   [
    "Sei a {0}. Dogana: ti hanno sequestrato {1} × {2}.",
    "You're in {0}. Customs: they seized {1} × {2}."
+  ],
+  [
+   "{0} è collegato a un sistema: prima deve staccare",
+   "{0} is connected to a system: they have to disconnect first"
   ],
   [
    "{0} passa a {1}{2}. Per un po' lì comandano loro.",
@@ -6915,6 +7051,10 @@
    "The crew [{0}] {1} is born, founded by {2}."
   ],
   [
+   "Nessuno ha aperto una via. Allarme +{0}.",
+   "Nobody opened a way. Alarm +{0}."
+  ],
+  [
    "prossimo esito fra {0} · finisce fra {1}",
    "next outcome in {0} · ends in {1}"
   ],
@@ -7055,6 +7195,10 @@
    "Assemble {0} creatures in the Lab."
   ],
   [
+   "Due colpi troppo vicini: paga al {0}%.",
+   "Two jobs too close together: pay at {0}%."
+  ],
+  [
    "il ricettatore lo cercava proprio: {0}",
    "the fence was looking for exactly that: {0}"
   ],
@@ -7069,6 +7213,10 @@
   [
    "Nuova commissione di {0}: «{1}» ({2}).",
    "New commission from {0}: “{1}” ({2})."
+  ],
+  [
+   "Porta a termine {0} lavori in squadra.",
+   "Pull off {0} team jobs."
   ],
   [
    "Prosciuga {0} gateway di altri handle.",
@@ -7323,6 +7471,10 @@
    "{0} days played · {1} logins"
   ],
   [
+   "{0} giri · allarme {1}% · {2} {3}",
+   "{0} rounds · alarm {1}% · {2} {3}"
+  ],
+  [
    "{0} ha comprato «{1}: {2}» · +{3}",
    "{0} bought “{1}: {2}” · +{3}"
   ],
@@ -7535,6 +7687,10 @@
    "the fence already has it: {0}"
   ],
   [
+   "il ritrovo resta aperto {0} min",
+   "the meeting stays open {0} min"
+  ],
+  [
    "Il sysop ti riconosce {0} veri.",
    "The sysop credits you {0} real ones."
   ],
@@ -7609,6 +7765,10 @@
   [
    "{0}/{1} nodi · {2}/{3} segreti",
    "{0}/{1} nodes · {2}/{3} secrets"
+  ],
+  [
+   "Aspettiamo gli altri ({0}/{1})",
+   "Waiting for the others ({0}/{1})"
   ],
   [
    "Attraversa {0} relay in tutto.",
@@ -7885,6 +8045,10 @@
   [
    "amministra i sistemi di {0}",
    "administers {0}'s systems"
+  ],
+  [
+   "Aspetti che {0} dia il via.",
+   "Waiting for {0} to give the word."
   ],
   [
    "Banco di assemblaggio · {0}",
@@ -8407,6 +8571,10 @@
    "Max {0} hops (modem)"
   ],
   [
+   "messaggio mandato a {0}",
+   "message sent to {0}"
+  ],
+  [
    "non hai il modulo «{0}»",
    "you don't have the module “{0}”"
   ],
@@ -8549,6 +8717,10 @@
   [
    "Paga la cauzione · {0}",
    "Pay bail · {0}"
+  ],
+  [
+   "paga piena fra {0} min",
+   "full pay in {0} min"
   ],
   [
    "Polizia Postale di {0}",
@@ -9367,6 +9539,10 @@
    "{0}\n\n+{1} fame."
   ],
   [
+   "{0} · da {1} XP",
+   "{0} · from {1} XP"
+  ],
+  [
    "{0} · dalle {1}",
    "{0} · since {1}"
   ],
@@ -9511,6 +9687,10 @@
    "{0} · fame {1}"
   ],
   [
+   "{0} · giro {1}",
+   "{0} · round {1}"
+  ],
+  [
    "{0} · liv. {1}",
    "{0} · lvl {1}"
   ],
@@ -9645,6 +9825,10 @@
   [
    "Sequestro: {0}",
    "Seizure: {0}"
+  ],
+  [
+   "servono {0} XP",
+   "you need {0} XP"
   ],
   [
    "Software · {0}",
@@ -9787,6 +9971,10 @@
    "Select {0}"
   ],
   [
+   "serratura {0}",
+   "{0} lock"
+  ],
+  [
    "serve la v{0}",
    "needs v{0}"
   ],
@@ -9829,6 +10017,10 @@
   [
    "«{0}» di {1}",
    "«{0}» by {1}"
+  ],
+  [
+   "{0} (andato)",
+   "{0} (gone)"
   ],
   [
    "{0} disc.{1}",
@@ -9965,6 +10157,10 @@
   [
    "Scaduto: {0}",
    "Expired: {0}"
+  ],
+  [
+   "Sei {0}: {1}",
+   "You're on {0}: {1}"
   ],
   [
    "sysop di {0}",

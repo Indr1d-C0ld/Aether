@@ -72,6 +72,8 @@ export const TRACKS: Track[] = [
   // ---------------------------------------------------------------- dati
   T("t:copy", "dati", "Prima copia|Collezionista di file|Archivio ambulante|Biblioteca di Alessandria", [1, 25, 100, 500], "Copia {n} file."),
   T("t:decrypt", "dati", "Codice spezzato|Enigma|Bletchley Park|Chiave pubblica", [1, 20, 100, 400], "Decifra {n} file."),
+  T("heist:won", "sociale", "In tre si fa prima|Banda affiatata|La banda degli onesti|La stangata", [1, 10, 40, 150], "Porta a termine {n} lavori in squadra."),
+  T("heist:team", "sociale", "Mi fido di te|Soci|Vecchi complici|Uno per tutti", [1, 10, 40, 150], "Porta a termine {n} lavori in squadra con almeno un altro giocatore."),
   T("mg:rotor", "dati", "Scatto giusto|Orecchio da scassinatore|Cifrario di casa|Turing in persona", [1, 20, 80, 300], "Decifra {n} file a mano, allineando i rotori."),
   T("mg:rotorclean", "dati", "Buona la seconda|Colpo sicuro|Chiave di riserva|«La macchina sono io»", [1, 10, 50, 200], "Trova {n} chiavi con almeno 2 prove avanzate: il trace si ferma."),
   T("mg:rotormanual", "dati", "Carta e matita|Crittoanalista|Stanza 40|Chi ha bisogno del Decrypter?", [1, 5, 25, 100], "Decifra a mano {n} file più cifrati del tuo Decrypter."),
@@ -300,6 +302,8 @@ export const STAT_LABEL: Record<string, string> = {
   "a:login": "Password indovinate a mano",
   nodes: "Nodi diversi da admin",
   "k:*": "Tipi di sistema violati",
+  "heist:won": "Lavori in squadra riusciti",
+  "heist:team": "Lavori con altri giocatori",
   "mg:rotor": "File decifrati a mano",
   "mg:rotorclean": "Chiavi trovate al volo",
   "mg:rotormanual": "File sopra il tuo Decrypter",

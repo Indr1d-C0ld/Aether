@@ -358,6 +358,7 @@ export type GameState = {
   crews: CrewView[];
   duels: DuelView[];
   trades: TradeView[];
+  heist: import("./heist.ts").HeistView; // i colpi in squadra
 };
 
 export type CrewView = {

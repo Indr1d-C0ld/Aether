@@ -21,6 +21,7 @@ import { Career } from "./Career.tsx";
 import { AdminView } from "./Admin.tsx";
 import { Guide, useTabs } from "./Guide.tsx";
 import { AwayCard } from "./Away.tsx";
+import { HeistLive } from "./Heist.tsx";
 import { pushOff } from "../push.ts";
 import { IrcView, useIrc } from "./Irc.tsx";
 import { BbsView } from "./Bbs.tsx";
@@ -58,7 +59,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
   const [route, setRoute] = useState<string[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const op = state.op;
-  const t = useFrame(true, op ? 20 : 2);
+  const t = useFrame(true, op ? 20 : state.heist.room?.phase === "play" ? 8 : 2);
   const elapsed = t - snap.receivedAt;
   const serverNow = state.serverNow + elapsed;
 
@@ -118,7 +119,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
   const nav: { id: ViewId; label: string; badge?: string | number; alert?: boolean }[] = [
     { id: "map", label: "Mappa" },
     { id: "conn", label: "Console", badge: op ? "LIVE" : undefined, alert: Boolean(trace && trace.frac > 0.75) },
-    { id: "board", label: "Bacheca", badge: mine || undefined },
+    { id: "board", label: "Bacheca", badge: mine || undefined, alert: state.heist.room?.phase === "play" },
     { id: "mail", label: "Posta", badge: unread || undefined },
     { id: "shop", label: "Mercato" },
     { id: "gateway", label: "Gateway" },
@@ -199,29 +200,36 @@ export function Deck({ snap }: { snap: Snapshot }) {
       </nav>
 
       <main className="main">
-        <Guide ctx={ctx} view={view} />
-        {op || view === "mail" ? null : <AwayCard ctx={ctx} />}
-        {tabs.hint ? <p className="tab-hint">{tabs.hint}</p> : null}
-        {state.notice ? <div className={`notice ${state.notice.tone}`}>{state.notice.text}</div> : null}
-        {me.jailUntil > serverNow ? <JailScreen ctx={ctx} /> : null}
-        {state.intrusions.length && view !== "feed" ? <IntrusionAlert ctx={ctx} /> : null}
-        {view === "map" && <MapView ctx={ctx} trace={trace?.frac ?? null} />}
-        {view === "conn" && <Connection ctx={ctx} elapsed={elapsed} />}
-        {view === "board" && <Board ctx={ctx} />}
-        {view === "mail" && <Mail ctx={ctx} />}
-        {view === "shop" && <Shop ctx={ctx} />}
-        {view === "gateway" && <Gateway ctx={ctx} />}
-        {view === "ranks" && <Ranks ctx={ctx} />}
-        {view === "feed" && <Feed ctx={ctx} />}
-        {view === "career" && <Career ctx={ctx} />}
-        {view === "irc" && <IrcView />}
-        {view === "bbs" && <BbsView ctx={ctx} />}
-        {view === "lab" && <LabPanel ctx={ctx} />}
-        {view === "world" && <WorldPanel ctx={ctx} />}
-        {view === "people" && <PeoplePanel ctx={ctx} />}
-        {view === "stocks" && <StocksPanel ctx={ctx} />}
-        {view === "crew" && <SocialView ctx={ctx} />}
-        {view === "admin" && me.admin && <AdminView ctx={ctx} />}
+        {/* dentro un colpo c'è solo il colpo: i giri durano venti secondi */}
+        {state.heist.room && state.heist.room.phase !== "lobby" ? (
+          <HeistLive ctx={ctx} />
+        ) : (
+          <>
+            <Guide ctx={ctx} view={view} />
+            {op || view === "mail" ? null : <AwayCard ctx={ctx} />}
+            {tabs.hint ? <p className="tab-hint">{tabs.hint}</p> : null}
+            {state.notice ? <div className={`notice ${state.notice.tone}`}>{state.notice.text}</div> : null}
+            {me.jailUntil > serverNow ? <JailScreen ctx={ctx} /> : null}
+            {state.intrusions.length && view !== "feed" ? <IntrusionAlert ctx={ctx} /> : null}
+            {view === "map" && <MapView ctx={ctx} trace={trace?.frac ?? null} />}
+            {view === "conn" && <Connection ctx={ctx} elapsed={elapsed} />}
+            {view === "board" && <Board ctx={ctx} />}
+            {view === "mail" && <Mail ctx={ctx} />}
+            {view === "shop" && <Shop ctx={ctx} />}
+            {view === "gateway" && <Gateway ctx={ctx} />}
+            {view === "ranks" && <Ranks ctx={ctx} />}
+            {view === "feed" && <Feed ctx={ctx} />}
+            {view === "career" && <Career ctx={ctx} />}
+            {view === "irc" && <IrcView />}
+            {view === "bbs" && <BbsView ctx={ctx} />}
+            {view === "lab" && <LabPanel ctx={ctx} />}
+            {view === "world" && <WorldPanel ctx={ctx} />}
+            {view === "people" && <PeoplePanel ctx={ctx} />}
+            {view === "stocks" && <StocksPanel ctx={ctx} />}
+            {view === "crew" && <SocialView ctx={ctx} />}
+            {view === "admin" && me.admin && <AdminView ctx={ctx} />}
+          </>
+        )}
       </main>
 
       <CinemaLayer state={state} traceFrac={trace?.frac ?? null} serverNow={serverNow} />

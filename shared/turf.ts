@@ -6,6 +6,7 @@
 /** Punti di presenza per impresa (le chiavi sono quelle di Game.deed). */
 export const TURF_DEED: Record<string, number> = {
   admin: 2,
+  heist: 4,
   "t:copy": 1,
   transfer: 1,
   "z:mastro": 1,

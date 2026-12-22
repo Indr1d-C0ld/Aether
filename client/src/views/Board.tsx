@@ -4,6 +4,7 @@ import { MISSION_LABEL, fmtCr, toolDef } from "../../../shared/rules.ts";
 import { net } from "../net.ts";
 import type { DeckCtx } from "./Deck.tsx";
 import { GuideResume } from "./Guide.tsx";
+import { HeistPanel } from "./Heist.tsx";
 import { MOD_INFO, TIER_NAME, rarityColor } from "../../../shared/depth.ts";
 
 export function Board({ ctx }: { ctx: DeckCtx }) {
@@ -20,6 +21,7 @@ export function Board({ ctx }: { ctx: DeckCtx }) {
         <span className="label">I tuoi contratti ({mine.length}/3)</span>
         {mine.length ? mine.map((m) => <MissionCard key={m.id} m={m} ctx={ctx} />) : <p className="dim">Nessun contratto aperto.</p>}
       </section>
+      <HeistPanel ctx={ctx} />
       <section className="list">
         <span className="label">Disponibili</span>
         <div className="grid2">

@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.31.1](https://img.shields.io/badge/versione-0.31.1-39ff88)
+![Versione 0.32.0](https://img.shields.io/badge/versione-0.32.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -289,6 +289,15 @@ Dentro il deck c'è una rete IRC come quelle del 1996: è lì che i giocatori si
 
 ![ReticoloNet: il canale principale, con bot, feed e lista dei nick](docs/img/irc.jpg)
 
+## Colpi in squadra
+
+Dalla Bacheca si organizzano lavori in tre, dal vivo: colpi per i rossi, retate per i blu. **Ognuno vede una cosa sola**: la
+regia le guardie, lo scasso le serrature, i dati il bottino. A ogni giro (venti secondi) ci sono tre vie, e conviene essere
+tutti sulla stessa: ci si segnala a pulsanti quali sono buone e quali pessime. Aperta l'uscita si vota se andarsene o
+rischiare ancora. I posti vuoti li coprono gli abitanti, quindi si gioca anche da soli.
+
+![Un colpo in squadra: le tre vie viste dalla regia](docs/img/colpo.jpg)
+
 ## Crew, duelli e scambi
 
 - **Crew**: fino a 12 handle della stessa cellula, con un canale privato, una cassa comune e un posto in classifica.
@@ -336,7 +345,7 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **768 traguardi**: 192 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **776 traguardi**: 194 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
 ![Carriera: livello, specializzazioni e traguardi](docs/img/carriera.jpg)
 
@@ -369,6 +378,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.32.0 | 22 dicembre 2026 | Colpi in squadra dal vivo, in tre, con gli abitanti nei posti vuoti |
 | 0.31.1 | 22 dicembre 2026 | Notifiche: un altro servizio di Chrome ammesso, il pannello dice dove si ferma |
 | 0.31.0 | 22 dicembre 2026 | «Mentre non c'eri»: il riassunto al rientro e le notifiche per chi le vuole |
 | 0.30.0 | 22 dicembre 2026 | Guida alla prima missione, schede che si aprono man mano |
@@ -443,10 +453,11 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 35 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=6 per sei): circa cinque minuti
+scripts/test-all.sh                 # tutti i 36 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=6 per sei): circa cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-soc.ts 7099      # sala operativa blu: presidi, sensori come prova, analista (AETHER_DEV=1 AETHER_FAST=1)
+node scripts/heist-sim.ts             # colpi in squadra: quanto riesce e quanto paga ciascun tipo di squadra (senza server)
 node scripts/economy.ts             # economia: ricompense per grado, CR/ora, ore per salire di livello (senza server)
 node scripts/world-sim.ts 7          # il mondo da solo per 7 giorni simulati: retate, scandali, aiuti, territori, effetti domino
 node scripts/playtest.ts 7099       # bilanciamento: un bot gioca a 5 livelli di equipaggiamento (AETHER_DEV=1, ~2 minuti)
@@ -522,6 +533,7 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/irc.ts`, `server/irc-text.ts` | ReticoloNet: canali, comandi, bot; MOTD, chiacchiere e voci di corridoio |
 | `server/admin.ts` | Il pannello dell'amministratore |
 | `shared/achievements.ts`, `shared/progress.ts` | Traguardi; specializzazioni |
+| `server/heist.ts`, `shared/heist.ts`, `client/src/views/Heist.tsx` | Colpi in squadra: ritrovo, giri dal vivo, abitanti come compagni |
 | `server/away.ts`, `server/webpush.ts`, `shared/away.ts` | Il riassunto al rientro; notifiche Web Push senza dipendenze |
 | `shared/guide.ts`, `client/src/views/Guide.tsx` | La guida alla prima missione e le schede progressive |
 | `shared/devlog.ts` | Le novità mostrate ai giocatori |

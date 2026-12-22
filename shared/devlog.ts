@@ -7,6 +7,27 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.32.0",
+    date: "2026-12-22",
+    title: "Colpi in squadra",
+    tags: ["crew"],
+    items: [
+      "In Bacheca si organizzano lavori in tre, dal vivo: colpi per i rossi, retate per i blu. Regia, scasso e dati: ognuno vede una cosa sola, le guardie, le serrature o il bottino. A ogni giro ci sono tre vie, e rende andare tutti dalla stessa parte: segnala agli altri quello che vedi.",
+      "Aperta l'uscita si vota: fuori subito, o ancora un giro con più bottino e l'allarme che sale. Ogni posto ha poche mosse speciali.",
+      "I posti vuoti li prendono gli abitanti, e chi cade dalla linea viene sostituito: si gioca anche da soli. In compagnia di altri giocatori la paga sale del 20% a testa.",
+      "Puoi chiamare chi vuoi della tua cellula: gli arriva una lettera, e una notifica se le ha attivate. Tre gradi di difficoltà; la paga piena torna ogni due ore. Due serie di traguardi nuove.",
+    ],
+    en: {
+      title: "Team heists",
+      items: [
+        "The Board now has live jobs for three: heists for reds, raids for blues. Lookout, locks and data: each of you sees only one thing, the guards, the locks or the loot. Every round there are three ways in, and it pays to go the same way: tell the others what you see.",
+        "Once the exit is open you vote: out now, or one more round with more loot and a rising alarm. Each seat has a few special moves.",
+        "Residents take the empty seats, and whoever drops off the line is replaced: you can play alone too. With other players, pay goes up 20% for each.",
+        "You can call anyone in your cell: they get a letter, and a notification if they turned them on. Three levels of difficulty; full pay returns every two hours. Two new achievement series.",
+      ],
+    },
+  },
+  {
     v: "0.31.1",
     date: "2026-12-22",
     title: "Notifiche: più telefoni, risposte più chiare",

@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.31.1](https://img.shields.io/badge/version-0.31.1-39ff88)
+![Version 0.32.0](https://img.shields.io/badge/version-0.32.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -47,6 +47,11 @@ tabs open as they gain experience.
 - **Minigames** instead of a command line: the firewall rule grid, the Decrypter rotors, Blue Box tones, the
   oscilloscope of voice-print barriers.
 
+- **Team heists** (raids, for blues): three seats, live. The lookout sees the guards, one sees the locks, one the loot; you
+  signal what you see and converge on the same way in. Residents fill the empty seats, so it works alone too.
+
+![A team heist, seen from the lookout's seat](docs/img/colpo.jpg)
+
 ![The board: contracts and operations](docs/img/en-board.jpg)
 
 ## A world that keeps going without you
@@ -68,7 +73,7 @@ lock screen.
 ![People: your nemesis, long operations, the phone book](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **ReticoloNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 768 achievements in 192 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 776 achievements in 194 series.
 
 ## Quick start
 
@@ -82,7 +87,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (35 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (36 smoke tests,
 each on a fresh world). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

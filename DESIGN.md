@@ -340,6 +340,27 @@ Regola di casa: un minigioco **affianca** la barra, non la sostituisce. Chi non 
 
 Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compatibili con gli indizi): vince nel 99,6% dei casi con lo strumento giusto e nel 97% a mano; breccia pulita 82-88% e 45-66%. Chi clicca a caso vince fra l'1% e il 12%. Un umano sta in mezzo: i numeri vanno riguardati con le partite vere (contatori `mg:grid`, `mg:gridclean`, `mg:gridmanual`, `mg:gridlost` nella panoramica dell'admin).
 
+## Colpi in squadra (0.32.0)
+
+**Idea.** Il multiplayer era quasi tutto indiretto (log, mercato, territori). Qui tre persone fanno la stessa cosa nello stesso momento. A tenerle insieme è l'informazione divisa: a ogni giro tre vie, ciascuna con guardia, serratura e bottino, e ogni posto ne vede una sola. Il server manda a ciascuno soltanto la sua (`HeistPathView`).
+
+**Un giro** (20 secondi, o tre dopo che tutti hanno scelto; `resolveRound`). Vale la via dello scasso. Varchi: 3, 2 o 1 secondo la serratura. Bottino: da 1 a 3, se chi ha i dati è lì. Allarme: base del grado (5, 6, 7) più uno a giro; sensore 18, guardia 40, dimezzati se la regia è lì; 7 per ognuno che è altrove. Mosse speciali, due a testa (tre con lo strumento a v3): diversivo (niente guardia), forza (+2 varchi, +7), svuota (bottino doppio, +7). A 100 si perde. Aperti i varchi (9, 13, 16) esce la maggioranza dei giocatori.
+
+**Misura** (`scripts/heist-sim.ts`, 8.000 partite per riga):
+
+| Squadra | Lavoretto | Colpo grosso | Impossibile |
+|---|---|---|---|
+| Si parlano, prudenti | 100% · 791 CR | 93% · 1.724 CR | 55% · 1.845 CR |
+| Si parlano, restano sotto il 60% di allarme | 100% · 1.101 CR | 93% · 1.776 CR | 55% · 1.853 CR |
+| Si parlano a metà | 100% · 842 CR | 89% · 1.707 CR | 46% · 1.581 CR |
+| Ognuno per sé | 29% · 91 CR | 2% · 20 CR | 0% |
+
+I crediti sono a testa, in media, contando le sconfitte. Un colpo dura uno o due minuti: per questo la paga piena torna ogni due ore (prima, un quarto). Ogni altro giocatore presente alza paga e XP di tutti del 20%.
+
+**Abitanti.** Coprono i posti vuoti, segnalano quello che vedono (una volta su dieci sbagliano una via), seguono chi apre e aspettano un giocatore quasi fino alla fine del tempo. Prendono il posto di chi non sceglie per due giri o cade dalla linea; chi torna se lo riprende. Se nessun giocatore è più al suo posto la squadra si scioglie.
+
+**Sul mondo.** Un lavoro riuscito è una gesta (`deed` «heist», 4 punti di territorio), un evento per l'organizzazione, una notizia con i nomi, punti di guerra e favore con gli abitanti che c'erano. Le partite stanno in memoria: un riavvio le perde, il riposo no.
+
 ## Mentre non c'eri (0.31.0)
 
 **Il riassunto** (`server/away.ts`, regole in `shared/away.ts`). Quasi tutto ciò che capita a chi è scollegato arriva già per posta, quindi non serve un registro nuovo: all'uscita si fotografano conto, calore, fama e città della crew; al rientro, dopo almeno un'ora (`AWAY_MIN`), si confrontano, si ordinano le lettere nuove (`awayKind`: guai, persone, conti; il resto si tace) e si aggiungono fino a quattro notizie della Cronaca, prima quelle con l'handle dentro. Resta finché non lo si chiude; una seconda assenza lo allunga. Un arresto del servizio scatta la fotografia a chi è in linea.
@@ -711,7 +732,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 22 dicembre 2026 (0.31.0).
+Aggiornato al 22 dicembre 2026 (0.32.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.
