@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.36.0](https://img.shields.io/badge/version-0.36.0-39ff88)
+![Version 0.37.0](https://img.shields.io/badge/version-0.37.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -71,6 +71,30 @@ something someone actually did. Trust in the Lattice Guard rises and falls; scan
 one supplier to its clients, gangs fighting over turf, a personal nemesis on the blue side, moles and undercover
 operations that run while you're offline.
 
+### Every system is a different place
+
+A casino is not a hospital. When you connect, you see the **room of its trade**, drawn and animated, by day or by night, with
+whoever is working there at that hour: thirty of them, from the gaming room to a TV control room, from the cells to the radar.
+
+![Twelve of the thirty rooms](docs/img/stanze-mestieri.png)
+
+- **Today's board**: who's on shift, who's leaving, who lost at the table. Real residents, new lines every day, and one line
+  **is lying**. You get a single try; find it and choose: sell the story (reds), report it (blues), or stay silent and be owed a
+  big favor.
+- **Levers**: seventy-six, different for each trade and each cell. Rig the wheel, send thirty pizzas, change the weather over a
+  city, stop the elevators, interrupt the TV, put the patients' charts in order. The effects stay in the world for everyone.
+- **Files can be read**: letters, accounts, minutes, shifts, diaries. Now and then there's an address, a name, an entry code
+  or a voucher to cash.
+- **Odd days**: a strike, a birthday, broken air conditioning, the new password pinned up in the hallway. 26 situations born from
+  the real state of organizations, the weather and the calendar, plus 90 things that just happen. They change how closely a
+  system is watching, and the map tells you where it's worth dropping by today.
+
+![The gaming room of a casino, with today's board](docs/img/en-inside.jpg)
+
+![A document](docs/img/en-document.jpg)
+
+![The map with today's odd days](docs/img/en-days.jpg)
+
 ### 365 people with their own day
 
 The Lattice is home to **365 people in 73 cities**. Each has a job (often in a system you can break into), a character,
@@ -94,8 +118,8 @@ lock screen.
 
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
-Also: dial-up **BBSes** (and your own, as sysop), **ReticoloNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 836 achievements in 209 series.
+Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
+signatures, a stock market, crews, duels and trades, a black market and a fence, 860 achievements in 215 series.
 
 ## Quick start
 
@@ -109,7 +133,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (38 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (39 smoke tests,
 each on a fresh world). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

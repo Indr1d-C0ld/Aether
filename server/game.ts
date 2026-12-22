@@ -46,6 +46,7 @@ import {
   type Item,
   type MissionMod,
 } from "../shared/depth.ts";
+import { deptOf } from "./place-text.ts";
 import { CLIENTS_BLUE, CLIENTS_RED, DICTIONARY, GHOSTS, SEED_NODES, type SeedFile, type SeedNode, type SeedRecord } from "./content.ts";
 import {
   HEAT_BURN,
@@ -2320,6 +2321,7 @@ export class Game {
       pick,
       client: cap(this.clientFor(faction)),
       any: (minTier = 0) => targets.filter((n) => this.tierOf(n) >= minTier).map(snode),
+      dept: (id, minTier = 0) => targets.filter((n) => this.tierOf(n) >= minTier && deptOf(n)?.id === id).map(snode),
       nodes: (kind, minTier = 0, sub) => (kind === "relay" ? relays : kind === "home" ? homes : targets).filter((n) => n.kind === kind && this.tierOf(n) >= minTier && (!sub || n.sub === sub)).map(snode),
     }, only);
     const node = sc ? this.node(sc.nodeId) : null;
@@ -3167,6 +3169,7 @@ export class Game {
       wardens: op.boostUntil > t && op.boostBy ? [op.boostBy] : (me.tools.monbypass ?? 0) >= 2 ? this.wardensOf(target.id).map((a) => a.handle) : [],
       poisoned: op.poisoned,
       target: this.nodeView(target, me, false),
+      dept: null,
       clearance: 0,
       zones: [],
       grid: this.gridView(op),

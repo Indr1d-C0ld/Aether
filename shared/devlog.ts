@@ -7,6 +7,31 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.37.0",
+    date: "2026-12-23",
+    title: "Dentro",
+    tags: ["mondo", "sistemi", "grafica"],
+    items: [
+      "Ogni sistema è un posto diverso. Collegati a un casinò e vedi la sala da gioco, a un ospedale la corsia, a una TV la regia: trenta stanze disegnate e animate, con chi ci lavora a quest'ora.",
+      "In ogni stanza c'è il quadro di oggi: chi è di turno, chi parte, chi ha perso al tavolo. Una riga non torna. Hai un tentativo al giorno per trovarla, poi decidi tu: venderla, segnalarla, o tenerla per te e avere un favore da qualcuno.",
+      "Settantasei leve, diverse per mestiere e per cellula. Trucca la ruota, manda trenta pizze, cambia il tempo su una città, interrompi la TV, rimetti in ordine le cartelle dei malati. Le conseguenze le vedono tutti.",
+      "I file si leggono. Dentro ci sono lettere, conti, verbali e diari, e qualche volta un indirizzo, un nome o un codice da usare.",
+      "Ogni sistema ha le sue giornate: uno sciopero, un compleanno, l'aria condizionata rotta, la password nuova appesa in corridoio. Sulla mappa, «Giornate» ti dice dove oggi conviene passare e dove no.",
+      "Ventiquattro operazioni nuove in bacheca, nate da queste stanze. E sei serie nuove di traguardi.",
+    ],
+    en: {
+      title: "Inside",
+      items: [
+        "Every system is a different place. Connect to a casino and you see the gaming room, to a hospital the ward, to a TV station the control room: thirty drawn and animated rooms, with whoever is working there at this hour.",
+        "Each room has today's board: who's on shift, who's leaving, who lost at the table. One line is lying. You get one try a day to find it, then it's up to you: sell it, report it, or keep it to yourself and have somebody owe you a favor.",
+        "Seventy-six levers, different for each trade and each cell. Rig the wheel, send thirty pizzas, change the weather over a city, interrupt the TV, put the patients' charts in order. Everyone sees the consequences.",
+        "Files can be read. Inside there are letters, accounts, minutes and diaries, and sometimes an address, a name or a code you can use.",
+        "Every system has its own days: a strike, a birthday, broken air conditioning, the new password pinned up in the hallway. On the map, \"Odd days\" tells you where it's worth dropping by today, and where it isn't.",
+        "Twenty-four new operations on the board, born in these rooms. And six new achievement series.",
+      ],
+    },
+  },
+  {
     v: "0.36.0",
     date: "2026-12-22",
     title: "La gente",
@@ -28,7 +53,7 @@ export const DEVLOG: DevEntry[] = [
         "Thirty-three stories that happen to people, with choices for you to make: a debt, a runaway cat, a band, a strike, a letter that arrived late. If you do nothing, they settle themselves.",
         "Twenty-eight kinds of gathering, from the electronics flea market to the dawn run: go there to meet people, and come back with something.",
         "On the map, the \"People\" button lights up a dot for everyone who's awake. Inside systems you see who's at work: if the guard is on a break, traces run slower.",
-        "They're the ones chatting on ReticoloNet now: they join, leave and answer each other, and if you write to them they answer you too. Contracts come from real people, with a reason.",
+        "They're the ones chatting on LatticeNet now: they join, leave and answer each other, and if you write to them they answer you too. Contracts come from real people, with a reason.",
         "Twelve new achievement series.",
       ],
     },

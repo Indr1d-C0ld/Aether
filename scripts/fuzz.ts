@@ -47,6 +47,8 @@ const { installTurf } = await import("../server/turf.ts");
 const { installLeaks } = await import("../server/leaks.ts");
 const { installLongOps } = await import("../server/longops.ts");
 const { installRooms } = await import("../server/rooms.ts");
+const { installPlaces } = await import("../server/places.ts");
+const { deptOf } = await import("../server/place-text.ts");
 const { installCrowd } = await import("../server/crowd.ts");
 const { RESIDENTS } = await import("../server/crowd-gen.ts");
 const { HOW } = await import("../shared/crowd.ts");
@@ -63,7 +65,7 @@ installMalware(game, bbs);
 const orgs = installOrgs(game);
 installLife(game, bbs);
 const citizens = installCitizens(game, zones, orgs);
-installStocks(game, orgs);
+const stocks = installStocks(game, orgs);
 installFence(game);
 installStartups(game, orgs, citizens);
 installFronts(game, orgs);
@@ -79,6 +81,7 @@ installLeaks(game, orgs);
 installLongOps(game, orgs, zones, citizens);
 const den = installRooms(game);
 const crowd = installCrowd(game, orgs);
+const places = installPlaces(game, { orgs, zones, stocks, crowd });
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -88,10 +91,11 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd"];
+const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
+const placeCmds = ["view", "odd", "way", "pull", "pull", "pull", "pull", "read", "read", "find", "find", "day", "days", "dev"];
 const denCmds = ["enter", "go", "go", "go", "probe", "leave", "save", "seen"];
 
 const players = ["fuzzA", "fuzzB", "fuzzC", "fuzzD"].map((h, i) => game.createAgent(h, i % 2 ? "blue" : "red", undefined, true));
@@ -108,6 +112,7 @@ const refill = (a: (typeof players)[number]) => {
 players.forEach(refill);
 const nodes = [...game.nodes.values()];
 const relays = nodes.filter((n) => n.kind === "relay").map((n) => n.id);
+const offices = nodes.filter((n) => !["relay", "home", "gateway", "registry", "market", "transit"].includes(n.kind) && !n.hidden && !n.inner && deptOf(n));
 for (const a of players) (a.knownNodes = nodes.slice(0, 200).map((n) => n.id)), game.online.add(a.id);
 
 const nasty: unknown[] = [null, undefined, "", " ", 0, -1, 1, 0.5, 1e308, -1e308, NaN, Infinity, "NaN", "1e999", "-5", true, [], {}, [null], { toString: 1 }, { a: 1 }, "__proto__", "constructor", "toString", "hasOwnProperty", "a".repeat(5000), "\u0000", "<b>x</b>", "💥", "%s", 2 ** 53];
@@ -181,6 +186,30 @@ for (let i = 0; i < steps; i += 1) {
     p.city = rnd() < 0.9 ? r.city : pick(nasty);
     if (rnd() < 0.3) (crowd.state.know[a.id] ??= {})[r.id] = { t: pick([20, 40, 70, 95]), at: 0 } as never;
     if (rnd() < 0.05) (crowd.state.went = {}), (crowd.state.handAt = {});
+  }
+  // dentro i sistemi: stanze, leve e documenti veri, da ospite e da admin, e ogni tanto qualcosa di storto
+  if (act === "place" && rnd() < 0.85) {
+    p.cmd = pick(placeCmds);
+    let op = game.ops.get(a.id);
+    if (!op || rnd() < 0.35) {
+      game.act(a.id, "disconnect", {});
+      const n = pick(offices);
+      game.reveal(a, n.id);
+      game.act(a.id, "connect", { chain: [n.id] });
+      op = game.ops.get(a.id);
+      if (op && rnd() < 0.85) (op.access = "admin"), (op.frozenUntil = Date.now() + 3600_000);
+    }
+    const n = op ? game.nodes.get(op.chain.at(-1)!) : null;
+    const d = n && n.kind !== "gateway" ? deptOf(n) : null;
+    const lv = (game.act(a.id, "place", { cmd: "view" }).data as { levers?: { id: string; opts: { id: string }[] }[] } | undefined)?.levers;
+    const l = lv?.length ? pick(lv) : null;
+    p.id = rnd() < 0.05 ? pick(nasty) : (l?.id ?? pick(d?.l ?? [["x"]])[0]);
+    p.arg = rnd() < 0.1 ? pick(nasty) : l?.opts.length ? pick(l.opts).id : "";
+    p.row = rnd() < 0.05 ? pick(nasty) : rnd() < 0.5 && n && d ? places.board(n).odd : Math.floor(rnd() * 7) - 1;
+    p.way = pick(["vendi", "segnala", "taci", "boh"]);
+    p.fileId = rnd() < 0.05 ? pick(nasty) : (n?.files.length ? pick(n.files).id : "f1");
+    p.nodeId = rnd() < 0.05 ? pick(nasty) : pick(a.knownNodes);
+    if (rnd() < 0.2) a.cooldowns = {};
   }
   let wire: Record<string, unknown>;
   try {

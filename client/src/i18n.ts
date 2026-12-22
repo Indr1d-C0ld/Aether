@@ -33,7 +33,7 @@ export function setLang(l: Lang) {
 type Catalog = { exact: Record<string, string>; patterns: [string, string][] };
 let exact = new Map<string, string>();
 /** Un modello: l'espressione, la traduzione e la parte fissa più lunga (per scartare in fretta chi non c'entra). */
-type Pat = { re: RegExp; to: string; lit: string };
+type Pat = { re: RegExp; to: string; lit: string; size: number };
 let byPrefix = new Map<string, Pat[]>();
 let loose: Pat[] = [];
 const PREFIX = 4;
@@ -49,13 +49,17 @@ export function load(c: Catalog) {
     const parts = from.split(/\{\d+\}/);
     const re = new RegExp(`^${parts.map(esc).join("(.*?)")}$`, "s");
     const lit = parts.reduce((a, b) => (b.trim().length > a.length ? b.trim() : a), "");
-    const p: Pat = { re, to, lit };
+    const fixed = parts.join("").trim();
+    // i modelli di soli segni («{0} · {1}») vengono per ultimi, e prima quelli che spezzano meno
+    const p: Pat = { re, to, lit, size: /[A-Za-zÀ-ÿ]/.test(fixed) ? fixed.length : -parts.length };
     const head = parts[0]!;
     if (head.length >= PREFIX) {
       const k = head.slice(0, PREFIX);
       (byPrefix.get(k) ?? byPrefix.set(k, []).get(k)!).push(p);
     } else loose.push(p);
   }
+  // prima i modelli più precisi: «{0}: tutto un reparto in elenco» deve vincere su «Clinica {0}»
+  for (const l of [loose, ...byPrefix.values()]) l.sort((a, b) => b.size - a.size);
 }
 
 /** Le frasi italiane che a schermo non hanno trovato una traduzione (per completare il catalogo). */
@@ -68,31 +72,26 @@ const SENTENCE = new RegExp(`(?<!\\b${ABBR})[.!?…]\\s+["«(]?[A-ZÀ-Ý]`);
 /** Come si spezza un testo che non si trova intero: a righe, poi a periodi, poi ai due punti. */
 const SPLITS = [/(\n+)/, new RegExp(`(?<=[.!?…»])(?<!\\b${ABBR}\\.)(\\s+)(?=[«"(A-ZÀ-Ý0-9])`), /(?<=[:;])(\s+)(?=[«"(A-ZÀ-Ý0-9])/];
 
-/** Il modello che traduce una frase (senza spazi ai lati), se ce n'è uno. */
-function patternFor(s: string): { p: Pat; m: RegExpExecArray } | null {
-  for (const list of [byPrefix.get(s.slice(0, PREFIX)), loose]) {
-    if (!list) continue;
-    for (const p of list) {
-      if (p.lit && !s.includes(p.lit)) continue;
-      const m = p.re.exec(s);
-      // una parte variabile non scavalca un a capo o la fine di un periodo: quel testo è fatto di più frasi
-      if (m && !m.slice(1).some((v) => v.includes("\n") || SENTENCE.test(v))) return { p, m };
-    }
+/** I modelli che vanno bene per una frase (senza spazi ai lati), dal più preciso al più vago. */
+function* patternsFor(s: string): Generator<{ p: Pat; m: RegExpExecArray }> {
+  const a = byPrefix.get(s.slice(0, PREFIX)) ?? [];
+  for (let i = 0, j = 0; i < a.length || j < loose.length; ) {
+    const p = j >= loose.length || (i < a.length && a[i]!.size >= loose[j]!.size) ? a[i++]! : loose[j++]!;
+    if (p.lit && !s.includes(p.lit)) continue;
+    const m = p.re.exec(s);
+    // una parte variabile non scavalca un a capo o la fine di un periodo: quel testo è fatto di più frasi
+    if (m && !m.slice(1).some((v) => v.includes("\n") || SENTENCE.test(v))) yield { p, m };
   }
-  return null;
 }
 
 // I numeri che scrive il server sono all'italiana (1.500 CR): in inglese 1,500. Non gli indirizzi IP (tre punti).
 const IT_NUM = /(?<![\d.,])\d{1,3}(?:\.\d{3})+(?:,\d+)?(?![\d.,]*\d)/g;
 const enNum = (v: string) => v.replace(IT_NUM, (n) => ((n.match(/\./g) ?? []).length === 3 ? n : n.replace(/\./g, "\u0000").replace(",", ".").replace(/\u0000/g, ",")));
 
-/** La traduzione di una frase intera, senza spazi ai lati; null se non c'è. */
-function lookup(s: string): string | null {
-  const hit = exact.get(s);
-  if (hit !== undefined) return hit;
-  const found = patternFor(s);
-  if (found) {
-    const { p, m } = found;
+/** La traduzione con i modelli, e il modello usato. `words`: false se di diverso ci sono solo i numeri. */
+function byPattern(s: string): { p: Pat; out: string; words: boolean } | null {
+  let numbers: { p: Pat; out: string; words: boolean } | null = null;
+  for (const { p, m } of patternsFor(s)) {
     // le parti variabili possono essere a loro volta frasi da tradurre («in allerta», «Banca»), o numeri
     const out = p.to.replace(/\{(\d+)\}/g, (_, i: string) => {
       const v = m[Number(i) + 1] ?? "";
@@ -100,9 +99,20 @@ function lookup(s: string): string | null {
       if (!core) return v;
       return /[A-Za-zÀ-ÿ]/.test(core) ? v.replace(core, translate(core) ?? enNum(core)) : enNum(v);
     });
-    // un modello «di servizio» («{0} · {1}») che non ha tradotto niente non conta: si prova a spezzare il testo
-    if (out !== s) return out;
+    // un modello «di servizio» («{0} · {1}») che non ha tradotto niente, o solo i numeri, non conta: si prova il prossimo
+    if (out === s) continue;
+    if (out !== enNum(s)) return { p, out, words: true };
+    numbers ??= { p, out, words: false };
   }
+  return numbers;
+}
+
+/** La traduzione di una frase intera, senza spazi ai lati; null se non c'è. */
+function lookup(s: string): string | null {
+  const hit = exact.get(s);
+  if (hit !== undefined) return hit;
+  const found = byPattern(s);
+  if (found?.words) return found.out;
   // una frase scelta da un elenco e messa in maiuscolo dal server («Un ex dipendente»), o in minuscolo
   // («Commissione: portare via un file»)
   const c0 = s.charAt(0);
@@ -113,7 +123,13 @@ function lookup(s: string): string | null {
     const up = exact.get(c0.toUpperCase() + s.slice(1));
     if (up !== undefined && !/^[A-Z]{2}/.test(up)) return up.charAt(0).toLowerCase() + up.slice(1);
   }
-  return null;
+  // una frase nota con in fondo un importo («la linea canta di nuovo: 540 CR») o il punto messo dal server
+  const tail = /^(.{8,}?)(: [\d.]+ CR|\.)$/s.exec(s);
+  if (tail) {
+    const head = lookup(tail[1]!);
+    if (head !== null) return head + enNum(tail[2]!);
+  }
+  return found?.out ?? null;
 }
 
 const memo = new Map<string, string | null>();
@@ -200,7 +216,7 @@ function textsOf(el: Element) {
     const core = whole.trim();
     // un modello che traduce già il primo pezzo da solo, con la parte variabile in fondo, inghiottirebbe gli altri
     const first = src[0]!.trim();
-    const greedy = Boolean(first) && !exact.has(core) && patternFor(core)?.p.re.test(first) === true;
+    const greedy = Boolean(first) && !exact.has(core) && byPattern(core)?.p.re.test(first) === true;
     const tr = core && !greedy ? lookup(core) : null;
     if (tr !== null) {
       setText(texts[0]!, whole.replace(core, tr));

@@ -179,13 +179,18 @@ if (planned) {
 } else console.log("  (a quest'ora i colpi di oggi sono già passati)");
 
 // ---- chi c'è in un sistema
-const busy = R.state().nodes.filter((n) => RESIDENTS.some((x) => x.job === n.id));
+// posti di lavoro sparsi per il mondo: a qualunque ora si lanci la prova, da qualche parte è orario di lavoro
+const offices = [...new Map(RESIDENTS.filter((x) => x.job).map((x) => [x.job!, x.city])).entries()];
+const busy = [...new Map(offices.map(([id, city]) => [city, id])).values()].slice(0, 40);
 let seen = false;
-for (const n of busy) {
-  const c = (await R.crowd("node", { nodeId: n.id })).data as NodeCrowd;
-  if (c.here.length || c.guard) seen = true;
+for (const id of busy) {
+  if (seen) break;
+  await R.act("place", { cmd: "dev", nodeId: id, reveal: true });
+  const c = (await R.crowd("node", { nodeId: id })).data as NodeCrowd | undefined;
+  if (c?.here.length || c?.guard) seen = true;
+  await sleep(40);
 }
-check("nei sistemi si vede chi è al lavoro", busy.length === 0 || seen);
+check("nei sistemi si vede chi è al lavoro", busy.length > 5 && seen);
 check("di un sistema che non conosci non si sa niente", !(await R.crowd("node", { nodeId: "x" })).ok);
 
 // ---- ReticoloNet
@@ -209,9 +214,13 @@ if (folk.length) {
   check("e in privato rispondono", got);
 }
 check("tutto questo conta per i traguardi", (R.state().me.counters["cr:met"] ?? 0) >= 2 && (R.state().me.counters["cr:talk"] ?? 0) === 1 && (R.state().me.counters["cr:story"] ?? 0) === steps);
-await R.crowd("dev", { board: true });
-await sleep(700);
-check("i contratti li chiede anche gente vera", R.state().missions.some((m) => /\([^()]+, [^()]+\)/.test(m.brief)));
+// la bacheca è a sorte: se in una non ce n'è, si rifà
+const fromPeople = () => R.state().missions.some((m) => /\([^()]+, [^()]+\)/.test(m.brief));
+for (let i = 0; i < 24 && !fromPeople(); i += 1) {
+  if (i % 6 === 0) await R.crowd("dev", { board: true });
+  await sleep(300);
+}
+check("i contratti li chiede anche gente vera", fromPeople());
 
 console.log(fails.length ? `\n${fails.length} FALLITI` : "\ntutto ok");
 process.exit(fails.length ? 1 : 0);

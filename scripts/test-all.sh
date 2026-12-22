@@ -21,7 +21,7 @@ run() {
 export -f run
 i=0
 # i più lunghi per primi, così le corsie finiscono insieme
-for t in smoke-world smoke-depth smoke-blue smoke-malware smoke-net smoke-bbs smoke-zones smoke-surprises smoke smoke-gateway smoke-market smoke-soc smoke-admin smoke-grid smoke-rotors smoke-tones smoke-bio smoke-life smoke-orgs smoke-citizens smoke-stocks smoke-jobs smoke-ownbbs smoke-intel smoke-law smoke-aftermath smoke-session smoke-domino smoke-nemesis smoke-turf smoke-leaks smoke-longops smoke-robust smoke-guide smoke-away smoke-heist smoke-rooms smoke-crowd; do
+for t in smoke-world smoke-depth smoke-blue smoke-malware smoke-net smoke-bbs smoke-zones smoke-surprises smoke smoke-gateway smoke-market smoke-soc smoke-admin smoke-grid smoke-rotors smoke-tones smoke-bio smoke-life smoke-orgs smoke-citizens smoke-stocks smoke-jobs smoke-ownbbs smoke-intel smoke-law smoke-aftermath smoke-session smoke-domino smoke-nemesis smoke-turf smoke-leaks smoke-longops smoke-robust smoke-guide smoke-away smoke-heist smoke-rooms smoke-crowd smoke-places; do
   echo "$t $i"
   i=$((i + 1))
 done | xargs -P "$JOBS" -L1 bash -c 'run "$0" "$1"'

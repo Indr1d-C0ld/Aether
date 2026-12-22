@@ -286,5 +286,12 @@ export function installZones(game: Game) {
   game.opExtra = (op, me, target) => ({ clearance: level(op), zones: zonesOf(op, me, target) });
   const prev = game.socialAct;
   game.socialAct = (agent, a, p) => (a === "zone" ? act(agent, String(p.zone ?? ""), String(p.act ?? ""), String(p.arg ?? "")) : (prev?.(agent, a, p) ?? null));
-  return { opPass, staffOf, personal };
+  return {
+    opPass,
+    staffOf,
+    personal,
+    level,
+    /** Un badge da operatore, valido un giorno. */
+    badge: (n: NodeDoc, agentId: string) => void badges(n).push({ agentId, until: now() + 24 * 3600_000 }),
+  };
 }

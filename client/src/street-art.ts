@@ -24,7 +24,7 @@ const rnd = (seed: number) => {
 };
 type Sky = { bands: string[]; far: string; mid: string; night: number };
 /** Il cielo per ora del giorno: notte, alba, giorno, tramonto. */
-function skyOf(h: number, w: string): Sky {
+export function skyOf(h: number, w: string): Sky {
   const grey = ["pioggia", "temporale", "nebbia", "neve", "nuvole"].includes(w);
   if (h < 5 || h >= 21.5) return { bands: grey ? ["#090b16", "#0c0f1d", "#111527", "#171c33"] : ["#05060f", "#0a0c1e", "#10122e", "#1a1640"], far: "#0f1430", mid: "#0b0e20", night: 1 };
   if (h < 7.5) return { bands: grey ? ["#1c2036", "#2a2c46", "#3c3a56", "#544a62"] : ["#1a1a46", "#4a2a62", "#a04a6a", "#f08a5c"], far: "#3a2850", mid: "#1e1a38", night: 0.6 };
@@ -73,7 +73,7 @@ function layout(v: StreetView, W: number) {
 }
 
 /** Una figurina di 7×16: cammina, o sta ferma. */
-function figure(p: (x: number, y: number, w: number, h: number, c: string) => void, x: number, y: number, row: StreetRow | null, step: number, dir: number, wet: boolean, tone = 0) {
+export function figure(p: (x: number, y: number, w: number, h: number, c: string) => void, x: number, y: number, row: Pick<StreetRow, "face"> | null, step: number, dir: number, wet: boolean, tone = 0) {
   const l = row ? lookOf(row.face) : null;
   const skin = l?.skin[0] ?? ["#5a5470", "#4a4a60"][tone % 2]!;
   const hair = l?.hair[0] ?? "#24243a";

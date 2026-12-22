@@ -39,6 +39,8 @@ const { installNemesis } = await import("../server/nemesis.ts");
 const { installTurf } = await import("../server/turf.ts");
 const { installLeaks } = await import("../server/leaks.ts");
 const { installLongOps } = await import("../server/longops.ts");
+const { installPlaces } = await import("../server/places.ts");
+const { DEPTS, deptOf } = await import("../server/place-text.ts");
 const { INTEL_FEE } = await import("../shared/intel.ts");
 const { PEOPLE } = await import("../server/people.ts");
 const { WORLD } = await import("../server/worldgen.ts");
@@ -65,7 +67,7 @@ orgs.news = ((kind: Parameters<typeof origNews>[0], text: string, n: Parameters<
 }) as typeof origNews;
 installLife(game, bbs);
 const citizens = installCitizens(game, zones, orgs);
-installStocks(game, orgs);
+const stocks = installStocks(game, orgs);
 installFence(game);
 installStartups(game, orgs, citizens);
 installFronts(game, orgs);
@@ -80,6 +82,7 @@ installTurf(game, orgs, social);
 installLeaks(game, orgs);
 installLongOps(game, orgs, zones, citizens);
 const crowd = process.env.SENZA_GENTE ? null : installCrowd(game, orgs); // SENZA_GENTE=1: il mondo com'era prima, per confronto
+const places = crowd ? installPlaces(game, { orgs, zones, stocks, crowd }) : null;
 
 // contatori
 const count: Record<string, number> = {};
@@ -107,6 +110,8 @@ const taleEnds = { bene: 0, male: 0, "così": 0 };
 const ended = new Set<string>();
 let crowdJobs = 0;
 let lastLog = 0;
+const facts = new Set<string>();
+const special: number[] = [];
 const STEP = 45_000;
 const steps = Math.round((days * 86400_000) / STEP);
 for (let i = 0; i < steps; i += 1) {
@@ -115,6 +120,11 @@ for (let i = 0; i < steps; i += 1) {
   if (crowd && i % 20 === 0) {
     for (const s of crowd.state.stories) if (s.end && !ended.has(s.id)) (ended.add(s.id), (taleEnds[s.end] += 1));
     for (const l of crowd.state.log) if (Number(l.id.slice(1)) > lastLog) ((lastLog = Number(l.id.slice(1))), l.tone === "colpo" && (crowdJobs += 1));
+  }
+  if (places && i % 20 === 0) for (const [id, f] of Object.entries(places.state.facts)) facts.add(`${id}${(f as { at: number }).at}`);
+  if (places && i % 80 === 0) {
+    const l = [...game.nodes.values()].filter((n) => !n.hidden && deptOf(n));
+    special.push((l.filter((n) => places.moodOf(n)).length / l.length) * 100);
   }
   if (i % 80 === 0) {
     const l = ask("law").data as Law;
@@ -150,6 +160,47 @@ if (crowd) {
   console.log(`  storie finite ${taleEnds.bene + taleEnds.male + taleEnds["così"]} (bene ${taleEnds.bene}, male ${taleEnds.male}, così così ${taleEnds["così"]}), in corso ${st.stories.filter((s) => !s.end).length}`);
   console.log(`  chi vive altrove ${o.filter((x) => x.city).length} · chi è senza lavoro per una storia ${o.filter((x) => x.trade === "senza").length} · in custodia ${o.filter((x) => (x.jail ?? 0) > fake).length} · coppie nate ${o.filter((x) => x.with).length / 2}`);
   console.log(`  colpi della gente: ${crowdJobs} · stato salvato: ${(JSON.stringify(st).length / 1024).toFixed(0)} kB`);
+}
+
+// ---- dentro i sistemi: fatti e giornate, e quanto rende un giorno passato a girare per le stanze
+if (places) {
+  console.log("\n== DENTRO I SISTEMI");
+  console.log(`  fatti successi da soli: ${facts.size} (${(facts.size / days).toFixed(0)} al giorno) · sistemi con una giornata particolare: ${(special.reduce((x, y) => x + y, 0) / special.length).toFixed(0)}%`);
+  for (const side of ["red", "blue"] as const) {
+    const who = game.createAgent(`giro${side}`, side, undefined, true);
+    const go = (p: Record<string, unknown>) => game.act(who.id, "place", p);
+    who.credits = 20_000;
+    let odd = 0;
+    let lever = 0;
+    let docs = 0;
+    let n = 0;
+    // un sistema per mestiere, quello di grado più alto fra 1 e 3: trenta sistemi in un giorno sono già tantissimi
+    for (const d of DEPTS) {
+      const at = [...game.nodes.values()].filter((x) => !x.hidden && !x.inner && deptOf(x)?.id === d.id && !["relay", "home", "gateway"].includes(x.kind) && game.tierOf(x) <= 3).sort((x, y) => game.tierOf(y) - game.tierOf(x))[0];
+      if (!at) continue;
+      game.reveal(who, at.id);
+      if (!game.act(who.id, "connect", { chain: [at.id] }).ok) continue;
+      const op = game.ops.get(who.id)!;
+      op.access = "admin";
+      op.frozenUntil = fake + 3600_000;
+      n += 1;
+      const spend = (f: () => void) => {
+        const c = who.credits;
+        f();
+        return who.credits - c;
+      };
+      odd += spend(() => (go({ cmd: "odd", row: places.board(at).odd }), go({ cmd: "way", way: side === "red" ? "vendi" : "segnala" })));
+      lever += spend(() => {
+        for (const l of (go({ cmd: "view" }).data as { levers: { id: string; opts: { id: string }[]; blocked: string | null }[] }).levers) if (!l.blocked) go({ cmd: "pull", id: l.id, arg: l.opts[0]?.id ?? "" });
+      });
+      docs += spend(() => {
+        for (const f of at.files) go({ cmd: "read", fileId: f.id }), go({ cmd: "find", fileId: f.id });
+      });
+      game.act(who.id, "disconnect", {});
+      who.jailUntil = 0;
+    }
+    console.log(`  ${side === "red" ? "rosso" : "blu"}, ${n} stanze in un giorno: quadri ${odd} CR · leve ${lever} CR · documenti ${docs} CR`);
+  }
 }
 
 // ---- informazioni: quanto rende un giorno di vendite al massimo

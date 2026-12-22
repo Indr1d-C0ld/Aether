@@ -409,6 +409,13 @@ export function drawMap(g: CanvasRenderingContext2D, base: HTMLCanvasElement, s:
       for (const [dx, dy] of [[-3, -3], [3, -3], [-3, 3], [3, 3]] as const) g.fillRect(c.x + dx, c.y + dy, 1, 1);
       if (n.scar > 0.5) for (const [dx, dy] of [[-2, -3], [3, -2], [-3, 2], [2, 3]] as const) g.fillRect(c.x + dx, c.y + dy, 1, 1);
     }
+    // una giornata particolare: verde in alto se guardano meno, rosso se guardano di più
+    if (n.day && (zoom >= 1.5 || n.landmark || n.id === s.selected)) {
+      g.fillStyle = n.day === "+" ? "#ff3355" : "#39ff88";
+      const up = n.day === "+" ? 0 : 1;
+      g.fillRect(c.x - 1, c.y - 5 + up, 3, 1);
+      g.fillRect(c.x, c.y - 4 - up, 1, 1);
+    }
     if (n.alert && Math.floor(s.t / 500) % 2 === 0) {
       g.fillStyle = "#ff3355";
       g.fillRect(c.x + 3, c.y - 4, 1, 2);

@@ -69,6 +69,7 @@ const check = (name: string, ok: boolean) => {
 
 const redIn = async (target: string) => {
   await red.do("connect", { chain: [...ROUTE.filter((r) => r !== target), target] });
+  for (let i = 0; i < 40 && !red.state?.op; i += 1) await sleep(100); // con il computer carico lo stato arriva dopo la risposta
   if (!red.state!.op!.bypass.proxy) await red.do("run", { tool: "proxy" });
   if (!red.state!.op!.bypass.firewall) await red.do("run", { tool: "firewall" });
   await red.waitTasks();

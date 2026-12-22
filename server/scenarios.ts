@@ -3,6 +3,7 @@
 // «gesta» del giocatore (Game.deed) da quando ha accettato. Aggiungere un copione = aggiungere una voce qui.
 import type { Faction, MissionType, NodeKind, ToolId } from "../shared/types.ts";
 import type { Region } from "../shared/rules.ts";
+import { PLACE_BLUE, PLACE_RED } from "./place-scenes.ts";
 
 export type Objective = {
   deed: string; // es. «admin», «t:copy», «sys:blackout», «ghostexit», «alter»
@@ -38,6 +39,7 @@ export type SceneCtx = {
   pick<T>(xs: T[]): T;
   nodes(kind: NodeKind, minTier?: number, sub?: string): SNode[];
   any(minTier?: number): SNode[];
+  dept(id: import("../shared/places.ts").DeptId, minTier?: number): SNode[]; // i sistemi con quella stanza (server/places.ts)
   client: string;
 };
 
@@ -231,6 +233,7 @@ const RED: Maker[] = [
     const n = c.pick(c.any());
     return { id: "timeo", faction: "red", type: "stunt", nodeId: n.id, title: "Temo i Greci", brief: `Anche quando portano doni. ${c.client} vuole un cavallo di Troia in circolazione: assemblane uno, chiama un BBS e caricalo in area file travestito da programma pirata. Poi, per non dare nell'occhio, impiantane una copia anche in un sistema qualunque.`, objectives: [{ deed: "mw:seed", n: 1, label: "Carica un trojan nell'area file di un BBS" }, { deed: "mw:plant", n: 1, label: "Impianta una creatura in un sistema" }], reward: 1600, xp: 260, minXp: 550, tier: 1 };
   },
+  ...PLACE_RED,
 ];
 
 const BLUE: Maker[] = [
@@ -294,6 +297,7 @@ const BLUE: Maker[] = [
     const n = c.pick(c.any());
     return { id: "signature", faction: "blue", type: "audit", nodeId: n.id, title: "La firma del giorno", brief: `Togliere un virus da un sistema è lavoro. Toglierlo da tutti è una firma. Metti in quarantena un ceppo che non ha ancora un nome, analizzalo nel Laboratorio (serve lo Scudo euristico) e pubblica la firma: da quel momento ogni antivirus lo riconosce.`, objectives: [{ deed: "av:clean", n: 1, label: "Metti in quarantena un'infezione" }, { deed: "av:sig", n: 1, label: "Pubblica la firma di un ceppo" }], reward: 2100, xp: 320, minXp: 900, tier: 2 };
   },
+  ...PLACE_BLUE,
 ];
 
 export function rollScene(faction: Faction, c: SceneCtx, only?: string): Scene | null {

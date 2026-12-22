@@ -24,6 +24,8 @@ export type NodeMarks = {
   scar?: number; // 0..1: quanto è fresca la cicatrice
   scarAt?: number;
   dark?: boolean;
+  /** la giornata del sistema, adesso (server/places.ts): buona per entrare, cattiva, o come sempre */
+  day?: "+" | "-" | null;
   moved?: { x: number; y: number; city: string; at: number } | null;
   /** effetto domino (server/domino.ts): disservizio in corso e fornitori */
   outage?: import("./domino.ts").OutageMark | null;

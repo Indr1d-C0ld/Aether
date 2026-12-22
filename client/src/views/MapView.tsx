@@ -3,6 +3,7 @@ import type { NodeKind, NodeView } from "../../../shared/types.ts";
 import type { TurfView } from "../../../shared/turf.ts";
 import type { CrowdPulse } from "../../../shared/crowd.ts";
 import { NodeCrowdBox, openStreet } from "./Crowd.tsx";
+import { DaysList, NodeDayBox } from "./Place.tsx";
 import { KIND_LABEL, KIND_PROFILE, MISSION_LABEL, SCAN_COST, SENSOR_COST, scanFinds, socPresidia, socSensors, REGION_NAME, RELAY_CLASS, WARDIAL_COST, fmtCr, heatTraceFactor, regionAt, routeTrace, type HopInput } from "../../../shared/rules.ts";
 import { DialLog } from "../cinema.tsx";
 import { PART_NAME, clockLabel, dayPart, statusLine } from "../../../shared/clock.ts";
@@ -112,14 +113,16 @@ export function MapView({ ctx, trace }: { ctx: DeckCtx; trace: number | null }) 
     }
   }, [hide]);
   const always = new Set([...activeRoute, ...(selected ? [selected] : []), ...missionNodes]);
-  const shown = (n: NodeView) => always.has(n.id) || !hide.includes(filterKey(n.kind));
+  // «Giornate»: restano solo i sistemi che oggi non sono come al solito
+  const [daysOn, setDaysOn] = useState(false);
+  const shown = (n: NodeView) => always.has(n.id) || (daysOn ? Boolean(n.day) || n.kind === "relay" : !hide.includes(filterKey(n.kind)));
   const visible = state.nodes.filter(shown);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const el = e.target as HTMLElement | null;
       if (e.ctrlKey || e.metaKey || e.altKey || (el && ["INPUT", "TEXTAREA", "SELECT"].includes(el.tagName))) return;
       const p = MAP_PRESETS.find((x) => x.key === e.key);
-      if (p) setHide(p.hide);
+      if (p) setDaysOn(false), setHide(p.hide);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -363,7 +366,7 @@ export function MapView({ ctx, trace }: { ctx: DeckCtx; trace: number | null }) 
               Mostra
             </span>
             {MAP_PRESETS.map((p) => (
-              <button key={p.key} className={`btn small ${sameSet(hide, p.hide) ? "primary" : ""}`} onClick={() => setHide(p.hide)} title={`${p.hint} · tasto ${p.key}`}>
+              <button key={p.key} className={`btn small ${!daysOn && sameSet(hide, p.hide) ? "primary" : ""}`} onClick={() => (setDaysOn(false), setHide(p.hide))} title={`${p.hint} · tasto ${p.key}`}>
                 {p.label} <kbd>{p.key}</kbd>
               </button>
             ))}
@@ -373,7 +376,19 @@ export function MapView({ ctx, trace }: { ctx: DeckCtx; trace: number | null }) 
             <button className={`btn small ${folkOn ? "primary" : ""}`} onClick={() => setFolkOn(!folkOn)} title="Un lumino per ogni persona sveglia, azzurro se è in linea; gli archi sono telefonate">
               Gente
             </button>
+            <button className={`btn small ${daysOn ? "primary" : ""}`} onClick={() => setDaysOn(!daysOn)} title="Solo i sistemi che oggi non sono come al solito: verde se guardano meno, rosso se guardano di più">
+              Giornate
+            </button>
           </div>
+          {daysOn ? (
+            <DaysList
+              onPick={(id) => {
+                setSelected(id);
+                const n = state.nodes.find((x) => x.id === id);
+                if (n) centerOn(n);
+              }}
+            />
+          ) : null}
           {folkOn && folk ? (
             <button className="folk-line" onClick={() => ctx.go("people")}>
               <i className="live-dot" /> <span style={{ color: "#ffc86e" }}>{folk.up} svegli</span> · <span style={{ color: "#78f6ff" }}>{folk.on} in linea</span> · <span>{folk.out} per strada</span>
@@ -741,6 +756,7 @@ function NodePanel({ ctx, node }: { ctx: DeckCtx; node: NodeView }) {
 
         {node.kind !== "relay" && node.kind !== "gateway" && node.kind !== "registry" ? (
           <>
+            <NodeDayBox node={node} />
             <NodeCrowdBox nodeId={node.id} />
             {node.city ? (
               <button className="btn small" style={{ justifySelf: "start" }} onClick={() => openStreet(ctx, node.city)}>

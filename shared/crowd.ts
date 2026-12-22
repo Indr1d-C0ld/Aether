@@ -179,7 +179,7 @@ export type Face = { seed: number; sex: "m" | "f" };
 /** Uno per strada: finché non ci parli, di lui sai solo il mestiere. */
 export type StreetRow = { id: string; name: string | null; handle: string | null; trade: string; act: string; place: string | null; trust: number; face: Face; story: boolean };
 export type CityRow = { city: string; x: number; y: number; up: number; on: number; all: number };
-export type Moment = { id: string; at: number; pid: string | null; who: string; sub: string; text: string; tone: "vita" | "rete" | "colpo" | "storia" | "ritrovo"; known: boolean };
+export type Moment = { id: string; at: number; pid: string | null; who: string; sub: string; text: string; tone: "vita" | "rete" | "colpo" | "storia" | "ritrovo" | "posto"; known: boolean };
 export type GatherRow = { id: string; kind: string; label: string; gain: string; city: string; place: string; from: number; to: number; live: boolean; people: number; cost: number; gone: boolean; mine: boolean };
 export type StoryOpt = { id: string; label: string; note: string | null; why: string | null };
 export type StoryRow = {

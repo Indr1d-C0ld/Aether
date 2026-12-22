@@ -10,6 +10,7 @@ import {
   ACTS, DRINK_COST, DRINK_TRUST, GATHERS, GATHER_MAX_DAY, HAND, HAND_H, HAND_TRUST, HELP_COST, HOW, KNOW_MAX, LINE_H, LINE_TRACE, TALK_H, TRUST, tradeById, travelCost,
   type CrowdNow, type GatherRow, type Hand, type How, type Moment, type NodeCrowd, type PersonView, type PlanRow, type Sign, type Slot, type StoryRow, type StreetRow, type StreetView,
 } from "../shared/crowd.ts";
+import type { Weather } from "../shared/crowd.ts";
 import { RESIDENTS, TIE, TOWNS, agendaOf, atLocal, fits, gathersIn, hash, localDay, localTime, residentByHandle, residentById, roll, tiesOf, townByName, weatherOf, type Extra, type GatherAt, type Life, type Resident, type Tie, type Town } from "./crowd-gen.ts";
 import { BACK, HAND_SAY, HELLO, JOB_JAIL, JOB_KO, JOB_OK, MOMENTS, MOTIVES_BLUE, MOTIVES_RED, TALK_BAD, TALK_GOOD, TALK_SO, TOPIC } from "./crowd-text.ts";
 import { TALES, taleById, type Fx, type Opt, type Tale } from "./crowd-stories.ts";
@@ -38,6 +39,8 @@ type State = {
   helped: Record<string, string[]>; // "pid:giorno" → chi ha dato una mano
   told: Record<string, string>; // "pid:giorno" → chi ha avvisato
   nudge: Record<string, number>;
+  sky: Record<string, { w: Weather; until: number }>; // il tempo cambiato da chi comanda le nuvole (server/places.ts)
+  patrol: Record<string, number>; // città presidiate fino a…: i colpi in programma lì vanno male
   lastTale: Record<string, number>;
   seq: number;
   at: number; // ultimo battito
@@ -52,7 +55,7 @@ const pick = <T>(a: readonly T[]): T => a[Math.floor(Math.random() * a.length)]!
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export function installCrowd(game: Game, orgs: Orgs) {
-  const blank = (): State => ({ know: {}, over: {}, extras: [], parties: [], stories: [], past: [], log: [], went: {}, line: {}, handAt: {}, tips: {}, helped: {}, told: {}, nudge: {}, lastTale: {}, seq: 0, at: now() });
+  const blank = (): State => ({ know: {}, over: {}, extras: [], parties: [], stories: [], past: [], log: [], went: {}, line: {}, handAt: {}, tips: {}, helped: {}, told: {}, nudge: {}, sky: {}, patrol: {}, lastTale: {}, seq: 0, at: now() });
   const state: State = { ...blank(), ...(game.store.get<Partial<State>>("crowd", "state") ?? {}) };
   let dirty = false;
   const dev = () => process.env.AETHER_DEV === "1";
@@ -66,6 +69,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
     const id = o && "job" in o ? (o.job ?? null) : r.job;
     return id && game.nodes.has(id) ? id : null;
   };
+  const skyNow = (t: Town) => ((state.sky[t.city]?.until ?? 0) > now() ? state.sky[t.city]!.w : weatherOf(t, localDay(t.x, now()), hourAt(t.x)));
   const jailed = (r: Resident) => (state.over[r.id]?.jail ?? 0) > now();
   const ver = new Map<string, number>();
   let world = 0; // sale quando cambia qualcosa che riguarda i posti (chi lavora dove)
@@ -353,7 +357,8 @@ export function installCrowd(game: Game, orgs: Orgs) {
     const teller = game.agents.get(state.told[key] ?? "") ?? null;
     const city = townOf(r).city;
     const ip = `${20 + (hash(r.id) % 190)}.${hash(`${r.id}b`) % 255}.${Math.floor(Math.random() * 255)}.${1 + Math.floor(Math.random() * 250)}`;
-    const odds = teller ? 0.08 : 0.55 - game.tierOf(n) * 0.08 + (helpers.length ? 0.28 : 0);
+    const patrol = (state.patrol[city] ?? 0) > now();
+    const odds = teller || patrol ? 0.08 : 0.55 - game.tierOf(n) * 0.08 + (helpers.length ? 0.28 : 0);
     const line = (pool: string[]) => pick(pool).replace("{p}", n.org);
     game.log(n, "CONNECT from {FROM}", { fromIp: ip });
     n.activity = Math.min(1, (n.activity ?? 0) + 0.2);
@@ -374,7 +379,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
       }
     } else {
       game.log(n, "AUTH fail admin from {FROM}", { fromIp: ip });
-      const jail = teller ? Math.random() < 0.9 : Math.random() < 0.35;
+      const jail = teller || patrol ? Math.random() < 0.9 : Math.random() < 0.35;
       say("colpo", r, city, line(jail ? JOB_JAIL : JOB_KO));
       if (jail) arrest(r, 20, n.org);
       else note(r.id, `un colpo andato storto: ${n.org}`);
@@ -965,7 +970,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
     const rows = here.map((r) => ({ r, s: slotNow(r) }));
     const signs: Sign[] = t.nodes.filter((n) => game.nodes.has(n.id) && a.knownNodes.includes(n.id)).slice(0, 8).map((n) => ({ nodeId: n.id, label: n.org, kind: SIGN[n.kind] ?? "uff" }));
     return {
-      city, clock: clockLabel(t.x, now()), hour: h, weather: weatherOf(t, localDay(t.x, now()), h),
+      city, clock: clockLabel(t.x, now()), hour: h, weather: skyNow(t),
       people: rows.filter((x) => x.s.act !== "dorme").map((x) => streetRow(a, x.r)).sort((x, y) => y.trust - x.trust),
       asleep: rows.filter((x) => x.s.act === "dorme").length, working: rows.filter((x) => ACTS[x.s.act]?.at === "lavoro").length, home: rows.filter((x) => ACTS[x.s.act]?.at === "casa").length, signs, all: here.length,
     };
@@ -1069,6 +1074,8 @@ export function installCrowd(game: Game, orgs: Orgs) {
     if (state.extras.some((e) => e.day < old)) state.extras = state.extras.filter((e) => e.day >= old);
     state.parties = state.parties.filter((p) => p.day >= old);
     for (const m of [state.helped, state.told]) for (const k of Object.keys(m)) if (Number(k.split(":")[1]) < old) delete (m as Record<string, unknown>)[k];
+    for (const [c, x] of Object.entries(state.sky)) if (x.until < now()) delete state.sky[c];
+    for (const [c, u] of Object.entries(state.patrol)) if (u < now()) delete state.patrol[c];
     for (const [id, l] of Object.entries(state.tips)) state.tips[id] = l.filter((x) => x.day >= old);
   }
   /** Ogni tanto chi si fida di te si fa vivo da solo: un invito, un pensiero, un avvertimento. */
@@ -1164,6 +1171,29 @@ export function installCrowd(game: Game, orgs: Orgs) {
       dirty = false;
       for (const m of [state.know, state.went, state.line, state.handAt, state.tips, state.nudge]) for (const id of Object.keys(m)) if (!game.agents.has(id)) delete (m as Record<string, unknown>)[id];
       game.store.put("crowd", "state", state);
+    },
+    /** Quello che serve alle stanze dei mestieri (server/places.ts). */
+    api: {
+      meet, addTrust, met, trust, say, note, townOf, tradeOf, jobOf, jailed, slotNow, tiesNow, gift, near, extra, tonight, skyNow,
+      secret: (a: AgentDoc) => ((dirty = true), secret(a)),
+      free(r: Resident) {
+        delete over(r.id).jail;
+        note(r.id, "a casa prima del previsto");
+        touch(r.id);
+      },
+      sky(city: string, w: Weather, until: number) {
+        state.sky[city] = { w, until };
+        dirty = true;
+      },
+      patrol(city: string, until: number) {
+        state.patrol[city] = until;
+        dirty = true;
+      },
+      line(a: AgentDoc, ms: number) {
+        state.line[a.id] = Math.max(state.line[a.id] ?? 0, now() + ms);
+        dirty = true;
+      },
+      hired: (r: Resident) => Boolean(state.over[r.id] && "job" in state.over[r.id]! && state.over[r.id]!.job && state.over[r.id]!.job !== r.job),
     },
     /** Per le prove e la simulazione. */
     state,

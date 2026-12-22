@@ -154,6 +154,16 @@ export function installStocks(game: Game, orgs: Orgs) {
   const prev = game.socialAct;
   game.socialAct = (agent, a, q) => (a === "stock" ? act(agent, q) : (prev?.(agent, a, q) ?? null));
   return {
+    /** I titoli quotati, e una spinta al prezzo (server/places.ts): poi il mercato torna a guardare i conti. */
+    listed: () => listed,
+    isListed: (n: NodeDoc) => tickers.has(n.id),
+    push(n: NodeDoc, f: number) {
+      if (!tickers.has(n.id)) return false;
+      const t = tick(n);
+      t.price = Math.max(1, Math.round(t.price * (1 + f) * 100) / 100);
+      dirty = true;
+      return true;
+    },
     save() {
       if (!dirty) return;
       dirty = false;

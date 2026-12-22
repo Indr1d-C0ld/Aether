@@ -10,6 +10,7 @@ import { Arsenal, LedgerPanel, RecordsPanel } from "./Archive.tsx";
 import { rarityColor, rarityName } from "../../../shared/depth.ts";
 import { CrackDisplay, Decode, ToolTheater, TypeOut, shoot } from "../cinema.tsx";
 import { ZonesPanel } from "./Zones.tsx";
+import { PlacePanel, ReadButton } from "./Place.tsx";
 import { FirewallGrid } from "./FirewallGrid.tsx";
 import { Rotors } from "./Rotors.tsx";
 import { BioBarrier } from "./Scope.tsx";
@@ -269,6 +270,8 @@ function Live({ ctx, op, elapsed }: { ctx: DeckCtx; op: OpView; elapsed: number 
           </div>
         ) : null}
 
+        <PlacePanel op={op} ctx={ctx} />
+
         <ZonesPanel op={op} />
 
         {op.sys.length ? <SystemPanel op={op} /> : null}
@@ -428,6 +431,7 @@ function FileRow({ f, op, me, running, run }: { f: FileView; op: OpView; me: Dec
         <pre>{f.preview}</pre>
       </div>
       <div className="list" style={{ gap: 4, alignContent: "start" }}>
+        {locked || f.loot ? null : <ReadButton f={f} inside={op.access === "admin"} />}
         {locked ? (
           <button className="btn small" disabled={!me.tools.decrypt || (me.tools.decrypt ?? 0) < f.encryption || running("decrypt")} onClick={() => run("decrypt", { fileId: f.id })}>
             {me.tools.decrypt ? ((me.tools.decrypt ?? 0) < f.encryption ? `serve v${f.encryption}` : "Decifra") : "Serve Decrypter"}

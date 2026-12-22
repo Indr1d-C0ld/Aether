@@ -327,6 +327,7 @@ export type OpView = {
   poisoned: string[]; // relay avvelenati che hai attraversato (scoperti al rimbalzo)
   target: NodeView; // il bersaglio (anche un gateway, che non compare sulla mappa)
   looted: boolean; // conti già prosciugati in questa sessione
+  dept: import("./places.ts").DeptId | null; // la stanza del mestiere (server/places.ts)
   clearance: number; // 0 nessuno · 1 impiegato · 2 operatore · 3 admin o cliente
   zones: import("./zones.ts").ZoneView[]; // i sottosistemi di questo nodo
   grid: import("./grid.ts").GridView | null; // la griglia del firewall, se aperta

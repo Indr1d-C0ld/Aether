@@ -340,6 +340,24 @@ Regola di casa: un minigioco **affianca** la barra, non la sostituisce. Chi non 
 
 Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compatibili con gli indizi): vince nel 99,6% dei casi con lo strumento giusto e nel 97% a mano; breccia pulita 82-88% e 45-66%. Chi clicca a caso vince fra l'1% e il 12%. Un umano sta in mezzo: i numeri vanno riguardati con le partite vere (contatori `mg:grid`, `mg:gridclean`, `mg:gridmanual`, `mg:gridlost` nella panoramica dell'admin).
 
+## Dentro i sistemi (0.37.0)
+
+**Perché.** Con la gente il mondo fuori era vivo, ma una volta collegati ogni nodo era uguale: stesse finestre, stessi file, cambiava solo il nome. Un casinò e un ospedale si giocavano allo stesso modo.
+
+**Le stanze dei mestieri** (`server/place-text.ts`). 30 mestieri, scelti da tipo e nome del nodo (`deptOf`). Ognuno ha 5 righe normali, 2 strane ma innocue, 3 che non tornano (ognuna con la sua spiegazione), 3 fatti, 3 file suoi e da 2 a 3 leve. Aggiungere un mestiere = una voce in quel file, un disegno in `client/src/place-art.ts` e il suo identificativo in `shared/places.ts`.
+
+**Il quadro.** Si calcola da nodo e giorno, uguale per tutti: 6 righe, di cui una storta e di solito una strana, che serve da falsa pista. Le persone sono abitanti veri. Il server non dice mai quale sia la riga giusta prima del tentativo; ce n'è uno al giorno per nodo e per giocatore. Premio 260 + 190 × grado, oppure 24 punti di fiducia con la persona della riga.
+
+**Le leve.** 76 in tutto, alcune solo rosse, alcune solo blu. Quelle rosse di solito costano e spostano qualcosa (attenzione di un nodo o di una città, tempo atmosferico, reputazione, prezzo in borsa, turni); quelle blu di solito pagano e mettono in sicurezza. Passano dalle funzioni che c'erano già (`orgs`, `stocks`, `crowd`, `zones`), così gli effetti si vedono dappertutto. Tempi di ricarica per nodo e per giocatore.
+
+**I documenti** (`server/doc-text.ts`). Otto generi, 96 righe, 16 note a margine; il testo è una funzione di nodo, file e settimana. Uno su tre circa contiene qualcosa da usare: un indirizzo, un contatto, un codice da operatore per un giorno, un buono, la soffiata di un colpo, l'avviso di una giornata di domani. Le esche dei blu si riconoscono da una nota: date tutte giuste, neanche un refuso.
+
+**Le giornate.** 26 situazioni: metà dipende dallo stato vero (sciopero, compleanno di un dipendente, assunzione, tagli, paura, crisi, morale, pioggia, neve, afa, lunedì, venerdì), metà dal caso. Più i fatti, che durano mezz'ora e nascono soprattutto dove c'è gente. Tutto si riduce a un moltiplicatore sull'attenzione del nodo (`game.orgWatch`), qualche volta a una difesa giù o a un livello d'accesso regalato.
+
+**Misura** (`scripts/world-sim.ts`, sette giorni). 74 fatti al giorno su circa 600 nodi, il 29% dei sistemi ha una giornata particolare. Fare 29 stanze in un giorno, tutte da admin, rende circa 290 CR a stanza per il quadro, 50 per i documenti e, ai blu, 330 per le leve; ai rossi le leve costano. Il costo per il server è del 5% circa in più sul passare del tempo.
+
+**Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
+
 ## La gente (0.36.0)
 
 **Perché.** Il mondo aveva organizzazioni, notizie, bande e una trentina di personaggi, ma tre giocatori lo vedevano quasi vuoto. Serviva qualcuno a ogni ora, con qualcosa da fare che non fosse il giocatore.
@@ -794,7 +812,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 22 dicembre 2026 (0.36.0).
+Aggiornato al 23 dicembre 2026 (0.37.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

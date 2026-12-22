@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.36.0](https://img.shields.io/badge/versione-0.36.0-39ff88)
+![Versione 0.37.0](https://img.shields.io/badge/versione-0.37.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -107,7 +107,7 @@ Intorno ai contratti c'è tutto il resto:
 
 ## Operazioni a tappe
 
-Oltre ai contratti semplici, la bacheca propone **40 operazioni** costruite sui cliché del cinema hacker e del cyberpunk.
+Oltre ai contratti semplici, la bacheca propone **73 operazioni** costruite sui cliché del cinema hacker e del cyberpunk.
 Ognuna ha una lista di obiettivi che si spuntano mentre giochi:
 
 - *Yippee-ki-yay*: provoca un blackout, poi svuota il caveau mentre le telecamere sono cieche;
@@ -283,6 +283,33 @@ Il terzo sono i **toni della Blue Box**: mentre il War Dialer compone, un fischi
 una sequenza di toni DTMF da ripetere sul tastierino, per tre giri sempre più lunghi. Chi li azzecca chiude subito la scansione
 con 2 nodi in più e più probabilità di trovare un nodo segreto; chi sbaglia paga 300 CR di interurbana.
 
+### Un posto diverso per ogni mestiere
+
+Un casinò non è un ospedale. Quando ti colleghi vedi la **stanza del suo mestiere**, disegnata e animata, di giorno o di notte,
+con chi ci lavora a quell'ora: sono trenta, dalla sala da gioco alla regia di una TV, dalle celle al radar.
+
+![Dodici delle trenta stanze](docs/img/stanze-mestieri.png)
+
+- **Il quadro di oggi.** Chi è di turno, chi parte, chi ha perso al tavolo: persone vere del Reticolo, righe nuove ogni giorno.
+  Una riga **non torna**. C'è un tentativo solo, fino a domani; chi la trova sceglie che cosa farne: i rossi vendono la storia,
+  i blu la segnalano, e tutti possono tacere e farsi dovere un favore grosso.
+- **Le leve.** Settantasei, diverse per mestiere e per cellula: truccare la ruota, mandare trenta pizze, cambiare il tempo su una
+  città, fermare gli ascensori, interrompere la TV, rimettere in ordine le cartelle dei malati. Gli effetti restano nel mondo e
+  li vedono tutti.
+- **I file si leggono.** Lettere, conti, verbali, turni, diari. Ogni tanto dentro c'è un indirizzo, un nome, un codice
+  d'ingresso o un buono da incassare.
+- **Le giornate.** Uno sciopero, un compleanno, il condizionatore rotto, la password nuova appesa in corridoio: 26 situazioni,
+  nate dallo stato vero delle organizzazioni, dal tempo e dal calendario, più 90 fatti che capitano da soli. Cambiano quanto un
+  sistema sta attento. Sulla mappa il pulsante «Giornate» dice dove oggi conviene passare.
+
+![La sala da gioco di un casinò, con il quadro di oggi](docs/img/dentro.jpg)
+
+![La riga che non torna in un ospedale: che cosa farne?](docs/img/dentro-scelta.jpg)
+
+![Un documento aperto](docs/img/documento.jpg)
+
+![La mappa con le giornate particolari](docs/img/mappa-giornate.jpg)
+
 ## La gente
 
 Il Reticolo è abitato da **365 persone in 73 città**. Ognuna ha un mestiere (33 in tutto), un posto di lavoro che quando si può
@@ -415,7 +442,7 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **836 traguardi**: 209 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **860 traguardi**: 215 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
 ![Carriera: livello, specializzazioni e traguardi](docs/img/carriera.jpg)
 
@@ -448,6 +475,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.37.0 | 23 dicembre 2026 | Dentro: 30 stanze dei mestieri disegnate e animate, il quadro con la riga che non torna, 76 leve, i file che si leggono, le giornate dei sistemi, 24 operazioni nuove |
 | 0.36.0 | 22 dicembre 2026 | La gente: 365 persone con una giornata vera, le strade delle città, 33 storie, 28 tipi di ritrovo, l'IRC abitata da loro |
 | 0.35.0 | 22 dicembre 2026 | Le stanze del gateway: la pianta la disponi tu, i rivali ci provano, restano le registrazioni |
 | 0.34.2 | 22 dicembre 2026 | Il riquadro delle notifiche in cima al Feed, e istruzioni giuste per l'app Android |
@@ -529,7 +557,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 38 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=6 per sei): circa cinque minuti
+scripts/test-all.sh                 # tutti i 39 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=6 per sei): circa cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-soc.ts 7099      # sala operativa blu: presidi, sensori come prova, analista (AETHER_DEV=1 AETHER_FAST=1)
@@ -609,6 +637,8 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/social.ts` | Crew, duelli, scambi e crediti fra giocatori |
 | `server/crowd.ts`, `server/crowd-gen.ts`, `server/crowd-text.ts`, `server/crowd-stories.ts`, `shared/crowd.ts` | La gente: 365 persone generate da un seme, agende, legami, momenti, storie, ritrovi, piaceri |
 | `client/src/views/Crowd.tsx`, `client/src/street-art.ts`, `client/src/faces.ts` | La scheda Persone: la strada disegnata sul momento, le facce, la scheda di una persona |
+| `server/places.ts`, `server/place-text.ts`, `server/place-scenes.ts`, `server/doc-text.ts`, `shared/places.ts` | Dentro i sistemi: stanze dei mestieri, quadri, leve, documenti, giornate e le operazioni che ne nascono |
+| `client/src/views/Place.tsx`, `client/src/place-art.ts` | La stanza nella Console, il lettore dei documenti, le giornate sulla mappa; le trenta scene disegnate dal codice |
 | `server/irc-crowd.ts` | Che cosa dicono gli abitanti su ReticoloNet, e come rispondono |
 | `server/irc.ts`, `server/irc-text.ts` | ReticoloNet: canali, comandi, bot; MOTD, chiacchiere e voci di corridoio |
 | `server/admin.ts` | Il pannello dell'amministratore |
