@@ -2,6 +2,7 @@
 // succede oggi (persone vere, ore vere), qualcosa che non torna da scovare, e leve che muovono cose diverse. I file si
 // aprono e si leggono. E ogni giorno qualche sistema ha una giornata storta, o fin troppo buona: conviene guardare quale.
 import type { Faction } from "./types.ts";
+import type { Face } from "./crowd.ts";
 
 export type DeptId =
   | "casino" | "hotel" | "bancone" | "pegni" | "viaggi" | "porto" | "negozio" | "linea" | "codice" | "pratiche"
@@ -30,7 +31,7 @@ export type PlaceView = {
   odd: OddView | null;
   levers: LeverView[];
   day: DayView[];
-  crew: { seed: number; sex: "m" | "f" }[]; // chi si vede nella scena
+  crew: Face[]; // chi si vede nella scena
 };
 export type DocFind = { label: string; done: boolean };
 export type DocView = { title: string; kind: string; date: string; lines: string[]; note: string | null; find: DocFind | null };

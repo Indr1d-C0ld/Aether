@@ -31,6 +31,15 @@ Palette di riferimento (da `client/src/styles.css`):
 | `tools/patch.png` | 32×32 | idem | Scudo con un cerotto a croce |
 | `kinds/relay.png` … `kinds/transit.png` | 32×32 (mostrate a 48) | idem | Un'icona per tipo di nodo: antenna (relay), sigillo dell'anagrafe (registry), tocco di laurea (edu), distintivo (law), archivio a cassetti (gov), caveau (bank), grattacielo (corp), provetta (lab), giornale (news), grafico di borsa (market), treno maglev (transit) |
 | `npc/nyx.png`, `npc/kite.png`, `npc/moth.png`, `npc/razor.png`, `npc/warden-sable.png`, `npc/iris.png`, `npc/hound.png` | 64×64 (mostrate a 24) | create_image_pixflux | Ritratti a mezzo busto: hacker rossi con occhiali a specchio, cappuccio, impianti; analisti blu con cuffie e visori |
+| `people/p001.png` … `people/p100.png` | 64×64 | create_image_pixflux | Foto tessera dei cento cittadini dello schedario (prompt da `scripts/people-jobs.ts`) |
+| `crowd/c001.png` … `crowd/c365.png` | 64×64 | `scripts/faces/build.py` | Ritratti degli abitanti, ricavati dalle foto tessera: nessuna generazione PixelLab in più |
+
+## I ritratti degli abitanti
+
+`python3 scripts/faces/build.py [foglio.png]` rifà i 365 file di `crowd/` e `client/src/faces-data.ts` in una ventina di secondi.
+Va rilanciato se cambiano gli abitanti di `server/crowd-gen.ts`; `scripts/smoke-crowd.ts` controlla che ce ne sia uno a testa e che
+siano tutti diversi. Le correzioni a mano, ritratto per ritratto, stanno in `scripts/faces/hints.py`. Servono Python 3 con numpy,
+scipy, opencv e Pillow.
 
 Costo stimato: circa 30-45 generazioni PixelLab
 (1 per icona piccola e per ritratto, 1-15 per la scena principale a seconda dello strumento).

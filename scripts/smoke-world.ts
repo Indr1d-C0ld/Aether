@@ -205,7 +205,9 @@ if (!sd.ok) console.log("  spegnimento:", sd.error, "· accesso", red.state!.op?
 check("sistema spento: la connessione cade", sd.ok && red.state!.op === null);
 const back = await red.do("connect", { chain: ROUTE, targetIp: sabIp });
 check("un sistema spento non risponde", !back.ok);
-check("contratto di sabotaggio consegnato", (await red.do("deliver", { missionId: (sab.data as { id: string }).id })).ok);
+const given = await red.do("deliver", { missionId: (sab.data as { id: string }).id });
+if (!given.ok) console.log("  consegna:", given.error, "· nodo", sabNode.id);
+check("contratto di sabotaggio consegnato", given.ok);
 await sleep(1300);
 const rs = blue.state!.missions.find((m) => m.type === "restart");
 check("ai blu arriva il contratto di riavvio", Boolean(rs));

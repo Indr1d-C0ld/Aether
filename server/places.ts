@@ -734,7 +734,7 @@ export function installPlaces(game: Game, { orgs, zones, stocks, crowd }: Deps) 
       dept: d.id, name: d.name, blurb: d.blurb, need: ODD_NEED, open,
       lit: game.clockForce ? game.clockForce === "giorno" : staffed(n.kind, n.x, now()), hour: Math.round(hourOf(n) * 10) / 10,
       rows: open ? board(n).rows : [], odd: open ? oddView(a, n) : null, levers: levers(a, op, n, d), day: dayViews(n),
-      crew: here.slice(0, 5).map((r) => ({ seed: hash(r.id), sex: r.sex })),
+      crew: here.slice(0, 5).map((r) => ({ id: r.id, sex: r.sex })),
     };
   }
   /** I sistemi che conosci e che oggi non sono come al solito: prima quelli in corso, poi quelli più tardi. */

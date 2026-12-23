@@ -12,6 +12,7 @@ export const art = {
   kind: (kind: string) => `${A}/kinds/${kind}.png`,
   npc: (handle: string) => `${A}/npc/${handle.toLowerCase()}.png`,
   person: (id: string) => `${A}/people/${id}.png`,
+  crowd: (id: string) => `${A}/crowd/${id}.png`,
 };
 
 export function Art({ src, size, alt = "", fallback = null, className }: { src: string; size: number; alt?: string; fallback?: ReactNode; className?: string }) {

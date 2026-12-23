@@ -4,7 +4,7 @@ import { ACTS, HAND, HOW, HELP_COST, DRINK_COST, TRUST, WEATHER, trustName, type
 import { fmtCr } from "../../../shared/rules.ts";
 import { net } from "../net.ts";
 import { sfx } from "../audio.ts";
-import { facePic } from "../faces.ts";
+import { Art, art } from "../art.tsx";
 import { STREET_H, drawStreet, type Hit } from "../street-art.ts";
 import type { DeckCtx } from "./Deck.tsx";
 
@@ -19,8 +19,9 @@ const ago = (ms: number) => (ms < 60_000 ? "adesso" : ms < 3600_000 ? `${Math.fl
 const within = (ms: number) => (ms < 3600_000 ? `fra ${Math.max(1, Math.round(ms / 60_000))} min` : `fra ${Math.round(ms / 3600_000)} h`);
 const hhmm = (h: number) => `${String(Math.floor(h) % 24).padStart(2, "0")}:${String(Math.round((h % 1) * 60) % 60).padStart(2, "0")}`;
 
-export function FaceImg({ face, size = 48 }: { face: StreetRow["face"]; size?: number }) {
-  return <img className="face" src={facePic(face)} width={size} height={size} alt="" draggable={false} />;
+/** Il ritratto di un abitante: 64 pixel veri, quindi si mostra a 64 o a 128. */
+export function FaceImg({ face, size = 64 }: { face: StreetRow["face"]; size?: 64 | 128 }) {
+  return <Art key={face.id} className="face" src={art.crowd(face.id)} size={size} />;
 }
 function Trust({ v }: { v: number }) {
   return (
@@ -319,7 +320,7 @@ function Story({ s, t, onAct, toBoard }: { s: StoryRow; t: number; onAct: (o: st
         <div className="row story-cast">
           {s.cast.map((c) => (
             <button key={c.id} className="story-who" onClick={() => openPerson(c.id)}>
-              <FaceImg face={c.face} size={40} />
+              <FaceImg face={c.face} />
               <span>
                 <b>{c.name}</b>
                 <span className="faint">{c.trade}</span>
@@ -489,7 +490,7 @@ export function PersonHost({ ctx }: { ctx: DeckCtx }) {
         </div>
         <div className="panel-body list">
           <div className="who-top">
-            <FaceImg face={p.face} size={96} />
+            <FaceImg face={p.face} size={128} />
             <div>
               <div>
                 <b>{p.met ? p.name : "Mai visto prima"}</b> {p.handle ? <span className="t-fac">{p.handle}</span> : null}

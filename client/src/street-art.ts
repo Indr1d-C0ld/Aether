@@ -76,7 +76,7 @@ function layout(v: StreetView, W: number) {
 export function figure(p: (x: number, y: number, w: number, h: number, c: string) => void, x: number, y: number, row: Pick<StreetRow, "face"> | null, step: number, dir: number, wet: boolean, tone = 0) {
   const l = row ? lookOf(row.face) : null;
   const skin = l?.skin[0] ?? ["#5a5470", "#4a4a60"][tone % 2]!;
-  const hair = l?.hair[0] ?? "#24243a";
+  const hair = l ? (l.bald ? skin : l.hair[0]!) : "#24243a";
   const c0 = l?.cloth[0] ?? ["#262a44", "#2e2640", "#22303c"][tone % 3]!;
   const c1 = l?.cloth[1] ?? "#363c5c";
   const legs = l ? "#1a1e30" : "#181a2a";
@@ -97,12 +97,10 @@ export function figure(p: (x: number, y: number, w: number, h: number, c: string
   p(x + 2, y + 1, 3, 4, skin);
   p(x + 2, y, 3, 2, hair);
   p(x + (dir > 0 ? 1 : 5), y + 1, 1, 3, hair);
-  if (row?.face.sex === "f" && l!.style !== 1) p(x + (dir > 0 ? 1 : 5), y + 1, 1, 5, hair);
+  if (l?.long) p(x + (dir > 0 ? 1 : 5), y + 1, 1, 5, hair);
   if (row) p(x + (dir > 0 ? 4 : 2), y + 2, 1, 1, "#05060b");
-  if (l?.extra === 3) p(x + 1, y, 5, 1, l.cloth[1]!);
-  if (l?.extra === 4) p(x + 3, y + 2, 1, 2, "#ff2bd6");
   if (wet) {
-    const u = row ? NEON[row.face.seed % NEON.length]! : "#3a3f5e";
+    const u = row ? NEON[l!.seed % NEON.length]! : "#3a3f5e";
     p(x - 1, y - 3, 9, 1, u);
     p(x, y - 4, 7, 1, u);
     p(x + 2, y - 5, 3, 1, u);
@@ -272,7 +270,7 @@ export function drawStreet(g: G, W: number, v: StreetView, t: number, pickId: st
     p(s.x, s.y, 5, 6, ACT_BLUE.test(x.act) ? (Math.sin(t / 200 + i) > -0.3 ? "#7ce4ff" : "#4ab4d8") : "#ffe0a0");
     const bob = Math.sin(t / 900 + i * 2) > 0.6 ? 1 : 0;
     p(s.x + 1, s.y + 1 + bob, 3, 3, l.skin[1]!);
-    p(s.x + 1, s.y + bob, 3, 2, l.hair[0]!);
+    p(s.x + 1, s.y + bob, 3, 2, l.bald ? l.skin[1]! : l.hair[0]!);
     p(s.x, s.y + 4 + bob, 5, 2 - bob, l.cloth[0]!);
     if (x.id === pickId) p(s.x - 2, s.y - 2, 9, 1, "#ffb000"), p(s.x - 2, s.y + 7, 9, 1, "#ffb000"), p(s.x - 2, s.y - 2, 1, 10, "#ffb000"), p(s.x + 6, s.y - 2, 1, 10, "#ffb000");
     hits.push({ id: x.id, x: s.x - 3, y: s.y - 3, w: 11, h: 13 });

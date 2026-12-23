@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.37.0](https://img.shields.io/badge/version-0.37.0-39ff88)
+![Version 0.37.1](https://img.shields.io/badge/version-0.37.1-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -104,7 +104,12 @@ friends and do you favors. There are 33 multi-step stories to get involved in (o
 gathering, contracts requested by people with a name and a reason, guards whose breaks make traces run slower, and
 an IRC network where the residents are the ones chatting.
 
-![A street in Paris, in the evening, under the snow](docs/img/en-street.jpg)
+Every resident has their own **portrait**, unlike anyone else's and suited to their age, origins and job. The little figure
+walking down the street wears the same colors.
+
+![Portraits of the residents, no two alike](docs/img/volti.png)
+
+![A street in Havana, in the evening](docs/img/en-street.jpg)
 
 ![A person: character, day, friends](docs/img/en-person.jpg)
 

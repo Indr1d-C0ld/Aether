@@ -175,7 +175,8 @@ export const HELP_COST = 200;
 
 // ------------------------------------------------------------------ quello che vede il client
 export type Slot = { from: number; to: number; act: string; place: string | null; nodeId?: string | null; with?: string | null };
-export type Face = { seed: number; sex: "m" | "f" };
+/** Il volto di un abitante: il ritratto e i colori della figurina stanno sotto il suo id. */
+export type Face = { id: string; sex: "m" | "f" };
 /** Uno per strada: finché non ci parli, di lui sai solo il mestiere. */
 export type StreetRow = { id: string; name: string | null; handle: string | null; trade: string; act: string; place: string | null; trust: number; face: Face; story: boolean };
 export type CityRow = { city: string; x: number; y: number; up: number; on: number; all: number };

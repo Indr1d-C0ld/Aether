@@ -7,6 +7,25 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.37.1",
+    date: "2026-12-23",
+    title: "Facce",
+    tags: ["grafica", "mondo"],
+    items: [
+      "Le 365 persone del Reticolo hanno un ritratto vero, nello stile delle foto dello schedario: più grande, più dettagliato, e diverso per ognuna.",
+      "Il volto dice qualcosa: l'età, da che parte del mondo viene, il mestiere. Chi lavora in corsia ha il camice, chi sta in ufficio la giacca.",
+      "Per strada e dentro i sistemi le figurine portano i colori del loro ritratto, così chi conosci lo ritrovi a colpo d'occhio.",
+    ],
+    en: {
+      title: "Faces",
+      items: [
+        "The 365 people of the Lattice have a proper portrait, in the style of the photos on file: bigger, more detailed, and different for each of them.",
+        "A face tells you something: age, what part of the world they come from, their job. People on a ward wear a white coat, people in an office a jacket.",
+        "On the street and inside systems, the little figures wear the colors of their portrait, so you can spot someone you know at a glance.",
+      ],
+    },
+  },
+  {
     v: "0.37.0",
     date: "2026-12-23",
     title: "Dentro",

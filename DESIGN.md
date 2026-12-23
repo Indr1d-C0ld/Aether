@@ -376,6 +376,14 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Nessun testo dice se una persona è un uomo o una donna. L'IRC resta in italiano, come il resto delle chiacchiere.
 
+**I volti (0.37.1).** Prima erano 24×24 punti disegnati dal codice, e accanto alle foto dello schedario stonavano. Ora ogni abitante ha
+un ritratto di 64×64 ricavato dai cento di PixelLab. `scripts/faces/` separa in ognuno sfondo, capelli, pelle e vestiti (posizione,
+colore e vicini decidono insieme, con un elenco di correzioni a mano), poi ricompone: tinte prese dagli altri ritratti, busto di
+un'altra persona, viso girato o un poco più lungo o stretto, occhiali, barba, orecchini, un impianto luminoso ogni tanto. L'originale
+si sceglie per sesso, provenienza ed età; il busto per mestiere. Lo stesso originale serve al massimo sei volte, mai due nella stessa città.
+I 365 file pesano 416 kB e si caricano solo quando servono. Con un abbonamento PixelLab attivo si potrebbero generare ritratti del tutto nuovi:
+una generazione ciascuno, con gli stessi prompt di `scripts/people-jobs.ts`.
+
 ## Le stanze del gateway (0.35.0)
 
 **Perché.** Difese, log del gateway, rivalsa e notifica d'intrusione esistevano, ma con tre giocatori quasi mai in linea insieme non scattavano mai: nessun abitante attaccava un giocatore. Serviva qualcuno che ci provasse, e qualcosa da decidere prima.
@@ -812,7 +820,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 23 dicembre 2026 (0.37.0).
+Aggiornato al 23 dicembre 2026 (0.37.1).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

@@ -152,7 +152,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
   function streetRow(a: AgentDoc, r: Resident): StreetRow {
     const s = slotNow(r);
     const m = met(a, r.id);
-    return { id: r.id, name: m ? r.name : null, handle: m || ACTS[s.act]?.on ? r.handle : null, trade: tradeOf(r).label, act: actText(s), place: s.place, trust: trust(a, r.id), face: { seed: hash(r.id), sex: r.sex }, story: state.stories.some((x) => !x.end && x.cast.includes(r.id) && visible(a, x)) };
+    return { id: r.id, name: m ? r.name : null, handle: m || ACTS[s.act]?.on ? r.handle : null, trade: tradeOf(r).label, act: actText(s), place: s.place, trust: trust(a, r.id), face: { id: r.id, sex: r.sex }, story: state.stories.some((x) => !x.end && x.cast.includes(r.id) && visible(a, x)) };
   }
   const note = (pid: string, text: string) => {
     const o = over(pid);
@@ -740,7 +740,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
     const m = s.job?.agentId === a.id ? game.missions.get(s.job.missionId) : null;
     return {
       id: s.id, title: taleById.get(s.tale)!.title, city: s.city,
-      cast: s.cast.map((p) => residentById.get(p)!).map((r) => ({ id: r.id, name: r.name, trade: tradeOf(r).label, trust: trust(a, r.id), face: { seed: hash(r.id), sex: r.sex } })),
+      cast: s.cast.map((p) => residentById.get(p)!).map((r) => ({ id: r.id, name: r.name, trade: tradeOf(r).label, trust: trust(a, r.id), face: { id: r.id, sex: r.sex } })),
       hist: s.hist.slice(-6), until: s.end ? null : s.until,
       opts: s.end ? [] : (st.opts ?? []).filter((o) => !o.side || o.side === a.faction).map((o) => ({ id: o.id, label: words(s, o.label), note: [o.cost ? fmtCr(o.cost) : "", o.gain ? `+${fmtCr(o.gain)}` : "", o.job ? "un lavoro vero, sei ore" : o.odds ? (o.odds >= 0.65 ? "probabile" : "incerto") : ""].filter(Boolean).join(" · ") || null, why: blocked(a, s, o) })),
       job: m ? { title: m.title, until: m.expiresAt } : null, chosen: s.by === a.id ? s.chosen : null, end: s.end,
@@ -897,7 +897,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
     const plan = planOf(a, r);
     const slots = open ? agenda(r, day).map((x) => (x.act === "colpo" && !plan ? { ...x, act: "tv", place: null, nodeId: null } : x)) : null;
     return {
-      id: r.id, name: k ? r.name : cap(tradeOf(r).label), handle: k || ACTS[s.act]?.on ? r.handle : null, age: r.age, trade: tradeOf(r).label, city: t.city, clock: clockLabel(t.x, now()), face: { seed: hash(r.id), sex: r.sex },
+      id: r.id, name: k ? r.name : cap(tradeOf(r).label), handle: k || ACTS[s.act]?.on ? r.handle : null, age: r.age, trade: tradeOf(r).label, city: t.city, clock: clockLabel(t.x, now()), face: { id: r.id, sex: r.sex },
       trust: tr, met: Boolean(k), temper: k?.ok ? r.temper.label : null, act: s.act === "colpo" && !plan ? ACTS.irc!.label : actText(s), place: s.act === "colpo" && !plan ? null : s.place, with: s.with ?? null,
       works: k ? (j ? { nodeId: j, name: game.nodes.get(j)!.org } : null) : null,
       say: no ? "" : hello[hash(`he:${r.id}:${Math.floor(now() / H)}`) % hello.length]!,

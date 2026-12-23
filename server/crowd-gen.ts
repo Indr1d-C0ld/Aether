@@ -53,6 +53,8 @@ export type Resident = {
   sex: "m" | "f";
   age: number;
   city: string;
+  /** da che parte del mondo viene: il nome e il volto */
+  folk: string;
   x: number;
   y: number;
   trade: Trade;
@@ -104,7 +106,8 @@ function buildPeople(): Resident[] {
       let trade = bag[hash(`t:${id}`) % bag.length]!;
       for (let k = 1; k < 24 && (used.has(trade.id) || (trade.kinds.length && !t.nodes.some((x) => fits(trade, x)))); k += 1) trade = bag[hash(`t:${id}:${k}`) % bag.length]!;
       used.add(trade.id);
-      const folk = FOLKS[roll(`v:${id}`) < 0.14 ? from(Object.keys(FOLKS), `vv:${id}`) : (FOLK_OF[t.city] ?? "anglo")]!;
+      const kin = roll(`v:${id}`) < 0.14 ? from(Object.keys(FOLKS), `vv:${id}`) : (FOLK_OF[t.city] ?? "anglo");
+      const folk = FOLKS[kin]!;
       const sex = hash(`s:${id}`) % 2 ? "f" : "m";
       let name = "";
       for (let k = 0; !name || names.has(name); k += 1) name = `${from(folk[sex].split(" "), `a:${id}:${k}`)} ${from(folk.last.split(" "), `l:${id}:${k}`)}`;
@@ -122,7 +125,7 @@ function buildPeople(): Resident[] {
       const net = Math.min(1, 0.25 + roll(`net:${id}`) * 0.75);
       const hobbies = [from(NET_HOBBIES, `h1:${id}`), from(LAND_HOBBIES, `h2:${id}`), from(HOBBIES, `h3:${id}`), from(LAND_HOBBIES, `h4:${id}`)];
       out.push({
-        id, name, handle, sex, age: 19 + Math.floor(roll(`y:${id}`) ** 1.4 * 50), city: t.city, x: t.x, y: t.y, trade,
+        id, name, handle, sex, age: 19 + Math.floor(roll(`y:${id}`) ** 1.4 * 50), city: t.city, folk: kin, x: t.x, y: t.y, trade,
         temper: from(TEMPERS, `c:${id}`), hobbies: [...new Set(hobbies)], job: spots.length ? from(spots, `j:${id}`).id : null, net,
         side: trade.side ?? (roll(`sd:${id}`) < 0.35 ? "red" : roll(`sd:${id}`) < 0.5 ? "blue" : "any"), about: from(ABOUTS, `ab:${id}`),
       });
