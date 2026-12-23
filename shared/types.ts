@@ -85,6 +85,7 @@ export type AgentView = {
   rankIndex: number;
   level: number; // livello numerico 1-99
   crew: string | null; // sigla della crew
+  travel: import("./travel.ts").TravelPulse; // in viaggio verso dove, e fino a quando
   cooldowns: Record<string, number>; // gadget: quando tornano pronti
   buffs: Record<string, number>; // effetti attivi (scadenza) o in attesa (contatore)
   nextXp: number | null;

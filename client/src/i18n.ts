@@ -172,9 +172,41 @@ function translate(s: string): string | null {
   return out;
 }
 
-/** Traduce un testo, conservando gli spazi ai lati. In italiano non fa niente. */
+// Due città hanno l'articolo nel nome: «a Il Cairo» diventa «al Cairo», «di L'Avana» diventa «dell'Avana».
+// Si fa qui, all'ultimo momento, perché il catalogo inglese cerca le frasi con il nome intero.
+const ARTICLE = /(?<![\p{L}\d])([Aa]|[Dd]a|[Dd]i|[Ii]n|[Ss]u|[Pp]er|[Vv]erso|[Cc]on|[Ff]ra|[Tt]ra) (Il Cairo|L'Avana)(?!\p{L})/gu;
+const JOINED: Record<string, [string, string]> = { a: ["al", "all'"], da: ["dal", "dall'"], di: ["del", "dell'"], in: ["nel", "nell'"], su: ["sul", "sull'"] };
+export function articles(s: string): string {
+  if (!s.includes("Il Cairo") && !s.includes("L'Avana")) return s;
+  return s.replace(ARTICLE, (_, p: string, city: string) => {
+    const j = JOINED[p.toLowerCase()];
+    const cairo = city === "Il Cairo";
+    if (!j) return `${p} ${cairo ? "il Cairo" : "l'Avana"}`;
+    const w = p[0] === p[0]!.toLowerCase() ? j[cairo ? 0 : 1] : j[cairo ? 0 : 1][0]!.toUpperCase() + j[cairo ? 0 : 1].slice(1);
+    return cairo ? `${w} Cairo` : `${w}Avana`;
+  });
+}
+/** In italiano si sistemano solo gli articoli: basta guardare i testi che nominano quelle due città. */
+function italian() {
+  const fix = (n: Node) => {
+    const v = n.nodeValue ?? "";
+    const w = articles(v);
+    if (w !== v && !skipped(n.parentElement)) n.nodeValue = w;
+  };
+  const all = (root: Node) => {
+    if (root.nodeType === Node.TEXT_NODE) return fix(root);
+    const it = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    while (it.nextNode()) fix(it.currentNode);
+  };
+  all(document.body);
+  new MutationObserver((recs) => {
+    for (const r of recs) if (r.type === "characterData") fix(r.target); else for (const n of r.addedNodes) all(n);
+  }).observe(document.body, { subtree: true, childList: true, characterData: true });
+}
+
+/** Traduce un testo, conservando gli spazi ai lati. In italiano sistema solo gli articoli. */
 export function t(s: string): string {
-  if (lang === "it" || !s) return s;
+  if (lang === "it" || !s) return articles(s);
   const core = s.trim();
   if (!core) return s;
   const tr = translate(core);
@@ -257,7 +289,7 @@ function walk(root: Node) {
 /** Da chiamare all'avvio: carica il catalogo (solo se serve) e comincia a tradurre quello che compare. */
 export async function startI18n() {
   document.documentElement.lang = lang;
-  if (lang === "it") return;
+  if (lang === "it") return italian();
   setNumLocale("en-GB");
   const c = (await import("./i18n/en.json")).default as unknown as Catalog;
   load(c);

@@ -28,7 +28,8 @@ import { BbsView } from "./Bbs.tsx";
 import { LabPanel } from "./Lab.tsx";
 import { WorldPanel } from "./World.tsx";
 import { PeoplePanel } from "./People.tsx";
-import { PersonHost } from "./Crowd.tsx";
+import { openTravel, PersonHost } from "./Crowd.tsx";
+import { TripStrip } from "./Travel.tsx";
 import { ShopHost } from "./Storefront.tsx";
 import { StocksPanel } from "./Stocks.tsx";
 import { SocialView } from "./Social.tsx";
@@ -223,6 +224,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
           <>
             <Guide ctx={ctx} view={view} />
             {op || view === "mail" ? null : <AwayCard ctx={ctx} />}
+            {me.travel && view !== "people" ? <TripStrip trip={me.travel} serverNow={serverNow} onOpen={() => openTravel(ctx)} /> : null}
             {tabs.hint ? <p className="tab-hint">{tabs.hint}</p> : null}
             {state.notice ? <div className={`notice ${state.notice.tone}`}>{state.notice.text}</div> : null}
             {me.jailUntil > serverNow ? <JailScreen ctx={ctx} /> : null}

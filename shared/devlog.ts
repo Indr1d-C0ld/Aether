@@ -7,6 +7,33 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.42.0",
+    date: "2026-12-23",
+    title: "In viaggio",
+    tags: ["mondo", "personaggi", "grafica"],
+    items: [
+      "Si viaggia davvero. Le 73 città sono collegate da 51 linee, fra treni e navi, e da 13 aeroporti. Scegli una partenza dal tabellone, sali, e fuori dal finestrino scorre il paesaggio giusto: Alpi, risaie, deserto, mare di notte. Si apre da Persone, alla voce Viaggi.",
+      "Un viaggio dura qualche minuto, e intanto il Reticolo prende anche a bordo: puoi fare contratti, chattare o chiudere la pagina e tornare all'arrivo.",
+      "Accanto a te siedono abitanti veri, che vanno da qualche parte per un motivo loro. Puoi chiacchierare, offrire qualcosa, girare per le carrozze. Ogni tanto succede qualcosa e tocca a te decidere, oppure sale qualcuno a controllare biglietti e documenti.",
+      "Puoi fare il corriere: porti dati nella testa, con un impianto che ha un limite. Per consegnarli servono le tre immagini viste alla partenza, da ritrovare fra nove. Superare il limite si può, ma si sente.",
+      "I mezzi sono dodici, e ognuno ha il suo carattere. In cuccetta si dorme e il calore scende, sul transatlantico la cena è compresa, il treno veloce ci mette un terzo di tempo in meno.",
+      "L'album raccoglie una cartolina per ogni città e trentasei cose che si vedono solo passando, se fai in tempo a toccarle. Il libro di bordo tiene i conti: chilometri, ore, spese, multe, e gli ultimi viaggi uno per uno.",
+      "Ci sono 52 traguardi nuovi, ognuno con la sua icona.",
+    ],
+    en: {
+      title: "On the Road",
+      items: [
+        "You can really travel now. The 73 cities are linked by 51 lines, by train and by ship, and by 13 airports. Pick a departure from the board, climb aboard, and the right landscape rolls past your window: Alps, rice fields, desert, the sea at night. Open it from People, under Travel.",
+        "A trip takes a few minutes, and the Lattice has signal aboard: you can run contracts, chat, or close the page and come back when you arrive.",
+        "The people sitting next to you are real residents, going somewhere for reasons of their own. You can chat, buy them something, wander through the carriages. Now and then something happens and it's up to you, or someone comes aboard to check tickets and papers.",
+        "You can work as a courier: you carry data in your head, in an implant that has a limit. To deliver it you need the three images you saw at departure, picked out of nine. You can go over the limit, but you'll feel it.",
+        "There are twelve kinds of vehicle, and each has its own character. In a bunk you sleep and your heat goes down, on the ocean liner dinner is included, the high-speed train takes a third less time.",
+        "The album holds a postcard for every city and thirty-six things you only see in passing, if you're quick enough to tap them. The logbook keeps the accounts: kilometers, hours, expenses, fines, and your latest trips one by one.",
+        "There are 52 new achievements, each with its own icon.",
+      ],
+    },
+  },
+  {
     v: "0.41.0",
     date: "2026-12-23",
     title: "Il palazzo",

@@ -409,5 +409,7 @@ export function installBlock(game: Game, crowd: ReturnType<typeof installCrowd>,
     },
     /** Per le prove. */
     state, tenants, workOf, tally, week, rooms, towns: TOWNS,
+    /** Le conseguenze di una scelta, raccontate una riga per cosa (le usano anche i viaggi). */
+    apply, lookOf,
   };
 }

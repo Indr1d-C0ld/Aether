@@ -248,3 +248,88 @@ def potplant(s, a):
     for x0, y0, x1, y1 in ((0, 2, -9, -8), (0, 2, 8, -9), (0, 2, -3, -14), (0, 2, 4, -13), (0, 2, -11, -1), (0, 2, 11, -2)):
         s.l(x0, y0, x1, y1, 3.6, "green", b=1.8)
     s.p([(-8, 2), (8, 2), (5.6, 14), (-5.6, 14)], a or "copper", b=2), s.r(-9.4, 1, 18.8, 3.6, a or "copper", b=1.2)
+
+
+@o
+def winv(s, a):
+    """Un finestrino, e quello che passa fuori: alpi, mare, notte, deserto."""
+    s.r(-15, -13, 30, 26, "dwood", b=2.4, rad=3), s.r(-12, -10, 24, 18, {"notte": "#141c48", "deserto": "#f0b060"}.get(a, "#6ab8f0"), b=0, c=0)
+    if a == "mare":
+        s.r(-12, -1, 24, 9, "#1c6aa0", b=0, c=0), s.p([(-4, -2), (5, -2), (3, 2), (-2, 2)], "white", b=0.8), s.p([(0, -9), (0, -3), (-5, -3)], "red", b=0.6), s.p([(1, -8), (6, -3), (1, -3)], "white", b=0.6)
+        for x, y in ((-10, 4), (-3, 5), (6, 3)):
+            s.d(x, y, "#a8e0ff", 4, 1)
+    elif a == "notte":
+        s.e(6, -5, 3, 3, "ice", b=1), s.p([(-12, 8), (-12, 3), (-3, 0), (4, 4), (12, 2), (12, 8)], "#1c2c3c", b=0, c=0)
+        for x, y in ((-9, -7), (-4, -4), (0, -8), (10, -1)):
+            s.d(x, y, "#ffffff")
+        s.d(-8, 5, "#ffd870", 2, 2), s.d(6, 5, "#ffd870", 2, 2)
+    elif a == "deserto":
+        s.e(-5, -4, 3.4, 3.4, "#fff0b0", b=0), s.p([(-12, 8), (-12, 3), (-4, 1), (3, 4), (12, 0), (12, 8)], "#c87838", b=0, c=0), s.r(5, -5, 2, 8, "green", b=0.5), s.r(3, -3, 2, 3, "green", b=0.5), s.r(7, -2, 2, 3, "green", b=0.5)
+    else:
+        s.p([(-12, 5), (-6, -7), (0, 5)], "#7888b0", b=0, c=0), s.p([(-8.6, -2), (-6, -7), (-3.4, -2)], "#ffffff", b=0, c=0), s.p([(-3, 5), (5, -9), (12, 3), (12, 5)], "#5c6c98", b=0, c=0), s.p([(2, -4), (5, -9), (8, -4)], "#ffffff", b=0, c=0), s.r(-12, 4, 24, 4, "#4a9a50", b=0, c=0)
+    s.r(-1, -10, 2, 18, "wood", b=0.8), s.r(-15, 9, 30, 4, "wood", b=1.4), s.l(-10, -8, -5, -3, 1.2, "#ffffff", c=0)
+
+
+@o
+def flapb(s, a):
+    """Il tabellone delle partenze: quattro righe, un orario, un ritardo."""
+    s.r(-16, -12, 32, 24, "iron", b=1.8), s.r(-14, -10, 28, 20, "#0c0f18", b=0, c=0)
+    for i, (n, c) in enumerate(((11, "#ffc040"), (8, "#ffc040"), (10, "#ff6a5a"), (7, "#ffc040"))):
+        y = -8.4 + i * 4.7
+        for k in range(n):
+            s.d(-12 + k * 1.6 + (k > 5) * 1.6, y, c if (k * 7 + i * 3) % 5 else "#7a5a20", 1, 2)
+        s.d(8, y, c, 1, 2), s.d(10, y, c, 1, 2), s.d(12, y, c if i != 2 else "#ffffff", 1, 2)
+
+
+@o
+def headj(s, a):
+    """Una testa di profilo, con lo spinotto e i dati dentro."""
+    s.path([(-4, 11), (-9, 13), (-13, 9), (-15, 13)], 2.2, a or "cyan"), s.r(-7, 6, 5, 4, "silver", b=1)
+    s.p([(-8, -4), (-6, -12), (3, -14), (10, -9), (10, -3), (13, 2), (10, 3), (10, 8), (4, 9), (4, 14), (-6, 14), (-6, 5)], "skin", b=3)
+    s.p([(-6, -5), (-4, -10), (3, -11), (7, -8), (7, -4), (2, -1), (-4, -1)], "#16264a", b=0, c=0)
+    for x, y, w in ((-3, -8, 4), (3, -8, 2), (-4, -5, 2), (0, -5, 5), (-2, -3, 3)):
+        s.d(x, y, a if (a or "").startswith("#") else "#ff8af0" if a else "#5af4ff", w, 1)
+    s.d(8, 0, "#3a2438", 1, 2), s.l(8, 5.6, 10, 5.6, 1, "#8a4438", c=0)
+
+
+@o
+def signp(s, a):
+    """Un palo con troppe direzioni."""
+    s.r(-1.6, -15, 3.2, 30, "dwood", b=1)
+    for y, d, c in ((-13, 1, "red"), (-7, -1, "blue"), (-1, 1, "green"), (5, -1, "yellow")):
+        s.p([(-6 * d, y), (9 * d, y), (13 * d, y + 2.4), (9 * d, y + 4.8), (-6 * d, y + 4.8)], c, b=1.2)
+        for k in range(4):
+            s.d(-3 * d + k * 3 * d - (d < 0), y + 2, "#ffffff", 2, 1)
+
+
+@o
+def railm(s, a):
+    """I binari che vanno a finire nel sole."""
+    s.r(-15, -13, 30, 27, "#3a2468", b=0, rad=2), s.r(-15, -7, 30, 7, "#e85a7a", b=0, c=0), s.e(0, -1, 8, 8, "#ffd060", b=1.4), s.r(-15, 0, 30, 14, a or "#2c5a40", b=0, c=0)
+    for i, y in enumerate((2, 4, 6.6, 9.8)):
+        w = min(13.6, 5 + y * 1.5)
+        s.r(-w, y, w * 2, 1 + i * 0.4, "#8a6a4c", b=0, c=0)
+    s.l(-1.4, 0, -13, 14, 1.8, "silver", b=0.6), s.l(1.4, 0, 13, 14, 1.8, "silver", b=0.6)
+
+
+@o
+def porth(s, a):
+    """Un oblò: il mare, e qualcuno che guarda dentro."""
+    s.e(0, 0, 15, 15, "copper", b=3), s.e(0, 0, 11, 11, "#1a5a94", b=0, c=0), s.p([(-10.6, -3), (10.6, -3), (8, -7.6), (0, -11), (-8, -7.6)], "#8ad0f4", b=0, c=0)
+    for k in range(8):
+        s.d(12.6 * cos(k * pi / 4) - 0.6, 12.6 * sin(k * pi / 4) - 0.6, "#5a3018", 2, 2)
+    s.e(0, 3, 6, 3.4, a or "orange", b=1.6), s.p([(5, 3), (10, -1), (10, 7)], a or "orange", b=1), s.d(-4, 2, "#ffffff", 2, 2), s.d(-4, 3, "#101020"), s.d(-8, -1, "#d8f4ff", 2, 2), s.d(-7, -5, "#d8f4ff")
+
+
+@o
+def bindle(s, a):
+    """Tutto quello che serve, in cima a un bastone."""
+    s.l(-13, 13, 8, -10, 2.8, "wood", b=1.2), s.e(6, -4, 9, 8.6, a or "red", b=4), s.p([(4, -12), (0, -15), (2, -9)], a or "red", b=1), s.p([(9, -12), (14, -14), (11, -8)], a or "red", b=1)
+    for x, y in ((2, -6), (7, -8), (10, -3), (5, -1), (1, -1), (8, 2)):
+        s.d(x, y, "#ffffff", 2, 2)
+
+
+@o
+def capt(s, a):
+    """Il cappello di chi controlla."""
+    s.p([(-12, 1), (-15, -8), (0, -13), (15, -8), (12, 1)], a or "navy", b=3), s.r(-12, 0, 24, 5, a or "navy", b=1), s.r(-12, 0, 24, 2, "gold", b=0.8), s.p([(-10, 5), (10, 5), (13, 10), (0, 12), (-13, 10)], "ink", b=2), s.e(0, -4, 3.6, 3.6, "gold", b=1.6), s.d(-1, -5, "#7a2438", 2, 2)

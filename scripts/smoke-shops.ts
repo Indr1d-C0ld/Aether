@@ -82,7 +82,7 @@ for (const t of TOWNS.slice(0, 24)) {
   if (new Set(all).size !== all.length) twice += 1;
 }
 check(`si guarda dentro a tutte (${seen} su 192), senza pagare`, seen === 192);
-check(`dentro c'è gente vera (${folk} clienti, ${keepers} al banco) e nessuno sta in due posti`, folk >= 25 && keepers >= 5 && !twice);
+check(`dentro c'è gente vera (${folk} clienti, ${keepers} al banco) e nessuno sta in due posti`, folk >= 18 && keepers >= 5 && !twice);
 
 // ---- le commissioni, una per una
 const fresh = async (more: Record<string, unknown> = {}) => (await a.shop("dev", { reset: true, ...(more.heat === undefined ? {} : { heat: more.heat }) }), await a.act("devGrant", { credits: 5000, ...more }));

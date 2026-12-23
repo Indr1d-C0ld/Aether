@@ -2976,6 +2976,7 @@ export class Game {
       rankIndex: r.index,
       level: levelOf(a.xp),
       crew: this.crewOf?.(a) ?? null,
+      travel: this.travelPulse?.(a) ?? null,
       cooldowns: a.cooldowns ?? {},
       buffs: a.buffs ?? {},
       nextXp: r.next,
@@ -3560,6 +3561,9 @@ export class Game {
   // la gente (server/crowd.ts)
   crowdClient: ((side: Faction) => { pid: string; name: string; why: string } | null) | null = null;
   crowdDone: ((agent: Agent, pid: string) => void) | null = null;
+  // i viaggi (server/travel.ts): dove ci si trova di persona, e a che punto è il viaggio
+  here: ((agent: Agent) => string | null) | null = null;
+  travelPulse: ((agent: Agent) => import("../shared/travel.ts").TravelPulse) | null = null;
   crowdOnline: (() => CrowdUser[]) | null = null;
   crowdPm: ((agent: Agent, handle: string) => { name: string; trust: number; first: boolean } | null) | null = null;
   crowdGossip: (() => { who: string; city: string; text: string; tone: string } | null) | null = null;

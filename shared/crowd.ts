@@ -115,6 +115,7 @@ export const ACTS: Record<string, Act> = {
   colpo: { label: "sta combinando qualcosa", on: true, at: "casa" },
   questura: { label: "è in un caffè vicino alla questura", at: "fuori" },
   viaggio: { label: "è in viaggio", at: "fuori" },
+  trasferta: { label: "è in trasferta", at: "fuori" },
   cella: { label: "è in custodia", at: "fuori" },
 };
 

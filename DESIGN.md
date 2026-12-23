@@ -358,6 +358,28 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## In viaggio (0.42.0)
+
+**Perché.** Il mondo aveva 73 città, ma per andarci bastava scegliere un nome da un elenco. Adesso la distanza esiste: ci vuole tempo, costa, e per strada
+succedono cose. Il viaggio resta un sottofondo e non un blocco: il Reticolo prende a bordo, e chi chiude la pagina arriva lo stesso.
+
+- **Rete** (`shared/travel.ts`). 34 linee di treno, 17 di nave e 13 aeroporti. Ogni città è raggiungibile; «Come ci arrivo» calcola l'itinerario più corto e quello che costa
+  meno. La durata viene dalla distanza sulla mappa (treno 2,2 minuti più 0,075 a punto, nave 2,6 più 0,055, aereo 2,4 più 0,022) e dal passo del mezzo.
+- **Mezzi.** Dodici stili, ognuno con passo, prezzo e un vantaggio (`SHEET`). I vantaggi sono piccoli e tutti diversi: servono a scegliere, non a ottimizzare.
+- **A bordo.** I passeggeri sono abitanti presi dalla simulazione della gente, con una meta e un motivo; chi viaggia non è per strada né a casa. Le scene
+  (`server/travel-text.ts`: 57 a bordo, 3 alle fermate, 4 per chi porta dati) si scelgono secondo mezzo, tempo, ora e compagnia, e non si ripetono finché ce ne sono di nuove.
+- **Chi non è in linea non rischia niente.** Un controllo che nessuno vede passa da solo, senza multe.
+- **Corriere.** Tre carichi al giorno. L'impianto si può forzare fino al doppio: oltre il limite si perde un po' di carico e il calore sale. La chiave è fatta di tre
+  immagini su 24, da ritrovare fra nove, in tre tentativi (100, 80 e 50% della paga). In ritardo si prende il 40%.
+- **Registro.** `book` tiene i totali per mezzo e gli ultimi trenta viaggi: serve al libro di bordo e alla serie «mezzi provati».
+
+**Il disegno.** `travel-art.ts` compone la scena a 480×270 punti (raddoppiata: 960×540, sedici noni, al massimo 256 colori). I fondali sono a strisce, larghe 240 punti e disegnate una volta
+sola (`travel-land.ts`), che scorrono a velocità diverse; la carrozza è ferma e trema. Quello che cresce vicino ai binari dipende dalla città più vicina: niente palme sui Grandi Laghi o
+cactus in Arabia (`native`). Ventiquattro ore di luce, otto tipi di tempo, gallerie, ponti, incroci con altri treni.
+
+**Articoli.** «Il Cairo» e «L'Avana» hanno l'articolo nel nome. In italiano `articles()` (`client/src/i18n.ts`) sistema «a Il Cairo» in «al Cairo» quando il testo arriva a schermo; il
+catalogo inglese continua a lavorare sul nome intero.
+
 ## Il palazzo (0.41.0)
 
 **Perché.** Gli abitanti avevano una giornata e una strada, ma non una casa, e chi gioca non aveva un posto suo nel mondo. Il palazzo
@@ -451,7 +473,7 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 912 traguardi (888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+**Le icone dei traguardi (0.39.0).** 964 traguardi (912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
 in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..4.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
@@ -896,7 +918,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 23 dicembre 2026 (0.41.0).
+Aggiornato al 23 dicembre 2026 (0.42.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

@@ -460,6 +460,21 @@ export class Pix {
     const z = k + BAYER[((y & 3) << 2) | (x & 3)]! * k * 0.5;
     this.out[i] = snap(clamp((q >> 16) + (n >> 16) * z), clamp(((q >> 8) & 255) + ((n >> 8) & 255) * z), clamp((q & 255) + (n & 255) * z));
   };
+  /** Uno sbuffo di fumo tondo, più fitto in mezzo, solo a retino: si vede attraverso. */
+  fogDisc = (cx: number, cy: number, r: number, c: C, k: number) => {
+    const n = num(c);
+    for (let y = Math.max(0, Math.floor(cy - r)); y <= Math.min(this.h - 1, cy + r); y += 1)
+      for (let x = Math.max(0, Math.floor(cx - r)); x <= Math.min(this.w - 1, cx + r); x += 1) {
+        const d = ((x - cx) ** 2 + (y - cy) ** 2) / (r * r);
+        if (d > 1) continue;
+        const f = Math.min(0.9, k * (1.25 - d) + BAYER[((y & 3) << 2) | (x & 3)]! * 0.12);
+        if (f <= 0.04) continue;
+        const i = y * this.w + x;
+        const q = this.out[i]!;
+        const m = n + (Math.floor(y - cy) < -r * 0.25 ? 0 : -0x0c0c0a);
+        this.out[i] = snap(clamp((q >> 16) + (((m >> 16) & 255) - (q >> 16)) * f), clamp(((q >> 8) & 255) + (((m >> 8) & 255) - ((q >> 8) & 255)) * f), clamp((q & 255) + ((m & 255) - (q & 255)) * f));
+      }
+  };
   /** La torcia: dentro l'ovale si rivede la materia com'è, con la luce sua. */
   reveal(cx: number, cy: number, rx: number, ry: number, c: C, k: number) {
     const n = num(c);

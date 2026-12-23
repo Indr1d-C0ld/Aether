@@ -53,6 +53,9 @@ const { SHOPS, SHOP_KINDS, GIFTS, cabsOf, shopsOf } = await import("../shared/sh
 const { installBlock } = await import("../server/block.ts");
 const { PIECES, WORK_IDS } = await import("../shared/block.ts");
 const { FAVORS } = await import("../server/block-text.ts");
+const { installTravel } = await import("../server/travel.ts");
+const { KEY_IDS, SIGHTS } = await import("../shared/travel.ts");
+const { HEAD, SCENES, STOPS } = await import("../server/travel-text.ts");
 const { CABS, Tape, start, step } = await import("../shared/arcade.ts");
 const { bot: player } = await import("../shared/arcade-bots.ts");
 const { deptOf } = await import("../server/place-text.ts");
@@ -91,6 +94,7 @@ const crowd = installCrowd(game, orgs);
 const places = installPlaces(game, { orgs, zones, stocks, crowd });
 const shops = installShops(game, crowd);
 const block = installBlock(game, crowd, shops);
+const travel = installTravel(game, crowd, shops, block);
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -100,13 +104,14 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block"];
+const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
 const placeCmds = ["view", "odd", "way", "pull", "pull", "pull", "pull", "read", "read", "find", "find", "day", "days", "dev"];
 const shopCmds = ["view", "deal", "deal", "deal", "buy", "buy", "bag", "give", "give", "play", "play", "tape", "score", "dev"];
 const blockCmds = ["view", "view", "help", "help", "help", "wall", "wall", "rest", "work", "work", "look", "buy", "buy", "use", "vote", "sway", "sway", "dev"];
+const travelCmds = ["view", "go", "go", "go", "card", "card", "card", "card", "talk", "talk", "treat", "roam", "look", "look", "off", "hail", "take", "take", "deliver", "drop", "implant", "route", "dev", "dev"];
 const towns = [...new Set(RESIDENTS.map((r) => r.city))];
 let run: { id: string; seed: number; cab: string } | null = null;
 const denCmds = ["enter", "go", "go", "go", "probe", "leave", "save", "seen"];
@@ -239,6 +244,31 @@ for (let i = 0; i < steps; i += 1) {
     if (p.cmd === "dev") Object.assign(p, { again: rnd() < 0.7, ask: rnd() < 0.8 ? f.id : undefined, monday: rnd() < 0.1, due: rnd() < 0.2, won: pick(WORK_IDS), heat: rnd() < 0.3 ? 50 : undefined });
     if (p.cmd === "help" && rnd() < 0.7) game.act(a.id, "block", { cmd: "dev", again: true, ask: f.id, pid: r.id });
   }
+  // i viaggi: partenze vere e inventate, scene con scelte vere, chiavi giuste e sbagliate, il tempo che salta avanti
+  if (act === "travel" && rnd() < 0.93) {
+    p.cmd = pick(travelCmds);
+    const dep = pick(travel.deps.get(travel.at(a))!);
+    const trip = travel.state.trip[a.id];
+    p.dep = rnd() < 0.05 ? pick(nasty) : dep.dep;
+    p.to = rnd() < 0.05 ? pick(nasty) : p.cmd === "route" ? pick(towns) : pick(dep.stops);
+    p.cls = rnd() < 0.04 ? pick(nasty) : pick(["seconda", "prima", "senza"]);
+    p.pid = rnd() < 0.05 || !trip?.pax.length ? pick(nasty) : pick(trip.pax).id;
+    p.how = rnd() < 0.05 ? pick(nasty) : pick(["ascolta", "scherza", "sodo", "complimento", "racconta"]);
+    p.what = rnd() < 0.05 ? pick(nasty) : pick(["mensa", "bagagli"]);
+    p.id = p.cmd === "hail" ? pick(players).id : `${travel.at(a)}:${Math.floor(Date.now() / 86400_000)}:${Math.floor(rnd() * 4)}`;
+    const job = travel.state.job[a.id];
+    p.keys = rnd() < 0.1 ? pick(nasty) : job && rnd() < 0.7 ? job.key : [pick(KEY_IDS), pick(KEY_IDS), pick(KEY_IDS)];
+    if (p.cmd === "deliver" && job && rnd() < 0.6) game.act(a.id, "travel", { cmd: "dev", at: job.to });
+    const sc = pick([...SCENES, ...STOPS, ...HEAD]);
+    p.opt = rnd() < 0.08 ? pick(nasty) : pick(sc.opts).id;
+    if (p.cmd === "card" && rnd() < 0.8) {
+      const ctl = rnd() < 0.3;
+      game.act(a.id, "travel", { cmd: "dev", scene: sc.id, slot: ctl ? pick(["biglietti", "frontiera", "caccia"]) : "scena" });
+      if (ctl) p.opt = pick(["documenti", "falsi", "bagagli", "mancia", "amico", "bagno", "dormi", "paga", "carrozza"]);
+    }
+    if (p.cmd === "look" && rnd() < 0.7) game.act(a.id, "travel", { cmd: "dev", sight: pick(SIGHTS).id });
+    if (p.cmd === "dev") Object.assign(p, { at: undefined, skip: rnd() < 0.7 ? Math.floor(rnd() * 400) : pick(nasty), tick: true, again: rnd() < 0.3, expire: rnd() < 0.1 ? "tutto" : rnd() < 0.1 });
+  }
   // per strada: commissioni, regali, partite vere e registrazioni inventate
   if (act === "shop" && rnd() < 0.9) {
     p.cmd = pick(shopCmds);
@@ -297,13 +327,14 @@ for (let i = 0; i < steps; i += 1) {
     fake += pick([250, 2000, 20_000]);
     try {
       game.tick(250);
+      travel.tick();
     } catch (e) {
       report(`ECCEZIONE nel battito: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current);
     }
   }
   if (i % 25 === 0)
     try {
-      if (i % 500 === 0) den.save(), crowd.save(), shops.save(), block.save();
+      if (i % 500 === 0) den.save(), crowd.save(), shops.save(), block.save(), travel.save();
       JSON.stringify(game.stateFor(a.id, true));
     } catch (e) {
       report(`ECCEZIONE nello stato: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current);

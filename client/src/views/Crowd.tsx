@@ -17,6 +17,11 @@ export const openPerson = (id: string) => window.dispatchEvent(new CustomEvent(E
 let wanted: string | null = null;
 export const openStreet = (ctx: DeckCtx, city: string) => ((wanted = city), ctx.go("people"));
 export const streetWanted = () => wanted;
+/** Dalla riga in alto si torna a bordo, da qualunque schermata. */
+let board = false;
+export const openTravel = (ctx: DeckCtx) => ((board = true), window.dispatchEvent(new CustomEvent("aether:travel")), ctx.go("people"));
+export const travelWanted = () => { const b = board; board = false; return b; };
+export const wantStreet = (city: string) => (wanted = city);
 /** Chi guarda una strada può entrare nel palazzo della stessa città. */
 const BV = "aether:block";
 export const openBlock = (city: string) => window.dispatchEvent(new CustomEvent(BV, { detail: city }));

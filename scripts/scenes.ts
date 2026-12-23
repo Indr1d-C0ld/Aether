@@ -5,6 +5,8 @@
 //   node scripts/scenes.ts blocks <file.png> <larghezza> <scala> <colonne> "città[,ora[,meteo[,lavoro[,ms[,mobili a caso]]]]]" …
 //   node scripts/scenes.ts cabs   <file.png> 160 <scala> <colonne> "gioco[,passo a cui fermarsi[,bravura da 0 a 1[,seme]]]" …
 //   node scripts/scenes.ts folk   <file.png> <larghezza> <scala> <colonne> "posa[,da quale abitante[,camice o altro[,cappello]]]" …
+//   node scripts/scenes.ts travel <file.png> 480 <scala> <colonne> "linea o volo:città,da[,secondi dalla partenza[,ora[,meteo[,vista]]]]" …
+//   node scripts/scenes.ts cards  <file.png> 120 <scala> <colonne> "città o vista" …  ·  keys: le immagini delle chiavi, larghe 24  ·  models: i ritratti dei mezzi, larghi 200
 // Stampa per ognuna i ms della prima immagine, quelli delle successive e quanti colori usa.
 import { deflateSync } from "node:zlib";
 import { writeFileSync } from "node:fs";
@@ -21,6 +23,10 @@ import { bot } from "../shared/arcade-bots.ts";
 import { cabsOf, isOpen, shopsOf, type ShopKind } from "../shared/shops.ts";
 import { person, type Kit, type Pose } from "../client/src/folk-art.ts";
 import { Pix } from "../client/src/pix.ts";
+import { drawTrip, TH } from "../client/src/travel-art.ts";
+import { SIGHT_ART, drawKey, drawPostcard, drawSightCard } from "../client/src/travel-sights.ts";
+import { drawModel } from "../client/src/travel-models.ts";
+import { viaggio } from "./travel-scene.ts";
 import { drawStreet, STREET_H } from "../client/src/street-art.ts";
 
 const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
@@ -62,7 +68,7 @@ if (!file || !list.length) throw new Error("uso: node scripts/scenes.ts rooms|st
 const W = +w!;
 const tt = list.map((d, i) => {
   const a = d.split(",");
-  const t = new Tela(W, what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "blocks" ? BLOCK_H : STREET_H);
+  const t = new Tela(W, what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "travel" ? TH : what === "cards" ? 82 : what === "models" ? 112 : what === "keys" ? 24 : what === "blocks" ? BLOCK_H : STREET_H);
   const g = t as unknown as CanvasRenderingContext2D;
   let draw: (ms: number) => void;
   if (what === "rooms") {
@@ -84,7 +90,13 @@ const tt = list.map((d, i) => {
     const s = start(id, +seed), f = newFx(), p = bot(id, +k, +seed);
     while (s.t < +end && !s.over) step(id, s, p(s)), fxStep(id, s, f);
     draw = () => drawCab(g, id, s, f, (s.t * 1000) / 60);
-  } else if (what === "folk") {
+  } else if (what === "travel") {
+    const v = viaggio(a[0]!, a[1]!, +(a[2] ?? 60), +(a[3] ?? 12), a[4] || "sereno", a[5] || null);
+    draw = (ms) => void drawTrip(g, v.view, v.now + ms);
+  } else if (what === "cards") draw = () => (SIGHT_ART[d] ? drawSightCard(g, d) : drawPostcard(g, d));
+  else if (what === "keys") draw = () => drawKey(g, d);
+  else if (what === "models") draw = () => drawModel(g, d);
+  else if (what === "folk") {
     const [pose, from = "0", coat, hat] = a;
     draw = (ms) => {
       const s = new Pix(W, 48);
@@ -100,7 +112,7 @@ const tt = list.map((d, i) => {
     const v = { ...strada(a[0]!, +(a[1] ?? 12), a[2] || "sereno", i + 1, 6, +(a[3] ?? 2)), day: +(a[5] ?? 0) };
     draw = (ms) => drawStreet(g, W, v, ms, null, a[6] ? `shop:${a[6]}` : null);
   }
-  const end = +(a[4] ?? 7300);
+  const end = what === "travel" ? 7300 : +(a[4] ?? 7300);
   const t0 = performance.now();
   draw(end - 800);
   const t1 = performance.now();

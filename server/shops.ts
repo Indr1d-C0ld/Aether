@@ -83,7 +83,9 @@ export function installShops(game: Game, crowd: ReturnType<typeof installCrowd>)
   /** Il biglietto per una città: si paga una volta al giorno, e a casa propria mai. */
   function trip(a: AgentDoc, t: Town): number {
     const h = home(a);
-    return h.city === t.city || dayOf(a).trips.includes(t.city) ? 0 : travelCost(Math.hypot(t.x - h.x, t.y - h.y));
+    const at = townByName.get(game.here?.(a) ?? "");
+    if (h.city === t.city || at?.city === t.city || dayOf(a).trips.includes(t.city)) return 0;
+    return travelCost(Math.min(Math.hypot(t.x - h.x, t.y - h.y), at ? Math.hypot(t.x - at.x, t.y - at.y) : Infinity));
   }
   function pay(a: AgentDoc, t: Town, cost: number) {
     const d = dayOf(a);
@@ -98,7 +100,8 @@ export function installShops(game: Game, crowd: ReturnType<typeof installCrowd>)
     const shops = shopsOf(t.city);
     const open = shops.filter((k) => isOpen(k, h));
     const out = new Map(shops.map((k) => [k, { keeper: null as Resident | null, folk: [] as Resident[] }]));
-    const here = RESIDENTS.filter((r) => people.townOf(r).city === t.city && !people.jailed(r)).map((r) => ({ r, s: people.slotNow(r) }));
+    // chi è in trasferta qui entra come chi è per strada; chi è via, no
+    const here = RESIDENTS.map((r) => ({ r, s: people.slotNow(r) })).filter(({ r, s }) => (s.act === "trasferta" ? s.place === t.city : people.townOf(r).city === t.city && !people.jailed(r))).map((x) => (x.s.act === "trasferta" ? { r: x.r, s: { ...x.s, act: "strada" } } : x));
     const used = new Set<string>();
     for (const k of open) {
       const x = here.find(({ r, s }) => !used.has(r.id) && ["lavoro", "giro", "ronda"].includes(s.act) && !s.nodeId && SHOPS[k].trades.includes(people.tradeOf(r).id));

@@ -1,6 +1,7 @@
 // Chi abita le città del Reticolo: quattrocento persone generate sempre uguali dallo stesso seme, e la loro giornata.
 // La giornata si ricava da chi sono e da che giorno è: non occupa memoria e non va salvata. Quello che cambia (un lavoro
 // perso, un trasloco, un arresto, un appuntamento nato da una storia) sta in server/crowd.ts, e qui arriva già pronto.
+import { LINES, span } from "../shared/travel.ts";
 import { ACTS, GATHERS, TEMPERS, TRADES, tradeById, type Gather, type Slot, type Temper, type Trade, type Weather } from "../shared/crowd.ts";
 import { WORLD, WORLD_CITIES, type GenNode } from "./worldgen.ts";
 import { PERSONAS } from "./life-text.ts";
@@ -79,7 +80,7 @@ export const ABOUTS = [
   "Legge i manuali come se fossero romanzi.", "Parla nel sonno, e in tre lingue.", "Ha una cicatrice e sette versioni diverse per spiegarla.", "Non butta mai uno scatolone.", "Perde le chiavi ogni martedì.",
   "Vince sempre a carte, e nessuno sa come.", "Conta i gradini di ogni scala.", "Ha giurato di smettere col caffè. Domani.",
 ];
-export const HOBBIES = Object.keys(ACTS).filter((k) => !["dorme", "sveglia", "strada", "lavoro", "ronda", "giro", "pranzo", "cena", "incontro", "corso", "visita", "colloquio", "ritrovo", "colpo", "questura", "viaggio", "cella"].includes(k));
+export const HOBBIES = Object.keys(ACTS).filter((k) => !["dorme", "sveglia", "strada", "lavoro", "ronda", "giro", "pranzo", "cena", "incontro", "corso", "visita", "colloquio", "ritrovo", "colpo", "questura", "viaggio", "trasferta", "cella"].includes(k));
 const NET_HOBBIES = HOBBIES.filter((h) => ACTS[h]!.on);
 const LAND_HOBBIES = HOBBIES.filter((h) => !ACTS[h]!.on);
 
@@ -210,6 +211,23 @@ function placeFor(town: Town, act: string, key: string): { place: string; nodeId
 
 const NODES = new Map(WORLD.nodes.map((n) => [n.id, n]));
 const Q = 96;
+/** Quanto spesso si parte, secondo il mestiere. */
+const ROAD: Record<string, number> = { cargo: 0.32, camion: 0.2, consulente: 0.2, fotoreporter: 0.2, giornalista: 0.16, musicista: 0.16, dj: 0.12, corriere: 0.1, senza: 0.09 };
+/** Qualcuno, quel giorno, prende un treno: all'andata la mattina, al ritorno la sera. Si va da chi si conosce, o dove porta la linea. */
+export function outingOf(r: Resident, day: number): { to: string; line: string; go: number; back: number; friend: string | null } | null {
+  const k = `${r.id}:${day}`;
+  const pals = tiesOf(r.id).map((x) => residentById.get(x.id)!).filter((x) => x && x.city !== r.city && span(townByName.get(x.city)!, townByName.get(r.city)!) < 70);
+  const wd = weekdayOf(day);
+  const p = ROAD[r.trade.id] ?? (pals.length && (wd === 0 || wd === 6) ? 0.12 : 0.025);
+  if (roll(`tr:${k}`) >= p) return null;
+  const mine = LINES.filter((l) => l.stops.includes(r.city));
+  const pal = pals.length && roll(`tf:${k}`) < 0.6 ? pals[hash(`tp:${k}`) % pals.length]! : null;
+  const l = (pal && mine.find((x) => x.stops.includes(pal.city))) || mine[hash(`tl:${k}`) % mine.length]!;
+  const others = l.stops.filter((c) => c !== r.city);
+  const to = pal && !l.stops.includes(pal.city) ? pal.city : pal ? pal.city : others[hash(`tc:${k}`) % others.length]!;
+  const go = 6 + Math.floor(roll(`tg:${k}`) * 14) / 4;
+  return { to, line: l.stops.includes(to) ? l.name : "un volo di linea", go, back: 14.5 + Math.floor(roll(`tb:${k}`) * 20) / 4, friend: pal?.id ?? null };
+}
 /** La giornata intera di una persona, a quarti d'ora, poi raccolta in blocchi. */
 export function agendaOf(r: Resident, day: number, life: Life): Slot[] {
   const town = townByName.get(life.city) ?? TOWNS[0]!;

@@ -11,7 +11,7 @@ import {
   type CrowdNow, type GatherRow, type Hand, type How, type Moment, type NodeCrowd, type PersonView, type PlanRow, type Sign, type Slot, type StoryRow, type StreetRow, type StreetView,
 } from "../shared/crowd.ts";
 import type { Weather } from "../shared/crowd.ts";
-import { RESIDENTS, TIE, TOWNS, agendaOf, atLocal, fits, gathersIn, hash, localDay, localTime, residentByHandle, residentById, roll, tiesOf, townByName, weatherOf, type Extra, type GatherAt, type Life, type Resident, type Tie, type Town } from "./crowd-gen.ts";
+import { RESIDENTS, TIE, TOWNS, agendaOf, outingOf, atLocal, fits, gathersIn, hash, localDay, localTime, residentByHandle, residentById, roll, tiesOf, townByName, weatherOf, type Extra, type GatherAt, type Life, type Resident, type Tie, type Town } from "./crowd-gen.ts";
 import { BACK, HAND_SAY, HELLO, JOB_JAIL, JOB_KO, JOB_OK, MOMENTS, MOTIVES_BLUE, MOTIVES_RED, TALK_BAD, TALK_GOOD, TALK_SO, TOPIC } from "./crowd-text.ts";
 import { TALES, taleById, type Fx, type Opt, type Tale } from "./crowd-stories.ts";
 import { WEATHER } from "../shared/crowd.ts";
@@ -98,6 +98,9 @@ export function installCrowd(game: Game, orgs: Orgs) {
     const t = townOf(r);
     const extras: Extra[] = state.extras.filter((e) => e.pid === r.id && e.day === day);
     for (const p of state.parties) if (p.city === t.city && p.day === day && roll(`pt:${p.id}:${r.id}`) < 0.6) extras.push({ day, from: 21, to: 24, act: "ritrovo", place: p.place });
+    // chi non ha altro in programma, ogni tanto parte
+    const o = extras.length ? null : outingOf(r, day);
+    if (o && !state.over[r.id]?.city) extras.push({ day, from: o.go, to: o.go + 3, act: "viaggio", place: o.line }, { day, from: o.go + 3, to: o.back, act: "trasferta", place: o.to, with: o.friend ? residentById.get(o.friend)!.name : null }, { day, from: o.back, to: o.back + 3, act: "viaggio", place: o.line });
     const j = jobPlan(r, day);
     if (j) extras.push({ day, from: j.from, to: j.from + 1, act: "colpo", place: j.node.org, nodeId: j.node.id });
     return { city: t.city, trade: tradeOf(r), job: jobOf(r), extras };
@@ -217,6 +220,9 @@ export function installCrowd(game: Game, orgs: Orgs) {
     const home = townByName.get(game.homeCity(a)) ?? null;
     const hx = home?.x ?? 170;
     const hy = home?.y ?? 50;
+    // chi è in viaggio per davvero paga da dove si trova, se è più vicino
+    const spot = townByName.get(game.here?.(a) ?? "") ?? null;
+    const way = (t: Town) => travelCost(Math.min(Math.hypot(t.x - hx, t.y - hy), spot ? Math.hypot(t.x - spot.x, t.y - spot.y) : Infinity));
     const out: GatherRow[] = [];
     const went = wentToday(a);
     for (const t of TOWNS) {
@@ -227,7 +233,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
         if (to < now() || from > now() + 8 * H) continue;
         const live = from <= now();
         const people = live ? RESIDENTS.filter((r) => townOf(r).city === t.city && slotNow(r).act === "ritrovo").length : 0;
-        out.push({ id: g.id, kind: g.g.id, label: g.g.label, gain: g.g.gain, city: t.city, place: g.place, from, to, live, people, cost: travelCost(Math.hypot(t.x - hx, t.y - hy)) + (g.g.give === "raro" ? 500 : g.g.give === "poker" ? 100 : 0), gone: went.includes(g.id), mine: t.city === home?.city });
+        out.push({ id: g.id, kind: g.g.id, label: g.g.label, gain: g.g.gain, city: t.city, place: g.place, from, to, live, people, cost: way(t) + (g.g.give === "raro" ? 500 : g.g.give === "poker" ? 100 : 0), gone: went.includes(g.id), mine: t.city === home?.city });
       }
     }
     return out.sort((x, y) => Number(y.live) - Number(x.live) || (x.live ? x.cost - y.cost : x.from - y.from)).slice(0, 14);
@@ -425,7 +431,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
   };
   const extra = (pid: string, e: Extra) => {
     state.extras.push({ pid, ...e });
-    if (state.extras.length > 120) state.extras.splice(0, state.extras.length - 120);
+    if (state.extras.length > 320) state.extras.splice(0, state.extras.length - 320);
     touch(pid);
   };
   const jobIn = (city: string, tr: Resident["trade"], not?: string | null) => {
@@ -968,7 +974,8 @@ export function installCrowd(game: Game, orgs: Orgs) {
     if (!t) return null;
     const h = hourAt(t.x);
     const here = RESIDENTS.filter((r) => townOf(r).city === city);
-    const rows = here.map((r) => ({ r, s: slotNow(r) }));
+    // chi è partito non si vede; chi è arrivato da fuori sì
+    const rows = RESIDENTS.map((r) => ({ r, s: slotNow(r) })).filter(({ r, s }) => (s.act === "trasferta" ? s.place === city : s.act !== "viaggio" && townOf(r).city === city));
     const signs: Sign[] = t.nodes.filter((n) => game.nodes.has(n.id) && a.knownNodes.includes(n.id)).slice(0, 8).map((n) => ({ nodeId: n.id, label: n.org, kind: SIGN[n.kind] ?? "uff" }));
     return {
       city, clock: clockLabel(t.x, now()), hour: h, weather: skyNow(t),
@@ -991,7 +998,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
     const s = slotNow(r);
     if (s.act === "ronda") return { r, f: 0.95, on: true, why: "di turno: i trace corrono un po' di più" };
     if (s.act === "pranzo") return { r, f: 1.15, on: false, why: "in pausa: i trace corrono più piano" };
-    if (s.act === "cella" || s.act === "visita" || s.act === "viaggio") return { r, f: 1.12, on: false, why: "assente, e nessuno copre il turno: i trace corrono più piano" };
+    if (["cella", "visita", "viaggio", "trasferta"].includes(s.act)) return { r, f: 1.12, on: false, why: "assente, e nessuno copre il turno: i trace corrono più piano" };
     return { r, f: 1, on: false, why: "fuori turno: c'è chi copre" };
   }
   function nodeCrowd(a: AgentDoc, n: NodeDoc): NodeCrowd {

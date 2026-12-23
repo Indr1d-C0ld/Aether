@@ -44,7 +44,8 @@ export const MOMENTS: Record<string, string[]> = {
   ritrovo: ["arriva al ritrovo | {p}", "saluta mezza sala | {p}", "porta qualcosa da mostrare | {p}", "aiuta a montare i tavoli | {p}"],
   colpo: ["abbassa le tapparelle e accende il modem", "stacca il telefono di casa e apre una lista di indirizzi", "ricontrolla la rotta per la terza volta"],
   questura: ["prende un caffè vicino alla questura", "si siede vicino alla questura, con le spalle al muro"],
-  viaggio: ["chiude una valigia", "aspetta un treno di notte", "guarda la città che si allontana", "dorme in cuccetta"],
+  viaggio: ["chiude una valigia", "aspetta alla stazione", "guarda la città che si allontana", "dorme in cuccetta", "divide lo scompartimento con sei sconosciuti", "conta le stazioni che mancano"],
+  trasferta: ["gira per {p} con una cartina al contrario", "è a {p}, e ha già perso l'ombrello", "compra una cartolina di {p}", "a {p} chiede indicazioni, e riceve tre risposte diverse", "cerca un telefono a {p}"],
 };
 
 /** Come ti accoglie, secondo il carattere: chi sa leggere capisce come conviene parlargli. */
@@ -74,6 +75,7 @@ export const TOPIC: Record<string, string[]> = {
   fuori: ["«Mi piace stare dove c'è rumore.»", "«Offro io. No, scherzo: offri tu.»", "«Qui conosco tutti, e nessuno per nome.»"],
   rete: ["«Aspetta, sto finendo di scaricare.»", "«In canale stasera sono tutti nervosi.»", "«Ho trovato un numero che risponde e non dice niente.»", "«La linea cade ogni venti minuti. Contali.»"],
   viaggio: ["«Non so quando torno.»", "«Ho una valigia e due indirizzi.»"],
+  trasferta: ["«Sono via fino a stasera. Qui le finestre sono tutte più grandi.»", "«Ho sbagliato albergo, ma il caffè è buono.»", "«Domani torno. O dopodomani.»"],
 };
 /** Perché un privato mette in bacheca un lavoro: una frase in fondo all'incarico. */
 export const MOTIVES_RED = [

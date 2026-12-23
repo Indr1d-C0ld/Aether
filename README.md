@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.41.0](https://img.shields.io/badge/versione-0.41.0-39ff88)
+![Versione 0.42.0](https://img.shields.io/badge/versione-0.42.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -30,6 +30,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [La gente](#la-gente)
 - [Botteghe e sale giochi](#botteghe-e-sale-giochi)
 - [Il palazzo](#il-palazzo)
+- [In viaggio](#in-viaggio)
 - [ReticoloNet](#reticolonet)
 - [Crew, duelli e scambi](#crew-duelli-e-scambi)
 - [Il mondo](#il-mondo)
@@ -344,11 +345,12 @@ ramen, ragazzi col pallone e lo skate, piccioni che si alzano in volo, chi spazz
 
 ![La strada a Roma, di sera, sotto il temporale](docs/img/citta-notte.jpg)
 
-La scheda **Persone** ha sei pagine:
+La scheda **Persone** ha sette pagine:
 
 - **Adesso**: quante persone sono sveglie, in linea e per strada, e che cosa stanno facendo, una riga alla volta.
 - **In città**: la strada di una delle 73 città, disegnata sul momento, con l'ora, il tempo che fa e le persone che ci sono.
 - **Palazzo**: la casa dove abitano, vista in sezione, con chi è dentro e che cosa sta facendo ([più sotto](#il-palazzo)).
+- **Viaggi**: la stazione della città dove ti trovi, i viaggi in corso, l'album ([più sotto](#in-viaggio)).
 - **Storie**: 33 vicende a tappe che capitano agli abitanti. Chi gioca può metterci le mani, con soldi, con una parola o con un
   lavoro vero in bacheca; se nessuno fa niente, si decidono da sole. Il finale resta: c'è chi trasloca, chi perde il posto, chi
   si mette insieme.
@@ -435,6 +437,34 @@ I palazzi delle altre città si guardano da fuori. In quello della tua città **
 ![Il palazzo dove abiti: chi è in casa, e un favore da fare](docs/img/palazzo.jpg)
 
 <img src="docs/img/palazzo-telefono.jpg" width="640" alt="Dal telefono: il palazzo e casa tua da arredare">
+
+## In viaggio
+
+Fra le 73 città **si viaggia davvero**. Ci sono 51 linee (34 di treni, 17 di navi) e 13 aeroporti: si sceglie una partenza dal tabellone della
+stazione, si sale, e fuori dal finestrino scorre il paesaggio di quella tratta, con l'ora e il tempo che fa in quel punto del mondo. Un tratto dura
+fra i due e i dieci minuti; intanto il Reticolo prende anche a bordo, quindi si può fare tutto il resto, o chiudere la pagina e tornare all'arrivo.
+
+![Sei viaggi: Espresso d'Oriente, Transiberiana, Regina del Pacifico, Battello del Casiquiare, Drago di ferro, un volo per Los Angeles](docs/img/viaggi.png)
+
+- **Chi c'è a bordo.** Accanto a te siedono abitanti veri, che vanno da qualche parte per un motivo loro. Si chiacchiera, si offre qualcosa, si
+  gira per le carrozze. Le scene sono 64: una valigia che ticchetta, una partita a scacchi, un freno tirato in galleria. Ognuna ha due o tre risposte.
+- **Controlli.** Biglietti, documenti alla frontiera, e la caccia a chi porta dati che scottano. Le vie d'uscita sono nove, ognuna con il suo rischio scritto accanto.
+- **Dati nella testa.** Alla stazione qualcuno cerca un corriere. I dati viaggiano in un impianto da 80, 160 o 320 giga: lo si può forzare fino al
+  doppio, ma si sente. Per consegnare servono tre immagini, viste alla partenza e da ritrovare fra nove.
+- **Dodici mezzi, dodici caratteri.** Passo, prezzo e un vantaggio proprio: in cuccetta si dorme e il calore scende, sulla Transiberiana il tè è di
+  tutti, sul transatlantico la cena è compresa, la nave da carico costa poco e il biglietto non lo chiede quasi nessuno.
+- **L'album.** Una cartolina per ogni città, 36 cose che si vedono solo passando (e solo se si toccano in tempo), le schede dei mezzi, le linee percorse.
+- **Il libro di bordo.** Chilometri, ore, ritardi, spese, multe, controlli superati, carichi consegnati, e gli ultimi trenta viaggi uno per uno.
+
+![Il Treno d'argento sotto la pioggia, con una decisione da prendere](docs/img/viaggio.jpg)
+
+![I dodici mezzi](docs/img/mezzi.png)
+
+![Cartoline dell'album: dieci città e sei cose viste dal finestrino](docs/img/cartoline.png)
+
+![Il libro di bordo](docs/img/libro-di-bordo.jpg)
+
+<img src="docs/img/viaggio-telefono.jpg" width="640" alt="Dal telefono: in mare sulla Regina del Pacifico, e chi c'è a bordo">
 
 ## ReticoloNet
 
@@ -530,13 +560,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **912 traguardi**: 228 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **964 traguardi**: 241 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 930 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 982 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 930 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 982 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -571,6 +601,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.42.0 | 23 dicembre 2026 | In viaggio: treni, navi e aerei fra le 73 città, con il paesaggio che scorre, abitanti a bordo, controlli, dati portati nella testa; dodici mezzi con il loro carattere, album e libro di bordo |
 | 0.41.0 | 23 dicembre 2026 | Il palazzo: in ogni città la casa degli abitanti vista in sezione; nella tua hai un appartamento da arredare, favori ai vicini, muri sottili e un voto ogni lunedì |
 | 0.40.0 | 23 dicembre 2026 | Porte aperte: quindici botteghe in cui entrare, commissioni e regali, sei cabinati con i record degli abitanti da battere |
 | 0.39.0 | 23 dicembre 2026 | Figurine: un'icona per ognuno degli 860 traguardi e delle 18 imprese, abitanti che per strada somigliano al loro ritratto, marciapiedi più vivi |
@@ -658,7 +689,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 42 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 44 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-soc.ts 7099      # sala operativa blu: presidi, sensori come prova, analista (AETHER_DEV=1 AETHER_FAST=1)
@@ -744,18 +775,22 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `client/src/shop-art.ts`, `client/src/shop-rooms-a.ts`, `client/src/shop-rooms-b.ts`, `client/src/arcade-art.ts` | Gli interni delle quindici botteghe; la grafica dei sei giochi |
 | `server/block.ts`, `server/block-text.ts`, `shared/block.ts` | Il palazzo: chi abita dove, favori, muri, mobili, votazioni e lavori; tutti i testi |
 | `client/src/views/Block.tsx`, `client/src/block-art.ts`, `client/src/block-kit.ts` | La pagina Palazzo; il palazzo in sezione, con tetti, scale e cantina; i mobili degli appartamenti |
+| `server/travel.ts`, `server/travel-text.ts`, `shared/travel.ts` | I viaggi: linee, orari, passeggeri, scene, controlli, dati nella testa, album e libro di bordo; tutti i testi |
+| `client/src/views/Travel.tsx` | La pagina Viaggi: tabellone, biglietto, carrozza, chiave, album |
+| `client/src/travel-art.ts`, `client/src/travel-cars.ts`, `client/src/travel-land.ts` | La scena di viaggio (480×270, raddoppiata a 960×540); i dodici mezzi; i quattordici paesaggi con stazioni, porti e aeroporti |
+| `client/src/travel-sights.ts`, `client/src/travel-models.ts` | Le cose che si vedono passando, le cartoline, le immagini delle chiavi; i ritratti dei mezzi |
 | `scripts/arcade-sim.ts` | Fa giocare gli automi a varie bravure e stampa punti, durata e tempi: serve a tarare medaglie e record |
 | `client/src/pix.ts` | Il motore delle scene: materia, luce, riflessi, nebbia e una tavolozza fissa di 256 colori |
 | `client/src/street-art.ts`, `client/src/towns-art.ts` | Le strade: palazzi, botteghe, cielo e meteo; lo stile e il monumento di ogni città |
 | `client/src/figure.ts`, `client/src/folk-art.ts` | Le figurine: corpo, pettinature, vestiti e pose; chi è alla finestra, i passanti, la memoria dei disegni già fatti |
 | `client/src/street-life.ts` | Le scenette sui marciapiedi (musicisti, carretti, ragazzi, piccioni…), bici e scooter |
 | `client/src/badges.tsx`, `client/src/ach-data.ts` | L'icona di un traguardo o di un'impresa, anche spenta o colorata a metà; dove sta ognuna nei fogli |
-| `scripts/badges/` | Le icone dei traguardi: disegna le 930 icone e i fogli in `client/public/art/ach/` (`python3 scripts/badges/build.py`) |
+| `scripts/badges/` | Le icone dei traguardi: disegna le 982 icone e i fogli in `client/public/art/ach/` (`python3 scripts/badges/build.py`) |
 | `scripts/faces/` | I ritratti degli abitanti: smonta i cento ritratti PixelLab dello schedario e ne ricava uno diverso per ognuno dei 365 (`python3 scripts/faces/build.py`) |
 | `server/places.ts`, `server/place-text.ts`, `server/place-scenes.ts`, `server/doc-text.ts`, `shared/places.ts` | Dentro i sistemi: stanze dei mestieri, quadri, leve, documenti, giornate e le operazioni che ne nascono |
 | `client/src/views/Place.tsx`, `client/src/place-art.ts` | La stanza nella Console, il lettore dei documenti, le giornate sulla mappa; chi c'è nella stanza e la ronda di notte |
 | `client/src/room-kit.ts`, `client/src/rooms-a.ts`, `client/src/rooms-b.ts` | I mobili, le lampade e gli schermi; le trenta stanze |
-| `scripts/scenes.ts` | Disegna strade, stanze, botteghe, palazzi, cabinati e figurine senza browser e scrive un PNG: per guardarle tutte e per le figure di questa pagina |
+| `scripts/scenes.ts` | Disegna strade, stanze, botteghe, palazzi, viaggi, cartoline, cabinati e figurine senza browser e scrive un PNG: per guardarle tutte e per le figure di questa pagina |
 | `server/irc-crowd.ts` | Che cosa dicono gli abitanti su ReticoloNet, e come rispondono |
 | `server/irc.ts`, `server/irc-text.ts` | ReticoloNet: canali, comandi, bot; MOTD, chiacchiere e voci di corridoio |
 | `server/admin.ts` | Il pannello dell'amministratore |
@@ -816,6 +851,18 @@ node scripts/scenes.ts shops botteghe.png 213 2 3 cafe,9,Vienna libri,16,Lisbona
 
 ```bash
 node scripts/scenes.ts blocks palazzi.png 330 2 3 Roma,20,sereno,orto Tokyo,23,pioggia,antenna Stoccolma,8,neve,caldaia
+```
+
+```bash
+node scripts/scenes.ts travel viaggi.png 480 2 2 "oriente,Vienna,120,18.1,sereno" "volo:Los Angeles,Tokyo,150,6.8,sereno"
+```
+
+```bash
+node scripts/scenes.ts cards cartoline.png 120 2 4 Roma Tokyo balena vulcano
+```
+
+```bash
+node scripts/scenes.ts models mezzi.png 200 2 4 epoca russo liner elica
 ```
 
 ```bash
