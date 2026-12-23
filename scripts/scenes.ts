@@ -1,0 +1,70 @@
+// Disegna strade e stanze in Node, senza browser, e scrive un PNG ingrandito: serve a guardarle tutte e a fare le figure del README.
+//   node scripts/scenes.ts rooms  <file.png> <larghezza> <scala> <colonne> "mestiere[,ora[,luci[,aperta[,ms[,fatto]]]]]" …
+//   node scripts/scenes.ts street <file.png> <larghezza> <scala> <colonne> "città,ora[,meteo[,insegne[,ms]]]" …
+// Stampa per ognuna i ms della prima immagine, quelli delle successive e quanti colori usa.
+import { deflateSync } from "node:zlib";
+import { writeFileSync } from "node:fs";
+import { RESIDENTS } from "../server/crowd-gen.ts";
+import { ACTS } from "../shared/crowd.ts";
+import { drawPlace, PLACE_H } from "../client/src/place-art.ts";
+import { drawStreet, STREET_H } from "../client/src/street-art.ts";
+
+const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
+const crc = (b: Uint8Array) => { let c = 0xffffffff; for (const x of b) c = crcT[(c ^ x) & 255]! ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
+function png(f: string, w: number, h: number, rgb: Uint8Array) {
+  const raw = Buffer.alloc((w * 3 + 1) * h);
+  for (let y = 0; y < h; y++) Buffer.from(rgb.buffer, rgb.byteOffset + y * w * 3, w * 3).copy(raw, y * (w * 3 + 1) + 1);
+  const ch = (t: string, d: Uint8Array) => { const o = Buffer.alloc(d.length + 12); o.writeUInt32BE(d.length, 0); o.write(t, 4); Buffer.from(d).copy(o, 8); o.writeUInt32BE(crc(o.subarray(4, 8 + d.length)), 8 + d.length); return o; };
+  const ih = Buffer.alloc(13); ih.writeUInt32BE(w, 0); ih.writeUInt32BE(h, 4); ih[8] = 8; ih[9] = 2;
+  writeFileSync(f, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), ch("IHDR", ih), ch("IDAT", deflateSync(raw, { level: 4 })), ch("IEND", Buffer.alloc(0))]));
+}
+class Tela {
+  w: number; h: number; d: Uint8Array; f = [0, 0, 0, 1]; globalAlpha = 1; #s = "";
+  constructor(w: number, h: number) { this.w = w; this.h = h; this.d = new Uint8Array(w * h * 3); }
+  set fillStyle(s: string) { this.#s = s; if (s[0] === "#") { const n = s.length < 6 ? [...s.slice(1)].map((c) => parseInt(c + c, 16)) : [1, 3, 5, 7].filter((i) => i < s.length).map((i) => parseInt(s.slice(i, i + 2), 16)); this.f = [n[0]!, n[1]!, n[2]!, n[3] === undefined ? 1 : n[3]! / 255]; } else { const m = s.match(/[\d.]+/g)!.map(Number); this.f = [m[0]!, m[1]!, m[2]!, m[3] ?? 1]; } }
+  get fillStyle() { return this.#s; }
+  fillRect(x: number, y: number, w: number, h: number) { const a = Math.max(0, Math.min(1, this.f[3]! * this.globalAlpha)); for (let j = Math.max(0, Math.round(y)); j < Math.min(this.h, Math.round(y + h)); j++) for (let i = Math.max(0, Math.round(x)); i < Math.min(this.w, Math.round(x + w)); i++) for (let c = 0; c < 3; c++) { const o = (j * this.w + i) * 3 + c; this.d[o] = this.d[o]! * (1 - a) + this.f[c]! * a; } }
+  createImageData(w: number, h: number) { return { width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }; }
+  putImageData(im: { width: number; height: number; data: Uint8ClampedArray }, x0: number, y0: number) { for (let y = 0; y < im.height; y++) for (let x = 0; x < im.width; x++) { const o = ((y + y0) * this.w + x + x0) * 3; const i = (y * im.width + x) * 4; this.d[o] = im.data[i]!; this.d[o + 1] = im.data[i + 1]!; this.d[o + 2] = im.data[i + 2]!; } }
+}
+/** Impila più tele una sotto l'altra (o in griglia) e ingrandisce. */
+function foglio(f: string, tt: Tela[], cols: number, k: number) {
+  const cw = Math.max(...tt.map((t) => t.w)) + 2, chh = Math.max(...tt.map((t) => t.h)) + 2, rows = Math.ceil(tt.length / cols);
+  const W = cw * cols * k, H = chh * rows * k, o = new Uint8Array(W * H * 3).fill(40);
+  tt.forEach((t, i) => { const X = (i % cols) * cw * k, Y = Math.floor(i / cols) * chh * k; for (let y = 0; y < t.h * k; y++) for (let x = 0; x < t.w * k; x++) { const s = (Math.floor(y / k) * t.w + Math.floor(x / k)) * 3, q = ((Y + y) * W + X + x) * 3; o[q] = t.d[s]!; o[q + 1] = t.d[s + 1]!; o[q + 2] = t.d[s + 2]!; } });
+  png(f, W, H, o);
+}
+const colori = (tt: Tela[]) => { const s = new Set<number>(); for (const t of tt) for (let i = 0; i < t.d.length; i += 3) s.add((t.d[i]! << 16) | (t.d[i + 1]! << 8) | t.d[i + 2]!); return s.size; };
+const KINDS = ["neg", "ban", "uff", "pol", "osp", "tv", "uni", "gov", "tel", "imp", "lab", "mil", "mer"];
+function strada(city: string, hour: number, weather: string, seed = 1, n = 6, signs = 3): any {
+  const out = Object.keys(ACTS);
+  return { city, clock: "", hour, weather, asleep: hour < 6 ? 4 : 1, working: 1, home: 2, all: n + 2, signs: Array.from({ length: signs }, (_, i) => ({ nodeId: String(i), label: "", kind: KINDS[(i * 3 + seed) % 13] })),
+    people: Array.from({ length: n }, (_, i) => { const r = RESIDENTS[(seed * 37 + i * 11) % 365]!; return { id: r.id, name: null, handle: null, trade: "", act: ACTS[out[(seed * 5 + i * 7) % out.length]!]!.label, place: null, trust: i % 3 ? 0 : 10, face: { id: r.id, sex: "m" }, story: i === 2 }; }) };
+}
+const volti = (seed: number, n: number) => Array.from({ length: n }, (_, i) => { const r = RESIDENTS[(seed * 41 + i * 17) % 365]!; return { id: r.id, sex: "m" as const }; });
+
+const [what, file, w, k, cols, ...list] = process.argv.slice(2);
+if (!file || !list.length) throw new Error("uso: node scripts/scenes.ts rooms|street <file.png> <larghezza> <scala> <colonne> \"…\" …");
+const W = +w!;
+const tt = list.map((d, i) => {
+  const a = d.split(",");
+  const t = new Tela(W, what === "rooms" ? PLACE_H : STREET_H);
+  const g = t as unknown as CanvasRenderingContext2D;
+  let draw: (ms: number) => void;
+  if (what === "rooms") {
+    const [dept, h = "14", lit = "1", open = "1", , fatto] = a;
+    const v = { dept, lit: lit === "1", open: open === "1", hour: +h, crew: volti(i + 1, 3), day: fatto ? [{ id: "fatto", now: true }] : [] } as unknown as Parameters<typeof drawPlace>[2];
+    draw = (ms) => drawPlace(g, W, v, ms);
+  } else {
+    const v = strada(a[0]!, +(a[1] ?? 12), a[2] || "sereno", i + 1, 6, +(a[3] ?? 2));
+    draw = (ms) => drawStreet(g, W, v, ms, null);
+  }
+  const end = +(a[4] ?? 7300);
+  const t0 = performance.now();
+  draw(end - 800);
+  const t1 = performance.now();
+  for (let q = 1; q <= 12; q += 1) draw(end - 800 + Math.round((q * 800) / 12));
+  console.log(a[0], "prima", (t1 - t0).toFixed(0), "poi", ((performance.now() - t1) / 12).toFixed(1), "colori", colori([t]));
+  return t;
+});
+foglio(file, tt, +cols!, +k!);

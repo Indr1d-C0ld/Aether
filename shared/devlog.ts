@@ -7,6 +7,29 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.38.0",
+    date: "2026-12-23",
+    title: "Luoghi",
+    tags: ["grafica", "mondo"],
+    items: [
+      "Le strade delle 73 città sono ridisegnate da capo: palazzi, botteghe e insegne del posto, il monumento in fondo alla via, il cielo con le ore vere di laggiù.",
+      "Pioggia, neve, nebbia e temporali si vedono: l'asfalto bagnato riflette le insegne, la neve si posa sui tetti, i passanti aprono l'ombrello.",
+      "Anche le trenta stanze dei sistemi sono nuove: il telegiornale va in onda in regia, la rotativa gira, il radar ricorda dove è passato, in laboratorio qualcosa dorme in una vasca.",
+      "Dopo l'orario le luci si spengono: restano la luna, le spie accese e la torcia della ronda.",
+      "Tutti i ritratti sono stati riguardati uno per uno e ripuliti: colli, tinte, capelli e vestiti ora tornano.",
+    ],
+    en: {
+      title: "Places",
+      items: [
+        "The streets of all 73 cities have been redrawn from scratch: local buildings, shops and signs, the landmark at the end of the road, and a sky that keeps the real local time.",
+        "Rain, snow, fog and storms really show: wet asphalt reflects the signs, snow settles on the roofs, passers-by open their umbrellas.",
+        "The thirty rooms inside systems are new too: the news is on air in the control room, the printing press is running, the radar remembers where it swept, and something is asleep in a tank at the lab.",
+        "After hours the lights go out, leaving the moon, a few status lights and the guard's flashlight.",
+        "Every portrait has been checked one by one and cleaned up: necks, tones, hair and clothes now add up.",
+      ],
+    },
+  },
+  {
     v: "0.37.1",
     date: "2026-12-23",
     title: "Facce",

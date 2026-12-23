@@ -213,8 +213,8 @@ function Street({ v, sel, onPick }: { v: StreetView; sel: string | null; onPick:
     const fit = () => {
       const w = el.clientWidth;
       // pixel interi: due o tre volte, mai una via di mezzo
-      const k = w < 620 ? 2 : 3;
-      setBox({ w: Math.floor(w / k), k });
+      const k = w < 1500 ? 2 : 3;
+      setBox({ w: Math.ceil(w / k), k });
     };
     fit();
     const o = new ResizeObserver(fit);
@@ -249,9 +249,9 @@ function Street({ v, sel, onPick }: { v: StreetView; sel: string | null; onPick:
           const r = e.currentTarget.getBoundingClientRect();
           const x = ((e.clientX - r.left) / r.width) * box.w;
           const y = ((e.clientY - r.top) / r.height) * STREET_H;
-          // il più vicino al dito, entro dieci pixel
-          const h = [...hits.current].map((q) => ({ q, d: Math.hypot(q.x + q.w / 2 - x, q.y + q.h / 2 - y) })).sort((a, b) => a.d - b.d)[0];
-          if (h && h.d < 16) onPick(h.q.id);
+          // chi sta sotto il dito, o il più vicino lì intorno
+          const h = hits.current.map((q) => ({ q, d: Math.hypot(Math.max(0, Math.abs(q.x + q.w / 2 - x) - q.w / 2), Math.max(0, Math.abs(q.y + q.h / 2 - y) - q.h / 2)) * 100 + Math.hypot(q.x + q.w / 2 - x, q.y + q.h / 2 - y) })).sort((a, b) => a.d - b.d)[0];
+          if (h && h.d < 1300) onPick(h.q.id);
         }}
       />
     </div>

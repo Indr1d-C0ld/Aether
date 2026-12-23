@@ -344,7 +344,7 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Perché.** Con la gente il mondo fuori era vivo, ma una volta collegati ogni nodo era uguale: stesse finestre, stessi file, cambiava solo il nome. Un casinò e un ospedale si giocavano allo stesso modo.
 
-**Le stanze dei mestieri** (`server/place-text.ts`). 30 mestieri, scelti da tipo e nome del nodo (`deptOf`). Ognuno ha 5 righe normali, 2 strane ma innocue, 3 che non tornano (ognuna con la sua spiegazione), 3 fatti, 3 file suoi e da 2 a 3 leve. Aggiungere un mestiere = una voce in quel file, un disegno in `client/src/place-art.ts` e il suo identificativo in `shared/places.ts`.
+**Le stanze dei mestieri** (`server/place-text.ts`). 30 mestieri, scelti da tipo e nome del nodo (`deptOf`). Ognuno ha 5 righe normali, 2 strane ma innocue, 3 che non tornano (ognuna con la sua spiegazione), 3 fatti, 3 file suoi e da 2 a 3 leve. Aggiungere un mestiere = una voce in quel file, un disegno in `client/src/rooms-a.ts` o `rooms-b.ts` e il suo identificativo in `shared/places.ts`.
 
 **Il quadro.** Si calcola da nodo e giorno, uguale per tutti: 6 righe, di cui una storta e di solito una strana, che serve da falsa pista. Le persone sono abitanti veri. Il server non dice mai quale sia la riga giusta prima del tentativo; ce n'è uno al giorno per nodo e per giocatore. Premio 260 + 190 × grado, oppure 24 punti di fiducia con la persona della riga.
 
@@ -381,8 +381,20 @@ un ritratto di 64×64 ricavato dai cento di PixelLab. `scripts/faces/` separa in
 colore e vicini decidono insieme, con un elenco di correzioni a mano), poi ricompone: tinte prese dagli altri ritratti, busto di
 un'altra persona, viso girato o un poco più lungo o stretto, occhiali, barba, orecchini, un impianto luminoso ogni tanto. L'originale
 si sceglie per sesso, provenienza ed età; il busto per mestiere. Lo stesso originale serve al massimo sei volte, mai due nella stessa città.
-I 365 file pesano 416 kB e si caricano solo quando servono. Con un abbonamento PixelLab attivo si potrebbero generare ritratti del tutto nuovi:
+Dalla 0.38.0 le tinte di pelle, capelli e stoffa stanno in `tints.py`, in scale dal buio alla luce: ogni zona del ritratto ne usa una sola,
+così collo, viso e mani hanno sempre la stessa pelle. I 365 file pesano 422 kB e si caricano solo quando servono. Con un abbonamento PixelLab attivo si potrebbero generare ritratti del tutto nuovi:
 una generazione ciascuno, con gli stessi prompt di `scripts/people-jobs.ts`.
+
+**Le scene (0.38.0).** Strade e stanze passano da `client/src/pix.ts`, una tela di punti con due strati: la **materia** (il colore delle cose) e la
+**luce** (di fondo, lampade, coni, ombre). La parte ferma si dipinge una volta, si moltiplica per la luce e si riduce alla tavolozza fissa di
+256 colori; a ogni immagine si copia e sopra si muove il resto. Ogni punto fermo ricorda a che riga poggia l'oggetto che lo copre (`z`): così
+una persona passa dietro un bancone o davanti, senza strati fatti a mano. Una scena si rifà solo quando cambiano larghezza, ora, meteo o luci.
+
+- *Strade* (`street-art.ts`, `towns-art.ts`): stile dei palazzi, insegne, alberi e monumento dipendono dalla città; cielo e luci dall'ora di laggiù.
+- *Stanze* (`room-kit.ts`, `rooms-a.ts`, `rooms-b.ts`): un corredo di mobili, lampade e schermi, e una funzione per mestiere. I posti (`spot`) si riempiono nell'ordine
+  in cui sono scritti: prima chi lavora lì davvero, poi gente senza nome. A luci spente gira la ronda, e la torcia fa rivedere la materia sotto.
+- *Regole*: niente parole da tradurre dentro le scene (solo numeri, sigle, nomi di città e scritte come EXIT); da 2 a 11 ms per immagine; un punto disegnato vale 2 punti dello schermo, 3 sopra i 1500.
+- `node scripts/scenes.ts` le disegna senza browser: dopo una modifica conviene guardarle a 187 punti di larghezza (telefono) e a 460.
 
 ## Le stanze del gateway (0.35.0)
 
@@ -820,7 +832,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 23 dicembre 2026 (0.37.1).
+Aggiornato al 23 dicembre 2026 (0.38.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

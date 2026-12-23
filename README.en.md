@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.37.1](https://img.shields.io/badge/version-0.37.1-39ff88)
+![Version 0.38.0](https://img.shields.io/badge/version-0.38.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -78,6 +78,10 @@ whoever is working there at that hour: thirty of them, from the gaming room to a
 
 ![Twelve of the thirty rooms](docs/img/stanze-mestieri.png)
 
+![The other eighteen](docs/img/stanze-mestieri-2.png)
+
+After hours the lights go out, leaving the moon in the windows, a few status lights and the guard's flashlight.
+
 - **Today's board**: who's on shift, who's leaving, who lost at the table. Real residents, new lines every day, and one line
   **is lying**. You get a single try; find it and choose: sell the story (reds), report it (blues), or stay silent and be owed a
   big favor.
@@ -89,7 +93,7 @@ whoever is working there at that hour: thirty of them, from the gaming room to a
   the real state of organizations, the weather and the calendar, plus 90 things that just happen. They change how closely a
   system is watching, and the map tells you where it's worth dropping by today.
 
-![The gaming room of a casino, with today's board](docs/img/en-inside.jpg)
+![A hospital ward, with today's board](docs/img/en-inside.jpg)
 
 ![A document](docs/img/en-document.jpg)
 
@@ -108,6 +112,12 @@ Every resident has their own **portrait**, unlike anyone else's and suited to th
 walking down the street wears the same colors.
 
 ![Portraits of the residents, no two alike](docs/img/volti.png)
+
+Every city has its own **street**: local buildings, shops and signs, the landmark at the end of the road, the local time and
+weather. When it rains, the asphalt reflects the signs and people open their umbrellas; when it snows, the roofs turn white. Streets
+and rooms are drawn by code, pixel by pixel, with a fixed palette of 256 colors.
+
+![Six streets: Rome, Tokyo, Havana, Oslo, Rio de Janeiro, New York](docs/img/strade.png)
 
 ![A street in Havana, in the evening](docs/img/en-street.jpg)
 

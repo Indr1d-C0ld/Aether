@@ -38,8 +38,10 @@ Palette di riferimento (da `client/src/styles.css`):
 
 `python3 scripts/faces/build.py [foglio.png]` rifà i 365 file di `crowd/` e `client/src/faces-data.ts` in una ventina di secondi.
 Va rilanciato se cambiano gli abitanti di `server/crowd-gen.ts`; `scripts/smoke-crowd.ts` controlla che ce ne sia uno a testa e che
-siano tutti diversi. Le correzioni a mano, ritratto per ritratto, stanno in `scripts/faces/hints.py`. Servono Python 3 con numpy,
+siano tutti diversi. Le correzioni a mano, ritratto per ritratto, stanno in `scripts/faces/hints.py`, le tinte in `scripts/faces/tints.py`. Servono Python 3 con numpy,
 scipy, opencv e Pillow.
+
+Nella 0.38.0 quattro foto tessera (`p004`, `p034`, `p067`, `p068`) sono state ripulite a mano da qualche punto fuori posto.
 
 Costo stimato: circa 30-45 generazioni PixelLab
 (1 per icona piccola e per ritratto, 1-15 per la scena principale a seconda dello strumento).

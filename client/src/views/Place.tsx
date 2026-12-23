@@ -26,7 +26,7 @@ function PlaceScene({ v }: { v: PlaceView }) {
     if (!el) return;
     const fit = () => {
       const w = el.clientWidth;
-      const k = w < 620 ? 2 : 3;
+      const k = w < 1500 ? 2 : 3;
       setBox({ w: Math.ceil(w / k), k });
     };
     fit();

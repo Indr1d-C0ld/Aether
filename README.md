@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.37.1](https://img.shields.io/badge/versione-0.37.1-39ff88)
+![Versione 0.38.0](https://img.shields.io/badge/versione-0.38.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -290,6 +290,10 @@ con chi ci lavora a quell'ora: sono trenta, dalla sala da gioco alla regia di un
 
 ![Dodici delle trenta stanze](docs/img/stanze-mestieri.png)
 
+![Le altre diciotto](docs/img/stanze-mestieri-2.png)
+
+Dopo l'orario le luci si spengono: restano la luna alle finestre, le spie accese e la torcia della ronda.
+
 - **Il quadro di oggi.** Chi è di turno, chi parte, chi ha perso al tavolo: persone vere del Reticolo, righe nuove ogni giorno.
   Una riga **non torna**. C'è un tentativo solo, fino a domani; chi la trova sceglie che cosa farne: i rossi vendono la storia,
   i blu la segnalano, e tutti possono tacere e farsi dovere un favore grosso.
@@ -303,6 +307,8 @@ con chi ci lavora a quell'ora: sono trenta, dalla sala da gioco alla regia di un
   sistema sta attento. Sulla mappa il pulsante «Giornate» dice dove oggi conviene passare.
 
 ![La sala da gioco di un casinò, con il quadro di oggi](docs/img/dentro.jpg)
+
+![La corsia di un ospedale](docs/img/corsia.jpg)
 
 ![La riga che non torna in un ospedale: che cosa farne?](docs/img/dentro-scelta.jpg)
 
@@ -321,6 +327,11 @@ Ogni abitante ha il suo **ritratto**, diverso da tutti gli altri e adatto a età
 per strada ha gli stessi colori.
 
 ![I ritratti degli abitanti, uno diverso dall'altro](docs/img/volti.png)
+
+Ogni città ha la sua **strada**: palazzi, botteghe e insegne del posto, il monumento in fondo alla via, l'ora e il tempo di
+laggiù. Se piove, l'asfalto riflette le insegne e la gente apre l'ombrello; se nevica, i tetti diventano bianchi.
+
+![Sei strade: Roma, Tokyo, L'Avana, Oslo, Rio de Janeiro, New York](docs/img/strade.png)
 
 ![La strada a Tokyo, di mattina, con chi c'è in questo momento](docs/img/citta.jpg)
 
@@ -480,6 +491,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.38.0 | 23 dicembre 2026 | Luoghi: strade delle 73 città e trenta stanze ridisegnate da capo, con luci, riflessi e meteo; tutti i ritratti ricontrollati |
 | 0.37.1 | 23 dicembre 2026 | Facce: 365 ritratti, uno diverso per ogni abitante, ricavati dai ritratti PixelLab dello schedario |
 | 0.37.0 | 23 dicembre 2026 | Dentro: 30 stanze dei mestieri disegnate e animate, il quadro con la riga che non torna, 76 leve, i file che si leggono, le giornate dei sistemi, 24 operazioni nuove |
 | 0.36.0 | 22 dicembre 2026 | La gente: 365 persone con una giornata vera, le strade delle città, 33 storie, 28 tipi di ritrovo, l'IRC abitata da loro |
@@ -642,10 +654,15 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/zones.ts`, `shared/zones.ts` | Sottosistemi dei nodi, credenziali del personale, posta interna, reti interne |
 | `server/social.ts` | Crew, duelli, scambi e crediti fra giocatori |
 | `server/crowd.ts`, `server/crowd-gen.ts`, `server/crowd-text.ts`, `server/crowd-stories.ts`, `shared/crowd.ts` | La gente: 365 persone generate da un seme, agende, legami, momenti, storie, ritrovi, piaceri |
-| `client/src/views/Crowd.tsx`, `client/src/street-art.ts`, `client/src/faces.ts` | La scheda Persone: la strada disegnata sul momento, i colori delle figurine, la scheda di una persona |
+| `client/src/views/Crowd.tsx`, `client/src/faces.ts` | La scheda Persone: la strada, i colori delle figurine, la scheda di una persona |
+| `client/src/pix.ts` | Il motore delle scene: materia, luce, riflessi, nebbia e una tavolozza fissa di 256 colori |
+| `client/src/street-art.ts`, `client/src/towns-art.ts` | Le strade: palazzi, botteghe, cielo e meteo; lo stile e il monumento di ogni città |
+| `client/src/folk-art.ts` | Le figurine: pose, vestiti da lavoro, ombrelli |
 | `scripts/faces/` | I ritratti degli abitanti: smonta i cento ritratti PixelLab dello schedario e ne ricava uno diverso per ognuno dei 365 (`python3 scripts/faces/build.py`) |
 | `server/places.ts`, `server/place-text.ts`, `server/place-scenes.ts`, `server/doc-text.ts`, `shared/places.ts` | Dentro i sistemi: stanze dei mestieri, quadri, leve, documenti, giornate e le operazioni che ne nascono |
-| `client/src/views/Place.tsx`, `client/src/place-art.ts` | La stanza nella Console, il lettore dei documenti, le giornate sulla mappa; le trenta scene disegnate dal codice |
+| `client/src/views/Place.tsx`, `client/src/place-art.ts` | La stanza nella Console, il lettore dei documenti, le giornate sulla mappa; chi c'è nella stanza e la ronda di notte |
+| `client/src/room-kit.ts`, `client/src/rooms-a.ts`, `client/src/rooms-b.ts` | I mobili, le lampade e gli schermi; le trenta stanze |
+| `scripts/scenes.ts` | Disegna strade e stanze senza browser e scrive un PNG: per guardarle tutte e per le figure di questa pagina |
 | `server/irc-crowd.ts` | Che cosa dicono gli abitanti su ReticoloNet, e come rispondono |
 | `server/irc.ts`, `server/irc-text.ts` | ReticoloNet: canali, comandi, bot; MOTD, chiacchiere e voci di corridoio |
 | `server/admin.ts` | Il pannello dell'amministratore |
@@ -677,6 +694,17 @@ con PixelLab: vedi [ASSETS.md](ASSETS.md) e `scripts/pixellab.ts`. Se un file ma
 
 I 365 ritratti degli abitanti nascono da quei disegni: `scripts/faces/build.py` separa capelli, pelle e vestiti dei cento ritratti
 dello schedario e li ricompone con altre tinte, altri busti e altri dettagli. Il risultato dipende solo dall'elenco degli abitanti.
+
+Le strade e le stanze le disegna il codice, punto per punto, con una tavolozza fissa di **256 colori**. La parte ferma si dipinge una
+volta sola, prima la materia e poi le luci; a ogni immagine si muovono persone, veicoli, schermi, pioggia e riflessi.
+
+```bash
+node scripts/scenes.ts street strade.png 319 2 2 "Roma,10,sereno" "Tokyo,22,pioggia"
+```
+
+```bash
+node scripts/scenes.ts rooms stanze.png 213 2 3 casino hotel,21 radar,2
+```
 
 
 Le schermate del README si rifanno con `scripts/showcase.ts`: prepara un mondo di prova pieno di cose (nodi scoperti, cronaca,

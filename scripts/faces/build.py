@@ -7,6 +7,7 @@ Chi ha che volto dipende solo dall'elenco degli abitanti: rilanciandolo escono g
 se cambiano gli abitanti di server/crowd-gen.ts. Con un argomento salva anche un foglio con tutti i volti.
 Servono Python 3 con numpy, scipy, opencv e Pillow, e Node."""
 import collections, os, subprocess, sys
+from concurrent.futures import ProcessPoolExecutor
 from seg import ROOT, TMP
 JS="""const p=await import(process.argv[1]+'/server/people.ts'),c=await import(process.argv[1]+'/server/crowd-gen.ts');
 console.log(JSON.stringify({looks:p.PEOPLE.map(x=>x.look),who:c.RESIDENTS.map(r=>({id:r.id,sex:r.sex,age:r.age,folk:r.folk,trade:r.trade.id,city:r.city}))}))"""
@@ -55,42 +56,47 @@ def make_one(r):
     # vestiti
     near=[j for j in BODY if j!=i and MAN[j]==man and abs(EY[j-1][2]-EY[i-1][2])<=1.3 and -5<=JAW[i]-JAW[j]<=6]
     want=WEAR.get(r['trade']); body=None
-    if i not in TURNED and i not in (20,19,15,51,70,83,29,56,2) and near:
+    if i not in TURNED and i not in (20,19,15,51,56,2) and near:
         pr=[j for j in near if want and j in want]
         if want and i in want and q.random()<.5: body=None
         elif pr and q.random()<.75: body=min(pr,key=lambda j:(usedpair[(i,j)],trade[j],q.random()))
         elif used[i]>1 or q.random()<.6: body=min(near,key=lambda j:(usedpair[(i,j)],trade[j]*.5+q.random()*3))
     usedpair[(i,body)]+=1; trade[body or i]+=1
     coat=(body or i) in WHITE and r['trade'] in('corsia','farmacia','docente','estetista')
-    cl=None if coat else (np.array([hexa(x) for x in q.choice([EXTRA[2],EXTRA[6]])],float) if r['trade'] in('guardia','agente') and q.random()<.8 else cloth_ramp(q))
-    sk=ramp_of(q.choice(SKIN[air]),S) if (air not in AIR[i] or q.random()<.55) else None
+    cl=None if coat else (ramp(q.choice(NAVY)) if r['trade'] in('guardia','agente') and q.random()<.8 else cloth_ramp(q))
+    sk=skin_ramp(air,q) if (air not in AIR[i] or q.random()<.55) else None
     ex=set()
     if i not in TURNED:
         if i not in GLASSES:
             if q.random()<(.3 if g>44 or r['trade'] in('docente','archivista','contabile','analista') else .13): ex.add('occhiali')
             elif q.random()<(.2 if r['trade'] in('dj','taxi','musicista') else .03): ex.add('occhiali da sole')
-        if man and i not in BEARD and g>21 and q.random()<.34: ex.add('barba corta')
-        elif man and i not in BEARD and g>25 and q.random()<.12: ex.add('baffi')
+        if man and i not in BEARD and i not in (25,94) and g>21 and q.random()<.34: ex.add('barba corta')
+        elif man and i not in BEARD and i not in (25,94) and g>25 and q.random()<.12: ex.add('baffi')
         if air=='N' and g<40 and q.random()<.25: ex.add('lentiggini')
         if q.random()<.1: ex.add('neo')
         if q.random()<.04: ex.add('cicatrice')
         if (i in SHORT) and q.random()<(.07 if man else .4): ex.add('orecchini')
         if g<50 and q.random()<.09: ex.add('led')
     bg=q.choice(BGS)
-    o,l=make(i,q,eyes=q.choice([(92,58,36),(92,58,36),(110,72,40)] if air in 'ASE' else [(92,58,36),(92,58,36),(110,72,40),(64,112,150),(70,120,84),(100,112,126)]) if i not in GLASSES else None,hair=hr,body=body,cloth=cl,tie=cloth_ramp(q),bg=bg,skin=sk,flip=q.random()<.5,extra=ex,frame=q.choice(['#1a1a24','#1a1a24','#2a1a14','#6a1c28','#1e3a5c','#3a3a4a']),
+    args=dict(man=man,eyes=q.choice([(92,58,36),(92,58,36),(110,72,40)] if air in 'ASE' else [(92,58,36),(92,58,36),(110,72,40),(64,112,150),(70,120,84),(100,112,126)]) if i not in GLASSES else None,hair=hr,body=body,cloth=cl,tie=cloth_ramp(q),bg=bg,skin=sk,flip=q.random()<.5,extra=ex,frame=q.choice(['#1a1a24','#1a1a24','#2a1a14','#6a1c28','#1e3a5c','#3a3a4a']),
         warp=q.choice([None,None,'lungo','corto','largo','stretto']) if i not in TURNED|GLASSES and not ex&{'occhiali','occhiali da sole'} else None,
-        lips=np.array([hexa(x) for x in q.choice([['#3c0c18','#8c1c34','#e05068'],['#30100c','#8a3a30','#d88070'],['#2c0c2c','#7c2468','#d868b0']])],float) if not man and q.random()<.3 else None)
+        lips=np.array([hexa(x) for x in q.choice([['#3c0c18','#8c1c34','#e05068'],['#30100c','#8a3a30','#d88070']])],float) if not man and i not in (20,58) and q.random()<.3 else None)
+    return i,q,args,hr,(i,body,k,air,sorted(ex))
+def draw(job):
+    i,q,args,hr,inf=job; o,l=make(i,q,**args)
     def tone(lab_,qs):
         m=l==lab_
         if m.sum()<6: return None
         L=lab(o)[...,0][m]; v=o[m]; od=np.argsort(L); return ['#%02x%02x%02x'%tuple(int(x) for x in v[od[min(len(od)-1,int(len(od)*z1))]]) for z1 in qs]
     look=dict(skin=tone(S,(.55,.2,.85)) or ['#d49a72','#96603a','#fbe0c6'],hair=['#%02x%02x%02x'%tuple(int(x) for x in hr[int(z1*(len(hr)-1))]) for z1 in(.25,.6)],cloth=tone(C,(.35,.75)) or ['#24406e','#3a62a4'])
     if i in (4,16,38,44,53,59,71,79,88,90): look['bald']=1
-    return o,look,(i,body,k,air,sorted(ex))
+    return o,look,inf
 if __name__=='__main__':
     dst=ROOT+'/client/public/art/crowd'; os.makedirs(dst,exist_ok=True); meta={}; info=[]
-    for r in R:
-        o,look,inf=make_one(r); info.append((r,o,inf)); t=lambda c:''.join('%x'%round(int(c[k:k+2],16)/17) for k in (1,3,5))
+    jobs=[make_one(r) for r in R]   # le scelte in fila, i disegni in parallelo
+    with ProcessPoolExecutor(6) as p: faces=list(p.map(draw,jobs,chunksize=8))
+    for r,(o,look,inf) in zip(R,faces):
+        info.append((r,o,inf)); t=lambda c:''.join('%x'%round(int(c[k:k+2],16)/17) for k in (1,3,5))
         meta[r['id']]=''.join(t(c) for c in look['skin']+look['hair']+look['cloth'])+('b' if look.get('bald') else 'l' if inf[0] not in SHORT else '')
         cs,ix=np.unique(o.reshape(-1,3),axis=0,return_inverse=True); im=Image.fromarray(ix.reshape(64,64).astype(np.uint8),'P'); im.putpalette(cs.astype(np.uint8).tobytes()); im.save(f'{dst}/{r["id"]}.png',optimize=True)
     with open(ROOT+'/client/src/faces-data.ts','w') as f: f.write('// Scritto da scripts/faces/build.py: non si tocca a mano. Pelle (3), capelli (2), vestito (2); in fondo «b» se è calvo, «l» se ha i capelli lunghi.\nexport const LOOKS: Record<string, string> = {\n'+'\n'.join(f'  {k}: "{v}",' for k,v in meta.items())+'\n};\n')
