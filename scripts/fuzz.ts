@@ -50,6 +50,9 @@ const { installRooms } = await import("../server/rooms.ts");
 const { installPlaces } = await import("../server/places.ts");
 const { installShops } = await import("../server/shops.ts");
 const { SHOPS, SHOP_KINDS, GIFTS, cabsOf, shopsOf } = await import("../shared/shops.ts");
+const { installBlock } = await import("../server/block.ts");
+const { PIECES, WORK_IDS } = await import("../shared/block.ts");
+const { FAVORS } = await import("../server/block-text.ts");
 const { CABS, Tape, start, step } = await import("../shared/arcade.ts");
 const { bot: player } = await import("../shared/arcade-bots.ts");
 const { deptOf } = await import("../server/place-text.ts");
@@ -87,6 +90,7 @@ const den = installRooms(game);
 const crowd = installCrowd(game, orgs);
 const places = installPlaces(game, { orgs, zones, stocks, crowd });
 const shops = installShops(game, crowd);
+const block = installBlock(game, crowd, shops);
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -96,12 +100,13 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop"];
+const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
 const placeCmds = ["view", "odd", "way", "pull", "pull", "pull", "pull", "read", "read", "find", "find", "day", "days", "dev"];
 const shopCmds = ["view", "deal", "deal", "deal", "buy", "buy", "bag", "give", "give", "play", "play", "tape", "score", "dev"];
+const blockCmds = ["view", "view", "help", "help", "help", "wall", "wall", "rest", "work", "work", "look", "buy", "buy", "use", "vote", "sway", "sway", "dev"];
 const towns = [...new Set(RESIDENTS.map((r) => r.city))];
 let run: { id: string; seed: number; cab: string } | null = null;
 const denCmds = ["enter", "go", "go", "go", "probe", "leave", "save", "seen"];
@@ -188,7 +193,7 @@ for (let i = 0; i < steps; i += 1) {
     const r = pick(RESIDENTS);
     const now = p.cmd === "go" || p.cmd === "story" ? (game.act(a.id, "crowd", { cmd: "now" }).data as { gathers: { id: string; live: boolean }[]; stories: { id: string; opts: { id: string }[] }[] }) : null;
     const st = now?.stories.length ? pick(now.stories) : null;
-    p.id = rnd() < 0.05 ? pick(nasty) : p.cmd === "go" ? (now!.gathers.find((g) => g.live)?.id ?? "x") : p.cmd === "story" ? (st?.id ?? "x") : r.id;
+    p.id = rnd() < 0.05 ? pick(nasty) : p.cmd === "go" ? (now?.gathers.find((g) => g.live)?.id ?? "x") : p.cmd === "story" ? (st?.id ?? "x") : r.id;
     p.opt = st?.opts.length ? pick(st.opts).id : "x";
     p.how = rnd() < 0.05 ? pick(nasty) : p.cmd === "plan" ? pick(["help", "tell"]) : pick(Object.keys(HOW));
     p.city = rnd() < 0.9 ? r.city : pick(nasty);
@@ -218,6 +223,21 @@ for (let i = 0; i < steps; i += 1) {
     p.fileId = rnd() < 0.05 ? pick(nasty) : (n?.files.length ? pick(n.files).id : "f1");
     p.nodeId = rnd() < 0.05 ? pick(nasty) : pick(a.knownNodes);
     if (rnd() < 0.2) a.cooldowns = {};
+  }
+  // il palazzo: favori con scelte vere e inventate, mobili, voti, muri
+  if (act === "block" && rnd() < 0.92) {
+    p.cmd = pick(blockCmds);
+    p.city = p.cmd === "view" && rnd() < 0.6 ? pick(towns) : rnd() < 0.1 ? pick(nasty) : undefined;
+    const here = block.tenants(shops.home(a).city);
+    const r = rnd() < 0.9 && here.length ? pick(here) : pick(RESIDENTS);
+    p.pid = rnd() < 0.04 ? pick(nasty) : r.id;
+    const f = pick(FAVORS);
+    p.opt = rnd() < 0.1 ? pick(nasty) : pick(f.opts).id;
+    p.id = rnd() < 0.05 ? pick(nasty) : pick(PIECES).id;
+    p.work = rnd() < 0.05 ? pick(nasty) : pick(WORK_IDS);
+    p.n = rnd() < 0.3 ? pick(nasty) : Math.floor(rnd() * 60);
+    if (p.cmd === "dev") Object.assign(p, { again: rnd() < 0.7, ask: rnd() < 0.8 ? f.id : undefined, monday: rnd() < 0.1, due: rnd() < 0.2, won: pick(WORK_IDS), heat: rnd() < 0.3 ? 50 : undefined });
+    if (p.cmd === "help" && rnd() < 0.7) game.act(a.id, "block", { cmd: "dev", again: true, ask: f.id, pid: r.id });
   }
   // per strada: commissioni, regali, partite vere e registrazioni inventate
   if (act === "shop" && rnd() < 0.9) {
@@ -283,7 +303,7 @@ for (let i = 0; i < steps; i += 1) {
   }
   if (i % 25 === 0)
     try {
-      if (i % 500 === 0) den.save(), crowd.save(), shops.save();
+      if (i % 500 === 0) den.save(), crowd.save(), shops.save(), block.save();
       JSON.stringify(game.stateFor(a.id, true));
     } catch (e) {
       report(`ECCEZIONE nello stato: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current);

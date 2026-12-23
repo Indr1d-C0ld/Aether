@@ -5094,3 +5094,230 @@ button.board-row:focus-visible {
   filter: brightness(1.35);
   transform: translateY(2px);
 }
+
+/* ---------- il palazzo ---------- */
+.block-door {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 12px;
+  text-align: left;
+  white-space: normal;
+}
+.block-door small,
+.block-asks small {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.block-side .btn:not(.small):not(.block-door),
+.block-sheet .btn:not(.small) {
+  padding-block: 7px;
+}
+.block-scene {
+  overflow: hidden;
+  background: var(--void);
+  border-bottom: 1px solid var(--line);
+}
+.block-scene canvas {
+  display: block;
+  margin: 0 auto;
+  image-rendering: pixelated;
+}
+.block-side {
+  min-width: 0;
+  gap: 16px;
+  padding: 14px;
+}
+.block-side section,
+.block-sheet section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.block-sheet > .panel-body {
+  grid-auto-rows: max-content;
+}
+.block-ask .btn.primary small,
+.block-asks .btn.primary small {
+  color: inherit;
+  opacity: 0.8;
+}
+.block-card {
+  padding: 12px;
+  border: 1px solid var(--amber);
+  background: var(--deep);
+}
+.block-peek {
+  overflow: hidden;
+  background: var(--void);
+}
+.block-peek canvas {
+  display: block;
+  margin: 0 auto;
+  max-width: none;
+  image-rendering: pixelated;
+}
+.block-who {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.block-ask {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--amber);
+  background: rgb(255 176 0 / 0.07);
+}
+.block-ask p {
+  margin: 0;
+}
+.block-ask .chip {
+  justify-self: start;
+}
+.block-gains {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+.block-gains .chip {
+  white-space: normal;
+}
+.block-vote {
+  display: grid;
+  gap: 6px;
+}
+.block-asks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 6px;
+}
+.block-asks .btn {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  min-height: 46px;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.15;
+}
+.block-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: 6px;
+}
+.block-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0 8px 0 0;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.block-row:hover,
+.block-row.on {
+  border-color: var(--amber);
+}
+.block-row.out .face {
+  opacity: 0.45;
+}
+.block-row > span {
+  display: grid;
+  min-width: 0;
+  line-height: 1.25;
+}
+.block-row b {
+  font-weight: normal;
+}
+.block-row small {
+  font-size: 13px;
+}
+.block-me {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  background:
+    linear-gradient(var(--amber), var(--amber)) 50% 60% / 14px 24px no-repeat,
+    linear-gradient(#3a2c1c, #3a2c1c) 50% 60% / 26px 34px no-repeat,
+    var(--void);
+}
+.block-ballot {
+  display: grid;
+  gap: 6px;
+}
+.block-opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+  padding: 6px 12px 10px;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.block-opt:hover,
+.block-opt.on {
+  border-color: var(--amber);
+}
+.block-opt > span:first-child {
+  display: grid;
+  line-height: 1.25;
+}
+.block-opt small {
+  font-size: 13px;
+}
+.block-opt i {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  background: var(--line-hi);
+}
+.block-opt.on i {
+  background: var(--amber);
+}
+.block-n {
+  font-family: var(--pixel);
+  font-size: 20px;
+}
+.block-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.block-slots .btn {
+  min-height: 40px;
+}
+.block-slots .btn.on,
+.block-asks .btn.on {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+@media (min-width: 1080px) {
+  .block-body {
+    display: grid;
+    grid-template-columns: minmax(0, 660px) minmax(0, 1fr);
+    align-items: start;
+  }
+  .block-scene {
+    position: sticky;
+    top: 0;
+    border-right: 1px solid var(--line);
+  }
+}

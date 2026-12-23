@@ -520,6 +520,11 @@ export function installShops(game: Game, crowd: ReturnType<typeof installCrowd>)
       game.store.put("shops", "state", state);
     },
     /** Per le prove. */
-    state, inside, weekBest, frequent, scoreOf,
+    state, inside, weekBest, frequent, scoreOf, home,
+    /** Mette un regalo in borsa, se c'è posto (lo usa il palazzo). */
+    pocket(a: AgentDoc, id: string): string | null {
+      const g = giftById.get(id);
+      return g && (state.bag[a.id]?.length ?? 0) < BAG_MAX ? ((dirty = true), take(a, g)) : null;
+    },
   };
 }

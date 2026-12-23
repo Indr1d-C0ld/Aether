@@ -187,7 +187,13 @@ export const LOST: Gift[] = [
   { id: "walkman", label: "un mangianastri con dentro una voce", cost: 0, likes: ["tracker", "corsa", "radio"] },
   { id: "berretto", label: "un berretto fatto a maglia", cost: 0, likes: ["cane", "piante", "telefono"] },
 ];
-export const GIFTS: Gift[] = [...SHOP_KINDS.flatMap((k) => SHOPS[k].gifts), ...PLUSH, ...LOST];
+/** Quelli che arrivano dal palazzo: dall'orto sul tetto, o lasciati sullo zerbino. */
+export const HOUSE: Gift[] = [
+  { id: "pomodori", label: "un cesto di pomodori del tetto", cost: 0, likes: ["cucina", "piante", "corsa"] },
+  { id: "marmellata", label: "un vasetto di marmellata senza etichetta", cost: 0, likes: ["legge", "tv", "carte"] },
+  { id: "ritratto", label: "il palazzo disegnato a matita", cost: 0, likes: ["foto", "ansi", "cinema"] },
+];
+export const GIFTS: Gift[] = [...SHOP_KINDS.flatMap((k) => SHOPS[k].gifts), ...PLUSH, ...LOST, ...HOUSE];
 export const giftById = new Map(GIFTS.map((g) => [g.id, g]));
 
 /** Quante commissioni al giorno in tutto, quanti regali si portano in borsa, quanti se ne danno al giorno. */

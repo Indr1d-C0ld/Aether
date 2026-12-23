@@ -1,5 +1,5 @@
 // La grafica: ogni traguardo e ogni impresa hanno la loro icona nei fogli, l'avviso la porta con sé, le figurine per strada
-// sono diverse una dall'altra, le strade si disegnano in ogni città, a ogni ora e con ogni tempo, e così le botteghe e i cabinati.
+// sono diverse una dall'altra, le strade si disegnano in ogni città, a ogni ora e con ogni tempo, e così le botteghe, i cabinati e i palazzi.
 // Uso: scripts/test-all.sh
 import { existsSync, readFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
@@ -9,6 +9,9 @@ import { lookOf } from "../client/src/faces.ts";
 import { paint, type Dress, type Pose } from "../client/src/figure.ts";
 import { drawCab, fxStep, newFx } from "../client/src/arcade-art.ts";
 import { SHOP_H, drawShop } from "../client/src/shop-art.ts";
+import { BLOCK_H, drawBlock } from "../client/src/block-art.ts";
+import { DEFAULTS, FLATS, PIECES, WORK_IDS, WORKS } from "../shared/block.ts";
+import { palazzo } from "./block-scene.ts";
 import { drawStreet, streetWidth } from "../client/src/street-art.ts";
 import { CABS, CAB_H, CAB_W, start, step } from "../shared/arcade.ts";
 import { bot } from "../shared/arcade-bots.ts";
@@ -16,7 +19,7 @@ import { SHOPS, SHOP_KINDS, cabsOf, isOpen, shopsOf } from "../shared/shops.ts";
 import { hash } from "../client/src/pix.ts";
 import { ONE } from "../shared/achievements-one.ts";
 import { TRACKS, achDesc, achId } from "../shared/achievements.ts";
-import type { StreetView } from "../shared/crowd.ts";
+import { WEATHER, type StreetView } from "../shared/crowd.ts";
 import { FEATS } from "../shared/depth.ts";
 import type { ServerMsg } from "../shared/types.ts";
 import { RESIDENTS } from "../server/crowd-gen.ts";
@@ -130,6 +133,35 @@ check(`ogni impresa ha la sua icona (${FEATS.length})`, !noFeat.length && Object
   }
   check(`${CABS.length} cabinati, dalla prima all'ultima immagine`, !bugs.length, bugs.join(" | "));
   check("botteghe e cabinati stanno in 256 colori", !many.length, many.slice(0, 6).join(" | "));
+
+  // i palazzi: uno per città, ogni lavoro a ore e con tempi diversi, ogni mobile
+  many.length = 0;
+  const wrong: string[] = [];
+  const block = (what: string, w: number, v: ReturnType<typeof palazzo>) => {
+    try {
+      const h = drawBlock(g as unknown as Parameters<typeof drawBlock>[0], w, v, 5000, null);
+      const n = colors();
+      if (n > 256) many.push(`${what}: ${n}`);
+      if (last!.length !== w * BLOCK_H * 4) wrong.push(`${what}: misura`);
+      for (let i = 0; i < FLATS; i += 1) if (!h.some((q) => q.id === `f${i}` && q.w > 20 && q.x >= 0 && q.x + q.w <= w)) wrong.push(`${what}: l'appartamento ${i} non si tocca`);
+      if (!h.some((q) => q.id === "work")) wrong.push(`${what}: il lavoro non si tocca`);
+    } catch (e) { wrong.push(`${what}: ${String(e)}`); }
+    return hash(Buffer.from(last!.buffer).toString("latin1"));
+  };
+  const sky = Object.keys(WEATHER);
+  const towns = [...new Set(RESIDENTS.map((r) => r.city))];
+  towns.forEach((c, i) => block(c, i % 2 ? 170 : 330, palazzo(c, (i * 5) % 24, sky[i % sky.length]!, WORK_IDS[i % WORK_IDS.length]!, 0)));
+  const seen = new Map<number, string>();
+  for (const w of WORK_IDS) for (const [i, h] of [3, 9, 14, 21].entries()) {
+    const n = block(`${WORKS[w].name} alle ${h}`, 330, palazzo("Roma", h, sky[(i + WORK_IDS.indexOf(w)) % sky.length]!, w, 0));
+    if (i === 3) seen.has(n) ? wrong.push(`${w} uguale a ${seen.get(n)}`) : seen.set(n, w);
+  }
+  check(`${towns.length} palazzi, con ${WORK_IDS.length} lavori, a ogni ora e con ogni tempo`, towns.length === 73 && !wrong.length, wrong.slice(0, 4).join(" | "));
+  wrong.length = 0;
+  const home = (id: string, slot: string) => { const v = palazzo("Roma", 20, "sereno", "caldaia", 0); v.flats.find((f) => f.kind === "tu")!.use = { ...DEFAULTS, [slot]: id }; return block(id, 330, v); };
+  for (const slot of Object.keys(DEFAULTS)) { const all = PIECES.filter((p) => p.slot === slot).map((p) => home(p.id, slot)); if (new Set(all).size !== all.length) wrong.push(`due mobili uguali: ${slot}`); }
+  check(`${PIECES.length} mobili, e ognuno si vede`, !wrong.length, wrong.slice(0, 4).join(" | "));
+  check("i palazzi stanno in 256 colori", !many.length, many.slice(0, 6).join(" | "));
 }
 
 // ---------------------------------------------------------------- l'avviso con l'icona

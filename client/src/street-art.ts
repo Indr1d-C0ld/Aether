@@ -43,7 +43,7 @@ export const streetWidth = (v: Pick<StreetView, "shops" | "signs">, w: number) =
 type House = { x: number; w: number; top: number; floors: number; fh: number; style: Style; wall: C; seed: number; sign: string | null; shop: ShopKind | null };
 type Env = Scene & { q: () => number; night: number; lit: number; shops: Map<ShopKind, boolean>; signs: string[]; snow: boolean; lampsQ: [number, number, number, C, number, number?][] };
 
-const WALLS: Record<Style, string[]> = {
+export const WALLS: Record<Style, string[]> = {
   haus: ["#d8c8a8", "#e0d0b4", "#cdbd9f", "#d9c3a0", "#c9c0b0"], brick: ["#a04a38", "#8a4034", "#b06044", "#7c4a40", "#a86a50"], terra: ["#9a5a44", "#b08a60", "#8a4c40", "#a87850"],
   gable: ["#8a3c34", "#3c5a4a", "#c8944a", "#4a4a5c", "#a85a3c", "#d8c8a0"], med: ["#e0b070", "#d89068", "#e8cc98", "#d8a088", "#c8c098", "#e0c0a0"], panel: ["#a8aca8", "#b0a898", "#98a4ac", "#a89c98"],
   tower: ["#4a7494", "#4a6a8c", "#5a8090", "#50687c"], asia: ["#c4bcb0", "#b0a498", "#a8b0b4", "#c8b8a0", "#9c9ca4"], sand: ["#d8b888", "#e0c8a0", "#c8a478", "#d0b490"],

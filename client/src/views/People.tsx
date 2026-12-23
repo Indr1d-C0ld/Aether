@@ -5,6 +5,7 @@ import type { LongOpsView } from "../../../shared/longops.ts";
 import { COVER_COST, COVER_DAYS, MOLE_COST, MOLE_DAYS } from "../../../shared/longops.ts";
 import type { CitizenRow } from "../../../shared/citizens.ts";
 import { fmtCr, NUM_LOCALE } from "../../../shared/rules.ts";
+import { BlockPanel } from "./Block.tsx";
 import { net } from "../net.ts";
 import { CityPanel, FriendsPanel, GathersPanel, NowPanel, StoriesPanel, streetWanted, useCrowd } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
@@ -12,14 +13,20 @@ import type { DeckCtx } from "./Deck.tsx";
 type SoulRow = { handle: string; city: string; clock: string; status: "sveglio" | "dorme" | "custodia"; about: string; last: string; ambition: string; progress: number; favor: number; gang: string | null; can: { act: string; label: string; why: string | null }[] };
 type GangRow = { id: string; name: string; side: "red" | "blue"; motto: string; members: string[]; score: number; mine: boolean };
 
-type Tab = "now" | "city" | "stories" | "gather" | "book";
+type Tab = "now" | "city" | "block" | "stories" | "gather" | "book";
 /** Persone: cosa succede adesso, le strade, le storie, i ritrovi, e la rubrica di chi conosci. */
 export function PeoplePanel({ ctx }: { ctx: DeckCtx }) {
   const { now } = useCrowd();
   const [tab, setTab] = useState<Tab>(() => (streetWanted() ? "city" : "now"));
+  const [at, setAt] = useState<string | null>(null);
+  useEffect(() => {
+    const on = (e: Event) => (setAt((e as CustomEvent<string>).detail), setTab("block"), window.scrollTo({ top: 0 }));
+    window.addEventListener("aether:block", on);
+    return () => window.removeEventListener("aether:block", on);
+  }, []);
   const todo = now?.stories.filter((s) => s.opts.some((o) => !o.why)).length ?? 0;
   const live = now?.gathers.filter((g) => g.live && !g.gone).length ?? 0;
-  const tabs: [Tab, string, number][] = [["now", "Adesso", 0], ["city", "In città", 0], ["stories", "Storie", todo], ["gather", "Ritrovi", live], ["book", "Rubrica", now?.met ?? 0]];
+  const tabs: [Tab, string, number][] = [["now", "Adesso", 0], ["city", "In città", 0], ["block", "Palazzo", 0], ["stories", "Storie", todo], ["gather", "Ritrovi", live], ["book", "Rubrica", now?.met ?? 0]];
   return (
     <div className="list" style={{ gap: 14 }}>
       <div className="view-title">
@@ -32,7 +39,7 @@ export function PeoplePanel({ ctx }: { ctx: DeckCtx }) {
       </div>
       <div className="tabs crowd-tabs">
         {tabs.map(([id, label, n]) => (
-          <button key={id} className={tab === id ? "on" : ""} onClick={() => setTab(id)}>
+          <button key={id} className={tab === id ? "on" : ""} onClick={() => (id === "block" && setAt(null), setTab(id))}>
             {label}
             {n ? <span className="tab-n">{n}</span> : null}
           </button>
@@ -41,6 +48,7 @@ export function PeoplePanel({ ctx }: { ctx: DeckCtx }) {
       {!now ? <div className="panel"><div className="panel-body dim">Un attimo…</div></div> : null}
       {now && tab === "now" ? <NowPanel now={now} ctx={ctx} /> : null}
       {now && tab === "city" ? <CityPanel now={now} ctx={ctx} /> : null}
+      {now && tab === "block" ? <BlockPanel key={at} now={now} ctx={ctx} from={at} /> : null}
       {now && tab === "stories" ? <StoriesPanel now={now} ctx={ctx} /> : null}
       {now && tab === "gather" ? <GathersPanel now={now} ctx={ctx} /> : null}
       {tab === "book" ? (

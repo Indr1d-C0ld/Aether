@@ -358,6 +358,29 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Il palazzo (0.41.0)
+
+**Perché.** Gli abitanti avevano una giornata e una strada, ma non una casa, e chi gioca non aveva un posto suo nel mondo. Il palazzo
+dà tutte e due le cose, e funziona anche per chi gioca da solo: i vicini chiedono, votano e fanno rumore senza bisogno di altri giocatori.
+
+- **Chi abita dove.** Un palazzo per città, dieci appartamenti su cinque piani. I residenti (al massimo sette) hanno un posto fisso ricavato dal
+  seme; quelli che restano vanno ai giocatori, prima i posti che confinano con un residente, così c'è sempre un muro da cui ascoltare.
+- **Che cosa fanno** viene dall'agenda della simulazione della gente, come per la strada: il disegno non inventa niente.
+- **Favori** (`server/block-text.ts`): 21 situazioni con due o tre risposte, scelte in base alle passioni, all'età e ai piani di chi chiede, più casi particolari
+  (ascensore fermo, un'auto sotto casa quando il calore è alto, una cosa sullo zerbino da chi si fida). Ogni risposta ha una conseguenza;
+  quella che non puoi dare è spenta e dice perché. Cinque al giorno. I prestiti tornano dopo qualche giorno, a volte in ritardo.
+- **Muri.** Tre ascolti al giorno, solo dagli appartamenti che confinano. Il testo dipende da quello che la persona sta facendo davvero.
+- **Casa.** 38 mobili in otto posti. La comodità va da 0 a 25 e conta solo per il riposo: calore −2, più un punto ogni sei di comodità, tre in più
+  con la caldaia nuova; esperienza 5 più la comodità. Una volta al giorno, quindi arredare è un piacere e non un obbligo.
+- **Voto.** Tre lavori in lista ogni settimana, estratti fra otto; si conta il lunedì. Ogni residente sceglie secondo le sue passioni; chi gioca ha un voto e può convincere due
+  persone alla settimana, se c'è abbastanza fiducia. Il lavoro resta sette giorni, si vede nel disegno e dà una cosa al giorno. Se nessuno
+  gioca, il palazzo vota lo stesso.
+- **Le altre città** si guardano e basta: niente favori né voti fuori dalla propria.
+
+**Il disegno.** `block-art.ts` disegna il palazzo a 296 punti di altezza con lo stesso motore delle strade (`pix.ts`, 256 colori): tetto secondo lo
+stile della città e il lavoro in corso, scale a zig-zag, ascensore che si muove, androne, cantina. `block-kit.ts` ha i mobili, che si specchiano
+da soli fra destra e sinistra. L'ingrandimento nella scheda è lo stesso disegno ritagliato, quindi si muove insieme al palazzo.
+
 ## Botteghe e sale giochi (0.40.0)
 
 **Perché.** Le strade erano piene di porte finte. Ora ogni porta dà su un posto vero, con qualcosa da fare anche per chi gioca da solo.
@@ -428,7 +451,7 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 888 traguardi (dalla 0.40.0; prima 860) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+**Le icone dei traguardi (0.39.0).** 912 traguardi (888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
 in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..4.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
@@ -873,7 +896,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 23 dicembre 2026 (0.40.0).
+Aggiornato al 23 dicembre 2026 (0.41.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

@@ -17,6 +17,9 @@ export const openPerson = (id: string) => window.dispatchEvent(new CustomEvent(E
 let wanted: string | null = null;
 export const openStreet = (ctx: DeckCtx, city: string) => ((wanted = city), ctx.go("people"));
 export const streetWanted = () => wanted;
+/** Chi guarda una strada può entrare nel palazzo della stessa città. */
+const BV = "aether:block";
+export const openBlock = (city: string) => window.dispatchEvent(new CustomEvent(BV, { detail: city }));
 const ago = (ms: number) => (ms < 60_000 ? "adesso" : ms < 3600_000 ? `${Math.floor(ms / 60_000)} min fa` : `${Math.floor(ms / 3600_000)} h fa`);
 const within = (ms: number) => (ms < 3600_000 ? `fra ${Math.max(1, Math.round(ms / 60_000))} min` : `fra ${Math.round(ms / 3600_000)} h`);
 const hhmm = (h: number) => `${String(Math.floor(h) % 24).padStart(2, "0")}:${String(Math.round((h % 1) * 60) % 60).padStart(2, "0")}`;
@@ -25,7 +28,7 @@ const hhmm = (h: number) => `${String(Math.floor(h) % 24).padStart(2, "0")}:${St
 export function FaceImg({ face, size = 64 }: { face: StreetRow["face"]; size?: 64 | 128 }) {
   return <Art key={face.id} className="face" src={art.crowd(face.id)} size={size} />;
 }
-function Trust({ v }: { v: number }) {
+export function Trust({ v }: { v: number }) {
   return (
     <span className="org-stat trust">
       <span className="faint">Fiducia {v}:</span> <span>{trustName(v)}</span>
@@ -170,6 +173,10 @@ export function CityPanel({ now, ctx }: { now: CrowdNow; ctx: DeckCtx }) {
             <div className="faint" style={{ fontSize: 13 }}>
               Sono le <span className="t-amber">{v.clock}</span> · {WEATHER[v.weather]} · {v.people.length} svegli su {v.all}
             </div>
+            <button className="btn block-door" onClick={() => (sfx.click(), openBlock(v.city))}>
+              <span>Il palazzo dove abitano</span>
+              <small className="faint">chi è in casa, e che cosa sta facendo</small>
+            </button>
             <ShopDoors city={v.city} shops={v.shops} />
             <div className="who-grid">
               {v.people.map((p) => (
@@ -643,7 +650,7 @@ export function PersonHost({ ctx }: { ctx: DeckCtx }) {
     </div>
   );
 }
-function ActBtn({ label, note, why, onClick }: { label: string; note: string | null; why: string | null; onClick: () => void }) {
+export function ActBtn({ label, note, why, onClick }: { label: string; note: string | null; why: string | null; onClick: () => void }) {
   return (
     <button className="btn" disabled={Boolean(why)} onClick={onClick}>
       <span>{label}</span>

@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.40.0](https://img.shields.io/badge/version-0.40.0-39ff88)
+![Version 0.41.0](https://img.shields.io/badge/version-0.41.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -121,7 +121,7 @@ weather. When it rains, the asphalt reflects the signs and people open their umb
 sidewalk scene changes every two hours, and again the next day: buskers, painters, food carts, kids with a ball or a skateboard, pigeons, sweepers at dawn;
 bikes, scooters, taxis and buses ride by. Streets and rooms are drawn by code, pixel by pixel, with a fixed palette of 256 colors.
 
-![Six streets: Rome, Tokyo, Havana, Oslo, Rio de Janeiro, New York](docs/img/strade.png)
+![Six streets: Rome, Tokyo, Havana, Stockholm, Rio de Janeiro, New York](docs/img/strade.png)
 
 ![A street in Havana, at midday](docs/img/en-street.jpg)
 
@@ -137,7 +137,7 @@ interior, the person who works there, and whoever has stopped by at that moment.
 
 Every shop has **something to do**, up to eight errands a day: listen in from the table next to the café phone, buy a round at the
 bar, get a new haircut or swap jackets, dig through the spare parts box or the laundromat's lost and found. You can also give
-**gifts**: 29 items to buy, win or find, and how well one goes down depends on who gets it.
+**gifts**: 32 items to buy, win, find or get from your neighbors, and how well one goes down depends on who gets it.
 
 In the arcade you really play. There are **six games**, four per arcade, with the keyboard or touch controls: Coax, Firewall, Swarm,
 Ringroad, Nightline and Antenna. The scores to beat belong to **the people who live there**, so there's a contest even when
@@ -146,6 +146,29 @@ nobody else is online. The local board resets every Monday, medals are yours to 
 ![The six games: Coax, Firewall, Swarm, Ringroad, Nightline, Antenna](docs/img/cabinati.png)
 
 ![An arcade in Havana: the cabinets and the scores to beat](docs/img/en-arcade.jpg)
+
+### The building
+
+Every city has a building shown **in cutaway**, like a dollhouse: five floors, ten apartments and the people who really live there.
+Whoever is home is doing what they're doing at that very moment (sleeping, cooking, playing music, chatting on LatticeNet); whoever is out
+leaves the lights off. The furniture tells you what they like, and the roof changes from city to city.
+
+![Six buildings: Rome, Tokyo, Havana, Stockholm, New York, Rio de Janeiro](docs/img/palazzi.png)
+
+You look at other cities' buildings from outside. In your home city's building **you have an apartment too**:
+
+- **Favors on the landing.** Neighbors ask you for things: water the plants, hold a package, open a door with the keys locked inside, tell
+  two people in uniform that nobody by that name lives here. Every favor has two or three answers, and each one has a consequence: trust,
+  credits, heat, something you find out. Five a day.
+- **Thin walls.** You can listen through the wall to whoever lives right next to you, three times a day. You learn what's going on in there and,
+  sometimes, which gift would go down well.
+- **Your place.** Thirty-eight pieces of furniture for eight spots in the room, pets included. The more comfortable it is, the more a night's
+  sleep (one a day) lowers your heat and earns you experience. The mirror changes what your figure looks like.
+- **The residents' vote.** Every week there are three projects on the ballot, and votes are counted on Monday. There are eight in all: antenna,
+  rooftop garden, basement workshop, bookshelf, armored door, mural, terrace, boiler. Residents vote by their tastes; if they trust you, you can talk two of them round each week. The winner shows up in the
+  drawing and is useful for seven days.
+
+![Your building: who's home, and a favor to do](docs/img/en-building.jpg)
 
 When you come back after an hour or more, a summary tells you what happened: account and heat, trouble, people, turf,
 news. You can also opt in to notifications, per device: encrypted, a few a day, never at night, with no details on the
@@ -158,12 +181,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 888 achievements in 222 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 912 achievements in 228 series.
 
-Every achievement and every feat has its own pixel art **icon**: 906 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 930 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 906 achievement and feat icons](docs/img/traguardi.png)
+![The 930 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 
@@ -179,7 +202,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (41 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (42 smoke tests,
 each on a fresh world). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

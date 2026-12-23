@@ -1,6 +1,6 @@
 // Generato da scripts/badges/build.py: non modificare a mano.
 // Dove sta l'icona di ogni traguardo: foglio e riga (una colonna per grado); per le imprese, la casella.
-export const ACH_ROWS: Record<string, number> = { intrusione: 41, dati: 16, sociale: 32, difesa: 26, denaro: 16, contratti: 11, esplorazione: 23, sistemi: 18, giustizia: 11, mercato: 17, carriera: 11, imprese: 5 };
+export const ACH_ROWS: Record<string, number> = { intrusione: 41, dati: 17, sociale: 36, difesa: 26, denaro: 16, contratti: 11, esplorazione: 24, sistemi: 18, giustizia: 11, mercato: 17, carriera: 11, imprese: 5 };
 export const ACH_AT: Record<string, [string, number]> = {
   "t:proxy": ["intrusione", 0],
   "t:firewall": ["intrusione", 1],
@@ -59,6 +59,7 @@ export const ACH_AT: Record<string, [string, number]> = {
   "z:mastro": ["dati", 13],
   "pl:odd": ["dati", 14],
   "pl:read": ["dati", 15],
+  "bld:wall": ["dati", 16],
   "heist:won": ["sociale", 0],
   "heist:team": ["sociale", 1],
   "cit:dossier": ["sociale", 2],
@@ -88,9 +89,13 @@ export const ACH_AT: Record<string, [string, number]> = {
   "cr:meet": ["sociale", 26],
   "sh:deal": ["sociale", 27],
   "gift:hit": ["sociale", 28],
-  "arc:play": ["sociale", 29],
-  "arc:beat": ["sociale", 30],
-  "a:crewDonate": ["sociale", 31],
+  "bld:favor": ["sociale", 29],
+  "bld:own": ["sociale", 30],
+  "bld:vote": ["sociale", 31],
+  "bld:rest": ["sociale", 32],
+  "arc:play": ["sociale", 33],
+  "arc:beat": ["sociale", 34],
+  "a:crewDonate": ["sociale", 35],
   "den:caught": ["difesa", 0],
   "m:audit": ["difesa", 1],
   "z:nastri": ["difesa", 2],
@@ -167,6 +172,7 @@ export const ACH_AT: Record<string, [string, number]> = {
   "pl:dept": ["esplorazione", 20],
   "pl:find": ["esplorazione", 21],
   "sh:kinds": ["esplorazione", 22],
+  "bld:seen": ["esplorazione", 23],
   "a:sys": ["sistemi", 0],
   "sys:blackout": ["sistemi", 1],
   "sys:shutdown": ["sistemi", 2],

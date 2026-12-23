@@ -7,6 +7,31 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.41.0",
+    date: "2026-12-23",
+    title: "Il palazzo",
+    tags: ["mondo", "personaggi", "grafica"],
+    items: [
+      "Ogni città ha il suo palazzo, visto in sezione come una casa di bambole: dieci appartamenti, le scale, l'ascensore, la cantina. Dentro ci sono gli abitanti veri, e li vedi fare quello che stanno facendo adesso. Si apre da Persone, alla voce Palazzo.",
+      "Nella tua città un appartamento è tuo. Parte con un materasso e degli scatoloni: ci sono trentotto mobili, animali compresi. Più è comodo, più una dormita fa calare il calore. Lo specchio cambia l'aspetto della tua figurina.",
+      "Chi ti abita vicino ti chiede favori: le piante, un pacco, le chiavi rimaste dentro, due persone in divisa che fanno domande. Ogni risposta ha una conseguenza, e qualcuno se la ricorda. Cinque al giorno.",
+      "I muri sono sottili. Da casa tua puoi ascoltare chi confina con te, e a volte capire che regalo vorrebbe.",
+      "Ogni settimana il condominio sceglie fra tre lavori, e il lunedì si conta: l'orto sul tetto, l'officina in cantina, il murale per le scale e altri cinque. Quello che vince si vede nel palazzo e serve per una settimana. Con chi si fida di te puoi provare a far cambiare idea.",
+      "Ci sono 24 traguardi nuovi, ognuno con la sua icona.",
+    ],
+    en: {
+      title: "The Building",
+      items: [
+        "Every city has its own building, shown in cutaway like a dollhouse: ten apartments, the stairs, the elevator, the basement. The real residents are inside, doing whatever they're doing right now. Open it from People, under Building.",
+        "In your home city one of the apartments is yours. It starts with a mattress and some boxes: there are thirty-eight pieces of furniture, pets included. The more comfortable it is, the more a night's sleep lowers your heat. The mirror changes what your figure looks like.",
+        "Your neighbors ask you for favors: the plants, a package, keys locked inside, two people in uniform asking questions. Every answer has a consequence, and someone will remember it. Five a day.",
+        "The walls are thin. From your place you can listen to whoever lives right next to you, and sometimes work out which gift they'd like.",
+        "Every week the building chooses between three projects, and votes are counted on Monday: the rooftop garden, the basement workshop, the stairwell mural and five more. The winner shows up in the building and is useful for a week. If someone trusts you, you can try to change their mind.",
+        "There are 24 new achievements, each with its own icon.",
+      ],
+    },
+  },
+  {
     v: "0.40.0",
     date: "2026-12-23",
     title: "Porte aperte",

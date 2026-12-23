@@ -2,6 +2,7 @@
 //   node scripts/scenes.ts rooms  <file.png> <larghezza> <scala> <colonne> "mestiere[,ora[,luci[,aperta[,ms[,fatto]]]]]" …
 //   node scripts/scenes.ts street <file.png> <larghezza> <scala> <colonne> "città,ora[,meteo[,insegne[,ms]]]" …
 //   node scripts/scenes.ts shops  <file.png> <larghezza> <scala> <colonne> "bottega[,ora[,città[,aperta[,ms]]]]" …
+//   node scripts/scenes.ts blocks <file.png> <larghezza> <scala> <colonne> "città[,ora[,meteo[,lavoro[,ms[,mobili a caso]]]]]" …
 //   node scripts/scenes.ts cabs   <file.png> 160 <scala> <colonne> "gioco[,passo a cui fermarsi[,bravura da 0 a 1[,seme]]]" …
 //   node scripts/scenes.ts folk   <file.png> <larghezza> <scala> <colonne> "posa[,da quale abitante[,camice o altro[,cappello]]]" …
 // Stampa per ognuna i ms della prima immagine, quelli delle successive e quanti colori usa.
@@ -11,6 +12,9 @@ import { RESIDENTS } from "../server/crowd-gen.ts";
 import { ACTS } from "../shared/crowd.ts";
 import { drawPlace, PLACE_H } from "../client/src/place-art.ts";
 import { drawShop } from "../client/src/shop-art.ts";
+import { BLOCK_H, drawBlock } from "../client/src/block-art.ts";
+import type { WorkId } from "../shared/block.ts";
+import { palazzo } from "./block-scene.ts";
 import { drawCab, fxStep, newFx } from "../client/src/arcade-art.ts";
 import { start, step, type CabId } from "../shared/arcade.ts";
 import { bot } from "../shared/arcade-bots.ts";
@@ -58,7 +62,7 @@ if (!file || !list.length) throw new Error("uso: node scripts/scenes.ts rooms|st
 const W = +w!;
 const tt = list.map((d, i) => {
   const a = d.split(",");
-  const t = new Tela(W, what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : STREET_H);
+  const t = new Tela(W, what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "blocks" ? BLOCK_H : STREET_H);
   const g = t as unknown as CanvasRenderingContext2D;
   let draw: (ms: number) => void;
   if (what === "rooms") {
@@ -71,6 +75,10 @@ const tt = list.map((d, i) => {
     const [keeper, ...people] = volti(i + 3, 4).map(row);
     const v = { city, kind, hour: +h, open: open === "1", keeper, people, cabs: kind === "giochi" ? cabsOf(city).map((id) => ({ id })) : null } as unknown as Parameters<typeof drawShop>[2];
     draw = (ms) => void drawShop(g, W, v, ms);
+  } else if (what === "blocks") {
+    const [city, h = "20", meteo = "sereno", work = "caldaia", , mob = "0"] = a;
+    const v = palazzo(city!, +h, meteo, work as WorkId, +mob);
+    draw = (ms) => void drawBlock(g, W, v, ms);
   } else if (what === "cabs") {
     const [id, end = "1200", k = "0.9", seed = "7"] = a as [CabId, string?, string?, string?];
     const s = start(id, +seed), f = newFx(), p = bot(id, +k, +seed);

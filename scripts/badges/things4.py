@@ -205,3 +205,46 @@ def clapl(s, a):
     """Il segno dell'applauso."""
     for x0, y0, x1, y1 in ((0, -8, 0, -14), (-5, -10, -8, -14), (5, -10, 8, -14)):
         s.l(x0, y0, x1, y1, 1.6, "yellow")
+
+
+@o
+def flats(s, a):
+    """Un palazzo in sezione: tre piani, le luci accese, le scale in mezzo."""
+    s.r(-13, -13, 26, 27, a or "bone", b=1.6), s.r(-14.6, -15, 29.2, 3, "dred", b=1)
+    s.r(-1.6, -11.4, 3.2, 24, "slate", b=0, c=0)
+    luci = ("#ffd870", "#2c3462", "#7ae0c8", "#ffb060", "#2c3462", "#ff9ac0")
+    for i, c in enumerate(luci):
+        x, y = (-11.2 if i % 2 == 0 else 2.6), -11.2 + (i // 2) * 8.2
+        s.r(x, y, 8.6, 6.6, c, b=0, c=0), s.r(x, y + 5.2, 8.6, 1.4, "#6a4430", b=0, c=0)
+        if c != "#2c3462":
+            s.d(x + 3, y + 1.6, "#3a2438", 2, 2), s.d(x + 2.4, y + 3.4, "#3a2438", 3, 2)
+        else:
+            s.d(x + 1, y + 4, "#7a86c0", 4, 1)
+    for k in range(6):
+        s.d(-1 + (k % 2), 10 - k * 4, "#e8e0d0", 2, 1)
+
+
+@o
+def tumbler(s, a):
+    """Un bicchiere: appoggiato al muro sente tutto."""
+    s.p([(-9, -13), (9, -13), (6.6, 13), (-6.6, 13)], "ice", b=2), s.p([(-7, -11), (7, -11), (5.2, 9), (-5.2, 9)], a or "#a8d8f0", b=0, c=0), s.e(0, -12.6, 9, 2, "white", b=1), s.l(-5, -8, -3.6, 7, 1.6, "#ffffff", c=0), s.l(4.4, -8, 3.6, 2, 1, "#e8f8ff", c=0)
+
+
+@o
+def sofa(s, a):
+    m = a or "red"
+    s.r(-13, -8, 26, 12, m, b=3, rad=3), s.r(-16, -2, 6, 12, m, b=2, rad=2), s.r(10, -2, 6, 12, m, b=2, rad=2), s.r(-10.5, 1, 10.4, 6, m, b=2, rad=1.4, t=0.5), s.r(0.1, 1, 10.4, 6, m, b=2, rad=1.4, t=0.5), s.r(-11, 7, 22, 4, m, b=1.2), s.r(-13, 11, 3, 3, "dwood", b=1), s.r(10, 11, 3, 3, "dwood", b=1), s.r(-7, -4, 6, 6, "yellow", b=1.6, rad=1)
+
+
+@o
+def urn(s, a):
+    """L'urna, con la scheda a metà."""
+    s.p([(-5, -15), (6, -13), (5, 0), (-6, 0)], "paper", b=1), s.l(-2, -9, 0, -7, 1.6, "green", b=0), s.l(0, -7, 3.6, -11, 1.6, "green", b=0)
+    s.r(-13, -3, 26, 17, a or "blue", b=2.2), s.r(-14, -4, 28, 4, a or "blue", b=1.2, t=0.6), s.r(-8, -3, 16, 1.6, "ink", b=0, c=0), s.r(-3, 4, 6, 5, "gold", b=1.4), s.d(-0.6, 6, "ink", 1, 2)
+
+
+@o
+def potplant(s, a):
+    for x0, y0, x1, y1 in ((0, 2, -9, -8), (0, 2, 8, -9), (0, 2, -3, -14), (0, 2, 4, -13), (0, 2, -11, -1), (0, 2, 11, -2)):
+        s.l(x0, y0, x1, y1, 3.6, "green", b=1.8)
+    s.p([(-8, 2), (8, 2), (5.6, 14), (-5.6, 14)], a or "copper", b=2), s.r(-9.4, 1, 18.8, 3.6, a or "copper", b=1.2)
