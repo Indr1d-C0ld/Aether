@@ -7,7 +7,7 @@ import { sfx } from "../audio.ts";
 import { net } from "../net.ts";
 import { SHOP_H, drawShop } from "../shop-art.ts";
 import type { Hit } from "../street-art.ts";
-import { FaceImg, WhoCard, openPerson } from "./Crowd.tsx";
+import { FaceImg, WhoCard, openPerson, openRadio } from "./Crowd.tsx";
 import { CabCard, CabPanel } from "./Cabinet.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 
@@ -210,6 +210,12 @@ export function ShopHost({ ctx }: { ctx: DeckCtx }) {
                     {v.deals.map((d) => (
                       <Deal key={d.id} d={d} cr={cr - v.trip} open={opt === d.id} onClick={() => (d.opts ? setOpt(opt === d.id ? null : d.id) : void act("deal", d.id))} />
                     ))}
+                    {v.kind === "tv" ? (
+                      <button className="btn" disabled={!v.open || ctx.state.me.radio?.city !== v.city} onClick={() => (sfx.click(), close(), openRadio(ctx, "banco"))}>
+                        <span>Ricevitori, antenne, batterie</span>
+                        <small className="faint">{ctx.state.me.radio?.city !== v.city ? "te li vendono solo di persona: vieni qui" : v.open ? "gli strumenti per l'etere, il 15% in meno" : "a quest'ora è chiuso"}</small>
+                      </button>
+                    ) : null}
                   </div>
                   {v.deals.map((d) =>
                     d.opts && opt === d.id ? (

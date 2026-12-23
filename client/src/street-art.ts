@@ -35,11 +35,16 @@ const SIGN_SHOP: Record<string, ShopKind> = { neg: "tv", mer: "frutta" };
 
 type Slot = { x: number; y: number; w: number; h: number };
 type Blink = { x: number; y: number; w: number; h: number; c: C; ms: number; k: number };
-type Scene = { s: Pix; W: number; key: string; slots: Slot[]; tv: Slot[]; blink: Blink[]; smoke: { x: number; y: number }[]; puddle: Float32Array; cafes: number[]; steam: number[]; lamps: number[]; wet: boolean; sky: Sky; town: Town; cats: [number, number, C][]; doors: (Hit & { dx: number })[] };
+/** Una strada fatta apposta: un palazzo per ogni rete, nell'ordine dato. */
+export type StreetLot = { key: string; shop: ShopKind | null; sign: string | null; open: boolean };
+export type LotBox = { key: string; x: number; w: number; top: number };
+type View = StreetView & { lots?: StreetLot[] };
+type Scene = { s: Pix; lots: LotBox[]; W: number; key: string; slots: Slot[]; tv: Slot[]; blink: Blink[]; smoke: { x: number; y: number }[]; puddle: Float32Array; cafes: number[]; steam: number[]; lamps: number[]; wet: boolean; sky: Sky; town: Town; cats: [number, number, C][]; doors: (Hit & { dx: number })[] };
 /** Quanto è larga, al massimo, la casa di una bottega. */
 const LOT = 60;
 /** Quanto dev'essere lunga la strada perché ci stiano tutte le botteghe, lo slargo e le insegne: su uno schermo stretto si scorre. */
 export const streetWidth = (v: Pick<StreetView, "shops" | "signs">, w: number) => Math.max(w, 160 + LOT * (v.shops.length + Math.min(3, v.signs.length)));
+export const lotsWidth = (n: number, w: number) => Math.max(w, n * LOT + 30);
 type House = { x: number; w: number; top: number; floors: number; fh: number; style: Style; wall: C; seed: number; sign: string | null; shop: ShopKind | null };
 type Env = Scene & { q: () => number; night: number; lit: number; shops: Map<ShopKind, boolean>; signs: string[]; snow: boolean; lampsQ: [number, number, number, C, number, number?][] };
 
@@ -718,12 +723,12 @@ function fogOf() {
   if (!fogMap) { fogMap = new Float32Array(256 * (STREET_H >> 1)); for (let y = 0; y < STREET_H >> 1; y += 1) for (let x = 0; x < 256; x += 1) { const k = Math.min(1, x / 64); fogMap[y * 256 + x] = smooth(x, y * 2.4, 23, 5) * k + smooth(x + 256, y * 2.4, 23, 5) * (1 - k); } }
   return fogMap;
 }
-function build(v: StreetView, W: number, key: string): Scene {
+function build(v: View, W: number, key: string): Scene {
   const s = new Pix(W, STREET_H);
   const town = townOf(v.city);
   const sky = skyAt(v.hour, v.weather);
   const wet = v.weather === "pioggia" || v.weather === "temporale";
-  const e: Env = { s, W, key, slots: [], tv: [], blink: [], smoke: [], puddle: new Float32Array(W * STREET_H), cafes: [], steam: [], lamps: [], wet, sky, town, cats: [], q: rnd(hash(v.city)), night: sky.night, lit: v.all ? (v.all - v.asleep) / v.all : 0.5, shops: new Map(v.shops.map((x) => [x.kind, x.open])), doors: [], signs: v.signs.map((x) => x.kind), snow: v.weather === "neve", lampsQ: [] };
+  const e: Env = { s, W, key, lots: [], slots: [], tv: [], blink: [], smoke: [], puddle: new Float32Array(W * STREET_H), cafes: [], steam: [], lamps: [], wet, sky, town, cats: [], q: rnd(hash(v.city)), night: sky.night, lit: v.all ? (v.all - v.asleep) / v.all : 0.5, shops: new Map(v.shops.map((x) => [x.kind, x.open])), doors: [], signs: v.signs.map((x) => x.kind), snow: v.weather === "neve", lampsQ: [] };
   const { q } = e;
   // il cielo, a retino
   s.self = SKY;
@@ -743,7 +748,8 @@ function build(v: StreetView, W: number, key: string): Scene {
   // il fondale: prima il profilo della città, poi i palazzi vicini; la foschia li schiarisce in basso
   s.self = 253;
   const on = sky.night > 0.3;
-  const lx = Math.round(W * (0.4 + (hash(v.city) % 100) / 420));
+  const pub = v.lots?.findIndex((q) => q.sign === "pub") ?? -1;
+  const lx = pub >= 0 ? Math.floor((W - v.lots!.length * LOT) / 2) + pub * LOT + LOT / 2 : Math.round(W * (0.4 + (hash(v.city) % 100) / 420));
   { const r = rnd(hash(v.city) + 5); for (let x = -6; x < W; ) { const w = 9 + Math.floor(r() * 15); const h = 8 + Math.floor(r() * 22); if (Math.abs(x + w / 2 - lx) > 36) { s.p(x, 104 - h, w, h + 14, tone(sky.far, 0.05)), s.p(x, 104 - h, 1, h + 14, tone(sky.far, 0.14)); if (on) for (let j = 2; j < h; j += 3) for (let i = 1; i < w - 1; i += 2) if (r() < 0.24) s.dot(x + i, 104 - h + j, "#8a6a58"); } x += w + 1; } }
   town.far(s, lx, 106, on ? mix(sky.far, "#c09070", 0.3) : tone(sky.far, -0.14), on); // di notte i monumenti sono illuminati
   for (let y = 50; y < 112; y += 1) for (let x = 0; x < W; x += 1) if (s.e[y * W + x] === 253) s.veil(x, y, 1, 1, sky.low, (Math.floor(((y - 50) / 62) * 6 + bayer(x, y) * 0.9 + 0.5) / 6) * (v.weather === "nebbia" ? 0.85 : on ? 0.16 : 0.3));
@@ -761,14 +767,23 @@ function build(v: StreetView, W: number, key: string): Scene {
   const own = new Set(e.signs.filter((k) => !signs.includes(k)));
   const open = W < 260 ? 62 : 88; // lo slargo da cui si vede il monumento
   let seen = false;
+  const { lots } = v;
+  if (lots) { seen = true; x = Math.floor((W - lots.length * LOT) / 2) - 52; i = -1; shops.length = 0; signs.length = 0; }
   while (x < W) {
+    const lot = lots?.[i];
+    if (lot && !lot.shop && lot.sign === "pub") {
+      parapet(e, x, LOT);
+      e.lots.push({ key: lot.key, x, w: LOT, top: 84 });
+      x += LOT, i += 1;
+      continue;
+    }
     if (!seen && x > lx - open / 2 - 22) {
       seen = true;
       parapet(e, x, lx + open / 2 - x);
       x = Math.round(lx + open / 2);
       continue;
     }
-    const style = town.styles[(i + (hash(v.city) % 5)) % town.styles.length]!;
+    const style = town.styles[(i + town.styles.length + (hash(v.city) % 5)) % town.styles.length]!;
     let w = { haus: 58, brick: 48, terra: 54, gable: 56, med: 46, panel: 72, tower: 52, asia: 38, sand: 48, trop: 46, deco: 58, modern: 56 }[style] + Math.floor(q() * 14);
     let cut = false;
     if (!seen && x + w > lx - open / 2) (w = Math.max(30, Math.round(lx - open / 2 - x))), (cut = w < 46); // si ferma dove comincia lo slargo
@@ -781,13 +796,15 @@ function build(v: StreetView, W: number, key: string): Scene {
     const tight = left - w < shops.length * LOT;
     let shop: ShopKind | null = null;
     let sign: string | null = null;
-    if (!cut && shops.length && (tight || (i > 0 && q() < 0.62))) {
+    if (lots) (w = i < 0 ? 51 : LOT - 1), lot && ((shop = lot.shop), (sign = lot.sign));
+    else if (!cut && shops.length && (tight || (i > 0 && q() < 0.62))) {
       shop = shops.shift()!;
       w = Math.max(46, Math.min(LOT, w));
       sign = [...own].find((k) => SIGN_SHOP[k] === shop) ?? null;
     } else if (signs.length && x < W - 24 && !cut) sign = signs.shift()!;
+    if (lot) e.lots.push({ key: lot.key, x, w, top });
     houses.push({ x, w, top, floors: nf, fh, style, wall: pal[Math.floor(q() * pal.length)]!, seed: Math.floor(q() * 1e6) | (x < 0 ? 1 : 0), sign, shop });
-    x += w + (!tight && q() < 0.16 ? 10 : 0);
+    x += w + (lots ? 1 : 0) + (!lots && !tight && q() < 0.16 ? 10 : 0);
     i += 1;
   }
   for (const b of houses) {
@@ -912,8 +929,8 @@ const HOME = /casa|dorme|linea|scrive|disegna|compone|guarda la tele|legge|cucin
 const ACT_BLUE = /linea|scarica|scrive|scacchi|ANSI|tele/;
 type Ctx = Pick<CanvasRenderingContext2D, "createImageData" | "putImageData">;
 /** Disegna la scena e torna dove sta ognuno, per poterlo toccare. */
-export function drawStreet(g: Ctx, W: number, v: StreetView, t: number, pickId: string | null, over: string | null = null): Hit[] {
-  const key = `${v.shops.map((x) => x.kind + (x.open ? 1 : 0)).join()}:${v.city}:${W}:${v.weather}:${Math.floor(v.hour * 4)}:${v.signs.map((x) => x.kind).join()}:${v.all ? Math.round(((v.all - v.asleep) / v.all) * 5) : 3}`;
+export function drawStreet(g: Ctx, W: number, v: View, t: number, pickId: string | null, over: string | null = null, after?: (s: Pix, lots: LotBox[], sky: Sky) => void): Hit[] {
+  const key = `${v.lots?.map((x) => x.key + (x.open ? 1 : 0)).join() ?? ""}:${v.shops.map((x) => x.kind + (x.open ? 1 : 0)).join()}:${v.city}:${W}:${v.weather}:${Math.floor(v.hour * 4)}:${v.signs.map((x) => x.kind).join()}:${v.all ? Math.round(((v.all - v.asleep) / v.all) * 5) : 3}`;
   if (made?.key !== key) made = build(v, W, key);
   const m = made;
   const { s, sky, wet, town } = m;
@@ -1056,6 +1073,7 @@ export function drawStreet(g: Ctx, W: number, v: StreetView, t: number, pickId: 
   if (v.weather === "nebbia") { const f = fogOf(); const d = Math.floor(t / 130); s.fog((x, y) => (y < 20 ? 0 : f[(y >> 1) * 256 + (((x + d) >> 1) & 255)]! * 0.62 * Math.min(1, (y - 20) / 60) * (y > 130 ? 0.6 : 1)), on ? "#4a5270" : "#c4ccd8"); }
   if (v.weather === "vento") for (let i = 0; i < W / 40; i += 1) { const z = hash(`v${i}`); const x = ((z % W) + t / (9 + (z % 5))) % (W + 20) - 10; const y = 70 + ((z >>> 6) % 74) + Math.sin(t / 170 + i) * 5; s.p(x, y, 2, 1, i % 2 ? "#c8903c" : "#a85c34"), s.dot(x + (Math.sin(t / 90 + i) > 0 ? 1 : 0), y + 1, "#7a4a2c"); }
   if (v.weather === "afa") for (let y = BASE + 8; y < STREET_H; y += 1) { const d = Math.round(Math.sin(y * 0.9 + t / 160) * 0.8); if (d) { const o = y * W; if (d > 0) s.out.copyWithin(o + 1, o, o + W - 1); else s.out.copyWithin(o, o + 1, o + W); } }
+  after?.(s, m.lots, sky);
   s.flush(g);
   return hits;
 }

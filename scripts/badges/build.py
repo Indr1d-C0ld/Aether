@@ -4,7 +4,7 @@
   python3 scripts/badges/build.py            scrive client/public/art/ach/*.png e client/src/ach-data.ts
   python3 scripts/badges/build.py --poster F una tavola con tutte le icone, per il README
 
-Richiede numpy, scipy e Pillow. Le scene sono in plan.py, gli oggetti in things1..4.py, il banco da disegno in engine.py."""
+Richiede numpy, scipy e Pillow. Le scene sono in plan.py, gli oggetti in things1..5.py, il banco da disegno in engine.py."""
 import json
 import math
 import os
@@ -19,7 +19,7 @@ from scipy import ndimage as nd
 
 import plan
 from engine import DITH, MAT, N, XX, YY, Icon, Obj, mix, ramp, rgb
-from things4 import SILENT, O
+from things5 import SILENT, O
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.dirname(os.path.dirname(QUI))

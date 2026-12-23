@@ -358,6 +358,26 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Etere (0.43.0)
+
+**Perché.** Fin qui si entrava nei sistemi solo dal Reticolo. La radio aggiunge una strada fisica: conta dove sei, che ora è, chi ti sta accanto. Dà un motivo
+in più per viaggiare, per passare dal negozio di elettronica e per conoscere la gente, e si gioca bene anche da soli.
+
+- **Regola di fondo.** Le tecniche sono raccontate per quello che fanno, mai per come si fanno: niente nomi di strumenti, comandi, frequenze vere da usare o passaggi ripetibili.
+  I codici sono righe inventate, le parole d'ordine si trovano per deduzione. E avvisare chi è indifeso conviene sempre almeno quanto approfittarne.
+- **Segnali** (`shared/radio.ts`, `server/radio-text.ts`). 63 in cinque bande, scelti ogni dodici minuti secondo città, ora, tempo, porto, aeroporto e mezzo. Il client manda solo la posizione della manopola nei
+  cinque secondi di registrazione; la qualità la calcola il server. `sigAt` è uguale dalle due parti, quindi quello che si vede è quello che conta.
+- **Copie.** Un codice fisso chiede una registrazione, uno a rotazione due nella stessa città. Le copie scadono. I vantaggi toccano leve che c'erano già: accesso da operatore a un nodo, biglietto pagato, voci, fiducia, calore.
+- **Reti.** Nascono dai residenti, dalle botteghe e dalle aziende vere della città. `NET_ACTS` elenca le sette strade: quelle che ricevono soltanto non espongono, quelle che trasmettono sì. La parola d'ordine è radice, coda e maniera:
+  dopo ogni prova si sa quali delle tre sono giuste. Al massimo tre ponti aperti.
+- **Bluetooth.** Gli aggeggi appartengono a chi è davvero lì secondo la simulazione della gente; di chi non si conosce si vede solo l'oggetto.
+- **Incarichi.** Tre al giorno. Il patto (`RULES`) vieta una cosa precisa; il rapporto chiede il rimedio per ogni difetto trovato. È la parte che insegna: i rimedi sono quelli veri.
+- **Esposizione.** Sale trasmettendo e scende di 10 punti all'ora. Quando è alta può arrivare qualcuno a cercarti: quattro situazioni, ognuna con le sue vie d'uscita. Chi non è in linea non rischia niente.
+- **Registro.** `RadioBook` tiene 24 conteggi, le bande più ascoltate e le ultime annotazioni: serve al diario e alle 22 serie di traguardi.
+
+**Il disegno.** `radio-art.ts` compone il ricevitore a 480×270 punti (raddoppiati: 960×540, al massimo 256 colori): la finestra dà sulla città o sul paesaggio che corre, la cascata scorre con i segnali veri. `radio-air.ts`
+riusa le strade di `street-art.ts` e, a bordo, il mezzo di `travel-art.ts`: le reti stanno sopra i palazzi e le persone a cui appartengono.
+
 ## In viaggio (0.42.0)
 
 **Perché.** Il mondo aveva 73 città, ma per andarci bastava scegliere un nome da un elenco. Adesso la distanza esiste: ci vuole tempo, costa, e per strada
@@ -473,8 +493,8 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 964 traguardi (912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
-in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..4.py` sono gli oggetti, `engine.py` luce,
+**Le icone dei traguardi (0.39.0).** 1052 traguardi (964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..5.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
 - Le scritte dentro le icone non si traducono: solo numeri, sigle e nomi propri.
@@ -918,7 +938,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 23 dicembre 2026 (0.42.0).
+Aggiornato al 24 dicembre 2026 (0.43.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

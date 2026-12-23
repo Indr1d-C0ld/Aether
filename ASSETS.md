@@ -33,7 +33,7 @@ Palette di riferimento (da `client/src/styles.css`):
 | `npc/nyx.png`, `npc/kite.png`, `npc/moth.png`, `npc/razor.png`, `npc/warden-sable.png`, `npc/iris.png`, `npc/hound.png` | 64×64 (mostrate a 24) | create_image_pixflux | Ritratti a mezzo busto: hacker rossi con occhiali a specchio, cappuccio, impianti; analisti blu con cuffie e visori |
 | `people/p001.png` … `people/p100.png` | 64×64 | create_image_pixflux | Foto tessera dei cento cittadini dello schedario (prompt da `scripts/people-jobs.ts`) |
 | `crowd/c001.png` … `crowd/c365.png` | 64×64 | `scripts/faces/build.py` | Ritratti degli abitanti, ricavati dalle foto tessera: nessuna generazione PixelLab in più |
-| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 964 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
+| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 1052 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
 
 ## I ritratti degli abitanti
 
@@ -58,11 +58,15 @@ Anche i palazzi (0.41.0) sono disegnati dal codice, con la stessa tavolozza: `no
 Lo stesso vale per i viaggi (0.42.0): paesaggi, mezzi, stazioni, cartoline, immagini delle chiavi. La scena misura 480×270 punti, raddoppiati a 960×540.
 Comandi: `node scripts/scenes.ts travel …`, `cards …`, `keys …`, `models …`. `scripts/smoke-travel-art.ts` controlla 141 scene e il limite dei 256 colori.
 
+E per l'etere (0.43.0): il ricevitore, la via delle reti, la piazza, la mappa della caccia alla volpe, le cartoline di conferma e le 65 icone degli oggetti sono disegnati dal codice.
+Le sedici immagini dei satelliti stanno in `shared/radio-pics.ts`, 24×20 punti in bianco e nero. Comandi: `node scripts/scenes.ts rx …`, `nets …`, `near …`, `fox …`, `qsl …`, `ricons …`;
+`scripts/smoke-radio-art.ts` li controlla in tutte le città e a bordo di tutti i mezzi.
+
 ## Le icone dei traguardi
 
 `python3 scripts/badges/build.py` rifà i dodici fogli di `ach/` e `client/src/ach-data.ts` in una quindicina di secondi; con `--poster FILE`
 scrive invece una tavola con tutte le icone (`docs/img/traguardi.png`). Che cosa si vede in ognuna sta in `scripts/badges/plan.py`,
-gli oggetti in `things1.py` … `things4.py`, luce e cornici in `engine.py`. Va rilanciato quando si aggiunge o si rinomina una serie di
+gli oggetti in `things1.py` … `things5.py`, luce e cornici in `engine.py`. Va rilanciato quando si aggiunge o si rinomina una serie di
 `shared/achievements.ts`. Servono Python 3 con numpy, scipy e Pillow, e Node per leggere i nomi delle serie.
 
 Costo stimato: circa 30-45 generazioni PixelLab

@@ -7,6 +7,8 @@
 //   node scripts/scenes.ts folk   <file.png> <larghezza> <scala> <colonne> "posa[,da quale abitante[,camice o altro[,cappello]]]" …
 //   node scripts/scenes.ts travel <file.png> 480 <scala> <colonne> "linea o volo:città,da[,secondi dalla partenza[,ora[,meteo[,vista]]]]" …
 //   node scripts/scenes.ts cards  <file.png> 120 <scala> <colonne> "città o vista" …  ·  keys: le immagini delle chiavi, larghe 24  ·  models: i ritratti dei mezzi, larghi 200
+//   node scripts/scenes.ts rx     <file.png> 480 <scala> <colonne> "città,ora,meteo,mezzo,scocca,colori,ricevitore,antenna,banda,registra" …
+//   e per l'etere: nets "città,ora,meteo,mezzo,stile,quante" · near 480 "città,ora,meteo,mezzo,quanti,seme" · fox 480 "città,ora,rilevamenti" · qsl 96 "città" · ricons 24 "d:stampante"
 // Stampa per ognuna i ms della prima immagine, quelli delle successive e quanti colori usa.
 import { deflateSync } from "node:zlib";
 import { writeFileSync } from "node:fs";
@@ -27,6 +29,10 @@ import { drawTrip, TH } from "../client/src/travel-art.ts";
 import { SIGHT_ART, drawKey, drawPostcard, drawSightCard } from "../client/src/travel-sights.ts";
 import { drawModel } from "../client/src/travel-models.ts";
 import { viaggio } from "./travel-scene.ts";
+import { drawRx } from "../client/src/radio-art.ts";
+import { MAP_H, NEAR_H, NET_H, QSL_H, drawFox, drawNear, drawNets, drawQsl } from "../client/src/radio-air.ts";
+import { IC, drawRIcon } from "../client/src/radio-icons.ts";
+import { ricevitore, reti, vicini, volpe } from "./radio-scene.ts";
 import { drawStreet, STREET_H } from "../client/src/street-art.ts";
 
 const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
@@ -68,7 +74,7 @@ if (!file || !list.length) throw new Error("uso: node scripts/scenes.ts rooms|st
 const W = +w!;
 const tt = list.map((d, i) => {
   const a = d.split(",");
-  const t = new Tela(W, what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "travel" ? TH : what === "cards" ? 82 : what === "models" ? 112 : what === "keys" ? 24 : what === "blocks" ? BLOCK_H : STREET_H);
+  const t = new Tela(W, what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "travel" || what === "rx" ? TH : what === "nets" ? (a[3] ? TH : NET_H) : what === "near" ? NEAR_H : what === "fox" ? MAP_H : what === "qsl" ? QSL_H : what === "ricons" ? IC : what === "cards" ? 82 : what === "models" ? 112 : what === "keys" ? 24 : what === "blocks" ? BLOCK_H : STREET_H);
   const g = t as unknown as CanvasRenderingContext2D;
   let draw: (ms: number) => void;
   if (what === "rooms") {
@@ -93,7 +99,19 @@ const tt = list.map((d, i) => {
   } else if (what === "travel") {
     const v = viaggio(a[0]!, a[1]!, +(a[2] ?? 60), +(a[3] ?? 12), a[4] || "sereno", a[5] || null);
     draw = (ms) => void drawTrip(g, v.view, v.now + ms);
-  } else if (what === "cards") draw = () => (SIGHT_ART[d] ? drawSightCard(g, d) : drawPostcard(g, d));
+  } else if (what === "rx") {
+    const v = ricevitore(a);
+    draw = (ms) => void drawRx(g, v, 1_800_000_000_000 + ms, 1_000_000 + ms);
+  } else if (what === "nets") {
+    const v = reti(a);
+    draw = (ms) => void drawNets(g, W, v, 900_000 + ms, "r2");
+  } else if (what === "near") {
+    const v = vicini(a);
+    draw = (ms) => void drawNear(g, v, 900_000 + ms, "v1");
+  } else if (what === "fox") draw = (ms) => void drawFox(g, a[0]!, +(a[1] ?? 12), a[2] === "0" ? null : volpe(+(a[2] ?? 2)), 900_000 + ms, [7, 2], "punta");
+  else if (what === "qsl") draw = () => drawQsl(g, d);
+  else if (what === "ricons") draw = () => drawRIcon(g, d);
+  else if (what === "cards") draw = () => (SIGHT_ART[d] ? drawSightCard(g, d) : drawPostcard(g, d));
   else if (what === "keys") draw = () => drawKey(g, d);
   else if (what === "models") draw = () => drawModel(g, d);
   else if (what === "folk") {
@@ -112,7 +130,7 @@ const tt = list.map((d, i) => {
     const v = { ...strada(a[0]!, +(a[1] ?? 12), a[2] || "sereno", i + 1, 6, +(a[3] ?? 2)), day: +(a[5] ?? 0) };
     draw = (ms) => drawStreet(g, W, v, ms, null, a[6] ? `shop:${a[6]}` : null);
   }
-  const end = what === "travel" ? 7300 : +(a[4] ?? 7300);
+  const end = ["travel", "rx", "nets", "near", "fox"].includes(what!) ? 7300 : +(a[4] ?? 7300);
   const t0 = performance.now();
   draw(end - 800);
   const t1 = performance.now();

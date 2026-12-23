@@ -191,7 +191,9 @@ export function installTravel(game: Game, crowd: ReturnType<typeof installCrowd>
     if (cls === "senza" && e.kind === "aereo") return { ok: false, error: "senza biglietto, su un aereo, non si sale" };
     const path = [from, ...e.stops.slice(0, n)];
     const full = path.slice(1).reduce((k, c, i) => k + fare(e.kind, dist(path[i]!, c), SHEET[e.style].price), 0);
-    const cost = clsFare(cls, full);
+    // una tessera dei mezzi copiata vale una seconda classe in treno (server/radio.ts)
+    const free = e.kind === "treno" && cls === "seconda" && Boolean(game.freeRide?.(a, true));
+    const cost = free ? 0 : clsFare(cls, full);
     if (a.credits < cost) return { ok: false, error: `ti servono ${fmtCr(cost)}` };
     a.credits -= cost;
     let t0 = now() + 3000;
@@ -798,5 +800,22 @@ export function installTravel(game: Game, crowd: ReturnType<typeof installCrowd>
     },
     /** Per le prove. */
     state, deps: DEPS, route, at,
+    /** Dove si è adesso, con che cielo e con chi intorno: a bordo, o in città (lo usa la radio). */
+    /** Solo la città, senza contare chi c'è: costa niente. Null a bordo. */
+    cityNow(a: AgentDoc): string | null {
+      const t = state.trip[a.id];
+      return t && now() < endOf(t) ? null : t ? t.legs.at(-1)!.to : at(a);
+    },
+    where(a: AgentDoc): { key: string; city: string; to: string | null; kind: Kind | null; style: Style | null; line: string; hour: number; x: number; land: Land; sky: Weather; leg: number; folk: Resident[] } {
+      const t = state.trip[a.id];
+      if (t && now() < endOf(t)) {
+        const p = pos(t);
+        return { key: `${t.line}:${t.start}:${p.i}`, city: p.f < 0.5 ? p.leg.from : p.leg.to, to: p.leg.to, kind: t.kind, style: t.style, line: t.line, hour: people.hourAt(p.x), x: p.x, land: p.land, sky: p.sky, leg: p.i, folk: onboard(t).map((q) => residentById.get(q.id)!) };
+      }
+      const city = t ? t.legs.at(-1)!.to : at(a);
+      const town = townByName.get(city)!;
+      const folk = RESIDENTS.filter((r) => { const s = people.slotNow(r); return s.act === "trasferta" ? s.place === city : s.act !== "viaggio" && people.townOf(r).city === city && !people.jailed(r); });
+      return { key: city, city, to: null, kind: null, style: null, line: "", hour: people.hourAt(town.x), x: town.x, land: nearLand(city), sky: people.skyNow(town), leg: 0, folk };
+    },
   };
 }

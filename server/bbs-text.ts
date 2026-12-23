@@ -118,6 +118,18 @@ export const BBS: BbsDef[] = [
         ],
       },
       {
+        id: "onde",
+        name: "Onde",
+        desc: "Radio, reti senza fili, telecomandi. Chi ha un'antenna ha sempre ragione.",
+        need: 1,
+        seed: [
+          { title: "GUIDA: riconoscere un segnale a occhio", by: "Ohm", pinned: true, body: "La cascata dice tutto, prima ancora di ascoltare.\n\n- Una riga al centro e due ombre uguali: voce AM.\n- Una fascia che si allarga e si stringe: voce FM.\n- Lineette accese e spente: un telecomando.\n- Due binari fitti: dati.\n\nIl filtro va largo quanto il segnale, non di più. Il guadagno si alza per chi sussurra e si abbassa per chi grida.", replies: [["Mantis", "E se si muove?"], ["Ohm", "Ti muovi con lui. È un satellite, o qualcuno in macchina."]] },
+          { title: "Il cancello di casa mia cambia codice ogni volta", by: "Mantis", body: "Ho registrato il telecomando, l'ho copiato, e la copia non apre niente.\nHo buttato un supporto. Qualcuno mi spiega?", replies: [["Kestrel", "È a rotazione: con una registrazione sola non vai lontano. Te ne servono due, dello stesso, nella stessa città."], ["Halberd", "E se il cancello non è tuo, cambia hobby."]] },
+          { title: "La voce che conta", by: "Kestrel", body: "Onde corte, di notte. Cinque cifre, una pausa, altre cinque. Poi il carillon.\nHo messo in fila i cinque gruppi di una settimana e ne è uscito il nome di una città. Ho preso il primo treno.\nNon scrivo che cosa ho trovato.", replies: [["Nyx_77", "Scrivilo."], ["Kestrel", "No. Ma il lunedì ricomincia da capo."]] },
+          { title: "Due rilevamenti buoni ne valgono sei cattivi", by: "Halberd", body: "Per chi va a caccia di trasmettitori: da lontano l'errore è largo come un quartiere. Prendi la prima direzione dal centro, la seconda di lato, e la terza da vicino.\nCon la direttiva, non con lo stilo. E a piedi." },
+        ],
+      },
+      {
         id: "compravendita",
         name: "Compro / Vendo",
         desc: "Annunci. Si tratta qui, si consegna in DCC su ReticoloNet.",

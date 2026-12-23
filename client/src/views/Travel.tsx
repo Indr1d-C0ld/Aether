@@ -12,21 +12,22 @@ import { net } from "../net.ts";
 import type { Hit } from "../street-art.ts";
 import { TH, TW, drawTrip, type SceneView } from "../travel-art.ts";
 import { MODEL_H, MODEL_W, drawModel, kindOf } from "../travel-models.ts";
+import { IC, drawRIcon } from "../radio-icons.ts";
 import { CARD_H, CARD_W, ICON_PX, KEY_PX, drawIcon, drawKey, drawPostcard, drawSightCard } from "../travel-sights.ts";
-import { ActBtn, FaceImg, Trust, WhoCard, openPerson } from "./Crowd.tsx";
+import { ActBtn, FaceImg, Trust, WhoCard, openPerson, openRadio } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 
-type Say = { text: string; gains: string[]; bad: boolean };
+export type Say = { text: string; gains: string[]; bad: boolean };
 type Act = (cmd: string, more?: Record<string, unknown>) => Promise<unknown>;
 const KIND_NAME: Record<Kind, string> = { treno: "Treni", nave: "Navi", aereo: "Aerei" };
 const GATE: Record<Kind, string> = { treno: "bin.", nave: "molo", aereo: "uscita" };
 const TAG = { viaggio: "A bordo", controllo: "Controllo", fermata: "Alla fermata", corriere: "Nella tua testa" } as const;
 const mins = (ms: number) => `${Math.max(1, Math.round(ms / 60_000))} min`;
-const fmtN = (n: number) => Math.round(n).toLocaleString(NUM_LOCALE);
+export const fmtN = (n: number) => Math.round(n).toLocaleString(NUM_LOCALE);
 const mmss = (ms: number) => { const s = Math.max(0, Math.ceil(ms / 1000)); return s >= 3600 ? `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 
 /** Un disegno piccolo e fermo: un'icona, una chiave, una cartolina. */
-function Tiny({ w, h, k, paint, id, label }: { w: number; h: number; k: number; paint: (g: CanvasRenderingContext2D, id: string) => void; id: string; label?: string }) {
+export function Tiny({ w, h, k, paint, id, label }: { w: number; h: number; k: number; paint: (g: CanvasRenderingContext2D, id: string) => void; id: string; label?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const t = window.setTimeout(() => { const g = ref.current?.getContext("2d"); if (g) paint(g, id); }, 0);
@@ -38,7 +39,7 @@ const Icon = ({ id }: { id: string }) => <Tiny w={ICON_PX} h={ICON_PX} k={2} pai
 const KeyImg = ({ id }: { id: string }) => <Tiny w={KEY_PX} h={KEY_PX} k={3} paint={drawKey} id={id} label={KEYS[id]} />;
 
 /** Un conto alla rovescia che si aggiorna da solo. */
-function Until({ at, off }: { at: number; off: number }) {
+export function Until({ at, off }: { at: number; off: number }) {
   const [, beat] = useState(0);
   useEffect(() => {
     const t = window.setInterval(() => beat((n) => n + 1), 1000);
@@ -115,7 +116,7 @@ function Scene({ view, off, onPick }: { view: SceneView; off: number; onPick: (i
   );
 }
 
-const useWide = () => {
+export const useWide = () => {
   const [w, setW] = useState(() => window.matchMedia("(min-width: 900px)").matches);
   useEffect(() => {
     const m = window.matchMedia("(min-width: 900px)");
@@ -125,7 +126,7 @@ const useWide = () => {
   }, []);
   return w;
 };
-function Says({ s }: { s: Say | null }) {
+export function Says({ s }: { s: Say | null }) {
   if (!s || (!s.text && !s.gains.length)) return null;
   return (
     <div className={`who-says ${s.bad ? "t-red" : ""}`} aria-live="polite">
@@ -134,7 +135,7 @@ function Says({ s }: { s: Say | null }) {
     </div>
   );
 }
-const Gains = ({ l }: { l: string[] }) => (
+export const Gains = ({ l }: { l: string[] }) => (
   <span className="block-gains">
     {l.map((g, i) => (
       <span key={i} className="chip amber">
@@ -220,7 +221,7 @@ export function TravelPanel({ ctx, toStreet }: { ctx: DeckCtx; toStreet: (city: 
       {scene ? <Scene key={trip ? `t${trip.start}` : "ferma"} view={scene} off={off} onPick={tap} /> : null}
       <div className="panel-body list trip-body">
         {trip ? (
-          <Aboard t={trip} off={off} says={says} act={act} pick={pick} setPick={(p) => (sfx.click(), setSays(null), setPick(p))} sight={Boolean(sight)} cr={ctx.state.me.credits} />
+          <Aboard t={trip} off={off} says={says} act={act} pick={pick} setPick={(p) => (sfx.click(), setSays(null), setPick(p))} sight={Boolean(sight)} cr={ctx.state.me.credits} toRadio={() => openRadio(ctx, "spettro")} />
         ) : (
           <Station v={v} dep={dep} plan={plan} setPlan={(p) => (sfx.click(), setPlan(p))} says={says} act={act} cr={ctx.state.me.credits} toStreet={toStreet} />
         )}
@@ -401,7 +402,7 @@ function Planner({ v, setPlan }: { v: TravelView; setPlan: (dep: string, to: str
 }
 
 // ------------------------------------------------------------------ a bordo
-function Aboard({ t, off, says, act, pick, setPick, sight, cr }: { t: TripView; off: number; says: Say | null; act: Act; pick: string | null; setPick: (p: string | null) => void; sight: boolean; cr: number }) {
+function Aboard({ t, off, says, act, pick, setPick, sight, cr, toRadio }: { t: TripView; off: number; says: Say | null; act: Act; pick: string | null; setPick: (p: string | null) => void; sight: boolean; cr: number; toRadio: () => void }) {
   const wide = useWide();
   const [, beat] = useState(0);
   useEffect(() => {
@@ -493,6 +494,13 @@ function Aboard({ t, off, says, act, pick, setPick, sight, cr }: { t: TripView; 
         <div className="trip-dos">
           {roam("mensa", t.kind === "aereo" ? "Chiedi un caffè" : t.kind === "nave" ? "Vai al bar di bordo" : "Vai alla carrozza ristorante", t.cls === "prima" ? "compreso nel biglietto" : fmtCr(35))}
           {roam("bagagli", t.kind === "aereo" ? "Dai un'occhiata in stiva" : "Gira fra i bagagli", "chissà che cosa viaggia da solo")}
+          <button className="btn trip-do" onClick={() => (sfx.click(), toRadio())}>
+            <Tiny w={IC} h={IC} k={1.5} paint={drawRIcon} id="a:stilo" />
+            <span>
+              <span>Accendi la radio</span>
+              <small className="faint">qui si sentono cose che a terra non arrivano</small>
+            </span>
+          </button>
           {t.off && t.off !== t.legs.at(-1)!.to ? (
             <button className="btn trip-do" onClick={() => void act("off")}>
               <Icon id="off" />

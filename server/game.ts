@@ -2977,6 +2977,7 @@ export class Game {
       level: levelOf(a.xp),
       crew: this.crewOf?.(a) ?? null,
       travel: this.travelPulse?.(a) ?? null,
+      radio: this.radioPulse?.(a) ?? null,
       cooldowns: a.cooldowns ?? {},
       buffs: a.buffs ?? {},
       nextXp: r.next,
@@ -3564,6 +3565,10 @@ export class Game {
   // i viaggi (server/travel.ts): dove ci si trova di persona, e a che punto è il viaggio
   here: ((agent: Agent) => string | null) | null = null;
   travelPulse: ((agent: Agent) => import("../shared/travel.ts").TravelPulse) | null = null;
+  /** Una tessera clonata vale una corsa in treno: la consuma chi parte (server/radio.ts). */
+  freeRide: ((agent: Agent, use: boolean) => boolean) | null = null;
+  // l'etere (server/radio.ts): chi ti cerca nell'aria, e un incarico in corso
+  radioPulse: ((agent: Agent) => import("../shared/radio.ts").RadioPulse) | null = null;
   crowdOnline: (() => CrowdUser[]) | null = null;
   crowdPm: ((agent: Agent, handle: string) => { name: string; trust: number; first: boolean } | null) | null = null;
   crowdGossip: (() => { who: string; city: string; text: string; tone: string } | null) | null = null;

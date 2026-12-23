@@ -279,6 +279,30 @@ export const sfx = {
     else if (ev & EV.hit) n(300, 0, 0.05, 0.05, 220);
     else if (ev & EV.bip) n(id === "ringroad" ? 440 : id === "nightline" ? 240 : 210, 0, 0.04, 0.03, id === "ringroad" ? 640 : undefined);
   },
+  /** Quello che esce dalla cuffia: fruscio, e sotto il segnale, che cambia voce secondo il modo di trasmettere. k: quanto è centrato, 0-1. */
+  radio: (mode: "am" | "fm" | "impulsi" | "dati", k: number, seed: number) => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    noise(s.bus, s.t, 0.5, 0.03 * (1.15 - k), { type: "bandpass", freq: 1500 + (seed % 700) });
+    if (k < 0.12) return;
+    const r = (i: number) => ((seed * (i + 3) * 7919) % 997) / 997;
+    if (mode === "am") for (let i = 0; i < 4; i += 1) fm(s.bus, 150 + r(i) * 130, s.t + i * 0.12, 0.13, 0.05 * k, { ratio: 1.5, index: 2 + r(i + 5) * 3, decay: 0.09, sustain: 0.4, release: 0.04 });
+    if (mode === "fm") for (let i = 0; i < 4; i += 1) tone(s.bus, [262, 330, 392, 494, 587][Math.floor(r(i) * 5)]!, s.t + i * 0.12, 0.14, 0.04 * k, { type: "triangle" });
+    if (mode === "impulsi") for (let i = 0; i < 7; i += 1) r(i) < 0.62 && tone(s.bus, 880, s.t + i * 0.068, 0.045, 0.045 * k, { type: "square" });
+    if (mode === "dati") for (let i = 0; i < 12; i += 1) tone(s.bus, r(i) < 0.5 ? 1200 : 2200, s.t + i * 0.04, 0.036, 0.026 * k, { type: "square" });
+  },
+  /** I canali del salto di frequenza: otto note, una per colore. */
+  hop: (i: number, dur = 0.2) => {
+    const s = sfxBusOrNull();
+    if (s) tone(s.bus, [262, 311, 349, 392, 466, 523, 622, 698][i % 8]!, s.t, dur, 0.09, { type: "triangle" });
+  },
+  /** Uno scatto della manopola. */
+  dial: () => {
+    const s = sfxBusOrNull();
+    if (!s || s.t - lastKey < 0.045) return;
+    lastKey = s.t;
+    noise(s.bus, s.t, 0.018, 0.025, { type: "bandpass", freq: 2400 });
+  },
   /** Il fischio a 2600 Hz che apre la linea. */
   whistle: () => {
     const s = sfxBusOrNull();

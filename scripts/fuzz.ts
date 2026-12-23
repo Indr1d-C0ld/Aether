@@ -56,6 +56,9 @@ const { FAVORS } = await import("../server/block-text.ts");
 const { installTravel } = await import("../server/travel.ts");
 const { KEY_IDS, SIGHTS } = await import("../shared/travel.ts");
 const { HEAD, SCENES, STOPS } = await import("../server/travel-text.ts");
+const { installRadio } = await import("../server/radio.ts");
+const { DEVICES, FOXES, POCKETS, SIGNALS, VANS } = await import("../server/radio-text.ts");
+const { ANT_IDS, BAND_IDS, DEMOD_IDS, NET_ACTS, REC_N, SKINS } = await import("../shared/radio.ts");
 const { CABS, Tape, start, step } = await import("../shared/arcade.ts");
 const { bot: player } = await import("../shared/arcade-bots.ts");
 const { deptOf } = await import("../server/place-text.ts");
@@ -95,6 +98,7 @@ const places = installPlaces(game, { orgs, zones, stocks, crowd });
 const shops = installShops(game, crowd);
 const block = installBlock(game, crowd, shops);
 const travel = installTravel(game, crowd, shops, block);
+const radio = installRadio(game, crowd, shops, block, travel);
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -104,7 +108,7 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel"];
+const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -112,6 +116,7 @@ const placeCmds = ["view", "odd", "way", "pull", "pull", "pull", "pull", "read",
 const shopCmds = ["view", "deal", "deal", "deal", "buy", "buy", "bag", "give", "give", "play", "play", "tape", "score", "dev"];
 const blockCmds = ["view", "view", "help", "help", "help", "wall", "wall", "rest", "work", "work", "look", "buy", "buy", "use", "vote", "sway", "sway", "dev"];
 const travelCmds = ["view", "go", "go", "go", "card", "card", "card", "card", "talk", "talk", "treat", "roam", "look", "look", "off", "hail", "take", "take", "deliver", "drop", "implant", "route", "dev", "dev"];
+const radioCmds = ["view", "rec", "rec", "decode", "decode", "clone", "use", "use", "drop", "net", "net", "net", "word", "word", "device", "device", "tell", "bridge", "pair", "hop", "pocket", "fox", "fox", "fox", "job", "quit", "report", "exam", "cq", "numbers", "scan", "dossier", "buy", "van", "set", "dev", "dev", "dev"];
 const towns = [...new Set(RESIDENTS.map((r) => r.city))];
 let run: { id: string; seed: number; cab: string } | null = null;
 const denCmds = ["enter", "go", "go", "go", "probe", "leave", "save", "seen"];
@@ -269,6 +274,42 @@ for (let i = 0; i < steps; i += 1) {
     if (p.cmd === "look" && rnd() < 0.7) game.act(a.id, "travel", { cmd: "dev", sight: pick(SIGHTS).id });
     if (p.cmd === "dev") Object.assign(p, { at: undefined, skip: rnd() < 0.7 ? Math.floor(rnd() * 400) : pick(nasty), tick: true, again: rnd() < 0.3, expire: rnd() < 0.1 ? "tutto" : rnd() < 0.1 });
   }
+  // l'etere: segnali veri e inventati, reti e aggeggi che ci sono davvero, tutte le scelte
+  if (act === "radio" && rnd() < 0.94) {
+    p.cmd = pick(radioCmds);
+    const v = radio.view(a);
+    const s = pick(v.signals);
+    const net = v.nets.length ? pick(v.nets) : null;
+    const near = v.nearby.length ? pick(v.nearby) : null;
+    if (rnd() < 0.5) game.act(a.id, "radio", { cmd: "dev", charge: 180, expo: rnd() * 60, sig: rnd() < 0.5 ? pick(SIGNALS).id : undefined, q: 20 + rnd() * 80, inside: rnd() < 0.3 ? net?.key : undefined, hs: rnd() < 0.3 ? net?.key : undefined, paired: rnd() < 0.3 ? near?.key : undefined, van: p.cmd === "van" ? pick(VANS).id : undefined, numbers: rnd() < 0.1, dossier: rnd() < 0.2 ? 60 : undefined, fresh: rnd() < 0.2 });
+    const w = p.cmd === "clone" || p.cmd === "decode" || p.cmd === "drop" ? radio.view(a) : v;
+    p.band = rnd() < 0.05 ? pick(nasty) : s.band;
+    p.demod = rnd() < 0.05 ? pick(nasty) : rnd() < 0.7 ? s.demod : pick(DEMOD_IDS);
+    p.filter = rnd() < 0.05 ? pick(nasty) : s.bw;
+    p.gain = rnd() < 0.05 ? pick(nasty) : rnd();
+    p.start = rnd() < 0.05 ? pick(nasty) : Date.now() - 5000;
+    p.track = rnd() < 0.05 ? pick(nasty) : Array.from({ length: rnd() < 0.05 ? 3 : REC_N }, () => (rnd() < 0.02 ? pick(nasty) : s.f));
+    p.tape = rnd() < 0.05 || !w.tapes.length ? pick(nasty) : (w.tapes.find((t) => t.kind === "immagine" && !t.done) ?? pick(w.tapes)).id;
+    p.width = p.cmd === "decode" && rnd() < 0.5 ? undefined : rnd() < 0.6 && w.puzzle ? w.puzzle.bits.length / w.puzzle.rows : pick(nasty);
+    p.pic = w.puzzle ? pick(w.puzzle.opts) : pick(nasty);
+    p.key = rnd() < 0.05 ? pick(nasty) : p.cmd === "pair" || p.cmd === "pocket" ? near?.key : net?.key;
+    p.act = rnd() < 0.05 ? pick(nasty) : pick(Object.keys(NET_ACTS));
+    p.r = Math.floor(rnd() * 6), p.a = Math.floor(rnd() * 5), p.s = Math.floor(rnd() * 4);
+    const dv = net?.devs.length ? pick(net.devs) : null;
+    p.dev = rnd() < 0.05 ? pick(nasty) : (dv?.id ?? pick(DEVICES).id);
+    const fox = p.cmd === "fox";
+    p.what = rnd() < 0.05 ? pick(nasty) : fox ? pick(["via", "punta", "punta", "punta", "cerca", "scelta"]) : p.cmd === "dossier" ? pick(["vendi", "stampa", "citta"]) : pick(["rx", "ant", "bat", "card", "dongle", "blank"]);
+    p.x = rnd() < 0.05 ? pick(nasty) : Math.floor(rnd() * 12), p.y = Math.floor(rnd() * 7);
+    p.seq = rnd() < 0.05 ? pick(nasty) : (v.hop?.seq ?? [1, 2, 3]);
+    p.ans = rnd() < 0.05 ? pick(nasty) : p.cmd === "exam" ? [0, 1, 2, 0, 1] : Object.fromEntries((v.quiz ?? []).map((q) => [q.id, Math.floor(rnd() * 3)]));
+    const clone = w.clones.length ? pick(w.clones) : null;
+    const tape = w.tapes.find((t) => t.clone && !t.done);
+    p.id = rnd() < 0.05 ? pick(nasty) : p.cmd === "use" ? clone?.id : p.cmd === "clone" ? tape?.id : p.cmd === "job" ? v.offers[0]?.id : p.cmd === "drop" ? w.tapes[0]?.id : pick(ANT_IDS);
+    p.opt = rnd() < 0.05 ? pick(nasty) : p.cmd === "use" ? clone && pick(clone.opts).id : p.cmd === "device" ? dv?.opts[0]?.id : p.cmd === "pocket" ? (near?.opts[0]?.id ?? pick(pick(POCKETS).opts).id) : p.cmd === "van" ? pick(pick(VANS).opts).id : pick(pick(FOXES).opts).id;
+    if (p.cmd === "set") Object.assign(p, { ant: pick([...ANT_IDS, ...nasty]), skin: pick([...Object.keys(SKINS), ...nasty]), body: pick(nasty) });
+    if (p.cmd === "dev") Object.assign(p, { reset: rnd() < 0.05, late: rnd() < 0.05, band: undefined, luck: rnd(), sig: pick(SIGNALS).id, call: rnd() < 0.1 ? "AE1ABC" : undefined, blanks: Math.floor(rnd() * 9), gear: rnd() < 0.3 ? { rx: Math.floor(rnd() * 4), card: Math.floor(rnd() * 3), dongle: Math.floor(rnd() * 3), bat: Math.floor(rnd() * 3) } : undefined, inside: undefined, hs: undefined, paired: undefined, van: undefined, numbers: undefined, dossier: undefined, fresh: undefined, charge: undefined, expo: undefined, q: undefined });
+    void BAND_IDS;
+  }
   // per strada: commissioni, regali, partite vere e registrazioni inventate
   if (act === "shop" && rnd() < 0.9) {
     p.cmd = pick(shopCmds);
@@ -334,7 +375,7 @@ for (let i = 0; i < steps; i += 1) {
   }
   if (i % 25 === 0)
     try {
-      if (i % 500 === 0) den.save(), crowd.save(), shops.save(), block.save(), travel.save();
+      if (i % 500 === 0) den.save(), crowd.save(), shops.save(), block.save(), travel.save(), radio.save();
       JSON.stringify(game.stateFor(a.id, true));
     } catch (e) {
       report(`ECCEZIONE nello stato: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current);

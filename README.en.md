@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.42.0](https://img.shields.io/badge/version-0.42.0-39ff88)
+![Version 0.43.0](https://img.shields.io/badge/version-0.43.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -194,6 +194,38 @@ minutes; meanwhile the Lattice has signal aboard, so you can do everything else,
 
 ![Postcards from the album: ten cities and six things seen from the window](docs/img/cartoline.png)
 
+### Airwaves
+
+Radio is a way of playing in its own right: **listen, copy, get in, warn**. Your portable station works in the city you're in, and also aboard a train,
+a ship or a plane, and what you hear changes with the place, the hour and the weather. Open it from Airwaves, from a city's street or from the electronics
+shop. It's all made up, like the rest of the game: nothing written here is of any use outside it.
+
+![Six stations: Rome, Tokyo, Stockholm, Rio de Janeiro, a train in the rain, a ship at night](docs/img/etere.png)
+
+- **The receiver.** Five bands, 63 signals to recognize, each with its own shape on the waterfall. Set filter, gain and mode, record five seconds, and follow
+  the signal with the knob if it moves. Quality decides how much you understand. Nobody has ever explained seven of those signals.
+- **Copies.** Gates, garages, badges, transit cards, concert wristbands: thirteen kinds of code, with 28 ways to use them. The ones that change every time
+  need two recordings. A real company's badge gives you a day as an operator in its systems; a transit card is worth a trip.
+- **Pictures from the sky.** Satellites send them line by line: find the right width, the picture comes together, and you have to say what it is. There are sixteen.
+- **Wi-Fi.** Every street has its own networks, belonging to the people who live and work there, from open ones to corporate ones. Seven ways in, from asking someone
+  you know for the password to the evil twin; then a deduction game over the password. Inside there are eighteen devices, from the fridge to the elevator.
+- **Bluetooth.** A square with whoever is really there at that moment and what they carry in their pockets: fourteen gadgets. Pair by following the channel hops. You can
+  snoop, play a prank or give a warning: people carrying a tracker without knowing it are grateful.
+- **Jobs.** Shops and residents ask for an audit, with written permission and a rule to respect. At the end you write the report: every flaw needs the right
+  fix. Reputation opens up better work.
+- **The fox hunt.** A hidden transmitter to find by crossing bearings on the map, and then it's up to you what to do about it.
+- **The license and the numbers station.** An exam, a call sign, contacts all over the world and a confirmation card for every city. And a voice that reads five
+  groups of digits every week: put together, they give the name of a place.
+- **Who hears you.** Transmitting gets noticed. Overdo it and a gray van turns up, and you decide how to get out of it.
+- **The bench.** Six antennas, four receivers, batteries, cards, six cases and six colors for the waterfall.
+- **The diary.** Twenty-four statistics, the signals you know, pictures, cards, the bands you listen to most, dossiers and your latest notes.
+
+![The wireless networks of Milan and Tokyo, and the ones aboard a vintage train](docs/img/wifi.png)
+
+![Four squares: Lisbon, New York, Istanbul, Stockholm, with the gadgets of the people passing by](docs/img/bluetooth.png)
+
+![The receiver in Lisbon](docs/img/en-radio.jpg)
+
 When you come back after an hour or more, a summary tells you what happened: account and heat, trouble, people, turf,
 news. You can also opt in to notifications, per device: encrypted, a few a day, never at night, with no details on the
 lock screen.
@@ -205,12 +237,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 964 achievements in 241 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 1052 achievements in 263 series.
 
-Every achievement and every feat has its own pixel art **icon**: 982 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 1070 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 982 achievement and feat icons](docs/img/traguardi.png)
+![The 1070 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 
@@ -226,7 +258,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (44 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (46 smoke tests,
 each on a fresh world). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

@@ -259,6 +259,30 @@ cr:hand = hand:skin/palm | rosef | bucket 0 6 *.85; shake 0 -7 *.8 | cell 5 0; b
 cr:meet = ticket | stool | seat -9 2 *.65; seat 9 2 *.65; seat 0 4 *.7 | cal; check 1 5 *.65
 a:crewDonate = tophat 0 5 *.85 @180; coin:$ 0 -9 *.5 | card:violet; heart 7 7 *.5 | sack; key 5 6 *.65 | chest 0 5 *.85; crowdp:red/blue/green 0 -7 *.6
 
+# ---------------------------------------------------------------- l'etere
+rf:rec = tape 0 2; stopw 8 -8 *.5 | nagra | ear -3 1 *.95; wifi:cyan 10 -7 *.45 @60 | cabinet -2 1; wifi:green 7 -9 *.55
+rf:sig = cascade; ask 8 6 *.6 | bigknob | book:HZ/dgreen; mouth 7 8 *.5 | mast:gold 0 -2 *.9; globe 0 10 *.6
+rf:mist = headset 0 -1; ask 0 2 *.6 | cloud 0 -7 *.8; cascade:#c88aff 0 7 *.65 | book:?/violet; wifi:magenta 7 -8 *.5 | whale 0 4; wifi:ice 0 -10 *.5
+rf:clean = tv:snow -1 0 *.95; check 8 8 *.6 | target; wifi:cyan 0 -1 *.55 | crystal; note 9 -8 *.5 | scope; crown 0 -12 *.5
+rf:pic = raster | cyclone | frame:gold/ -3 -2 *.85; raster 5 5 *.55 | sat 0 -7 *.8; raster 0 8 *.55
+rf:clone = rfid:cyan -5 -5 *.7; rfid:magenta 5 5 *.75 | fob:dark -7 -1 *.8 @-14; fob:dred 7 2 *.8 @14 | factory 0 -2 *.95; rfid:green 7 8 *.5 | keyring -2 2 *.95; ghost 8 -7 *.55
+rf:use = cave; fob:navy 9 8 *.55 | rfid:gold -3 -3 *.8; key 5 5 *.7 | door:open -3 0 *.95; lock:open 8 7 *.55 | corridor; fob:gold 0 5 *.6
+rf:net = coffee -3 6 *.8; wifi:green 5 -7 *.65 | house:sand -8 6 *.65; house:white 8 6 *.65; wifi:cyan 0 -7 *.65 | router | city:dark 0 6 *.95; wifi:magenta 0 -7 *.85
+rf:word = cat -2 3 *.9; bub:***/ice 7 -9 *.55 | tree -3 -1 *.9; bub:123 7 8 *.5 | book:AB/dred; lock:gold 7 7 *.6 | bub:123/yellow 0 -3; lock:open 8 9 *.55
+rf:dev = toaster 0 2; ear 9 -9 *.5 | house:white 0 -1; brain 0 6 *.5 | globe:net -2 -2 *.9; toaster:dred 7 8 *.5 | knobs 0 5 *.85; house:sand 0 -8 *.6
+rf:pair = buds | chan8 | mask:white -2 2 *.9; wifi:violet 9 -9 *.5 | tooth; wifi:blue 8 -8 *.55
+rf:told = door:open -4 0 *.95; bub:!/yellow 8 -8 *.55 | house:sand -8 4 *.65; house:white 8 4 *.65; heart 0 -7 *.6 | wings 0 0 *1.05; wifi:cyan 0 0 *.65; halo 0 -12 *.6 | shield:dgreen; house:white 0 0 *.55
+rf:job = scroll -1 0; stamp 7 7 *.55 | docs -2 0; wifi:cyan 7 7 *.55 | bust:navy/brown/skin/tie -3 0 *.95; rig 7 9 *.5 | shake 0 6 *.9; shield:green 0 -7 *.6
+rf:perfect = doc -2 0; check 7 7 *.6 | pills -3 -3 *.8; lock:cyan 6 6 *.65 | medal:10/gold | scroll -3 1 *.9; quill 6 -4 *.8
+rf:fox = nose; wifi:green 9 -9 *.5 | crossmap | house:dred -5 -4 *.75; fox 5 5 *.7 | fox 0 3 *.95; crown 0 -12 *.6
+rf:call = bub:CQ/yellow | morsek 0 1 | moon 9 -8 *.6; mast:gold -3 1 *.9 | ^iono 0 2 *.95
+rf:qsl = qslc:AE1 | qslc:F2/dred -5 -8 *.6; qslc:JA/violet 6 0 *.6; qslc:PY/dgreen -4 8 *.6 | globe -2 -3 *.9; qslc:VK/orange 5 8 *.6 | globe:net 0 3 *.9; mast:gold 0 -7 *.65
+rf:num = groups | groups -3 -3 *.85; mouth 7 8 *.6 | groups 0 -2 *.9; flames 0 9 *.65 | bust:dark/ink/ink; headset 0 -5 *.7; ask 0 6 *.45
+rf:drive = bpack 0 2 *.95; wifi:green 8 -9 *.55 | crossmap 0 -1 *.9; shoe 5 8 *.55 | map; wifi:magenta 0 0 *.7 | compass; wifi:cyan 0 -1 *.55
+rf:dossier = folder 0 1; wifi:violet 0 3 *.55 | shadow -2 -1 *.95; folder 7 8 *.55 | paper | cabinet -4 1 *.9; city:dark 7 -7 *.5
+rf:kit = solder | rig 0 1 | house:dred 0 5 *.85; mast:gold 5 -9 *.5 | dish -9 -7 *.55; discone 9 -7 *.6; rig 0 7 *.75
+rf:van = van 0 2 | radio:navy 0 0 *.95; xmark 7 7 *.6 | fox -7 -5 *.65; dog 6 6 *.7 | ghost -1 1 *.9; wifi:violet 9 -9 *.55
+
 # ---------------------------------------------------------------- carriera
 law:rally = shield:blue/+ | shield:red -5 -4 *.75; shield:blue 5 4 *.8 | horse -3 -2 *.95; bugle 6 8 *.65 | flag -2 -1 *.95; uturn:green 7 8 *.6
 cr:story = bust:red/brown -9 0 *.6; bust:blue/orange 9 0 *.6 ~; hand 0 3 *.7 | puzzle | book:1/dred -6 -5 *.65; book:2/navy 0 1 *.65; book:3/green 6 7 *.65 | yarn -2 0 *.95; scissors 5 5 *.75

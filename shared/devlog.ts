@@ -7,6 +7,33 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.43.0",
+    date: "2026-12-24",
+    title: "Etere",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "Adesso c'è la radio. Hai una stazione portatile che funziona nella città dove ti trovi, e anche in viaggio: quello che si sente cambia con il posto, l'ora e il tempo che fa. Si apre dalla voce Etere, dalla strada di una città o dal negozio di elettronica.",
+      "Il ricevitore ha cinque bande e 63 segnali da riconoscere: taxi, satelliti, telecomandi, badge, e qualcuno che nessuno ha mai spiegato. Si registra seguendo la traccia con la manopola, e più è pulita più si capisce.",
+      "Quello che registri si può copiare e usare: cancelli, tessere dei mezzi, badge di aziende vere. I satelliti mandano immagini a righe, da ricomporre.",
+      "Ogni strada ha le sue reti Wi-Fi, di chi ci abita e ci lavora. Ci sono sette modi per entrare, una parola d'ordine da indovinare ragionando, e diciotto apparecchi con cui divertirsi. In piazza, con il Bluetooth, arrivi agli aggeggi di chi ti sta accanto.",
+      "Approfittarne o avvisare: scegli tu. Negozi e abitanti pagano chi li mette alla prova con un permesso scritto, purché rispetti i patti e nel rapporto indichi il rimedio giusto.",
+      "E poi la caccia alla volpe con l'antenna direttiva, l'esame per la licenza, le cartoline da chi ti risponde dall'altra parte del mondo, e una voce che legge numeri. Se trasmetti troppo, qualcuno viene a cercarti.",
+      "Il diario tiene ventiquattro statistiche e tutto quello che hai sentito. Sui BBS c'è un'area nuova, Onde. I traguardi nuovi sono 88, ognuno con la sua icona.",
+    ],
+    en: {
+      title: "Airwaves",
+      items: [
+        "Radio is here. You have a portable station that works in the city you're in, and on the road too: what you hear changes with the place, the hour and the weather. Open it from Airwaves, from a city's street or from the electronics shop.",
+        "The receiver has five bands and 63 signals to recognize: taxis, satellites, remotes, badges, and a few that nobody has ever explained. You record by following the trace with the knob, and the cleaner it is, the more you understand.",
+        "What you record can be copied and used: gates, transit cards, badges from real companies. Satellites send pictures line by line, for you to put back together.",
+        "Every street has its own Wi-Fi networks, belonging to the people who live and work there. There are seven ways in, a password to work out by reasoning, and eighteen devices to play with. In the square, Bluetooth gets you to the gadgets of the people next to you.",
+        "Take advantage or give a warning: it's up to you. Shops and residents pay whoever tests them with written permission, as long as you keep to the deal and name the right fix in your report.",
+        "Then there's the fox hunt with a directional antenna, the license exam, cards from whoever answers you from the other side of the world, and a voice that reads numbers. If you transmit too much, someone comes looking for you.",
+        "The diary keeps twenty-four statistics and everything you've heard. The BBSes have a new area, Waves. There are 88 new achievements, each with its own icon.",
+      ],
+    },
+  },
+  {
     v: "0.42.0",
     date: "2026-12-23",
     title: "In viaggio",

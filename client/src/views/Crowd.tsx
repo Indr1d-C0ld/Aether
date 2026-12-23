@@ -21,6 +21,10 @@ export const streetWanted = () => wanted;
 let board = false;
 export const openTravel = (ctx: DeckCtx) => ((board = true), window.dispatchEvent(new CustomEvent("aether:travel")), ctx.go("people"));
 export const travelWanted = () => { const b = board; board = false; return b; };
+/** L'etere, sulla scheda che serve. */
+let band: string | null = null;
+export const openRadio = (ctx: DeckCtx, tab: string) => ((band = tab), window.dispatchEvent(new CustomEvent("aether:radio", { detail: tab })), ctx.go("radio"));
+export const radioWanted = () => { const b = band; band = null; return b; };
 export const wantStreet = (city: string) => (wanted = city);
 /** Chi guarda una strada può entrare nel palazzo della stessa città. */
 const BV = "aether:block";
@@ -121,7 +125,10 @@ function MomentRow({ m, t }: { m: Moment; t: number }) {
 
 // ------------------------------------------------------------------ una strada
 export function CityPanel({ now, ctx }: { now: CrowdNow; ctx: DeckCtx }) {
-  const [city, setCity] = useState(() => (wanted && now.cities.some((c) => c.city === wanted) ? wanted : now.home));
+  // si parte da dove si è davvero; in viaggio, da casa
+  const at = ctx.state.me.radio?.city;
+  const here = at && now.cities.some((c) => c.city === at) ? at : null;
+  const [city, setCity] = useState(() => (wanted && now.cities.some((c) => c.city === wanted) ? wanted : (here ?? now.home)));
   useEffect(() => void (wanted = null), []);
   const [v, setV] = useState<StreetView | null>(null);
   const [sel, setSel] = useState<string | null>(null);
@@ -170,6 +177,11 @@ export function CityPanel({ now, ctx }: { now: CrowdNow; ctx: DeckCtx }) {
             Casa
           </button>
         ) : null}
+        {here && here !== now.home && city !== here ? (
+          <button className="btn small" onClick={() => setCity(here)}>
+            Dove sei
+          </button>
+        ) : null}
       </div>
       {v ? (
         <>
@@ -182,6 +194,12 @@ export function CityPanel({ now, ctx }: { now: CrowdNow; ctx: DeckCtx }) {
               <span>Il palazzo dove abitano</span>
               <small className="faint">chi è in casa, e che cosa sta facendo</small>
             </button>
+            {ctx.state.me.radio?.city === v.city ? (
+              <button className="btn block-door" onClick={() => (sfx.click(), openRadio(ctx, "reti"))}>
+                <span>Che cosa c'è nell'aria</span>
+                <small className="faint">reti, segnali, aggeggi di chi passa</small>
+              </button>
+            ) : null}
             <ShopDoors city={v.city} shops={v.shops} />
             <div className="who-grid">
               {v.people.map((p) => (

@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.42.0](https://img.shields.io/badge/versione-0.42.0-39ff88)
+![Versione 0.43.0](https://img.shields.io/badge/versione-0.43.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -31,6 +31,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Botteghe e sale giochi](#botteghe-e-sale-giochi)
 - [Il palazzo](#il-palazzo)
 - [In viaggio](#in-viaggio)
+- [Etere](#etere)
 - [ReticoloNet](#reticolonet)
 - [Crew, duelli e scambi](#crew-duelli-e-scambi)
 - [Il mondo](#il-mondo)
@@ -466,6 +467,44 @@ fra i due e i dieci minuti; intanto il Reticolo prende anche a bordo, quindi si 
 
 <img src="docs/img/viaggio-telefono.jpg" width="640" alt="Dal telefono: in mare sulla Regina del Pacifico, e chi c'è a bordo">
 
+## Etere
+
+La radio è un modo di giocare a sé: **ascoltare, copiare, entrare, avvisare**. La stazione portatile funziona nella città dove ti trovi e anche a
+bordo di un treno, di una nave o di un aereo, e quello che si sente cambia con il posto, l'ora e il tempo che fa. Si apre dalla voce Etere, dalla strada
+di una città o dal negozio di elettronica. È tutto inventato, come il resto del gioco: niente di quello che c'è scritto serve fuori di qui.
+
+![Sei stazioni: Roma, Tokyo, Stoccolma, Rio de Janeiro, un treno sotto la pioggia, una nave di notte](docs/img/etere.png)
+
+- **Il ricevitore.** Cinque bande, 63 segnali da riconoscere, ognuno con il suo disegno sulla cascata. Si sceglie filtro, guadagno e modo, si registrano
+  cinque secondi e si segue il segnale con la manopola se si sposta. La qualità decide che cosa si capisce. Sette segnali non li ha mai spiegati nessuno.
+- **Copie.** Cancelli, garage, badge, tessere dei mezzi, braccialetti da concerto: tredici tipi di codice, con 28 modi di usarli. Quelli che cambiano ogni
+  volta chiedono due registrazioni. Il badge di un'azienda vera dà un giorno da operatore nei suoi sistemi, la tessera dei mezzi vale un viaggio.
+- **Immagini dal cielo.** I satelliti trasmettono a righe: si trova la larghezza giusta, la figura si ricompone, e bisogna dire che cos'è. Sono sedici.
+- **Wi-Fi.** Ogni strada ha le sue reti, di chi ci abita e ci lavora, da quelle aperte alle aziendali. Sette strade per entrare, dal chiedere la parola a chi
+  si conosce fino alla rete gemella; poi un gioco di deduzione sulla parola d'ordine. Dentro ci sono diciotto apparecchi, dal frigorifero all'ascensore.
+- **Bluetooth.** Una piazza con chi c'è davvero in quel momento e quello che ha in tasca: quattordici aggeggi. Ci si abbina seguendo i salti di canale. Si può
+  curiosare, fare uno scherzo o avvisare: chi porta addosso un cerca-oggetti senza saperlo ringrazia.
+- **Incarichi.** Negozi e abitanti chiedono una verifica, con un permesso scritto e una regola da rispettare. Alla fine si scrive il rapporto: per ogni
+  difetto va scelto il rimedio giusto. La reputazione apre i lavori migliori.
+- **La caccia alla volpe.** Un trasmettitore nascosto da trovare incrociando le direzioni sulla mappa, e poi decidere che cosa farne.
+- **La licenza e la stazione dei numeri.** Un esame, un nominativo, collegamenti con tutto il mondo e una cartolina di conferma per ogni città. E una voce
+  che legge cinque gruppi di cifre ogni settimana: messi insieme danno il nome di un posto.
+- **Chi ti sente.** Trasmettere si nota. Se esageri arriva un furgone grigio, e tocca a te decidere come cavartela.
+- **Il banco.** Sei antenne, quattro ricevitori, batterie, schede, sei scocche e sei colori per la cascata.
+- **Il diario.** Ventiquattro statistiche, i segnali riconosciuti, le immagini, le cartoline, le bande ascoltate di più, i dossier e le ultime annotazioni.
+
+![Le reti senza fili di Milano e di Tokyo, e quelle a bordo di un treno d'epoca](docs/img/wifi.png)
+
+![Quattro piazze: Lisbona, New York, Istanbul, Stoccolma, con gli aggeggi di chi passa](docs/img/bluetooth.png)
+
+![Il ricevitore a Roma, di notte, sotto la neve](docs/img/ricevitore.jpg)
+
+![Gli incarichi e la caccia alla volpe](docs/img/incarichi.jpg)
+
+![Il diario della stazione](docs/img/diario-radio.jpg)
+
+<img src="docs/img/etere-telefono.jpg" width="640" alt="Dal telefono: il ricevitore e la piazza di Tokyo">
+
 ## ReticoloNet
 
 Dentro il deck c'è una rete IRC come quelle del 1996: è lì che i giocatori si parlano, trattano e si sfidano.
@@ -560,13 +599,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **964 traguardi**: 241 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **1052 traguardi**: 263 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 982 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 1070 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 982 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 1070 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -601,6 +640,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.43.0 | 24 dicembre 2026 | Etere: una stazione radio portatile per ascoltare, registrare e copiare; le reti Wi-Fi di ogni strada, gli aggeggi Bluetooth di chi passa, incarichi con il permesso scritto, caccia alla volpe, licenza e cartoline da tutto il mondo |
 | 0.42.0 | 23 dicembre 2026 | In viaggio: treni, navi e aerei fra le 73 città, con il paesaggio che scorre, abitanti a bordo, controlli, dati portati nella testa; dodici mezzi con il loro carattere, album e libro di bordo |
 | 0.41.0 | 23 dicembre 2026 | Il palazzo: in ogni città la casa degli abitanti vista in sezione; nella tua hai un appartamento da arredare, favori ai vicini, muri sottili e un voto ogni lunedì |
 | 0.40.0 | 23 dicembre 2026 | Porte aperte: quindici botteghe in cui entrare, commissioni e regali, sei cabinati con i record degli abitanti da battere |
@@ -689,7 +729,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 44 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 46 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-soc.ts 7099      # sala operativa blu: presidi, sensori come prova, analista (AETHER_DEV=1 AETHER_FAST=1)
@@ -779,18 +819,21 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `client/src/views/Travel.tsx` | La pagina Viaggi: tabellone, biglietto, carrozza, chiave, album |
 | `client/src/travel-art.ts`, `client/src/travel-cars.ts`, `client/src/travel-land.ts` | La scena di viaggio (480×270, raddoppiata a 960×540); i dodici mezzi; i quattordici paesaggi con stazioni, porti e aeroporti |
 | `client/src/travel-sights.ts`, `client/src/travel-models.ts` | Le cose che si vedono passando, le cartoline, le immagini delle chiavi; i ritratti dei mezzi |
+| `server/radio.ts`, `server/radio-text.ts`, `shared/radio.ts`, `shared/radio-pics.ts` | L'etere: segnali, copie, reti, aggeggi, incarichi, caccia, licenza, chi ti cerca, statistiche; tutti i testi; le sedici immagini dei satelliti |
+| `client/src/views/Radio.tsx` | La pagina Etere: ricevitore, Wi-Fi, Bluetooth, banco, incarichi, diario |
+| `client/src/radio-art.ts`, `client/src/radio-air.ts`, `client/src/radio-icons.ts` | Il ricevitore sulla scrivania con la cascata che scorre; la via delle reti, la piazza, la mappa della caccia, le immagini a righe, le cartoline; le icone degli oggetti |
 | `scripts/arcade-sim.ts` | Fa giocare gli automi a varie bravure e stampa punti, durata e tempi: serve a tarare medaglie e record |
 | `client/src/pix.ts` | Il motore delle scene: materia, luce, riflessi, nebbia e una tavolozza fissa di 256 colori |
 | `client/src/street-art.ts`, `client/src/towns-art.ts` | Le strade: palazzi, botteghe, cielo e meteo; lo stile e il monumento di ogni città |
 | `client/src/figure.ts`, `client/src/folk-art.ts` | Le figurine: corpo, pettinature, vestiti e pose; chi è alla finestra, i passanti, la memoria dei disegni già fatti |
 | `client/src/street-life.ts` | Le scenette sui marciapiedi (musicisti, carretti, ragazzi, piccioni…), bici e scooter |
 | `client/src/badges.tsx`, `client/src/ach-data.ts` | L'icona di un traguardo o di un'impresa, anche spenta o colorata a metà; dove sta ognuna nei fogli |
-| `scripts/badges/` | Le icone dei traguardi: disegna le 982 icone e i fogli in `client/public/art/ach/` (`python3 scripts/badges/build.py`) |
+| `scripts/badges/` | Le icone dei traguardi: disegna le 1070 icone e i fogli in `client/public/art/ach/` (`python3 scripts/badges/build.py`) |
 | `scripts/faces/` | I ritratti degli abitanti: smonta i cento ritratti PixelLab dello schedario e ne ricava uno diverso per ognuno dei 365 (`python3 scripts/faces/build.py`) |
 | `server/places.ts`, `server/place-text.ts`, `server/place-scenes.ts`, `server/doc-text.ts`, `shared/places.ts` | Dentro i sistemi: stanze dei mestieri, quadri, leve, documenti, giornate e le operazioni che ne nascono |
 | `client/src/views/Place.tsx`, `client/src/place-art.ts` | La stanza nella Console, il lettore dei documenti, le giornate sulla mappa; chi c'è nella stanza e la ronda di notte |
 | `client/src/room-kit.ts`, `client/src/rooms-a.ts`, `client/src/rooms-b.ts` | I mobili, le lampade e gli schermi; le trenta stanze |
-| `scripts/scenes.ts` | Disegna strade, stanze, botteghe, palazzi, viaggi, cartoline, cabinati e figurine senza browser e scrive un PNG: per guardarle tutte e per le figure di questa pagina |
+| `scripts/scenes.ts` | Disegna strade, stanze, botteghe, palazzi, viaggi, stazioni radio, cartoline, cabinati e figurine senza browser e scrive un PNG: per guardarle tutte e per le figure di questa pagina |
 | `server/irc-crowd.ts` | Che cosa dicono gli abitanti su ReticoloNet, e come rispondono |
 | `server/irc.ts`, `server/irc-text.ts` | ReticoloNet: canali, comandi, bot; MOTD, chiacchiere e voci di corridoio |
 | `server/admin.ts` | Il pannello dell'amministratore |

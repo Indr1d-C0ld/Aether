@@ -55,6 +55,8 @@ const STORIES_MAX = 16;
 const pick = <T>(a: readonly T[]): T => a[Math.floor(Math.random() * a.length)]!;
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** Che insegna ha, per strada, ogni tipo di sistema. */
+export const SIGN: Partial<Record<string, string>> = { shop: "neg", bank: "ban", corp: "uff", law: "pol", med: "osp", news: "tv", edu: "uni", gov: "gov", telco: "tel", util: "imp", lab: "lab", mil: "mil", market: "mer" };
 export function installCrowd(game: Game, orgs: Orgs) {
   const blank = (): State => ({ know: {}, over: {}, extras: [], parties: [], stories: [], past: [], log: [], went: {}, line: {}, handAt: {}, tips: {}, helped: {}, told: {}, nudge: {}, sky: {}, patrol: {}, lastTale: {}, seq: 0, at: now() });
   const state: State = { ...blank(), ...(game.store.get<Partial<State>>("crowd", "state") ?? {}) };
@@ -968,7 +970,6 @@ export function installCrowd(game: Game, orgs: Orgs) {
     const x = game.homeX(a);
     return [...TOWNS].sort((p, q) => Math.abs(p.x - x) - Math.abs(q.x - x))[0]!;
   };
-  const SIGN: Partial<Record<string, string>> = { shop: "neg", bank: "ban", corp: "uff", law: "pol", med: "osp", news: "tv", edu: "uni", gov: "gov", telco: "tel", util: "imp", lab: "lab", mil: "mil", market: "mer" };
   function street(a: AgentDoc, city: string): StreetView | null {
     const t = townByName.get(city);
     if (!t) return null;
