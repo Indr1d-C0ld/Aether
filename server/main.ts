@@ -65,8 +65,8 @@ function send(ws: WebSocket, msg: ServerMsg) {
 }
 
 const game = new Game(store, {
-  toast(agentId, text, tone) {
-    for (const ws of sockets.get(agentId) ?? []) send(ws, { t: "toast", text, tone });
+  toast(agentId, text, tone, badge) {
+    for (const ws of sockets.get(agentId) ?? []) send(ws, badge ? { t: "toast", text, tone, badge } : { t: "toast", text, tone });
   },
 });
 

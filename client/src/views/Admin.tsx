@@ -3,10 +3,11 @@
 // Ogni dato arriva da «admin.<azione>»: il server rifiuta chi non è staff.
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { SETTING_GROUPS, type AdminAccount, type AdminSession, type AuditRow, type IpBan, type SettingDef, type Settings } from "../../../shared/admin.ts";
-import { ACH_TOTAL, STAT_LABEL, TRACKS, TIER_COLOR, achId } from "../../../shared/achievements.ts";
+import { ACH_TOTAL, STAT_LABEL, TRACKS, TIER_NAME, achId } from "../../../shared/achievements.ts";
 import { HARDWARE, MISSION_LABEL, TOOLS, fmtCr } from "../../../shared/rules.ts";
 import type { MissionType } from "../../../shared/types.ts";
 import { net } from "../net.ts";
+import { Badge } from "../badges.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 
 type Tab = "panoramica" | "regolazioni" | "account" | "connessioni" | "messaggi" | "bbs" | "manutenzione" | "registro";
@@ -674,9 +675,7 @@ function AccountDetail({ id, ctx, after, close }: { id: string; ctx: DeckCtx; af
             {TRACKS.flatMap((t) =>
               t.goals.map((_, i) =>
                 d.feats.includes(achId(t.key, i)) ? (
-                  <span key={achId(t.key, i)} className="chip" style={{ color: TIER_COLOR[i], borderColor: TIER_COLOR[i] }}>
-                    {t.names[i]}
-                  </span>
+                  <Badge key={achId(t.key, i)} id={achId(t.key, i)} title={`${TIER_NAME[i]}: ${t.names[i]}`} />
                 ) : null,
               ),
             )}

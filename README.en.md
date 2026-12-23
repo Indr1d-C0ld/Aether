@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.38.0](https://img.shields.io/badge/version-0.38.0-39ff88)
+![Version 0.39.0](https://img.shields.io/badge/version-0.39.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -109,17 +109,21 @@ gathering, contracts requested by people with a name and a reason, guards whose 
 an IRC network where the residents are the ones chatting.
 
 Every resident has their own **portrait**, unlike anyone else's and suited to their age, origins and job. The little figure
-walking down the street wears the same colors.
+walking down the street really looks like it: same hairstyle, beard, glasses, hat and clothes, and older people walk with a slight
+stoop, some with a cane.
 
 ![Portraits of the residents, no two alike](docs/img/volti.png)
 
+![Eighteen residents: the photo and the figure you meet on the street](docs/img/figurine.png)
+
 Every city has its own **street**: local buildings, shops and signs, the landmark at the end of the road, the local time and
-weather. When it rains, the asphalt reflects the signs and people open their umbrellas; when it snows, the roofs turn white. Streets
-and rooms are drawn by code, pixel by pixel, with a fixed palette of 256 colors.
+weather. When it rains, the asphalt reflects the signs and people open their umbrellas; when it snows, the roofs turn white. The
+sidewalk scene changes every two hours, and again the next day: buskers, painters, food carts, kids with a ball or a skateboard, pigeons, sweepers at dawn;
+bikes, scooters, taxis and buses ride by. Streets and rooms are drawn by code, pixel by pixel, with a fixed palette of 256 colors.
 
 ![Six streets: Rome, Tokyo, Havana, Oslo, Rio de Janeiro, New York](docs/img/strade.png)
 
-![A street in Havana, in the evening](docs/img/en-street.jpg)
+![A street in Havana, at midday](docs/img/en-street.jpg)
 
 ![A person: character, day, friends](docs/img/en-person.jpg)
 
@@ -136,6 +140,13 @@ lock screen.
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
 signatures, a stock market, crews, duels and trades, a black market and a fence, 860 achievements in 215 series.
 
+Every achievement and every feat has its own pixel art **icon**: 878 in all, no two alike. The frame's shape tells you the category,
+its metal the tier, and the next one fills with color from the bottom up as you get closer.
+
+![The 878 achievement and feat icons](docs/img/traguardi.png)
+
+![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
+
 ## Quick start
 
 Requires Node 26 or later.
@@ -148,7 +159,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (39 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (40 smoke tests,
 each on a fresh world). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

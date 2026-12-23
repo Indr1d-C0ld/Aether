@@ -3,6 +3,7 @@ import { CHIP_LABEL, FEATS, WARRANT, describeEffects, rarityColor, rarityName } 
 import { freshLabel } from "../../../shared/blackmarket.ts";
 import { ANALYST_COST, ANALYST_MINUTES, clockShort, fmtCr, socBoost, socCooldown, socPresidia, socSensors } from "../../../shared/rules.ts";
 import { net } from "../net.ts";
+import { Badge } from "../badges.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 
 void CHIP_LABEL;
@@ -202,14 +203,17 @@ export function FamePanel({ ctx }: { ctx: DeckCtx }) {
             const got = me.feats.includes(f.id);
             return (
               <div key={f.id} className={`feat ${got ? "got" : ""}`}>
-                <div className="px" style={{ fontSize: 20 }}>
-                  {got || !f.secret ? f.name : "? ? ?"}
-                </div>
-                <div className="faint" style={{ fontSize: 12 }}>
-                  {got || !f.secret ? f.desc : "Impresa segreta."}
-                </div>
-                <div className={got ? "t-amber" : "faint"} style={{ fontSize: 12 }}>
-                  +{f.fame} fama
+                {got || !f.secret ? <Badge id={f.id} got={got} /> : <span className="feat-secret px">?</span>}
+                <div style={{ minWidth: 0 }}>
+                  <div className="px" style={{ fontSize: 20, lineHeight: 1.1 }}>
+                    {got || !f.secret ? f.name : "? ? ?"}
+                  </div>
+                  <div className="dim" style={{ fontSize: 12 }}>
+                    {got || !f.secret ? f.desc : "Impresa segreta."}
+                  </div>
+                  <div className={got ? "t-amber" : "faint"} style={{ fontSize: 12 }}>
+                    +{f.fame} fama
+                  </div>
                 </div>
               </div>
             );

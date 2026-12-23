@@ -3,6 +3,7 @@
 import type { StreetView } from "../../shared/crowd.ts";
 import { atWindow, cat, dog, person, under, type Pose } from "./folk-art.ts";
 import { Pix, bayer, grain, hash, mix, rnd, skyAt, smooth, tone, type C, type Sky } from "./pix.ts";
+import { streetLife, twoWheels } from "./street-life.ts";
 import { nameOf, townOf, wordW, write, type ShopKind, type Style, type Town } from "./towns-art.ts";
 
 export const STREET_H = 160;
@@ -873,7 +874,18 @@ function bus(s: Pix, x: number, y: number, c: C, on: boolean, dir: number, tram:
   for (let i = 0; i + 11 < L - 12; i += 12) {
     const door = i === 36;
     s.g(X(4 + i, 10), y - 28, 10, door ? 23 : 13, on ? "#ffe4a8" : "#6a98b4", on ? 235 : 0), s.g(X(4 + i, 10), y - 28, 10, 3, on ? "#fff4d0" : "#9ac4d8", on ? 235 : 0), door && p(8 + i, 28, 1, 23, c);
-    if (!door && grain(i, 4, Math.floor(t / 24000)) < 0.7) { const z = grain(i, 7, Math.floor(t / 24000)); s.g(X(7 + i, 4), y - 23, 4, 4, z < 0.4 ? "#e0b090" : z < 0.7 ? "#a87050" : "#6a4430", on ? 210 : 0), s.g(X(6 + i, 6), y - 19, 6, 4, ["#4a5a7c", "#8a4a54", "#5a7a5c", "#6a5a7c"][Math.floor(z * 4)]!, on ? 200 : 0), s.g(X(7 + i, 4), y - 25, 4, 2, z < 0.5 ? "#3a2c28" : "#5a4030", on ? 200 : 0); }
+    if (!door && grain(i, 4, Math.floor(t / 24000)) < 0.7) {
+      // chi viaggia: ognuno con la sua testa, e qualcuno legge il giornale
+      const z = Math.floor(grain(i, 7, Math.floor(t / 24000)) * 9973);
+      const [sk, sd] = [["#e8bc98", "#b88468"], ["#c08a64", "#8c5c40"], ["#8c5a3c", "#5c3826"], ["#f0cca8", "#c49880"]][z % 4]!;
+      const hair = ["#2a1e20", "#6a4028", "#c8a050", "#8a8490", "#a8442c", "#4c6cd8"][(z >> 2) % 6]!;
+      const coat = ["#4a5a7c", "#8a4a54", "#5a7a5c", "#6a5a7c", "#c88a3c"][(z >> 4) % 5]!;
+      const b = Math.sin(t / 240 + i) > 0.6 ? 1 : 0;
+      const q = (a: number, j: number, w: number, h: number, c: C) => s.g(X(6 + i + a, w), y - j - b, w, h, c, on ? 200 : 0);
+      if (z % 3) q(-1, 26, 3, z % 3 === 1 ? 7 : 4, hair);
+      q(0, 19, 6, 4, coat), q(0, 19, 6, 1, tone(coat, 0.2)), q(1, 24, 4, 5, sk), q(1, 20, 4, 1, sd), q(4, 23, 1, 1, "#120e18"), q(2, 23, 1, 1, "#120e18"), q(0, 26, 5, 2, hair), q(0, 24, 1, 3, hair), q(1, 26, 3, 1, tone(hair, 0.25));
+      if (z % 5 === 0) q(3, 19, 5, 4, "#eef2fa"), q(4, 18, 3, 1, "#8a94b0");
+    }
   }
   s.g(X(L - 9, 7), y - 28, 7, 14, on ? "#c8d8e8" : "#8ab8d0", on ? 160 : 0), p(L - 7, 19, 4, 6, "#2c3a54"), s.g(X(L - 6, 3), y - 22, 3, 3, "#c89070", on ? 160 : 0), s.g(X(L - 26, 15), y - 31, 15, 2, "#ffb42a", 255);
   p(0, 11, 2, 3, on ? "#ff3a4a" : "#b02c38"), s.g(X(L - 2, 2), y - 10, 2, 3, "#fffbe0", on ? 255 : 100);
@@ -985,6 +997,7 @@ export function drawStreet(g: Ctx, W: number, v: StreetView, t: number, pickId: 
     } });
     hits.push({ id: x.id, x: px - 8, y: y - 30, w: 16, h: 32 });
   });
+  crowd.push(...streetLife(s, v, town, W, BASE, t, on));
   crowd.sort((a, b) => a.y - b.y).forEach((q) => q.f());
   // l'acqua a terra riflette tutto quello che c'è sopra
   const wob = (y: number) => Math.round(Math.sin(y * 1.3 + t / 230) * 1.4);
@@ -992,6 +1005,7 @@ export function drawStreet(g: Ctx, W: number, v: StreetView, t: number, pickId: 
     s.mirror(CURB + 1, STREET_H, m.puddle, wob, 1.9);
     for (let i = 0; i < W / 7; i += 1) { const z = hash(`g${i}${Math.floor(t / 180 + i * 0.37)}`); const x = z % W; const y = BASE + 1 + ((z >>> 9) % (STREET_H - BASE - 2)); s.beam(x - 1, y, "#c8dcff", 0.4), s.beam(x + 1, y, "#c8dcff", 0.4), s.beam(x, y - 1, "#e8f4ff", 0.5); }
   }
+  twoWheels(s, v, W, 149, t, on, Boolean(town.left));
   // i mezzi: un taxi, un'auto, un furgone, l'autobus o il tram
   const slot = Math.floor(t / 13000);
   const c = (t % 13000) / 1000;

@@ -408,5 +408,5 @@ export type ServerMsg =
   // sparite in `gone`, i nodi nuovi o cambiati in `nodes` e quelli tolti in `lost`
   | { t: "delta"; s: Partial<Omit<GameState, "nodes">>; gone?: string[]; nodes?: NodeView[]; lost?: string[] }
   | { t: "res"; id: number; ok: boolean; error?: string; note?: string; data?: unknown }
-  | { t: "toast"; text: string; tone: "ok" | "warn" | "bad" | "info" }
+  | { t: "toast"; text: string; tone: "ok" | "warn" | "bad" | "info"; /** traguardo o impresa: l'avviso ne mostra l'icona */ badge?: string }
   | { t: "irc"; ev: IrcEvent };

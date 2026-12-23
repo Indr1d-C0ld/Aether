@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.38.0](https://img.shields.io/badge/versione-0.38.0-39ff88)
+![Versione 0.39.0](https://img.shields.io/badge/versione-0.39.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -324,18 +324,23 @@ giorno, che va avanti anche quando nessuno guarda: sveglia, strada, turno, pausa
 il letto. L'ora è quella della loro città.
 
 Ogni abitante ha il suo **ritratto**, diverso da tutti gli altri e adatto a età, provenienza e mestiere. La figurina che cammina
-per strada ha gli stessi colori.
+per strada gli somiglia davvero: stessa pettinatura, barba, occhiali, cappello e vestiti, e chi è avanti con gli anni va un po' curvo,
+qualcuno con il bastone.
 
 ![I ritratti degli abitanti, uno diverso dall'altro](docs/img/volti.png)
 
+![Diciotto abitanti: la foto e la figurina che si vede per strada](docs/img/figurine.png)
+
 Ogni città ha la sua **strada**: palazzi, botteghe e insegne del posto, il monumento in fondo alla via, l'ora e il tempo di
-laggiù. Se piove, l'asfalto riflette le insegne e la gente apre l'ombrello; se nevica, i tetti diventano bianchi.
+laggiù. Se piove, l'asfalto riflette le insegne e la gente apre l'ombrello; se nevica, i tetti diventano bianchi. Sui marciapiedi
+la scena cambia ogni due ore, e il giorno dopo è diversa: chi suona con la custodia aperta, chi dipinge il panorama, il carretto dei gelati, delle castagne o del
+ramen, ragazzi col pallone e lo skate, piccioni che si alzano in volo, chi spazza all'alba; in strada passano bici, scooter, taxi e autobus.
 
 ![Sei strade: Roma, Tokyo, L'Avana, Oslo, Rio de Janeiro, New York](docs/img/strade.png)
 
-![La strada a Tokyo, di mattina, con chi c'è in questo momento](docs/img/citta.jpg)
+![La strada a New York, a mezzogiorno, con chi c'è in questo momento](docs/img/citta.jpg)
 
-![La strada all'Avana, di sera](docs/img/citta-notte.jpg)
+![La strada a Roma, di sera, sotto il temporale](docs/img/citta-notte.jpg)
 
 La scheda **Persone** ha cinque pagine:
 
@@ -460,7 +465,15 @@ Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtiv
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
 statistiche personali e **860 traguardi**: 215 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
-![Carriera: livello, specializzazioni e traguardi](docs/img/carriera.jpg)
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 878 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
+lo ottieni, l'avviso te la mostra.
+
+![Le 878 icone di traguardi e imprese](docs/img/traguardi.png)
+
+![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
+
+![Le serie: il prossimo grado si colora con i progressi](docs/img/carriera-serie.jpg)
 
 ## La regia
 
@@ -491,6 +504,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.39.0 | 23 dicembre 2026 | Figurine: un'icona per ognuno degli 860 traguardi e delle 18 imprese, abitanti che per strada somigliano al loro ritratto, marciapiedi più vivi |
 | 0.38.0 | 23 dicembre 2026 | Luoghi: strade delle 73 città e trenta stanze ridisegnate da capo, con luci, riflessi e meteo; tutti i ritratti ricontrollati |
 | 0.37.1 | 23 dicembre 2026 | Facce: 365 ritratti, uno diverso per ogni abitante, ricavati dai ritratti PixelLab dello schedario |
 | 0.37.0 | 23 dicembre 2026 | Dentro: 30 stanze dei mestieri disegnate e animate, il quadro con la riga che non torna, 76 leve, i file che si leggono, le giornate dei sistemi, 24 operazioni nuove |
@@ -575,7 +589,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 39 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=6 per sei): circa cinque minuti
+scripts/test-all.sh                 # tutti i 40 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-soc.ts 7099      # sala operativa blu: presidi, sensori come prova, analista (AETHER_DEV=1 AETHER_FAST=1)
@@ -657,16 +671,19 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `client/src/views/Crowd.tsx`, `client/src/faces.ts` | La scheda Persone: la strada, i colori delle figurine, la scheda di una persona |
 | `client/src/pix.ts` | Il motore delle scene: materia, luce, riflessi, nebbia e una tavolozza fissa di 256 colori |
 | `client/src/street-art.ts`, `client/src/towns-art.ts` | Le strade: palazzi, botteghe, cielo e meteo; lo stile e il monumento di ogni città |
-| `client/src/folk-art.ts` | Le figurine: pose, vestiti da lavoro, ombrelli |
+| `client/src/figure.ts`, `client/src/folk-art.ts` | Le figurine: corpo, pettinature, vestiti e pose; chi è alla finestra, i passanti, la memoria dei disegni già fatti |
+| `client/src/street-life.ts` | Le scenette sui marciapiedi (musicisti, carretti, ragazzi, piccioni…), bici e scooter |
+| `client/src/badges.tsx`, `client/src/ach-data.ts` | L'icona di un traguardo o di un'impresa, anche spenta o colorata a metà; dove sta ognuna nei fogli |
+| `scripts/badges/` | Le icone dei traguardi: disegna le 878 icone e i fogli in `client/public/art/ach/` (`python3 scripts/badges/build.py`) |
 | `scripts/faces/` | I ritratti degli abitanti: smonta i cento ritratti PixelLab dello schedario e ne ricava uno diverso per ognuno dei 365 (`python3 scripts/faces/build.py`) |
 | `server/places.ts`, `server/place-text.ts`, `server/place-scenes.ts`, `server/doc-text.ts`, `shared/places.ts` | Dentro i sistemi: stanze dei mestieri, quadri, leve, documenti, giornate e le operazioni che ne nascono |
 | `client/src/views/Place.tsx`, `client/src/place-art.ts` | La stanza nella Console, il lettore dei documenti, le giornate sulla mappa; chi c'è nella stanza e la ronda di notte |
 | `client/src/room-kit.ts`, `client/src/rooms-a.ts`, `client/src/rooms-b.ts` | I mobili, le lampade e gli schermi; le trenta stanze |
-| `scripts/scenes.ts` | Disegna strade e stanze senza browser e scrive un PNG: per guardarle tutte e per le figure di questa pagina |
+| `scripts/scenes.ts` | Disegna strade, stanze e figurine senza browser e scrive un PNG: per guardarle tutte e per le figure di questa pagina |
 | `server/irc-crowd.ts` | Che cosa dicono gli abitanti su ReticoloNet, e come rispondono |
 | `server/irc.ts`, `server/irc-text.ts` | ReticoloNet: canali, comandi, bot; MOTD, chiacchiere e voci di corridoio |
 | `server/admin.ts` | Il pannello dell'amministratore |
-| `shared/achievements.ts`, `shared/progress.ts` | Traguardi; specializzazioni |
+| `shared/achievements.ts`, `shared/achievements-one.ts`, `shared/progress.ts` | Traguardi, e il loro testo al singolare; specializzazioni |
 | `server/heist.ts`, `shared/heist.ts`, `client/src/views/Heist.tsx` | Colpi in squadra: ritrovo, giri dal vivo, abitanti come compagni |
 | `server/rooms.ts`, `shared/rooms.ts`, `client/src/views/Rooms.tsx`, `client/src/rooms-art.ts` | Le stanze del gateway: pianta, rivali, registrazioni, assalti; i disegni sono generati dal codice |
 | `server/away.ts`, `server/webpush.ts`, `shared/away.ts` | Il riassunto al rientro; notifiche Web Push senza dipendenze |
@@ -694,6 +711,13 @@ con PixelLab: vedi [ASSETS.md](ASSETS.md) e `scripts/pixellab.ts`. Se un file ma
 
 I 365 ritratti degli abitanti nascono da quei disegni: `scripts/faces/build.py` separa capelli, pelle e vestiti dei cento ritratti
 dello schedario e li ricompone con altre tinte, altri busti e altri dettagli. Il risultato dipende solo dall'elenco degli abitanti.
+Lo stesso programma annota pettinatura, barba, occhiali e vestiti di ognuno, e con quelli `client/src/figure.ts` disegna la figurina.
+
+Le icone dei traguardi le disegna `scripts/badges/build.py`: ogni foglio sta in **256 colori**, e tutti insieme pesano circa 440 kB.
+
+```bash
+python3 scripts/badges/build.py
+```
 
 Le strade e le stanze le disegna il codice, punto per punto, con una tavolozza fissa di **256 colori**. La parte ferma si dipinge una
 volta sola, prima la materia e poi le luci; a ogni immagine si muovono persone, veicoli, schermi, pioggia e riflessi.
@@ -704,6 +728,10 @@ node scripts/scenes.ts street strade.png 319 2 2 "Roma,10,sereno" "Tokyo,22,piog
 
 ```bash
 node scripts/scenes.ts rooms stanze.png 213 2 3 casino hotel,21 radar,2
+```
+
+```bash
+node scripts/scenes.ts folk figurine.png 420 3 1 walk phone,40 sit,80 guitar,120
 ```
 
 

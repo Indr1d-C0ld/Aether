@@ -5,6 +5,7 @@
 // Le chiavi «$…» vengono dall'agente stesso (fama, XP, crediti), quelle che finiscono con «*» contano
 // i contatori con quel prefisso (es. «k:*» = tipi di nodo diversi violati).
 
+import { ONE } from "./achievements-one.ts";
 import { NUM_LOCALE } from "./rules.ts";
 
 export type AchCat = "intrusione" | "dati" | "denaro" | "contratti" | "esplorazione" | "sistemi" | "giustizia" | "difesa" | "mercato" | "sociale" | "carriera";
@@ -289,6 +290,9 @@ export const TRACKS: Track[] = [
 export type AchState = { id: string; track: Track; tier: number; name: string; goal: number; value: number; done: boolean };
 
 export const achId = (key: string, tier: number) => `${key}#${tier}`;
+
+/** Che cosa bisogna fare per un grado: al singolare quando l'obiettivo è 1. */
+export const achDesc = (t: Track, tier: number) => (t.goals[tier] === 1 && ONE[t.key]) || t.desc.replace("{n}", (t.goals[tier] ?? 0).toLocaleString(NUM_LOCALE));
 
 /** Valore di una serie, dai contatori e dai numeri dell'agente. */
 export function trackValue(t: Track, counters: Record<string, number>, self: { xp: number; fame: number; credits: number }) {

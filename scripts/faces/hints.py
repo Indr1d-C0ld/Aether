@@ -75,3 +75,15 @@ BALD={16,59,44,90}   # il «capello» è solo il contorno della testa: è pelle
 SOLO={1,6,10,11,12,13,15,16,17,18,21,25,39,41,44,52,53,56,61,67,74,76,82,83,87,89,97}
 CAMICIA={34,65,68,95}
 GRIGI={6,7,15,19,22,24,27,28,46,49,56,66,70,71,72,83,88,92,95}   # barbe e baffi grigi o bianchi
+# --- com'è fatta la figurina che cammina per strada, guardando i cento ritratti uno per uno
+# capelli: b calvo · z rasati · s corti · c ricci · m caschetto · l lunghi e lisci · w lunghi e mossi · t coda · d trecce · u chignon · k cresta · r dreadlock
+HAIR=('cwmbmtslml' 'sscrcbsdsu' 'cslsslskdm' 'mdkttmmbdc' 'mssbmmrssw'
+      'slbuwltuzs' 'dsmlzcwzss' 'bsssdmmmbc' 'stmmmcdbcz' 'cltsssclwc')
+# vestito: T maglietta · N collo alto · G tailleur · L camice · D giubbotto · C cappotto · H felpa · S camicia
+WEARS=('TDCGGNSDGT' 'TNTDSTSTCD' 'NDLLNHHGNH' 'HDSSDLDDNH' 'NDDNGCLDLD'
+       'SNNSGNLSCG' 'NLDSSHSSHS' 'DGGNLNLGSS' 'DTSLDDSDNH' 'DGDHSDSLDL')
+assert len(HAIR)==len(WEARS)==100,(len(HAIR),len(WEARS))
+# barba: f piena · g pizzetto · m baffi · x lunga
+BEARDS={**dict.fromkeys([1,8,15,27,38,46,71,74,79,88,96,97],'f'),**dict.fromkeys([7,14,24,28,49,53,56,72,92],'g'),**dict.fromkeys([4,6,22,65,66,70,83,95,100],'m'),19:'x'}
+SHADES={14,17,23,64,69,77,78,97}
+CAP={9,19,43,46,87}; WOOL={2}; RINGS={20,57,58,47,82,92,65}; INK={28,51,56,60,72,73,79,84,68}

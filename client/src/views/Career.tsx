@@ -1,12 +1,13 @@
 // Carriera: le statistiche personali e i traguardi, serie per serie, con l'avanzamento verso il prossimo grado.
 import { useMemo, useState } from "react";
-import { ACH_CAT, ACH_TOTAL, STAT_LABEL, TIER_COLOR, TIER_FAME, TIER_NAME, TRACKS, achId, fmtGoal, trackValue, type AchCat, type Track } from "../../../shared/achievements.ts";
+import { ACH_CAT, ACH_TOTAL, STAT_LABEL, TIER_COLOR, TIER_FAME, TIER_NAME, TRACKS, achDesc, achId, fmtGoal, trackValue, type AchCat, type Track } from "../../../shared/achievements.ts";
 import { MISSION_LABEL, REGION_NAME, KIND_LABEL, fmtCr, NUM_LOCALE } from "../../../shared/rules.ts";
 import type { MissionType, NodeKind } from "../../../shared/types.ts";
 import type { Region } from "../../../shared/rules.ts";
 import type { DeckCtx } from "./Deck.tsx";
 import { SPEC_DEFS, SPEC_TITLES, specLevel, specNeed, specPoints } from "../../../shared/progress.ts";
 import { levelOf, levelXp } from "../../../shared/rules.ts";
+import { Badge } from "../badges.tsx";
 
 const fmt = (n: number) => Math.round(n).toLocaleString(NUM_LOCALE);
 
@@ -59,8 +60,44 @@ export function Career({ ctx }: { ctx: DeckCtx }) {
           ))}
         </div>
       </div>
+      {got.length ? <Latest ids={got} /> : null}
       <Progress ctx={ctx} />
       {tab === "traguardi" ? <Achievements counters={me.counters} feats={me.feats} self={self} /> : <Stats ctx={ctx} />}
+    </div>
+  );
+}
+
+/** Gli ultimi traguardi presi, dal più recente: tocca un'icona per rileggere che cosa hai fatto. */
+function Latest({ ids }: { ids: string[] }) {
+  const [sel, setSel] = useState<string | null>(null);
+  const last = ids.slice(-16).reverse();
+  const id = sel && last.includes(sel) ? sel : last[0]!;
+  const tier = Number(id.slice(id.lastIndexOf("#") + 1));
+  const t = TRACKS.find((q) => achId(q.key, tier) === id);
+  if (!t) return null;
+  return (
+    <div className="ach-latest">
+      <Badge id={id} x={2} />
+      <div className="ach-latest-text">
+        <div className="label">{id === last[0] ? "Ultimo traguardo" : "Traguardo ottenuto"}</div>
+        <div className="px" style={{ fontSize: 24, lineHeight: 1.05, color: TIER_COLOR[tier] }}>
+          {t.names[tier]}
+        </div>
+        <div className="dim" style={{ fontSize: 13 }}>
+          {achDesc(t, tier)}
+        </div>
+      </div>
+      <div className="ach-shelf">
+        {last.map((q) => {
+          const k = Number(q.slice(q.lastIndexOf("#") + 1));
+          const name = TRACKS.find((r) => achId(r.key, k) === q)?.names[k] ?? "";
+          return (
+            <button key={q} className={`ach-pick ${q === id ? "on" : ""}`} onClick={() => setSel(q)} aria-label={name} title={name}>
+              <Badge id={q} />
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -171,35 +208,41 @@ function Achievements({ counters, feats, self }: { counters: Record<string, numb
 }
 
 function AchCard({ t, v, tiers, next }: { t: Track; v: number; tiers: boolean[]; next: number }) {
+  const [pick, setPick] = useState<number | null>(null);
   const done = next === -1;
-  const tier = done ? 3 : next;
+  const now = done ? 3 : next;
+  const tier = pick ?? now; // il grado che si sta guardando: di norma il prossimo
+  const got = tiers[tier]!;
   const goal = t.goals[tier]!;
   const from = tier > 0 ? t.goals[tier - 1]! : 0;
-  const frac = done ? 1 : Math.max(0, Math.min(1, (v - from) / (goal - from)));
+  const frac = got ? 1 : Math.max(0, Math.min(1, (v - from) / (goal - from)));
   return (
-    <div className={`ach ${done ? "done" : ""}`} style={{ borderColor: tiers[0] ? TIER_COLOR[done ? 3 : Math.max(0, tier - 1)] : undefined }}>
-      <div className="spread" style={{ alignItems: "flex-start" }}>
+    <div className={`ach ${done ? "done" : ""}`} style={{ borderColor: tiers[0] ? TIER_COLOR[done ? 3 : Math.max(0, now - 1)] : undefined }}>
+      <div className="ach-main">
+        <Badge id={achId(t.key, tier)} x={2} got={got} fill={frac} />
         <div style={{ minWidth: 0 }}>
-          <div className="px" style={{ fontSize: 20, lineHeight: 1.1, color: done ? TIER_COLOR[3] : undefined }}>
+          <div className="px" style={{ fontSize: 20, lineHeight: 1.1, color: got ? TIER_COLOR[tier] : undefined }}>
             {t.names[tier]}
           </div>
           <div className="faint" style={{ fontSize: 12 }}>
-            {ACH_CAT[t.cat]} · {done ? "completata" : `grado ${TIER_NAME[tier]} · +${TIER_FAME[tier]} fama`}
+            {ACH_CAT[t.cat]} · {got ? `grado ${TIER_NAME[tier]} · ottenuto` : `grado ${TIER_NAME[tier]} · +${TIER_FAME[tier]} fama`}
           </div>
-        </div>
-        <div className="ach-pips" aria-label={`${tiers.filter(Boolean).length} gradi su 4`}>
-          {tiers.map((g, i) => (
-            <i key={i} title={`${TIER_NAME[i]}: ${t.names[i]} (${fmtGoal(t, t.goals[i]!)})`} style={g ? { background: TIER_COLOR[i], borderColor: TIER_COLOR[i] } : undefined} />
-          ))}
+          <div style={{ fontSize: 13, marginTop: 4 }}>{achDesc(t, tier)}</div>
         </div>
       </div>
-      <div style={{ fontSize: 13 }}>{t.desc.replace("{n}", goal.toLocaleString(NUM_LOCALE))}</div>
       <div className="meter" style={{ height: 6 }}>
-        <i style={{ width: `${frac * 100}%`, background: done ? TIER_COLOR[3] : TIER_COLOR[tier] }} />
+        <i style={{ width: `${frac * 100}%`, background: TIER_COLOR[tier] }} />
       </div>
       <div className="spread faint" style={{ fontSize: 12 }}>
         <span>{t.money ? fmtCr(v) : fmt(v)}</span>
         <span>{done ? "tutti i gradi" : `obiettivo ${fmtGoal(t, goal)}`}</span>
+      </div>
+      <div className="ach-tiers" role="group" aria-label={`${tiers.filter(Boolean).length} gradi su 4`}>
+        {tiers.map((g, i) => (
+          <button key={i} className={`ach-pick ${i === tier ? "on" : ""}`} onClick={() => setPick(i === now ? null : i)} aria-pressed={i === tier} aria-label={`${TIER_NAME[i]}: ${t.names[i]} (${fmtGoal(t, t.goals[i]!)})`} title={`${TIER_NAME[i]}: ${t.names[i]} (${fmtGoal(t, t.goals[i]!)})`}>
+            <Badge id={achId(t.key, i)} got={g} />
+          </button>
+        ))}
       </div>
     </div>
   );

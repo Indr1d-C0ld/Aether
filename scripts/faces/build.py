@@ -91,15 +91,25 @@ def draw(job):
     look=dict(skin=tone(S,(.55,.2,.85)) or ['#d49a72','#96603a','#fbe0c6'],hair=['#%02x%02x%02x'%tuple(int(x) for x in hr[int(z1*(len(hr)-1))]) for z1 in(.25,.6)],cloth=tone(C,(.35,.75)) or ['#24406e','#3a62a4'])
     if i in (4,16,38,44,53,59,71,79,88,90): look['bald']=1
     return o,look,inf
+def traits(r,inf):
+    """Sei lettere per la figurina: capelli, vestito, barba, occhiali, in testa, segno particolare; poi l'età."""
+    i,body,_,_,ex=inf
+    chin=BEARDS.get(i) or ('s' if 'barba corta' in ex else 'm' if 'baffi' in ex else '-')
+    eyes='n' if i in SHADES or 'occhiali da sole' in ex else 'o' if i in GLASSES or 'occhiali' in ex else '-'
+    top='c' if i in CAP else 'w' if i in WOOL else '-'
+    mark='i' if 'led' in ex else 'e' if i in RINGS or 'orecchini' in ex else 't' if i in INK else '-'
+    wear=WEARS[(body or i)-1]
+    if wear=='L' and not((body or i) in WHITE and r['trade'] in('corsia','farmacia','docente','estetista')): wear='G'   # il camice ritinto diventa una giacca
+    return HAIR[i-1]+wear+chin+eyes+top+mark+('v' if r['age']>=62 else 'g' if r['age']<24 else 'a')
 if __name__=='__main__':
     dst=ROOT+'/client/public/art/crowd'; os.makedirs(dst,exist_ok=True); meta={}; info=[]
     jobs=[make_one(r) for r in R]   # le scelte in fila, i disegni in parallelo
     with ProcessPoolExecutor(6) as p: faces=list(p.map(draw,jobs,chunksize=8))
     for r,(o,look,inf) in zip(R,faces):
         info.append((r,o,inf)); t=lambda c:''.join('%x'%round(int(c[k:k+2],16)/17) for k in (1,3,5))
-        meta[r['id']]=''.join(t(c) for c in look['skin']+look['hair']+look['cloth'])+('b' if look.get('bald') else 'l' if inf[0] not in SHORT else '')
+        meta[r['id']]=''.join(t(c) for c in look['skin']+look['hair']+look['cloth'])+traits(r,inf)
         cs,ix=np.unique(o.reshape(-1,3),axis=0,return_inverse=True); im=Image.fromarray(ix.reshape(64,64).astype(np.uint8),'P'); im.putpalette(cs.astype(np.uint8).tobytes()); im.save(f'{dst}/{r["id"]}.png',optimize=True)
-    with open(ROOT+'/client/src/faces-data.ts','w') as f: f.write('// Scritto da scripts/faces/build.py: non si tocca a mano. Pelle (3), capelli (2), vestito (2); in fondo «b» se è calvo, «l» se ha i capelli lunghi.\nexport const LOOKS: Record<string, string> = {\n'+'\n'.join(f'  {k}: "{v}",' for k,v in meta.items())+'\n};\n')
+    with open(ROOT+'/client/src/faces-data.ts','w') as f: f.write('// Scritto da scripts/faces/build.py: non si tocca a mano. Pelle (3), capelli (2), vestito (2), poi le lettere spiegate in scripts/faces/hints.py.\nexport const LOOKS: Record<string, string> = {\n'+'\n'.join(f'  {k}: "{v}",' for k,v in meta.items())+'\n};\n')
     print(len(R),'volti,',sum(os.path.getsize(f'{dst}/{f}') for f in os.listdir(dst))//1024,'kB; lo stesso originale serve al massimo',max(used.values()),'volte')
     if len(sys.argv)>1:
         W=Image.new('RGB',(28*66,14*66),(8,10,20))

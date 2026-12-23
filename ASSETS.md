@@ -33,6 +33,7 @@ Palette di riferimento (da `client/src/styles.css`):
 | `npc/nyx.png`, `npc/kite.png`, `npc/moth.png`, `npc/razor.png`, `npc/warden-sable.png`, `npc/iris.png`, `npc/hound.png` | 64×64 (mostrate a 24) | create_image_pixflux | Ritratti a mezzo busto: hacker rossi con occhiali a specchio, cappuccio, impianti; analisti blu con cuffie e visori |
 | `people/p001.png` … `people/p100.png` | 64×64 | create_image_pixflux | Foto tessera dei cento cittadini dello schedario (prompt da `scripts/people-jobs.ts`) |
 | `crowd/c001.png` … `crowd/c365.png` | 64×64 | `scripts/faces/build.py` | Ritratti degli abitanti, ricavati dalle foto tessera: nessuna generazione PixelLab in più |
+| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone degli 860 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
 
 ## I ritratti degli abitanti
 
@@ -41,7 +42,17 @@ Va rilanciato se cambiano gli abitanti di `server/crowd-gen.ts`; `scripts/smoke-
 siano tutti diversi. Le correzioni a mano, ritratto per ritratto, stanno in `scripts/faces/hints.py`, le tinte in `scripts/faces/tints.py`. Servono Python 3 con numpy,
 scipy, opencv e Pillow.
 
+Dalla 0.39.0 `faces-data.ts` porta anche sette lettere per abitante (capelli, vestito, barba, occhiali, cappello, segni, età), prese dalle
+tabelle in fondo a `hints.py`: servono a `client/src/figure.ts` per disegnare la figurina che cammina per strada.
+
 Nella 0.38.0 quattro foto tessera (`p004`, `p034`, `p067`, `p068`) sono state ripulite a mano da qualche punto fuori posto.
+
+## Le icone dei traguardi
+
+`python3 scripts/badges/build.py` rifà i dodici fogli di `ach/` e `client/src/ach-data.ts` in una quindicina di secondi; con `--poster FILE`
+scrive invece una tavola con tutte le icone (`docs/img/traguardi.png`). Che cosa si vede in ognuna sta in `scripts/badges/plan.py`,
+gli oggetti in `things1.py` … `things4.py`, luce e cornici in `engine.py`. Va rilanciato quando si aggiunge o si rinomina una serie di
+`shared/achievements.ts`. Servono Python 3 con numpy, scipy e Pillow, e Node per leggere i nomi delle serie.
 
 Costo stimato: circa 30-45 generazioni PixelLab
 (1 per icona piccola e per ritratto, 1-15 per la scena principale a seconda dello strumento).

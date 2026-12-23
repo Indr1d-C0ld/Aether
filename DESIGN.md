@@ -396,6 +396,24 @@ una persona passa dietro un bancone o davanti, senza strati fatti a mano. Una sc
 - *Regole*: niente parole da tradurre dentro le scene (solo numeri, sigle, nomi di città e scritte come EXIT); da 2 a 11 ms per immagine; un punto disegnato vale 2 punti dello schermo, 3 sopra i 1500.
 - `node scripts/scenes.ts` le disegna senza browser: dopo una modifica conviene guardarle a 187 punti di larghezza (telefono) e a 460.
 
+**Le figurine (0.39.0).** Prima la figurina aveva solo i colori del ritratto; ora ne ha i tratti. `scripts/faces/build.py` scrive in
+`faces-data.ts`, accanto ai colori, sette lettere per abitante: capelli, vestito, barba, occhiali, cappello, segni (orecchini, luci,
+tatuaggi) ed età. Le tabelle, ritratto per ritratto, stanno in `hints.py`. `client/src/figure.ts` le trasforma in una figura di 30×44 punti
+(`paint(d, posa, fotogramma, corredo)`): dodici modi di portare i capelli (o di non averli), otto tipi di vestito più le divise, diciassette pose. `folk-art.ts` tiene in memoria i disegni già fatti
+e ritagliati, così una strada piena costa quanto prima.
+
+**Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
+È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
+
+**Le icone dei traguardi (0.39.0).** 860 traguardi più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..4.py` sono gli oggetti, `engine.py` luce,
+contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
+- Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
+- Le scritte dentro le icone non si traducono: solo numeri, sigle e nomi propri.
+- Una serie nuova vuole le sue quattro icone in `plan.py`: `scripts/smoke-art.ts` fallisce se ne manca una.
+- Se il primo obiettivo è 1 serve anche il testo al singolare, in `shared/achievements-one.ts` («Abbatti un proxy.»), e in inglese.
+- L'avviso di un traguardo porta il suo identificativo (`badge`), e l'icona la mette il client.
+
 ## Le stanze del gateway (0.35.0)
 
 **Perché.** Difese, log del gateway, rivalsa e notifica d'intrusione esistevano, ma con tre giocatori quasi mai in linea insieme non scattavano mai: nessun abitante attaccava un giocatore. Serviva qualcuno che ci provasse, e qualcosa da decidere prima.
@@ -832,7 +850,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 23 dicembre 2026 (0.38.0).
+Aggiornato al 23 dicembre 2026 (0.39.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

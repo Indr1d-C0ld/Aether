@@ -1,12 +1,15 @@
 // Disegna strade e stanze in Node, senza browser, e scrive un PNG ingrandito: serve a guardarle tutte e a fare le figure del README.
 //   node scripts/scenes.ts rooms  <file.png> <larghezza> <scala> <colonne> "mestiere[,ora[,luci[,aperta[,ms[,fatto]]]]]" …
 //   node scripts/scenes.ts street <file.png> <larghezza> <scala> <colonne> "città,ora[,meteo[,insegne[,ms]]]" …
+//   node scripts/scenes.ts folk   <file.png> <larghezza> <scala> <colonne> "posa[,da quale abitante[,camice o altro[,cappello]]]" …
 // Stampa per ognuna i ms della prima immagine, quelli delle successive e quanti colori usa.
 import { deflateSync } from "node:zlib";
 import { writeFileSync } from "node:fs";
 import { RESIDENTS } from "../server/crowd-gen.ts";
 import { ACTS } from "../shared/crowd.ts";
 import { drawPlace, PLACE_H } from "../client/src/place-art.ts";
+import { person, type Kit, type Pose } from "../client/src/folk-art.ts";
+import { Pix } from "../client/src/pix.ts";
 import { drawStreet, STREET_H } from "../client/src/street-art.ts";
 
 const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
@@ -39,24 +42,36 @@ const KINDS = ["neg", "ban", "uff", "pol", "osp", "tv", "uni", "gov", "tel", "im
 function strada(city: string, hour: number, weather: string, seed = 1, n = 6, signs = 3): any {
   const out = Object.keys(ACTS);
   return { city, clock: "", hour, weather, asleep: hour < 6 ? 4 : 1, working: 1, home: 2, all: n + 2, signs: Array.from({ length: signs }, (_, i) => ({ nodeId: String(i), label: "", kind: KINDS[(i * 3 + seed) % 13] })),
-    people: Array.from({ length: n }, (_, i) => { const r = RESIDENTS[(seed * 37 + i * 11) % 365]!; return { id: r.id, name: null, handle: null, trade: "", act: ACTS[out[(seed * 5 + i * 7) % out.length]!]!.label, place: null, trust: i % 3 ? 0 : 10, face: { id: r.id, sex: "m" }, story: i === 2 }; }) };
+    people: Array.from({ length: n }, (_, i) => { const r = RESIDENTS[(seed * 37 + i * 11) % 365]!; return { id: r.id, name: null, handle: null, trade: "", act: ACTS[out[(seed * 5 + i * 7) % out.length]!]!.label, place: null, trust: i % 3 ? 0 : 10, face: { id: r.id, sex: r.sex }, story: i === 2 }; }) };
 }
-const volti = (seed: number, n: number) => Array.from({ length: n }, (_, i) => { const r = RESIDENTS[(seed * 41 + i * 17) % 365]!; return { id: r.id, sex: "m" as const }; });
+const volti = (seed: number, n: number) => Array.from({ length: n }, (_, i) => { const r = RESIDENTS[(seed * 41 + i * 17) % 365]!; return { id: r.id, sex: r.sex }; });
 
 const [what, file, w, k, cols, ...list] = process.argv.slice(2);
-if (!file || !list.length) throw new Error("uso: node scripts/scenes.ts rooms|street <file.png> <larghezza> <scala> <colonne> \"…\" …");
+if (!file || !list.length) throw new Error("uso: node scripts/scenes.ts rooms|street|folk <file.png> <larghezza> <scala> <colonne> \"…\" …");
 const W = +w!;
 const tt = list.map((d, i) => {
   const a = d.split(",");
-  const t = new Tela(W, what === "rooms" ? PLACE_H : STREET_H);
+  const t = new Tela(W, what === "rooms" ? PLACE_H : what === "folk" ? 48 : STREET_H);
   const g = t as unknown as CanvasRenderingContext2D;
   let draw: (ms: number) => void;
   if (what === "rooms") {
     const [dept, h = "14", lit = "1", open = "1", , fatto] = a;
     const v = { dept, lit: lit === "1", open: open === "1", hour: +h, crew: volti(i + 1, 3), day: fatto ? [{ id: "fatto", now: true }] : [] } as unknown as Parameters<typeof drawPlace>[2];
     draw = (ms) => drawPlace(g, W, v, ms);
+  } else if (what === "folk") {
+    const [pose, from = "0", coat, hat] = a;
+    draw = (ms) => {
+      const s = new Pix(W, 48);
+      s.p(0, 0, W, 48, "#4a5a7c"), s.p(0, 44, W, 4, "#39445c");
+      s.lr.fill(1), s.lg.fill(1), s.lb.fill(1);
+      s.out.set(s.a);
+      for (let q = 0; q * 26 + 14 < W; q += 1) { const r = RESIDENTS[+from + q]; person(s, 14 + q * 26, 45, r ? { face: { id: r.id, sex: r.sex } } : null, { pose: pose as Pose, frame: Math.floor(ms / 130) + q, dir: 1, seed: q, kit: { coat: (coat || null) as Kit["coat"], hat: (hat || null) as Kit["hat"], umbrella: coat === "ombrello" ? "#c8325a" : null } }); }
+      const im = t.createImageData(W, 48);
+      for (let o = 0; o < s.out.length; o += 1) { const c = s.out[o]!; im.data.set([(c >> 16) & 255, (c >> 8) & 255, c & 255, 255], o * 4); }
+      t.putImageData(im, 0, 0);
+    };
   } else {
-    const v = strada(a[0]!, +(a[1] ?? 12), a[2] || "sereno", i + 1, 6, +(a[3] ?? 2));
+    const v = { ...strada(a[0]!, +(a[1] ?? 12), a[2] || "sereno", i + 1, 6, +(a[3] ?? 2)), day: +(a[5] ?? 0) };
     draw = (ms) => drawStreet(g, W, v, ms, null);
   }
   const end = +(a[4] ?? 7300);

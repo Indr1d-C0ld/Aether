@@ -398,7 +398,7 @@ const chance = (p: number) => FAST || Math.random() < p;
 const BOARD_PER_FACTION = 10;
 
 export type Outbox = {
-  toast(agentId: string, text: string, tone: "ok" | "warn" | "bad" | "info"): void;
+  toast(agentId: string, text: string, tone: "ok" | "warn" | "bad" | "info", badge?: string): void;
 };
 
 export class Game {
@@ -1212,6 +1212,7 @@ export class Game {
     if (def.faction && def.faction !== agent.faction) return;
     agent.feats.push(id);
     this.addFame(agent, def.fame);
+    this.out.toast(agent.id, `Impresa: ${def.name}`, "ok", def.id);
     this.mail(agent, "RETICOLO", `Impresa: ${def.name}`, `${def.desc}\n\n+${def.fame} fama.`);
     if (def.secret) this.feed(`Si dice che ${agent.handle} abbia fatto qualcosa che non si racconta: «${def.name}».`, "sys");
   }
@@ -1323,7 +1324,7 @@ export class Game {
         if (v < goal || agent.feats.includes(id)) return;
         agent.feats.push(id);
         this.addFame(agent, ACH_FAME[tier]!);
-        this.out.toast(agent.id, `Traguardo ${ACH_TIER[tier]}: ${tr.names[tier]}`, "ok");
+        this.out.toast(agent.id, `Traguardo ${ACH_TIER[tier]}: ${tr.names[tier]}`, "ok", id);
         if (tier >= 2) this.mail(agent, "RETICOLO", `Traguardo ${ACH_TIER[tier]}: ${tr.names[tier]}`, `${tr.desc.replace("{n}", goal.toLocaleString("it-IT"))}\n\n+${ACH_FAME[tier]} fama.`);
         if (tier === 3) this.feed(`${agent.handle} ha conquistato «${tr.names[tier]}».`, "sys");
       });

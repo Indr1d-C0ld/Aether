@@ -7,6 +7,29 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.39.0",
+    date: "2026-12-23",
+    title: "Figurine",
+    tags: ["grafica", "carriera"],
+    items: [
+      "Ogni traguardo ha la sua icona in pixel art: 860, una diversa dall'altra, più 18 per le imprese. La cornice dice il grado, dal bronzo al platino con corona e gemme.",
+      "In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini. Tocca le altre per vedere che cosa ti aspetta, e in cima trovi gli ultimi traguardi presi.",
+      "Quando ne ottieni uno, l'avviso te lo mostra. Ora arriva un avviso anche per le imprese.",
+      "La gente per strada somiglia davvero al suo ritratto: stessa pettinatura, barba, occhiali, cappello, trecce o cresta, e i vestiti che ha nella foto. Chi è avanti con gli anni cammina un po' curvo, qualcuno con il bastone.",
+      "Sui marciapiedi c'è più vita: chi suona con la custodia aperta, chi dipinge il panorama, il carretto dei gelati o delle castagne, ragazzi col pallone e lo skate, piccioni che si alzano in volo, chi spazza all'alba. In strada passano bici e scooter.",
+    ],
+    en: {
+      title: "Badges and People",
+      items: [
+        "Every achievement has its own pixel art icon: 860 of them, no two alike, plus 18 for the feats. The frame tells you the tier, from bronze to platinum with its crown and gems.",
+        "In Career, the icon of your next tier fills with color from the bottom up as you get closer. Tap the others to see what lies ahead; your latest achievements sit at the top.",
+        "When you earn one, the notice shows it to you. Feats now get a notice too.",
+        "People on the street really look like their portraits: same hairstyle, beard, glasses, hat, braids or mohawk, and the clothes from the picture. Older people walk with a slight stoop, some with a cane.",
+        "There is more life on the sidewalks: buskers with an open case, painters at work on the view, ice cream and roast chestnut carts, kids with a ball or a skateboard, pigeons taking flight, sweepers at dawn. Bikes and scooters ride by.",
+      ],
+    },
+  },
+  {
     v: "0.38.0",
     date: "2026-12-23",
     title: "Luoghi",

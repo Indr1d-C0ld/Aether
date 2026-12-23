@@ -3,6 +3,7 @@ import { useNet } from "./hooks.ts";
 import { Access } from "./views/Access.tsx";
 import { Deck } from "./views/Deck.tsx";
 import { sfx } from "./audio.ts";
+import { Badge } from "./badges.tsx";
 
 export function App() {
   const snap = useNet();
@@ -35,8 +36,9 @@ export function App() {
       {snap.authed && snap.state ? <Deck snap={snap} /> : <Access snap={snap} />}
       <div className="toasts" aria-live="polite">
         {snap.toasts.map((t) => (
-          <div key={t.id} className={`toast ${t.tone}`}>
-            {t.text}
+          <div key={t.id} className={`toast ${t.tone} ${t.badge ? "badge" : ""}`}>
+            {t.badge ? <Badge id={t.badge} /> : null}
+            <span>{t.text}</span>
           </div>
         ))}
       </div>

@@ -3,7 +3,7 @@ import type { ClientMsg, Faction, GameState, ServerMsg } from "../../shared/type
 import { ircStore } from "./irc.ts";
 import { lang } from "./i18n.ts";
 
-export type Toast = { id: number; text: string; tone: "ok" | "warn" | "bad" | "info" };
+export type Toast = { id: number; text: string; tone: "ok" | "warn" | "bad" | "info"; badge?: string };
 export type NetStatus = "connecting" | "online" | "offline";
 export type Snapshot = {
   status: NetStatus;
@@ -111,7 +111,7 @@ class Net {
           this.pending.delete(msg.id);
           break;
         case "toast":
-          this.toast(msg.text, msg.tone);
+          this.toast(msg.text, msg.tone, msg.badge);
           break;
         case "irc":
           ircStore.on(msg.ev);
@@ -131,10 +131,10 @@ class Net {
     if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(JSON.stringify(msg));
   }
 
-  toast(text: string, tone: Toast["tone"]) {
+  toast(text: string, tone: Toast["tone"], badge?: string) {
     const id = ++this.toastSeq;
-    this.set({ toasts: [...this.snap.toasts, { id, text, tone }].slice(-5) });
-    setTimeout(() => this.set({ toasts: this.snap.toasts.filter((t) => t.id !== id) }), tone === "bad" ? 6500 : 4200);
+    this.set({ toasts: [...this.snap.toasts, { id, text, tone, badge }].slice(-5) });
+    setTimeout(() => this.set({ toasts: this.snap.toasts.filter((t) => t.id !== id) }), tone === "bad" || badge ? 6500 : 4200);
   }
 
   auth(mode: "login" | "register", handle: string, pass: string, faction?: Faction) {

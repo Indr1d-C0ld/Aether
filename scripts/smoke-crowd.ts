@@ -78,7 +78,7 @@ let v = await R.now();
 {
   // i volti: uno a testa, tutti diversi. Se cambiano gli abitanti si rifanno con scripts/faces/build.py
   const dir = new URL("../client/public/art/crowd/", import.meta.url);
-  const lost = RESIDENTS.filter((r) => !existsSync(new URL(`${r.id}.png`, dir)) || !/^[0-9a-f]{21}[bl]?$/.test(LOOKS[r.id] ?? "")).map((r) => r.id);
+  const lost = RESIDENTS.filter((r) => !existsSync(new URL(`${r.id}.png`, dir)) || !/^[0-9a-f]{21}[bzscmlwtdukr][TNGLDCHS][-fgmxs][-on][-cw][-iet][avg]$/.test(LOOKS[r.id] ?? "")).map((r) => r.id);
   const files = readdirSync(dir);
   const kinds = new Set(files.map((f) => createHash("md5").update(readFileSync(new URL(f, dir))).digest("hex")));
   check(`un ritratto a testa, tutti diversi (mancano ${lost.length})`, !lost.length && files.length === RESIDENTS.length && kinds.size === files.length);
