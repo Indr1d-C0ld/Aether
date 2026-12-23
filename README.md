@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.39.0](https://img.shields.io/badge/versione-0.39.0-39ff88)
+![Versione 0.40.0](https://img.shields.io/badge/versione-0.40.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -28,6 +28,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Operazioni a tappe](#operazioni-a-tappe)
 - [Dentro i sistemi](#dentro-i-sistemi)
 - [La gente](#la-gente)
+- [Botteghe e sale giochi](#botteghe-e-sale-giochi)
 - [ReticoloNet](#reticolonet)
 - [Crew, duelli e scambi](#crew-duelli-e-scambi)
 - [Il mondo](#il-mondo)
@@ -369,6 +370,45 @@ una luce per ogni persona sveglia, con gli archi delle telefonate.
 
 ![Adesso: che cosa sta facendo la gente](docs/img/adesso.jpg)
 
+## Botteghe e sale giochi
+
+Le porte sulla strada si aprono. Ogni città ha otto botteghe su **quindici mestieri**: un bar e una sala giochi ci sono dappertutto,
+le altre sei cambiano da posto a posto. Si entra toccando la porta nella strada, oppure dall'elenco sotto. Dentro c'è un interno
+disegnato, chi ci lavora e gli abitanti che in quel momento sono passati di lì. Ognuna ha i suoi orari, all'ora della città.
+
+![Le quindici botteghe viste da dentro](docs/img/botteghe.png)
+
+Ogni bottega ha **qualcosa da fare**, fino a otto commissioni al giorno: ascoltare le chiamate dal tavolino vicino al telefono del
+caffè, offrire un giro al bar, farsi un taglio nuovo o cambiare giacca, cercare un pezzo nella scatola dei ricambi, frugare nel
+cesto degli oggetti smarriti della lavanderia. Fuori dalla propria città la prima cosa della giornata costa anche il viaggio.
+
+Si possono fare **regali**: 29 oggetti, comprati nelle botteghe, vinti con la pinza dei pupazzi o trovati in lavanderia. In borsa ce ne
+stanno quattro, e si danno dalla scheda di una persona, fino a cinque al giorno. Quanto fa piacere dipende da chi lo riceve; di chi
+conosci bene si capisce prima che cosa vorrebbe.
+
+### I cabinati
+
+In sala giochi si gioca davvero. I giochi sono **sei**, quattro per sala, con la tastiera o con i comandi a tocco:
+
+| Cabinato | Che cosa si fa |
+|---|---|
+| COAX | Un cavo che si allunga a ogni pacchetto raccolto |
+| FIREWALL | La pallina, la racchetta e un muro di regole da abbattere |
+| SWARM | Ondate di invasori, con un capo ogni tanto |
+| RINGROAD | Attraversare la tangenziale e il canale per consegnare i dischetti |
+| NIGHTLINE | Una corsa di notte in autostrada, contro il tempo |
+| ANTENNA | Un piano sopra l'altro, con un bottone solo |
+
+![I sei giochi: Coax, Firewall, Swarm, Ringroad, Nightline, Antenna](docs/img/cabinati.png)
+
+Da battere ci sono i **punteggi di chi vive lì**, quindi c'è una gara anche quando non è collegato nessun altro. La classifica della sala
+riparte ogni lunedì, quella di sempre resta. Ogni gioco ha tre medaglie, e chi hai superato può tornare a riprendersi il posto: te lo
+scrive per posta. Un gettone costa 10 CR; il primo posto in una sala paga 250 CR, per i primi tre della settimana.
+
+![Una sala giochi: i cabinati liberi e chi c'è da battere](docs/img/sala-giochi.jpg)
+
+<img src="docs/img/cabinato.jpg" width="640" alt="Dal telefono: una partita a Swarm con i comandi a tocco, e un bar">
+
 ## ReticoloNet
 
 Dentro il deck c'è una rete IRC come quelle del 1996: è lì che i giocatori si parlano, trattano e si sfidano.
@@ -463,13 +503,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **860 traguardi**: 215 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **888 traguardi**: 222 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 878 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 906 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 878 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 906 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -504,6 +544,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.40.0 | 23 dicembre 2026 | Porte aperte: quindici botteghe in cui entrare, commissioni e regali, sei cabinati con i record degli abitanti da battere |
 | 0.39.0 | 23 dicembre 2026 | Figurine: un'icona per ognuno degli 860 traguardi e delle 18 imprese, abitanti che per strada somigliano al loro ritratto, marciapiedi più vivi |
 | 0.38.0 | 23 dicembre 2026 | Luoghi: strade delle 73 città e trenta stanze ridisegnate da capo, con luci, riflessi e meteo; tutti i ritratti ricontrollati |
 | 0.37.1 | 23 dicembre 2026 | Facce: 365 ritratti, uno diverso per ogni abitante, ricavati dai ritratti PixelLab dello schedario |
@@ -589,7 +630,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 40 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 41 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-soc.ts 7099      # sala operativa blu: presidi, sensori come prova, analista (AETHER_DEV=1 AETHER_FAST=1)
@@ -669,17 +710,22 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/social.ts` | Crew, duelli, scambi e crediti fra giocatori |
 | `server/crowd.ts`, `server/crowd-gen.ts`, `server/crowd-text.ts`, `server/crowd-stories.ts`, `shared/crowd.ts` | La gente: 365 persone generate da un seme, agende, legami, momenti, storie, ritrovi, piaceri |
 | `client/src/views/Crowd.tsx`, `client/src/faces.ts` | La scheda Persone: la strada, i colori delle figurine, la scheda di una persona |
+| `server/shops.ts`, `shared/shops.ts` | Le botteghe: orari, commissioni, regali, borsa, classifiche delle sale giochi |
+| `shared/arcade.ts`, `shared/arcade-bots.ts` | I motori dei sei cabinati, uguali per client e server, la registrazione dei tasti e gli automi che li provano |
+| `client/src/views/Storefront.tsx`, `client/src/views/Cabinet.tsx` | La bottega aperta, le porte sotto la strada, i regali; il cabinato, i comandi a tocco e la classifica |
+| `client/src/shop-art.ts`, `client/src/shop-rooms-a.ts`, `client/src/shop-rooms-b.ts`, `client/src/arcade-art.ts` | Gli interni delle quindici botteghe; la grafica dei sei giochi |
+| `scripts/arcade-sim.ts` | Fa giocare gli automi a varie bravure e stampa punti, durata e tempi: serve a tarare medaglie e record |
 | `client/src/pix.ts` | Il motore delle scene: materia, luce, riflessi, nebbia e una tavolozza fissa di 256 colori |
 | `client/src/street-art.ts`, `client/src/towns-art.ts` | Le strade: palazzi, botteghe, cielo e meteo; lo stile e il monumento di ogni città |
 | `client/src/figure.ts`, `client/src/folk-art.ts` | Le figurine: corpo, pettinature, vestiti e pose; chi è alla finestra, i passanti, la memoria dei disegni già fatti |
 | `client/src/street-life.ts` | Le scenette sui marciapiedi (musicisti, carretti, ragazzi, piccioni…), bici e scooter |
 | `client/src/badges.tsx`, `client/src/ach-data.ts` | L'icona di un traguardo o di un'impresa, anche spenta o colorata a metà; dove sta ognuna nei fogli |
-| `scripts/badges/` | Le icone dei traguardi: disegna le 878 icone e i fogli in `client/public/art/ach/` (`python3 scripts/badges/build.py`) |
+| `scripts/badges/` | Le icone dei traguardi: disegna le 906 icone e i fogli in `client/public/art/ach/` (`python3 scripts/badges/build.py`) |
 | `scripts/faces/` | I ritratti degli abitanti: smonta i cento ritratti PixelLab dello schedario e ne ricava uno diverso per ognuno dei 365 (`python3 scripts/faces/build.py`) |
 | `server/places.ts`, `server/place-text.ts`, `server/place-scenes.ts`, `server/doc-text.ts`, `shared/places.ts` | Dentro i sistemi: stanze dei mestieri, quadri, leve, documenti, giornate e le operazioni che ne nascono |
 | `client/src/views/Place.tsx`, `client/src/place-art.ts` | La stanza nella Console, il lettore dei documenti, le giornate sulla mappa; chi c'è nella stanza e la ronda di notte |
 | `client/src/room-kit.ts`, `client/src/rooms-a.ts`, `client/src/rooms-b.ts` | I mobili, le lampade e gli schermi; le trenta stanze |
-| `scripts/scenes.ts` | Disegna strade, stanze e figurine senza browser e scrive un PNG: per guardarle tutte e per le figure di questa pagina |
+| `scripts/scenes.ts` | Disegna strade, stanze, botteghe, cabinati e figurine senza browser e scrive un PNG: per guardarle tutte e per le figure di questa pagina |
 | `server/irc-crowd.ts` | Che cosa dicono gli abitanti su ReticoloNet, e come rispondono |
 | `server/irc.ts`, `server/irc-text.ts` | ReticoloNet: canali, comandi, bot; MOTD, chiacchiere e voci di corridoio |
 | `server/admin.ts` | Il pannello dell'amministratore |
@@ -732,6 +778,14 @@ node scripts/scenes.ts rooms stanze.png 213 2 3 casino hotel,21 radar,2
 
 ```bash
 node scripts/scenes.ts folk figurine.png 420 3 1 walk phone,40 sit,80 guitar,120
+```
+
+```bash
+node scripts/scenes.ts shops botteghe.png 213 2 3 cafe,9,Vienna libri,16,Lisbona giochi,22,Seul
+```
+
+```bash
+node scripts/scenes.ts cabs cabinati.png 160 3 3 coax,4200 swarm,1500 nightline,2800
 ```
 
 

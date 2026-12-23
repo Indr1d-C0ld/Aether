@@ -1,6 +1,8 @@
 // Disegna strade e stanze in Node, senza browser, e scrive un PNG ingrandito: serve a guardarle tutte e a fare le figure del README.
 //   node scripts/scenes.ts rooms  <file.png> <larghezza> <scala> <colonne> "mestiere[,ora[,luci[,aperta[,ms[,fatto]]]]]" …
 //   node scripts/scenes.ts street <file.png> <larghezza> <scala> <colonne> "città,ora[,meteo[,insegne[,ms]]]" …
+//   node scripts/scenes.ts shops  <file.png> <larghezza> <scala> <colonne> "bottega[,ora[,città[,aperta[,ms]]]]" …
+//   node scripts/scenes.ts cabs   <file.png> 160 <scala> <colonne> "gioco[,passo a cui fermarsi[,bravura da 0 a 1[,seme]]]" …
 //   node scripts/scenes.ts folk   <file.png> <larghezza> <scala> <colonne> "posa[,da quale abitante[,camice o altro[,cappello]]]" …
 // Stampa per ognuna i ms della prima immagine, quelli delle successive e quanti colori usa.
 import { deflateSync } from "node:zlib";
@@ -8,6 +10,11 @@ import { writeFileSync } from "node:fs";
 import { RESIDENTS } from "../server/crowd-gen.ts";
 import { ACTS } from "../shared/crowd.ts";
 import { drawPlace, PLACE_H } from "../client/src/place-art.ts";
+import { drawShop } from "../client/src/shop-art.ts";
+import { drawCab, fxStep, newFx } from "../client/src/arcade-art.ts";
+import { start, step, type CabId } from "../shared/arcade.ts";
+import { bot } from "../shared/arcade-bots.ts";
+import { cabsOf, isOpen, shopsOf, type ShopKind } from "../shared/shops.ts";
 import { person, type Kit, type Pose } from "../client/src/folk-art.ts";
 import { Pix } from "../client/src/pix.ts";
 import { drawStreet, STREET_H } from "../client/src/street-art.ts";
@@ -41,23 +48,34 @@ const colori = (tt: Tela[]) => { const s = new Set<number>(); for (const t of tt
 const KINDS = ["neg", "ban", "uff", "pol", "osp", "tv", "uni", "gov", "tel", "imp", "lab", "mil", "mer"];
 function strada(city: string, hour: number, weather: string, seed = 1, n = 6, signs = 3): any {
   const out = Object.keys(ACTS);
-  return { city, clock: "", hour, weather, asleep: hour < 6 ? 4 : 1, working: 1, home: 2, all: n + 2, signs: Array.from({ length: signs }, (_, i) => ({ nodeId: String(i), label: "", kind: KINDS[(i * 3 + seed) % 13] })),
+  return { city, shops: shopsOf(city).map((kind: ShopKind) => ({ kind, open: isOpen(kind, hour) })), clock: "", hour, weather, asleep: hour < 6 ? 4 : 1, working: 1, home: 2, all: n + 2, signs: Array.from({ length: signs }, (_, i) => ({ nodeId: String(i), label: "", kind: KINDS[(i * 3 + seed) % 13] })),
     people: Array.from({ length: n }, (_, i) => { const r = RESIDENTS[(seed * 37 + i * 11) % 365]!; return { id: r.id, name: null, handle: null, trade: "", act: ACTS[out[(seed * 5 + i * 7) % out.length]!]!.label, place: null, trust: i % 3 ? 0 : 10, face: { id: r.id, sex: r.sex }, story: i === 2 }; }) };
 }
 const volti = (seed: number, n: number) => Array.from({ length: n }, (_, i) => { const r = RESIDENTS[(seed * 41 + i * 17) % 365]!; return { id: r.id, sex: r.sex }; });
 
 const [what, file, w, k, cols, ...list] = process.argv.slice(2);
-if (!file || !list.length) throw new Error("uso: node scripts/scenes.ts rooms|street|folk <file.png> <larghezza> <scala> <colonne> \"…\" …");
+if (!file || !list.length) throw new Error("uso: node scripts/scenes.ts rooms|street|shops|cabs|folk <file.png> <larghezza> <scala> <colonne> \"…\" …");
 const W = +w!;
 const tt = list.map((d, i) => {
   const a = d.split(",");
-  const t = new Tela(W, what === "rooms" ? PLACE_H : what === "folk" ? 48 : STREET_H);
+  const t = new Tela(W, what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : STREET_H);
   const g = t as unknown as CanvasRenderingContext2D;
   let draw: (ms: number) => void;
   if (what === "rooms") {
     const [dept, h = "14", lit = "1", open = "1", , fatto] = a;
     const v = { dept, lit: lit === "1", open: open === "1", hour: +h, crew: volti(i + 1, 3), day: fatto ? [{ id: "fatto", now: true }] : [] } as unknown as Parameters<typeof drawPlace>[2];
     draw = (ms) => drawPlace(g, W, v, ms);
+  } else if (what === "shops") {
+    const [kind, h = "14", city = "Austin", open = "1"] = a;
+    const row = (x: { id: string; sex: string }) => ({ id: x.id, face: x });
+    const [keeper, ...people] = volti(i + 3, 4).map(row);
+    const v = { city, kind, hour: +h, open: open === "1", keeper, people, cabs: kind === "giochi" ? cabsOf(city).map((id) => ({ id })) : null } as unknown as Parameters<typeof drawShop>[2];
+    draw = (ms) => void drawShop(g, W, v, ms);
+  } else if (what === "cabs") {
+    const [id, end = "1200", k = "0.9", seed = "7"] = a as [CabId, string?, string?, string?];
+    const s = start(id, +seed), f = newFx(), p = bot(id, +k, +seed);
+    while (s.t < +end && !s.over) step(id, s, p(s)), fxStep(id, s, f);
+    draw = () => drawCab(g, id, s, f, (s.t * 1000) / 60);
   } else if (what === "folk") {
     const [pose, from = "0", coat, hat] = a;
     draw = (ms) => {
@@ -72,7 +90,7 @@ const tt = list.map((d, i) => {
     };
   } else {
     const v = { ...strada(a[0]!, +(a[1] ?? 12), a[2] || "sereno", i + 1, 6, +(a[3] ?? 2)), day: +(a[5] ?? 0) };
-    draw = (ms) => drawStreet(g, W, v, ms, null);
+    draw = (ms) => drawStreet(g, W, v, ms, null, a[6] ? `shop:${a[6]}` : null);
   }
   const end = +(a[4] ?? 7300);
   const t0 = performance.now();

@@ -85,6 +85,8 @@ async function follow(b: Bot, stop?: string) {
     else if (st.wait) await sleep(250);
     else errors.push(`${st.id}: passo senza azione`);
     if (r && !r.ok) errors.push(`${st.id}: ${r.error}`);
+    // la mossa è partita: prima di guardare il passo dopo si aspetta lo stato nuovo, che su una macchina carica può tardare
+    if (r?.ok) for (let k = 0; k < 40 && b.state() === s; k += 1) await sleep(50);
     if (errors.length > 4) break;
   }
   return { seen, errors, ui };

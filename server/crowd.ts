@@ -15,6 +15,7 @@ import { RESIDENTS, TIE, TOWNS, agendaOf, atLocal, fits, gathersIn, hash, localD
 import { BACK, HAND_SAY, HELLO, JOB_JAIL, JOB_KO, JOB_OK, MOMENTS, MOTIVES_BLUE, MOTIVES_RED, TALK_BAD, TALK_GOOD, TALK_SO, TOPIC } from "./crowd-text.ts";
 import { TALES, taleById, type Fx, type Opt, type Tale } from "./crowd-stories.ts";
 import { WEATHER } from "../shared/crowd.ts";
+import { isOpen, shopsOf } from "../shared/shops.ts";
 
 type R = { ok: boolean; error?: string; note?: string; data?: unknown };
 type Know = { t: number; at: number; drink: number; hand: number; intro: number; ok?: boolean };
@@ -972,7 +973,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
     return {
       city, clock: clockLabel(t.x, now()), hour: h, weather: skyNow(t),
       people: rows.filter((x) => x.s.act !== "dorme").map((x) => streetRow(a, x.r)).sort((x, y) => y.trust - x.trust),
-      asleep: rows.filter((x) => x.s.act === "dorme").length, working: rows.filter((x) => ACTS[x.s.act]?.at === "lavoro").length, home: rows.filter((x) => ACTS[x.s.act]?.at === "casa").length, signs, all: here.length,
+      asleep: rows.filter((x) => x.s.act === "dorme").length, working: rows.filter((x) => ACTS[x.s.act]?.at === "lavoro").length, home: rows.filter((x) => ACTS[x.s.act]?.at === "casa").length, signs, all: here.length, shops: shopsOf(city).map((kind) => ({ kind, open: isOpen(kind, h) })),
     };
   }
   let guards = { world: -1, map: new Map<string, Resident>() };
@@ -1174,7 +1175,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
     },
     /** Quello che serve alle stanze dei mestieri (server/places.ts). */
     api: {
-      meet, addTrust, met, trust, say, note, townOf, tradeOf, jobOf, jailed, slotNow, tiesNow, gift, near, extra, tonight, skyNow,
+      row: streetRow, hourAt, unreachable, clock: (t: Town) => clockLabel(t.x, now()), meet, addTrust, met, trust, say, note, townOf, tradeOf, jobOf, jailed, slotNow, tiesNow, gift, near, extra, tonight, skyNow,
       secret: (a: AgentDoc) => ((dirty = true), secret(a)),
       free(r: Resident) {
         delete over(r.id).jail;

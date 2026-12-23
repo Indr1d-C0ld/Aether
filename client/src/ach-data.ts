@@ -1,6 +1,6 @@
 // Generato da scripts/badges/build.py: non modificare a mano.
 // Dove sta l'icona di ogni traguardo: foglio e riga (una colonna per grado); per le imprese, la casella.
-export const ACH_ROWS: Record<string, number> = { intrusione: 41, dati: 16, sociale: 28, difesa: 26, denaro: 16, contratti: 11, esplorazione: 22, sistemi: 18, giustizia: 11, mercato: 17, carriera: 9, imprese: 5 };
+export const ACH_ROWS: Record<string, number> = { intrusione: 41, dati: 16, sociale: 32, difesa: 26, denaro: 16, contratti: 11, esplorazione: 23, sistemi: 18, giustizia: 11, mercato: 17, carriera: 11, imprese: 5 };
 export const ACH_AT: Record<string, [string, number]> = {
   "t:proxy": ["intrusione", 0],
   "t:firewall": ["intrusione", 1],
@@ -86,7 +86,11 @@ export const ACH_AT: Record<string, [string, number]> = {
   "cr:friend": ["sociale", 24],
   "cr:hand": ["sociale", 25],
   "cr:meet": ["sociale", 26],
-  "a:crewDonate": ["sociale", 27],
+  "sh:deal": ["sociale", 27],
+  "gift:hit": ["sociale", 28],
+  "arc:play": ["sociale", 29],
+  "arc:beat": ["sociale", 30],
+  "a:crewDonate": ["sociale", 31],
   "den:caught": ["difesa", 0],
   "m:audit": ["difesa", 1],
   "z:nastri": ["difesa", 2],
@@ -162,6 +166,7 @@ export const ACH_AT: Record<string, [string, number]> = {
   "cr:cities": ["esplorazione", 19],
   "pl:dept": ["esplorazione", 20],
   "pl:find": ["esplorazione", 21],
+  "sh:kinds": ["esplorazione", 22],
   "a:sys": ["sistemi", 0],
   "sys:blackout": ["sistemi", 1],
   "sys:shutdown": ["sistemi", 2],
@@ -211,12 +216,14 @@ export const ACH_AT: Record<string, [string, number]> = {
   "law:rally": ["carriera", 0],
   "cr:story": ["carriera", 1],
   "cr:good": ["carriera", 2],
-  "$xp": ["carriera", 3],
-  "$fame": ["carriera", 4],
-  "$credits": ["carriera", 5],
-  "days": ["carriera", 6],
-  "a:buyTool": ["carriera", 7],
-  "a:buyHw": ["carriera", 8],
+  "arc:medals": ["carriera", 3],
+  "arc:top": ["carriera", 4],
+  "$xp": ["carriera", 5],
+  "$fame": ["carriera", 6],
+  "$credits": ["carriera", 7],
+  "days": ["carriera", 8],
+  "a:buyTool": ["carriera", 9],
+  "a:buyHw": ["carriera", 10],
 };
 export const FEAT_AT: Record<string, number> = {
   first: 0,

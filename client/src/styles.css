@@ -926,6 +926,12 @@ select:focus {
   z-index: 90;
   width: min(360px, calc(100vw - 28px));
 }
+/* mentre si gioca a un cabinato i comandi a tocco stanno in basso: gli avvisi vanno in alto, e non si prendono i tocchi */
+body:has(.cab-game) .toasts {
+  top: 8px;
+  bottom: auto;
+  pointer-events: none;
+}
 .toast {
   padding: 8px 12px;
   background: var(--panel-2);
@@ -4142,7 +4148,12 @@ button.moment:hover {
   min-height: 40px;
 }
 .street {
-  overflow: hidden;
+  /* la strada è più larga della pagina: scorre lei, non allarga chi la contiene */
+  width: 0;
+  min-width: 100%;
+  overflow: auto hidden;
+  scrollbar-color: var(--line-hi) var(--deep);
+  scrollbar-width: thin;
   background: var(--void);
   border-bottom: 1px solid var(--line);
 }
@@ -4663,4 +4674,423 @@ button.board-row:focus-visible {
 }
 .days-list .later {
   opacity: 0.7;
+}
+
+/* ------------------------------------------------ le botteghe */
+.shop-head {
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+.shop-doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 132px), 1fr));
+  gap: 6px;
+}
+.shop-door {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  background: var(--deep);
+  color: var(--dim);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.shop-door:hover {
+  border-color: var(--faction);
+}
+.shop-door i {
+  flex: none;
+  width: 8px;
+  height: 14px;
+  background: #3a3e52;
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.5);
+}
+.shop-door.open {
+  color: var(--ink);
+}
+.shop-door.open i {
+  background: var(--amber);
+  box-shadow: 0 0 8px var(--amber);
+}
+.shop-door span {
+  display: grid;
+  min-width: 0;
+  line-height: 1.2;
+}
+.shop-door b {
+  font-size: 14px;
+  font-weight: normal;
+}
+.shop-door small {
+  font-size: 12px;
+}
+.who-sheet.shop-sheet {
+  width: min(860px, 100%);
+}
+.shop-sheet > .panel-head {
+  gap: 10px;
+}
+.shop-keeper .who-says.t-red {
+  color: var(--red);
+}
+.shop-sheet > .panel-head .label {
+  flex: 1;
+  min-width: 0;
+}
+.shop-clock {
+  font-size: 13px;
+}
+.shop-body {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.shop-body > .panel-body {
+  gap: 16px;
+  padding: 14px;
+}
+.shop-body section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.shop-keeper {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.shop-keeper > div {
+  display: grid;
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+}
+.shop-keeper p {
+  margin: 0;
+  font-size: 14px;
+}
+.shop-keeper .who-says {
+  font-size: 15px;
+}
+.shop-face {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.chip.shop-trip {
+  display: block;
+  margin: 0;
+  padding: 7px 10px;
+  font-size: 13px;
+  white-space: normal;
+}
+.shop-opts {
+  padding: 8px;
+  border: 1px solid var(--faction);
+}
+.shop-bag {
+  margin: 0;
+  font-size: 13px;
+}
+.who-acts .btn.on {
+  border-color: var(--faction);
+}
+
+/* ------------------------------------------------ i cabinati */
+.cab-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 8px;
+}
+.cab-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--c);
+  background: var(--deep);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.cab-card:hover:not(:disabled) {
+  border-color: var(--c);
+}
+.cab-card:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.cab-card canvas {
+  flex: none;
+  width: 120px;
+  height: 108px;
+  background: #05060f;
+}
+.cab-card-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.cab-card-text b {
+  color: var(--c);
+  font-family: var(--pixel);
+  font-size: 22px;
+  font-weight: normal;
+  line-height: 1;
+}
+.cab-medal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.cab-medal i,
+.cab-pars i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: inset -2px -2px 0 rgb(0 0 0 / 0.35);
+}
+.cab-panel,
+.cab-game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 0 14px;
+}
+.cab-screen {
+  position: relative;
+  justify-self: center;
+  margin: 0 auto;
+  background: #05060f;
+  box-shadow:
+    0 0 0 2px #22263a,
+    0 0 28px rgb(90 120 255 / 0.18);
+}
+.cab-screen::after {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(rgb(0 0 0 / 0.11) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at center, transparent 62%, rgb(0 0 0 / 0.34));
+  content: "";
+  pointer-events: none;
+}
+.cab-screen canvas {
+  display: block;
+  image-rendering: pixelated;
+}
+.cab-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  padding: 0 12px;
+}
+.cab-side {
+  display: flex;
+  flex: 1 1 240px;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  max-width: 420px;
+}
+.cab-how {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.cab-go {
+  min-height: 52px;
+  font-size: 17px;
+}
+.cab-end {
+  display: grid;
+  gap: 5px;
+  font-size: 14px;
+}
+.cab-score {
+  color: var(--c);
+  font-family: var(--pixel);
+  font-size: 46px;
+  font-weight: normal;
+  line-height: 0.95;
+}
+.cab-pars {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  justify-content: center;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.cab-boards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+  padding: 0 12px;
+}
+.cab-board ol {
+  display: grid;
+  gap: 1px;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cab-board li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+  min-height: 30px;
+  padding: 0 8px;
+  background: var(--deep);
+  font-size: 14px;
+}
+.cab-board li.me {
+  background: rgb(255 210 61 / 0.13);
+  color: var(--amber);
+}
+.cab-board li .linklike {
+  min-height: 30px;
+  text-align: left;
+}
+.cab-board b {
+  font-family: var(--pixel);
+  font-size: 19px;
+  font-weight: normal;
+}
+.cab-pos {
+  color: var(--dim);
+}
+.cab-game {
+  justify-items: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.cab-stage {
+  position: relative;
+}
+.cab-pause {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  gap: 10px;
+  align-content: center;
+  justify-items: center;
+  background: rgb(5 6 15 / 0.82);
+}
+.cab-pause b {
+  font-family: var(--pixel);
+  font-size: 30px;
+  font-weight: normal;
+}
+.cab-pause .btn {
+  min-width: 190px;
+  min-height: 46px;
+}
+.cab-keys {
+  margin: 0;
+  padding: 0 12px;
+  font-size: 14px;
+  text-align: center;
+}
+.cab-pads {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 460px;
+  padding: 0 14px;
+}
+.cab-pads.one,
+.cab-pads.cross {
+  justify-content: center;
+}
+.cab-dir {
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+.cab-dir.cross {
+  grid-template: repeat(3, 58px) / repeat(3, 58px);
+}
+.cab-dir.sides {
+  grid-template: 92px / repeat(2, minmax(72px, 1fr));
+  flex: 1 1 160px;
+  gap: 6px;
+  max-width: 200px;
+}
+.cab-dir i {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--line-hi);
+  background: linear-gradient(#2a2e44, #171a2a);
+  color: var(--ink);
+  font-size: 22px;
+  font-style: normal;
+  pointer-events: none;
+}
+.cab-dir i.u {
+  grid-area: 1 / 2;
+}
+.cab-dir.cross i.l {
+  grid-area: 2 / 1;
+}
+.cab-dir.cross i.r {
+  grid-area: 2 / 3;
+}
+.cab-dir i.d {
+  grid-area: 3 / 2;
+}
+.cab-dir i.on {
+  background: var(--faction);
+  color: var(--void);
+}
+.cab-btn {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  border: 3px solid #5a1420;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, #ff9aa4, #e0303f 45%, #96182a);
+  color: #fff;
+  font-family: var(--pixel);
+  font-size: 22px;
+  touch-action: none;
+}
+.cab-btn.brake {
+  width: 64px;
+  height: 64px;
+  border-color: #4a3a10;
+  background: radial-gradient(circle at 36% 30%, #ffe9a0, #d8a020 45%, #8a6410);
+  color: #22180a;
+  font-size: 18px;
+}
+.cab-pads.one .cab-btn {
+  width: 124px;
+  height: 124px;
+  font-size: 34px;
+}
+.cab-btn.on {
+  filter: brightness(1.35);
+  transform: translateY(2px);
 }

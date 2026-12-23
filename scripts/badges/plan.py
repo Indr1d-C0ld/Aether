@@ -49,6 +49,13 @@ op:mole = mole | mole 0 -7 *.6; mole -8 6 *.6; mole 8 6 *.6 | pawn:white -9 1 *.
 bbs:deface = ^face:skin 0 -7 *.85; wall 0 14 *1.3; hand -8 1 *.3; hand 8 1 *.3 ~ | spray:magenta -4 2 *.95; heart:magenta 9 -4 *.5 | frame; quill 6 4 *.75 | neon:BBS/red 0 -3; spray:lime 6 9 *.5
 pl:lever = button; ask 9 -9 *.5 | knobs | mixer 0 -3 *.95; hand:skin 3 9 *.55 | globe 0 -5 *.8; lever 0 9 *.7
 pl:day = sun -3 -3 *.9; cloud 6 6 *.65 | stopw:green | glassh | cal; hand:skin/point -3 9 *.6
+sh:kinds = door -2 1 *.9; bell 9 -10 *.5 | bread -8 -6 *.6; coffee 8 -6 *.6; flower -7 8 *.55; cam 8 8 *.5 | stall | shop 0 2; crown 0 -12 *.6
+sh:deal = shoe 0 2 *.95; coin 9 -9 *.45 | cart 0 3 *.95; bread -1 -7 *.55; flower 8 -9 *.45 | clip -2 0 *.95; coffee 8 7 *.5 | shop 0 -5 *.7; crowdp:violet/orange/cyan 0 8 *.6
+gift:hit = gift:red -1 1 *.95; check 9 8 *.6 | gift:blue 0 4 *.8; eye 0 -10 *.65 | hand:skin/palm 0 7 *.85; gift:green 0 -6 *.6 | openbox 0 6 *.95; gift:cyan -7 -6 *.5; gift:orange 7 -7 *.5; gift:violet 0 -11 *.4
+arc:play = coin | joy | coins 0 4 *.85; joy 0 -8 *.55 | arcade 0 -1; house 9 9 *.45
+arc:beat = podium 0 4 *.9; xmark 0 -9 *.55 | podium 4 4 *.8; bust:red/brown -9 -4 *.5 @-65 | arcade -4 0 *.85; eraser 8 7 *.6 | arcade 0 2 *.9; star -9 -11 *.4; star 0 -13 *.5; star 9 -11 *.4
+arc:medals = medal:3/copper | medal:3/copper -9 -3 *.6; medal:2/silver 0 5 *.65; medal:1/gold 9 -3 *.6 | bust:blue/orange 0 -2 *.9; medal:1/gold 0 9 *.5 | medal:6/gold 0 1; sparks
+arc:top = podium 0 2 *.95; joy 0 -9 *.5 | arcade -8 2 *.6; arcade 8 2 *.6; arcade 0 4 *.7; crown 0 -12 *.55 | crown 0 -8 *.75; joy 0 5 *.75 | arcade 0 2 *.85; laurel; crown 0 -12 *.5
 
 # ---------------------------------------------------------------- dati
 t:copy = doc -5 -3 *.85; doc 5 3 *.85 | folders | cart 0 4; docs 1 -8 *.6 | column -11 0 *.8; column 11 0 *.8; scroll 0 1 *.8

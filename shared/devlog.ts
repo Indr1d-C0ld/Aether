@@ -7,6 +7,29 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.40.0",
+    date: "2026-12-23",
+    title: "Porte aperte",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "Le botteghe si aprono. Ogni città ne ha otto, su quindici mestieri: tocca una porta per strada, o scegli dall'elenco sotto. Dentro trovi un interno disegnato, chi ci lavora e chi è passato in quel momento.",
+      "Ogni bottega ha qualcosa da fare: ascoltare vicino al telefono del caffè, cambiarti la faccia dal barbiere, uscire dalla porta sul vicolo del negozio di vestiti. Fino a otto commissioni al giorno, con gli orari del posto: di notte molte sono chiuse.",
+      "In sala giochi si gioca davvero: sei cabinati nuovi, quattro per sala, con i comandi a tocco sul telefono. Da battere ci sono i punteggi di chi vive lì. La classifica riparte ogni lunedì, le medaglie restano, e chi superi può tornare a riprendersi il posto.",
+      "Puoi fare regali. Si comprano nelle botteghe, si portano in borsa e si danno dalla scheda di una persona: chi conosci bene ti lascia capire che cosa vorrebbe.",
+      "Le strade sono più lunghe, e sul telefono si scorrono con un dito. Ci sono 28 traguardi nuovi, ognuno con la sua icona.",
+    ],
+    en: {
+      title: "Open Doors",
+      items: [
+        "The shops are open. Every city has eight of them, from fifteen trades: tap a door on the street, or pick one from the list below. Inside you'll find a pixel art interior, whoever works there and whoever happened to drop by.",
+        "Every shop has something to do: listen in near the café phone, change your face at the barber's, leave the clothing store by the alley door. Up to eight errands a day, on local opening hours: at night many are closed.",
+        "At the arcade you really play: six new cabinets, four per arcade, with touch controls on the phone. The scores to beat belong to the people who live there. The board restarts every Monday, medals are yours to keep, and anyone you pass may come back for their spot.",
+        "You can give gifts. You buy them in the shops, carry them in your bag and hand them over from a person's card: people you know well let you guess what they'd like.",
+        "Streets are longer, and on the phone you scroll them with a finger. There are 28 new achievements, each with its own icon.",
+      ],
+    },
+  },
+  {
     v: "0.39.0",
     date: "2026-12-23",
     title: "Figurine",

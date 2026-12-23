@@ -34,6 +34,7 @@ import { installHeist } from "./heist.ts";
 import { installAway } from "./away.ts";
 import { installRooms } from "./rooms.ts";
 import { installCrowd } from "./crowd.ts";
+import { installShops } from "./shops.ts";
 import { installPlaces } from "./places.ts";
 import { isResidentHandle } from "./crowd-gen.ts";
 import type { AdminSession } from "../shared/admin.ts";
@@ -295,6 +296,7 @@ const heist = installHeist(game, orgs);
 const den = installRooms(game);
 const crowd = installCrowd(game, orgs);
 const places = installPlaces(game, { orgs, zones, stocks, crowd });
+const shops = installShops(game, crowd);
 const away = installAway(game, orgs);
 
 const bbsAdminAct = bbs.adminAct;
@@ -559,7 +561,7 @@ function pushState(agentId: string, full = false) {
 }
 
 /** I moduli che tengono uno stato proprio. */
-const modules = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away, heist, den, crowd, places };
+const modules = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away, heist, den, crowd, places, shops };
 function saveAll() {
   // un modulo che non riesce a salvare non deve impedirlo agli altri
   for (const [name, m] of Object.entries(modules))

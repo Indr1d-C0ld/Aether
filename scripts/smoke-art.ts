@@ -1,5 +1,5 @@
 // La grafica: ogni traguardo e ogni impresa hanno la loro icona nei fogli, l'avviso la porta con sé, le figurine per strada
-// sono diverse una dall'altra e le strade si disegnano in ogni città, a ogni ora e con ogni tempo.
+// sono diverse una dall'altra, le strade si disegnano in ogni città, a ogni ora e con ogni tempo, e così le botteghe e i cabinati.
 // Uso: scripts/test-all.sh
 import { existsSync, readFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
@@ -7,7 +7,12 @@ import WebSocket from "ws";
 import { ACH_AT, ACH_ROWS, FEAT_AT } from "../client/src/ach-data.ts";
 import { lookOf } from "../client/src/faces.ts";
 import { paint, type Dress, type Pose } from "../client/src/figure.ts";
-import { drawStreet } from "../client/src/street-art.ts";
+import { drawCab, fxStep, newFx } from "../client/src/arcade-art.ts";
+import { SHOP_H, drawShop } from "../client/src/shop-art.ts";
+import { drawStreet, streetWidth } from "../client/src/street-art.ts";
+import { CABS, CAB_H, CAB_W, start, step } from "../shared/arcade.ts";
+import { bot } from "../shared/arcade-bots.ts";
+import { SHOPS, SHOP_KINDS, cabsOf, isOpen, shopsOf } from "../shared/shops.ts";
 import { hash } from "../client/src/pix.ts";
 import { ONE } from "../shared/achievements-one.ts";
 import { TRACKS, achDesc, achId } from "../shared/achievements.ts";
@@ -83,14 +88,48 @@ check(`ogni impresa ha la sua icona (${FEATS.length})`, !noFeat.length && Object
   const cities = [...new Set(RESIDENTS.map((r) => r.city))];
   const skies = ["sereno", "nuvole", "pioggia", "temporale", "neve", "nebbia", "vento", "afa"];
   const errs: string[] = [];
+  const doors: string[] = [];
   let n = 0;
   cities.forEach((city, i) => {
     const hour = (hash(city) % 48) / 2;
     const weather = skies[i % skies.length]!;
-    const v = { city, clock: "", hour, weather, asleep: 1, working: 1, home: 1, all: 4, signs: [], people: [] } as unknown as StreetView;
-    try { for (const t of [1000, 19000, 33000]) drawStreet(g, 240, v, t, null), (n += 1); } catch (e) { errs.push(`${city} ${hour} ${weather}: ${String(e)}`); }
+    const v = { city, clock: "", hour, weather, asleep: 1, working: 1, home: 1, all: 4, signs: [], people: [], shops: shopsOf(city).map((kind) => ({ kind, open: isOpen(kind, hour) })) } as unknown as StreetView;
+    try { const w = streetWidth(v, 0); for (const t of [1000, 33000]) drawStreet(g, 240, v, t, null), (n += 1); const h = drawStreet(g, w, v, 19000, null); n += 1; if (shopsOf(city).some((k) => !h.some((q) => q.id === `shop:${k}` && q.x + q.w > 0 && q.x < w))) doors.push(city); } catch (e) { errs.push(`${city} ${hour} ${weather}: ${String(e)}`); }
   });
   check(`${cities.length} città disegnate, ${n} immagini`, !errs.length, errs.slice(0, 3).join(" | "));
+  check("in ogni strada le otto botteghe hanno una porta che si può toccare", !doors.length, doors.slice(0, 5).join());
+}
+
+// ---------------------------------------------------------------- le botteghe e i cabinati
+{
+  let last: Uint8ClampedArray | null = null;
+  const g = { createImageData: (w: number, h: number) => ({ width: w, height: h, data: new Uint8ClampedArray(w * h * 4) }), putImageData: (im: { data: Uint8ClampedArray }) => void (last = im.data) } as unknown as Parameters<typeof drawShop>[0];
+  const colors = () => { const s = new Set<number>(); for (let i = 0; i < last!.length; i += 4) s.add((last![i]! << 16) | (last![i + 1]! << 8) | last![i + 2]!); return s.size; };
+  const errs: string[] = [], many: string[] = [], hits: string[] = [];
+  const folk = RESIDENTS.slice(0, 5).map((r) => ({ id: r.id, name: r.name, sex: r.sex, act: "cammina", face: r }));
+  for (const kind of SHOP_KINDS) for (const open of [true, false]) for (const w of [180, 440]) {
+    try {
+      const v = { city: "Roma", kind, hour: open ? 15 : 3, open, keeper: null, people: open ? folk : [], cabs: kind === "giochi" ? cabsOf("Roma").map((id) => ({ id })) : null } as unknown as Parameters<typeof drawShop>[2];
+      const h = drawShop(g, w, v, 5000, null);
+      if (colors() > 256) many.push(`${kind} ${w}: ${colors()}`);
+      if (open && kind === "giochi" && h.filter((q) => q.id.startsWith("cab:")).length !== 4) hits.push(`${w}`);
+      if (last!.length !== w * SHOP_H * 4) errs.push(`${kind}: misura`);
+    } catch (e) { errs.push(`${kind} ${w}: ${String(e)}`); }
+  }
+  check(`${SHOP_KINDS.length} botteghe, aperte e chiuse, su due larghezze`, !errs.length && SHOP_KINDS.every((k) => SHOPS[k]), errs.slice(0, 3).join(" | "));
+  check("in sala si toccano quattro cabinati", !hits.length, hits.join());
+  const bugs: string[] = [];
+  for (const c of CABS) {
+    try {
+      const s = start(c.id, 5), f = newFx(), p = bot(c.id, 0.8, 5);
+      let blank = 0;
+      for (let i = 0; i < 4000 && !s.over; i += 1) { step(c.id, s, p(s)), fxStep(c.id, s, f); if (i % 200 === 0) { drawCab(g, c.id, s, f, i * 17); const n = colors(); if (n > 256) many.push(`${c.id} ${i}: ${n}`); if (n < 12) blank += 1; } }
+      drawCab(g, c.id, s, f, 9999, true, true);
+      if (blank || last!.length !== CAB_W * CAB_H * 4) bugs.push(c.id);
+    } catch (e) { bugs.push(`${c.id}: ${String(e)}`); }
+  }
+  check(`${CABS.length} cabinati, dalla prima all'ultima immagine`, !bugs.length, bugs.join(" | "));
+  check("botteghe e cabinati stanno in 256 colori", !many.length, many.slice(0, 6).join(" | "));
 }
 
 // ---------------------------------------------------------------- l'avviso con l'icona

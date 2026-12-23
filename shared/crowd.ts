@@ -2,6 +2,8 @@
 // apre un bar, chi guida un taxi, chi fa la guardia di notte. Ognuno ha un'agenda che si svolge all'ora vera della sua
 // città, degli amici, un carattere, e ogni tanto una storia in cui si può mettere le mani.
 
+import type { ShopDoor } from "./shops.ts";
+
 /** Cosa sa fare per te una persona, quando si fida. */
 export type Hand = "linea" | "chiavi" | "occhio" | "stampa" | "voce" | "merce";
 export const HAND: Record<Hand, { label: string; what: string }> = {
@@ -216,7 +218,7 @@ export type CrowdNow = {
 /** Il polso della gente, per la mappa: solo numeri e telefonate. */
 export type CrowdPulse = Pick<CrowdNow, "at" | "up" | "on" | "all" | "out" | "jobs" | "cities" | "calls">;
 export type Sign = { nodeId: string; label: string; kind: string };
-export type StreetView = { city: string; clock: string; hour: number; day?: number; weather: Weather; people: StreetRow[]; asleep: number; working: number; home: number; signs: Sign[]; all: number };
+export type StreetView = { city: string; clock: string; hour: number; day?: number; weather: Weather; people: StreetRow[]; asleep: number; working: number; home: number; signs: Sign[]; all: number; shops: ShopDoor[] };
 export type PlanRow = { pid: string; who: string; org: string; nodeId: string; at: number; helped: boolean; told: boolean };
 export type PersonView = {
   id: string;

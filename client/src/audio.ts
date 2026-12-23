@@ -3,6 +3,8 @@
 //
 // Bus: master → { musica, effetti }. Le impostazioni restano nel browser (localStorage).
 
+import { EV, type CabId } from "../../shared/arcade.ts";
+
 export type AudioSettings = { music: boolean; sfx: boolean; musicVol: number; sfxVol: number };
 
 const KEY = "aether.audio.v2";
@@ -251,6 +253,31 @@ export const sfx = {
     if (!s) return;
     tone(s.bus, lo, s.t, dur, 0.09, { type: "sine" });
     tone(s.bus, hi, s.t, dur, 0.09, { type: "sine" });
+  },
+  /** Il gettone che cade: due rimbalzi di metallo, poi il cabinato che si sveglia. */
+  coin: () => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    for (const [i, f] of [2100, 2650, 2380].entries()) fm(s.bus, f, s.t + i * 0.06, 0.09, 0.07, { ratio: 3.4, index: 1.6, decay: 0.07, sustain: 0.1, release: 0.05 });
+    for (const [i, f] of [392, 523, 659, 784].entries()) tone(s.bus, f, s.t + 0.26 + i * 0.07, 0.07, 0.035, { type: "square" });
+  },
+  /** I suoni dei cabinati: un chip a tre voci, con un timbro diverso per ogni gioco. ev: quello che è successo in questo passo. */
+  cab: (id: CabId, ev: number, score: number) => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    const w: OscillatorType = id === "coax" || id === "ringroad" ? "square" : id === "nightline" || id === "swarm" ? "sawtooth" : "triangle";
+    const n = (f: number, at: number, d: number, v: number, to?: number, type: OscillatorType = w) => tone(s.bus, f, s.t + at, d, type === "sawtooth" ? v * 0.7 : v, { type, ...(to ? { slideTo: to } : {}) });
+    const run = (l: number[], step: number, v: number, type: OscillatorType = "square") => l.forEach((f, i) => n(f, i * step, step * 1.1, v, undefined, type));
+    if (ev & EV.die) noise(s.bus, s.t, 0.4, 0.09, { type: "lowpass", freq: 1800, sweepTo: 160 }), n(420, 0, 0.5, 0.05, 60);
+    else if (ev & EV.level) run([523, 659, 784, 1047, 1319], 0.075, 0.04);
+    else if (ev & EV.perfect) run([784 + (score % 5) * 40, 1175 + (score % 5) * 40, 1568 + (score % 5) * 40], 0.05, 0.045, "triangle");
+    else if (ev & EV.gold) run([988, 1319, 1760], 0.05, 0.04);
+    else if (ev & EV.boom) noise(s.bus, s.t, 0.22, 0.07, { type: "lowpass", freq: 2600, sweepTo: 240 }), n(200, 0, 0.2, 0.05, 50, "triangle");
+    else if (ev & EV.eat) n(id === "firewall" ? 520 + (score % 7) * 60 : 660, 0, 0.07, 0.05, id === "firewall" ? undefined : 1180);
+    else if (ev & EV.shot) n(id === "nightline" ? 160 : 1250, 0, id === "nightline" ? 0.5 : 0.09, 0.035, id === "nightline" ? 700 : 240);
+    else if (ev & EV.drop) id === "antenna" ? (n(150, 0, 0.12, 0.09, 70, "triangle"), noise(s.bus, s.t, 0.07, 0.04, { type: "lowpass", freq: 900 })) : n(980, 0, 0.32, 0.022, 220);
+    else if (ev & EV.hit) n(300, 0, 0.05, 0.05, 220);
+    else if (ev & EV.bip) n(id === "ringroad" ? 440 : id === "nightline" ? 240 : 210, 0, 0.04, 0.03, id === "ringroad" ? 640 : undefined);
   },
   /** Il fischio a 2600 Hz che apre la linea. */
   whistle: () => {

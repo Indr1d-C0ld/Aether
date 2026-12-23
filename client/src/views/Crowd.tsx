@@ -5,7 +5,9 @@ import { fmtCr } from "../../../shared/rules.ts";
 import { net } from "../net.ts";
 import { sfx } from "../audio.ts";
 import { Art, art } from "../art.tsx";
-import { STREET_H, drawStreet, type Hit } from "../street-art.ts";
+import { STREET_H, drawStreet, streetWidth, type Hit } from "../street-art.ts";
+import type { ShopKind } from "../../../shared/shops.ts";
+import { GiftBox, ShopDoors, hitAt, openShop } from "./Storefront.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 
 const EV = "aether:who";
@@ -135,6 +137,7 @@ export function CityPanel({ now, ctx }: { now: CrowdNow; ctx: DeckCtx }) {
     setCity(l[(i + d + l.length) % l.length]!.city);
   };
   const pick = (id: string) => {
+    if (id.startsWith("shop:")) return sfx.click(), openShop(city, id.slice(5) as ShopKind);
     setSel(id);
     openPerson(id);
   };
@@ -167,6 +170,7 @@ export function CityPanel({ now, ctx }: { now: CrowdNow; ctx: DeckCtx }) {
             <div className="faint" style={{ fontSize: 13 }}>
               Sono le <span className="t-amber">{v.clock}</span> · {WEATHER[v.weather]} · {v.people.length} svegli su {v.all}
             </div>
+            <ShopDoors city={v.city} shops={v.shops} />
             <div className="who-grid">
               {v.people.map((p) => (
                 <WhoCard key={p.id} p={p} onClick={() => pick(p.id)} />
@@ -204,9 +208,11 @@ function Street({ v, sel, onPick }: { v: StreetView; sel: string | null; onPick:
   const wrap = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const hits = useRef<Hit[]>([]);
+  const over = useRef<string | null>(null);
   const live = useRef({ v, sel });
   live.current = { v, sel };
   const [box, setBox] = useState({ w: 0, k: 2 });
+  const need = streetWidth(v, 0);
   useEffect(() => {
     const el = wrap.current;
     if (!el) return;
@@ -214,28 +220,43 @@ function Street({ v, sel, onPick }: { v: StreetView; sel: string | null; onPick:
       const w = el.clientWidth;
       // pixel interi: due o tre volte, mai una via di mezzo
       const k = w < 1500 ? 2 : 3;
-      setBox({ w: Math.ceil(w / k), k });
+      setBox((b) => {
+        const q = Math.max(need, Math.ceil(w / k));
+        return b.w === q && b.k === k ? b : { w: q, k };
+      });
     };
     fit();
     const o = new ResizeObserver(fit);
     o.observe(el);
     return () => o.disconnect();
-  }, []);
+  }, [need]);
+  // la strada è più larga dello schermo del telefono: si parte dal centro, e si scorre
+  useEffect(() => {
+    const el = wrap.current;
+    if (el && box.w) el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
+  }, [box, v.city]);
   useEffect(() => {
     const g = canvas.current?.getContext("2d");
     if (!g || !box.w) return;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
     let last = 0;
+    let rest = 66; // quindici immagini al secondo: è pixel art
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop);
-      if (t - last < 66) return; // quindici immagini al secondo: è pixel art
+      if (t - last < rest) return;
       last = t;
-      hits.current = drawStreet(g, box.w, live.current.v, still ? 4000 : Date.now() % 1e8, live.current.sel);
+      const a = performance.now();
+      hits.current = drawStreet(g, box.w, live.current.v, still ? 4000 : Date.now() % 1e8, live.current.sel, over.current);
+      rest = Math.max(66, (performance.now() - a) * 3); // un telefono lento disegna meno spesso, ma non si pianta
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
   }, [box]);
+  const find = (e: React.MouseEvent<HTMLCanvasElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    return hitAt(hits.current, ((e.clientX - r.left) / r.width) * box.w, ((e.clientY - r.top) / r.height) * STREET_H);
+  };
   return (
     <div className="street" ref={wrap}>
       <canvas
@@ -244,20 +265,22 @@ function Street({ v, sel, onPick }: { v: StreetView; sel: string | null; onPick:
         height={STREET_H}
         style={{ width: box.w * box.k, height: STREET_H * box.k }}
         role="img"
-        aria-label="La strada, con la gente che c'è adesso"
+        aria-label="La strada, con le botteghe e la gente che c'è adesso"
+        onMouseMove={(e) => {
+          const h = find(e);
+          over.current = h;
+          e.currentTarget.style.cursor = h ? "pointer" : "default";
+        }}
+        onMouseLeave={() => (over.current = null)}
         onClick={(e) => {
-          const r = e.currentTarget.getBoundingClientRect();
-          const x = ((e.clientX - r.left) / r.width) * box.w;
-          const y = ((e.clientY - r.top) / r.height) * STREET_H;
-          // chi sta sotto il dito, o il più vicino lì intorno
-          const h = hits.current.map((q) => ({ q, d: Math.hypot(Math.max(0, Math.abs(q.x + q.w / 2 - x) - q.w / 2), Math.max(0, Math.abs(q.y + q.h / 2 - y) - q.h / 2)) * 100 + Math.hypot(q.x + q.w / 2 - x, q.y + q.h / 2 - y) })).sort((a, b) => a.d - b.d)[0];
-          if (h && h.d < 1300) onPick(h.q.id);
+          const h = find(e);
+          if (h) onPick(h);
         }}
       />
     </div>
   );
 }
-function WhoCard({ p, onClick }: { p: StreetRow; onClick: () => void }) {
+export function WhoCard({ p, onClick }: { p: StreetRow; onClick: () => void }) {
   return (
     <button className={`who-card ${p.trust > 0 ? "known" : ""}`} onClick={onClick}>
       <FaceImg face={p.face} />
@@ -480,7 +503,7 @@ export function PersonHost({ ctx }: { ctx: DeckCtx }) {
   };
   const cr = ctx.state.me.credits;
   return (
-    <div className="who-back" onClick={(e) => e.target === e.currentTarget && setId(null)}>
+    <div className="who-back person" onClick={(e) => e.target === e.currentTarget && setId(null)}>
       <div className="panel who-sheet" role="dialog" aria-label={p.name}>
         <div className="panel-head">
           <span className="label">{p.met ? p.name : "Una persona mai vista"}</span>
@@ -525,6 +548,15 @@ export function PersonHost({ ctx }: { ctx: DeckCtx }) {
             <div className="who-acts">
               <ActBtn label="Offri da bere" note={fmtCr(DRINK_COST)} why={p.drink} onClick={() => void act("drink")} />
               <ActBtn label="Fatti presentare qualcuno" note={null} why={p.intro} onClick={() => void act("intro")} />
+              <GiftBox
+                key={p.id}
+                pid={p.id}
+                onGave={(text, good) => {
+                  setSays({ text, tone: good ? "t-green" : "" });
+                  void net.do("crowd", { cmd: "who", id }, true).then((r) => r.ok && setP(r.data as PersonView));
+                  refresh();
+                }}
+              />
               <ActBtn label={HAND[p.hand.kind].label} note={HAND[p.hand.kind].what} why={p.hand.why} onClick={() => void act("hand")} />
             </div>
           ) : (

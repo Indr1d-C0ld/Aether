@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.39.0](https://img.shields.io/badge/version-0.39.0-39ff88)
+![Version 0.40.0](https://img.shields.io/badge/version-0.40.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -127,6 +127,26 @@ bikes, scooters, taxis and buses ride by. Streets and rooms are drawn by code, p
 
 ![A person: character, day, friends](docs/img/en-person.jpg)
 
+### Shops and arcades
+
+The doors on the street open. Every city has eight shops out of **fifteen kinds**: there's a bar and an arcade everywhere, the other
+six change from place to place. Tap a door on the street or pick one from the list below it. Inside you find a hand-drawn
+interior, the person who works there, and whoever has stopped by at that moment. Each shop keeps its own hours, in local time.
+
+![The fifteen shops from the inside](docs/img/botteghe.png)
+
+Every shop has **something to do**, up to eight errands a day: listen in from the table next to the café phone, buy a round at the
+bar, get a new haircut or swap jackets, dig through the spare parts box or the laundromat's lost and found. You can also give
+**gifts**: 29 items to buy, win or find, and how well one goes down depends on who gets it.
+
+In the arcade you really play. There are **six games**, four per arcade, with the keyboard or touch controls: Coax, Firewall, Swarm,
+Ringroad, Nightline and Antenna. The scores to beat belong to **the people who live there**, so there's a contest even when
+nobody else is online. The local board resets every Monday, medals are yours to keep, and people you beat may come back for their spot.
+
+![The six games: Coax, Firewall, Swarm, Ringroad, Nightline, Antenna](docs/img/cabinati.png)
+
+![An arcade in Havana: the cabinets and the scores to beat](docs/img/en-arcade.jpg)
+
 When you come back after an hour or more, a summary tells you what happened: account and heat, trouble, people, turf,
 news. You can also opt in to notifications, per device: encrypted, a few a day, never at night, with no details on the
 lock screen.
@@ -138,12 +158,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 860 achievements in 215 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 888 achievements in 222 series.
 
-Every achievement and every feat has its own pixel art **icon**: 878 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 906 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 878 achievement and feat icons](docs/img/traguardi.png)
+![The 906 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 
@@ -159,7 +179,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (40 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (41 smoke tests,
 each on a fresh world). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

@@ -358,6 +358,29 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Botteghe e sale giochi (0.40.0)
+
+**Perché.** Le strade erano piene di porte finte. Ora ogni porta dà su un posto vero, con qualcosa da fare anche per chi gioca da solo.
+
+- Un bar e una sala giochi in tutte le 73 città, più sei mestieri su tredici scelti dal nome della città (`shopsOf`): non cambiano mai.
+- Chi lavora e chi si può toccare viene dalla simulazione della gente. Gli altri clienti sono comparse senza nome, solo scena. Gli orari sono
+  quelli della città.
+- Le commissioni usano leve che c'erano già (calore, fiducia, voci, oggetti) e hanno un tetto di otto al giorno. Quella che non serve è
+  spenta e dice perché.
+- Il viaggio si paga una volta al giorno per città, mai nella propria. Una sala giochi è dappertutto, quindi in casa si gioca con il solo gettone.
+- Regali: `love`, `ok` o `meh` secondo interessi e carattere, 10, 4 o 1 punti di fiducia; cinque al giorno.
+
+**I cabinati.** I motori stanno in `shared/arcade.ts`: 60 passi al secondo, numeri interi, un seme dato dal server. Il client gioca e
+registra solo i tasti (`Tape`); alla fine il server **rigioca la registrazione** e il punteggio che vale è il suo. Una partita che dichiara più
+tempo di quello passato davvero non conta. Una partita dura al massimo otto minuti, e rigiocarla costa pochi centesimi di secondo.
+
+**I record degli abitanti.** Ognuno ha una bravura per gioco, e in ogni sala ci sono gli appassionati e chi passa per caso. Il punteggio
+migliore della settimana si ricava dai giorni già trascorsi: cresce da lunedì a domenica senza simulare partite. Chi viene superato
+può tornare e riprendersi il posto, al massimo un messaggio ogni venti ore. Le medaglie sono tarate con `scripts/arcade-sim.ts`.
+
+**Premi.** Volutamente bassi: 250 CR per un primo posto, tre volte alla settimana, poi 40; esperienza per le prime cinque partite
+del giorno, più quella delle medaglie nuove, una volta sola. La sala è un posto dove stare, non un lavoro.
+
 ## La gente (0.36.0)
 
 **Perché.** Il mondo aveva organizzazioni, notizie, bande e una trentina di personaggi, ma tre giocatori lo vedevano quasi vuoto. Serviva qualcuno a ogni ora, con qualcosa da fare che non fosse il giocatore.
@@ -405,7 +428,7 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 860 traguardi più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+**Le icone dei traguardi (0.39.0).** 888 traguardi (dalla 0.40.0; prima 860) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
 in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..4.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
@@ -850,7 +873,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 23 dicembre 2026 (0.39.0).
+Aggiornato al 23 dicembre 2026 (0.40.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

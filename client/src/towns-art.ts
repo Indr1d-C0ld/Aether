@@ -1,4 +1,5 @@
 // Com'è fatta ogni città: che palazzi ha, che alberi, che taxi, in che lettere scrive le insegne, e cosa si vede in fondo.
+import type { ShopKind } from "../../shared/shops.ts";
 import { Pix, grain, mix, rnd, tone, type C } from "./pix.ts";
 
 /** Gli stili dei palazzi. haus: pietra e ardesia; brick: mattoni e scale antincendio; terra: file di mattoni con le finestre bianche;
@@ -174,7 +175,6 @@ export function write(s: Pix, x: number, y: number, w: string, c: C, vertical = 
     else x += k ? 6 : ch === " " ? 2 : 4;
   }
 }
-export type ShopKind = "cafe" | "libri" | "pane" | "tv" | "fiori" | "barbiere" | "farmacia" | "bucato" | "frutta" | "giochi" | "dischi" | "moda" | "bar" | "video" | "foto";
 const NAMES: Record<ShopKind, string[]> = { cafe: ["CAFE", "CAFE 24H", "ESPRESSO"], libri: ["BOOKS", "LIBRIS"], pane: ["PAN", "BRIOCHE"], tv: ["RADIO TV", "HI-FI", "MODEM"], fiori: ["FLORA", "ROSA"], barbiere: ["BARBER", "SALON"], farmacia: ["PHARMA"], bucato: ["WASH", "LAVA"], frutta: ["MARKET", "FRUTTA", "MINI MARKET"], giochi: ["ARCADE", "GAMES"], dischi: ["VINYL", "DISCO"], moda: ["MODA", "BOUTIQUE", "DENIM"], bar: ["BAR", "BAR 77", "JAZZ BAR"], video: ["VIDEO", "VHS"], foto: ["FOTO", "FOTO 1H"] };
 const LOCAL: Partial<Record<Town["script"], Partial<Record<ShopKind, string[]>>>> = {
   jp: { cafe: ["ラーメン"], tv: ["カメラ", "ビデオ"], foto: ["カメラ"], video: ["ビデオ"], giochi: ["ゲーム"], libri: ["本"] },

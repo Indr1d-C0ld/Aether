@@ -4,7 +4,8 @@ import type { StreetView } from "../../shared/crowd.ts";
 import { atWindow, cat, dog, person, under, type Pose } from "./folk-art.ts";
 import { Pix, bayer, grain, hash, mix, rnd, skyAt, smooth, tone, type C, type Sky } from "./pix.ts";
 import { streetLife, twoWheels } from "./street-life.ts";
-import { nameOf, townOf, wordW, write, type ShopKind, type Style, type Town } from "./towns-art.ts";
+import { nameOf, townOf, wordW, write, type Style, type Town } from "./towns-art.ts";
+import type { ShopKind } from "../../shared/shops.ts";
 
 export const STREET_H = 160;
 const BASE = 124; // dove i palazzi toccano terra
@@ -34,9 +35,13 @@ const SIGN_SHOP: Record<string, ShopKind> = { neg: "tv", mer: "frutta" };
 
 type Slot = { x: number; y: number; w: number; h: number };
 type Blink = { x: number; y: number; w: number; h: number; c: C; ms: number; k: number };
-type Scene = { s: Pix; W: number; key: string; slots: Slot[]; tv: Slot[]; blink: Blink[]; smoke: { x: number; y: number }[]; puddle: Float32Array; cafes: number[]; steam: number[]; lamps: number[]; wet: boolean; sky: Sky; town: Town; cats: [number, number, C][] };
+type Scene = { s: Pix; W: number; key: string; slots: Slot[]; tv: Slot[]; blink: Blink[]; smoke: { x: number; y: number }[]; puddle: Float32Array; cafes: number[]; steam: number[]; lamps: number[]; wet: boolean; sky: Sky; town: Town; cats: [number, number, C][]; doors: (Hit & { dx: number })[] };
+/** Quanto è larga, al massimo, la casa di una bottega. */
+const LOT = 60;
+/** Quanto dev'essere lunga la strada perché ci stiano tutte le botteghe, lo slargo e le insegne: su uno schermo stretto si scorre. */
+export const streetWidth = (v: Pick<StreetView, "shops" | "signs">, w: number) => Math.max(w, 160 + LOT * (v.shops.length + Math.min(3, v.signs.length)));
 type House = { x: number; w: number; top: number; floors: number; fh: number; style: Style; wall: C; seed: number; sign: string | null; shop: ShopKind | null };
-type Env = Scene & { q: () => number; night: number; lit: number; open: boolean; late: boolean; signs: string[]; snow: boolean; lampsQ: [number, number, number, C, number, number?][] };
+type Env = Scene & { q: () => number; night: number; lit: number; shops: Map<ShopKind, boolean>; signs: string[]; snow: boolean; lampsQ: [number, number, number, C, number, number?][] };
 
 const WALLS: Record<Style, string[]> = {
   haus: ["#d8c8a8", "#e0d0b4", "#cdbd9f", "#d9c3a0", "#c9c0b0"], brick: ["#a04a38", "#8a4034", "#b06044", "#7c4a40", "#a86a50"], terra: ["#9a5a44", "#b08a60", "#8a4c40", "#a87850"],
@@ -472,7 +477,7 @@ function shopfront(e: Env, b: House) {
   const kind = b.shop!;
   const [wood, glow, frame0] = GOODS[kind];
   const frame = tone(frame0, 0.04);
-  const open = e.open || kind === "bar" || kind === "giochi" || (kind === "cafe" && !e.late);
+  const open = e.shops.get(kind) ?? false;
   s.p(x, SHOP, w, BASE - SHOP, tone(b.wall, -0.1)), s.p(x, SHOP, w, 1, tone(b.wall, 0.2)), s.p(x, SHOP + 1, w, 1, tone(b.wall, -0.4));
   s.p(x + 2, SHOP + 2, w - 4, BASE - SHOP - 2, frame), s.p(x + 2, SHOP + 2, 1, BASE - SHOP - 2, tone(frame, 0.24)), s.p(x + w - 3, SHOP + 2, 1, BASE - SHOP - 2, tone(frame, -0.36));
   const name = nameOf(e.town, kind, b.seed);
@@ -488,6 +493,7 @@ function shopfront(e: Env, b: House) {
   const dx = b.seed % 2 ? x + w - dw - 5 : x + 5;
   const gx = b.seed % 2 ? x + 5 : x + dw + 8;
   const gw = w - dw - 13;
+  e.doors.push({ id: `shop:${kind}`, x, y: SHOP, w, h: BASE - SHOP, dx });
   const gy = SHOP + 11;
   const gh = 12;
   s.p(gx - 1, gy - 1, gw + 2, gh + 2, tone(frame, -0.45));
@@ -717,7 +723,7 @@ function build(v: StreetView, W: number, key: string): Scene {
   const town = townOf(v.city);
   const sky = skyAt(v.hour, v.weather);
   const wet = v.weather === "pioggia" || v.weather === "temporale";
-  const e: Env = { s, W, key, slots: [], tv: [], blink: [], smoke: [], puddle: new Float32Array(W * STREET_H), cafes: [], steam: [], lamps: [], wet, sky, town, cats: [], q: rnd(hash(v.city)), night: sky.night, lit: v.all ? (v.all - v.asleep) / v.all : 0.5, open: v.hour >= 8 && v.hour < 21.5, late: v.hour < 6 || v.hour >= 23.5, signs: v.signs.map((x) => x.kind), snow: v.weather === "neve", lampsQ: [] };
+  const e: Env = { s, W, key, slots: [], tv: [], blink: [], smoke: [], puddle: new Float32Array(W * STREET_H), cafes: [], steam: [], lamps: [], wet, sky, town, cats: [], q: rnd(hash(v.city)), night: sky.night, lit: v.all ? (v.all - v.asleep) / v.all : 0.5, shops: new Map(v.shops.map((x) => [x.kind, x.open])), doors: [], signs: v.signs.map((x) => x.kind), snow: v.weather === "neve", lampsQ: [] };
   const { q } = e;
   // il cielo, a retino
   s.self = SKY;
@@ -747,9 +753,12 @@ function build(v: StreetView, W: number, key: string): Scene {
   s.p(0, BASE, W, STREET_H - BASE, "#7a7c88");
   // i palazzi
   const houses: House[] = [];
-  let x = -Math.floor(q() * 14);
+  let x = -Math.floor(q() * 6);
   let i = 0;
-  let last: ShopKind | null = null;
+  // le botteghe della città ci sono tutte, sempre le stesse; in mezzo, i sistemi conosciuti e i portoni di chi ci abita
+  const shops = v.shops.map((d) => d.kind);
+  const signs = e.signs.filter((k) => !(SIGN_SHOP[k] && shops.includes(SIGN_SHOP[k]!)));
+  const own = new Set(e.signs.filter((k) => !signs.includes(k)));
   const open = W < 260 ? 62 : 88; // lo slargo da cui si vede il monumento
   let seen = false;
   while (x < W) {
@@ -761,27 +770,31 @@ function build(v: StreetView, W: number, key: string): Scene {
     }
     const style = town.styles[(i + (hash(v.city) % 5)) % town.styles.length]!;
     let w = { haus: 58, brick: 48, terra: 54, gable: 56, med: 46, panel: 72, tower: 52, asia: 38, sand: 48, trop: 46, deco: 58, modern: 56 }[style] + Math.floor(q() * 14);
-    if (!seen && x + w > lx - open / 2) w = Math.max(30, Math.round(lx - open / 2 - x)); // si ferma dove comincia lo slargo
+    let cut = false;
+    if (!seen && x + w > lx - open / 2) (w = Math.max(30, Math.round(lx - open / 2 - x))), (cut = w < 46); // si ferma dove comincia lo slargo
     const fh = style === "tower" ? 8 : { haus: 17, brick: 17, terra: 17, gable: 16, med: 17, panel: 15, asia: 16, sand: 17, trop: 16, deco: 16, modern: 15 }[style as "haus"]!;
     const nf = Math.max(2, { haus: 3, brick: 3, terra: 2, gable: 3, med: 2, panel: 4, tower: 7, asia: 3, sand: 2, trop: 2, deco: 3, modern: 3 }[style] + (q() < 0.4 ? 1 : q() < 0.4 ? -1 : 0) * (style === "tower" ? 2 : 1));
     const pal = town.walls && ["med", "haus", "gable", "trop", "sand", "asia", "brick"].includes(style) && !(style === "brick" && !v.city.startsWith("Pech")) ? town.walls : WALLS[style];
     const top = SHOP - nf * fh - 4;
-    const kinds: ShopKind[] = ["cafe", "libri", "pane", "tv", "fiori", "barbiere", "farmacia", "bucato", "frutta", "giochi", "dischi", "moda", "bar", "video", "foto"];
-    let shop: ShopKind | null = q() < 0.66 ? kinds[Math.floor(q() * kinds.length)]! : null;
-    if (shop && shop === last) shop = kinds[(kinds.indexOf(shop) + 4) % kinds.length]!;
-    last = shop;
-    // le insegne dei sistemi conosciuti, una casa sì e una no
-    const sign = i % 2 === 0 || e.signs.length > 4 ? (e.signs[e.signs.length > 4 ? i : i >> 1] ?? null) : null;
-    if (sign && x < W - 24) shop = SIGN_SHOP[sign] ?? null;
-    houses.push({ x, w, top, floors: nf, fh, style, wall: pal[Math.floor(q() * pal.length)]!, seed: Math.floor(q() * 1e6), sign: x < W - 24 ? sign : null, shop });
-    x += w + (q() < 0.16 ? 10 : 0);
+    // quanto posto resta, e quante botteghe devono ancora starci: se è poco, tocca a loro
+    const left = W - x - (seen ? 0 : open + 46);
+    const tight = left - w < shops.length * LOT;
+    let shop: ShopKind | null = null;
+    let sign: string | null = null;
+    if (!cut && shops.length && (tight || (i > 0 && q() < 0.62))) {
+      shop = shops.shift()!;
+      w = Math.max(46, Math.min(LOT, w));
+      sign = [...own].find((k) => SIGN_SHOP[k] === shop) ?? null;
+    } else if (signs.length && x < W - 24 && !cut) sign = signs.shift()!;
+    houses.push({ x, w, top, floors: nf, fh, style, wall: pal[Math.floor(q() * pal.length)]!, seed: Math.floor(q() * 1e6) | (x < 0 ? 1 : 0), sign, shop });
+    x += w + (!tight && q() < 0.16 ? 10 : 0);
     i += 1;
   }
   for (const b of houses) {
     s.p(b.x + b.w, Math.max(b.top, 0), 1, BASE - b.top, "#1c1a26");
     facade(e, b);
-    if (b.sign && !SIGN_SHOP[b.sign]) office(e, b, b.sign);
-    else if (b.shop) shopfront(e, b);
+    if (b.shop) shopfront(e, b);
+    else if (b.sign) office(e, b, b.sign);
     else doorway(e, b);
     if (b.sign) plaque(e, b, b.sign);
     if (q() < 0.12) e.cats.push([b.x + 8 + Math.floor(q() * (b.w - 20)), 0, ["#2c2a34", "#c88a4a", "#d8d4cc"][Math.floor(q() * 3)]!]);
@@ -899,8 +912,8 @@ const HOME = /casa|dorme|linea|scrive|disegna|compone|guarda la tele|legge|cucin
 const ACT_BLUE = /linea|scarica|scrive|scacchi|ANSI|tele/;
 type Ctx = Pick<CanvasRenderingContext2D, "createImageData" | "putImageData">;
 /** Disegna la scena e torna dove sta ognuno, per poterlo toccare. */
-export function drawStreet(g: Ctx, W: number, v: StreetView, t: number, pickId: string | null): Hit[] {
-  const key = `${v.city}:${W}:${v.weather}:${Math.floor(v.hour * 4)}:${v.signs.map((x) => x.kind).join()}:${v.all ? Math.round(((v.all - v.asleep) / v.all) * 5) : 3}`;
+export function drawStreet(g: Ctx, W: number, v: StreetView, t: number, pickId: string | null, over: string | null = null): Hit[] {
+  const key = `${v.shops.map((x) => x.kind + (x.open ? 1 : 0)).join()}:${v.city}:${W}:${v.weather}:${Math.floor(v.hour * 4)}:${v.signs.map((x) => x.kind).join()}:${v.all ? Math.round(((v.all - v.asleep) / v.all) * 5) : 3}`;
   if (made?.key !== key) made = build(v, W, key);
   const m = made;
   const { s, sky, wet, town } = m;
@@ -942,6 +955,15 @@ export function drawStreet(g: Ctx, W: number, v: StreetView, t: number, pickId: 
   m.cats.forEach(([x], i) => cat(s, x, BASE + 1, m.cats[i]![2], i % 2 === 0, Math.sin(t / 700 + i)));
   // i tavolini del caffè
   for (const x of m.cafes) for (const d of [0, 17]) { const y = BASE + 5; s.p(x + d + 2, y - 9, 9, 1, "#e8ecf0"), s.p(x + d + 2, y - 8, 9, 1, "#8a929e"), s.p(x + d + 6, y - 7, 1, 7, "#5a626e"), s.p(x + d + 4, y, 5, 1, "#5a626e"), s.p(x + d - 2, y - 11, 1, 11, "#a83c44"), s.p(x + d - 2, y - 6, 4, 1, "#c8505c"), s.p(x + d + 1, y - 5, 1, 5, "#a83c44"), s.p(x + d + 5, y - 11, 2, 2, "#ffffff"); }
+  // la porta indicata: una cornice di luce, e una freccia che dondola
+  for (const d of m.doors) {
+    hits.push({ id: d.id, x: d.x, y: d.y, w: d.w, h: d.h });
+    if (d.id !== over) continue;
+    s.self = 255;
+    for (const [a, b, w, h] of [[d.x + 1, d.y - 1, d.w - 2, 1], [d.x, d.y, 1, d.h], [d.x + d.w - 1, d.y, 1, d.h]] as const) s.g(a, b, w, h, "#ffd23d");
+    const y = d.y - 9 + (Math.sin(t / 180) > 0 ? 1 : 0);
+    s.g(d.dx + 2, y, 5, 2, "#ffd23d"), s.g(d.dx + 3, y + 2, 3, 1, "#ffd23d"), s.g(d.dx + 4, y + 3, 1, 1, "#ffd23d"), s.self = 0;
+  }
   // chi è in casa sta alla finestra
   const inside = v.people.filter((x) => HOME.test(x.act));
   const out = v.people.filter((x) => !HOME.test(x.act));
