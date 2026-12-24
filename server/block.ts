@@ -153,7 +153,11 @@ export function installBlock(game: Game, crowd: ReturnType<typeof installCrowd>,
     if (e.trust) {
       const t0 = people.trust(a, r.id);
       if (people.met(a, r.id)) people.addTrust(a, r.id, e.trust);
-      else people.meet(a, r.id, Math.max(1, e.trust));
+      else {
+        // anche la prima impressione può essere cattiva
+        people.meet(a, r.id, Math.max(1, e.trust));
+        if (e.trust < 0) people.addTrust(a, r.id, e.trust);
+      }
       const d = people.trust(a, r.id) - t0;
       if (d) out.push(`fiducia ${sgn(d)}`);
       // chi si fida già del tutto non può fidarsi di più: il favore si ricambia insegnandoti qualcosa

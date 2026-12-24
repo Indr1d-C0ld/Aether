@@ -9,7 +9,7 @@ export const SH = 44;
 export const FOOT = 42;
 export const MID = 13;
 export type Pose = "walk" | "stand" | "phone" | "read" | "cup" | "sit" | "type" | "run" | "camera" | "chair" | "talk" | "carry" | "guitar" | "push" | "ride" | "sweep" | "brush";
-export type Kit = { hat?: "cap" | "helmet" | "cook" | "guard" | "wool" | "moto" | null; coat?: "camice" | "gilet" | "divisa" | "tuta" | "toga" | "grembiule" | "giacca" | null; umbrella?: C | null; bag?: C | null; phones?: boolean };
+export type Kit = { hat?: "cap" | "helmet" | "cook" | "guard" | "wool" | "moto" | "feltro" | null; coat?: "camice" | "gilet" | "divisa" | "tuta" | "toga" | "grembiule" | "giacca" | "trench" | null; umbrella?: C | null; bag?: C | null; phones?: boolean };
 /** Le lettere sono quelle di scripts/faces/hints.py. */
 export type Dress = { skin: [C, C, C]; hair: [C, C]; cloth: [C, C]; seed: number; girl: boolean; cut: string; wear: string; chin: string; eyes: string; top: string; mark: string; age: string };
 
@@ -34,9 +34,9 @@ export function paint(d: Dress, pose: Pose, frame: number, kit: Kit): Uint32Arra
   const { girl } = d;
 
   // --- che cosa indossa
-  const wear = kit.coat ? { camice: "L", gilet: "S", divisa: "U", tuta: "J", toga: "R", grembiule: "S", giacca: "G" }[kit.coat] : d.wear;
+  const wear = kit.coat ? { camice: "L", gilet: "S", divisa: "U", tuta: "J", toga: "R", grembiule: "S", giacca: "G", trench: "C" }[kit.coat] : d.wear;
   const white = wear === "L";
-  const k0: C = kit.coat === "divisa" ? "#2c4470" : kit.coat === "tuta" ? "#c8641e" : kit.coat === "toga" ? "#22202c" : kit.coat === "giacca" ? "#5a1c30" : white ? "#dfe6f0" : d.cloth[0];
+  const k0: C = kit.coat === "divisa" ? "#2c4470" : kit.coat === "tuta" ? "#c8641e" : kit.coat === "toga" ? "#22202c" : kit.coat === "giacca" ? "#5a1c30" : kit.coat === "trench" ? "#a89a7c" : white ? "#dfe6f0" : d.cloth[0];
   const k1: C = kit.coat || white ? tone(k0, -0.24) : d.cloth[1];
   const kd = white ? mix("#8c98b8", k0, 0.25) : mix(tone(k0, -0.36), k1, 0.25);
   const km = tone(k0, white ? -0.1 : -0.14);
@@ -293,6 +293,7 @@ export function paint(d: Dress, pose: Pose, frame: number, kit: Kit): Uint32Arra
   if (cap === "guard") P(-1, -1, 10, 2, "#22304e"), P(0, -2, 8, 1, "#33466e"), P(0, 1, 8, 1, "#0c1020"), P(5, 2, 5, 1, "#15121c"), D(6, -1, "#ffd23d"), D(6, 0, "#ffd23d"), P(1, -1, 3, 1, "#3c5488");
   if (cap === "helmet") P(0, -1, 8, 3, "#ffc21e"), P(1, -2, 6, 1, "#ffe27a"), P(3, -2, 1, 4, "#e8a412"), P(-1, 2, 11, 1, "#c88a12"), P(4, -1, 2, 1, "#fff0b0");
   if (cap === "moto") { const c = ["#d8344c", "#e8ecf4", "#2c6cb0", "#f0b42c", "#3a3e4a"][z % 5]!; P(1, -2, 6, 1, tone(c, 0.24)), P(0, -1, 8, 3, c), P(-1, 0, 2, 6, c), P(-1, 0, 1, 6, tone(c, -0.3)), P(3, -2, 2, 4, tone(c, z % 2 ? 0.5 : -0.4)), P(1, 6, 3, 2, c), P(4, 2, 5, 1, "#1c1824"), P(3, 3, 6, 2, "#4a6890"), P(4, 3, 2, 1, "#a8d0e8"), P(0, 2, 3, 1, tone(c, -0.18)); }
+  if (cap === "feltro") P(1, -3, 6, 1, "#5a4e46"), P(0, -2, 8, 3, "#4a4038"), P(3, -3, 2, 1, "#332c28"), P(0, -2, 2, 1, "#6a5e54"), P(0, 0, 8, 1, "#1c1820"), P(-2, 1, 12, 1, "#5a4e46"), P(-2, 2, 12, 1, "#2a2422"), P(8, 1, 2, 1, "#6a5e54");
   if (cap === "cook") P(0, -3, 8, 4, "#eef2fa"), P(-1, -5, 10, 3, "#ffffff"), P(0, 0, 8, 2, "#d0d6e4"), D(2, -4, "#c8d0e0"), D(5, -4, "#c8d0e0"), P(1, -2, 1, 2, "#c8d0e0"), P(4, -2, 1, 2, "#c8d0e0");
   if (cap === "wool") { P(1, -2, 6, 1, hatC), P(0, -1, 8, 3, hatC), P(0, 2, 8, 1, tone(hatC, 0.25)), P(3, -4, 2, 2, tone(hatC, 0.4)); for (let i = 0; i < 8; i += 2) D(i, 2, tone(hatC, -0.1)), D(i + 1, 0, tone(hatC, -0.18)); }
   if (kit.phones) P(2, -1, 4, 1, "#4a5070"), D(1, 0, "#4a5070"), P(0, 1, 1, 2, "#4a5070"), P(0, 3, 2, 3, "#ff5c7a"), P(0, 3, 1, 3, "#a82848");

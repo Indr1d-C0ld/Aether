@@ -32,6 +32,14 @@ function build(key: string, W: number, v: V, hour: number): Made {
   return { key, k, glass };
 }
 
+/** La stanza a luci spente, per chi ci entra con una torcia. */
+export function darkPlace(dept: string, W: number): RoomKit {
+  const k = makeKit(new Pix(W, PLACE_H), W, false, 2);
+  (ROOMS as Record<string, A.Room>)[dept]!(k);
+  k.finish();
+  return k;
+}
+
 /** Disegna la stanza. */
 export function drawPlace(g: CanvasRenderingContext2D, W: number, v: V, t: number) {
   const hour = Math.floor(v.hour * 4) / 4;

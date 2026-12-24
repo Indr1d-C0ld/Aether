@@ -358,6 +358,31 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Il filo rosso (0.47.0)
+
+**Perché.** Il gioco aveva già strade, sedi, radio, foto e un banco, ognuno per conto suo. Un caso dà un motivo per usarli insieme, dura giorni invece di minuti, e si gioca da soli. E parla delle persone: è il modo più diretto di far vedere che hanno una vita loro.
+
+- **Un caso ha una sola risposta.** `server/agency-gen.ts` lo costruisce da un seme: sceglie chi è stato fra la gente della città (`pool`), poi cerca una combinazione di segni che, messi insieme, lascia in piedi un nome solo. Lo stesso vale per il come (tre indizi, un modo)
+  e per il perché. Nessun segno da solo basta. `scripts/smoke-agency.ts` lo controlla su 2628 casi.
+- **I segni sono delle persone, non dei casi.** `traits` li ricava dall'identità: undici in tutto, otto da imparare e tre che si vedono dal ritratto (`shared/agency-looks.ts`, letti dai ritratti veri). Per questo lo schedario vale da un caso all'altro.
+- **Il client non sa.** Arrivano solo gli indizi trovati. Pedinamento e appostamento girano nel browser, ma si mandano i tasti con il loro momento: il server rifà la strada con lo stesso codice (`shared/agency-play.ts`) e decide lui.
+- **Il tempo è la moneta.** Dieci ore al giorno, due in più con il caffè. Ogni passo ne costa da una a tre, più una se la persona sta in un'altra città e una se è in casa. I passi dipendono dalla giornata vera: chi dorme non si pedina, chi viaggia non si trova.
+- **Il filo.** `judge` dice se due cose c'entrano e se vanno d'accordo. Un filo giusto riempie una casella del taccuino, uno sbagliato consuma uno dei sei sguardi freschi del giorno: provare a caso non conviene.
+- **L'allarme.** Da 0 a 10, sale quando ci si fa notare. A 8 chi è stato capisce, e resta un giorno solo.
+- **Le stelle.** Nome, come, perché, una prova in mano, e tutti gli altri nomi esclusi con il filo. Il compenso va dal 55% al 115%.
+- **Le piste.** Cinque, chiuse da quello che si fa altrove: `op` in un sistema, una sede visitata, una registrazione, una foto, un lavoro al banco. Tutte si possono anche comprare, così nessuna parte del gioco diventa obbligatoria.
+- **Il finale.** Ogni genere ha da tre a cinque esiti, con conseguenze su fiducia, etica, denaro e custodia. Un nome sbagliato manda dentro qualcuno per otto ore. Nel caso «Dentro per sbaglio» in cella c'è un abitante vero: se si trova chi è stato, torna a casa la sera stessa.
+- **Il caso freddo** ha un seme per settimana e usa le città d'origine, non quelle di adesso: così è identico per tutti. Vale fino a 100 punti, quattro in meno per ogni filo sbagliato.
+- **Il filo rosso.** Chi manda i clienti è una persona dello schedario. Dopo due casi risolti, ognuno dei successivi porta un biglietto con un suo segno; da tre biglietti in su si può fare il nome, e chi sbaglia riprova il giorno dopo. Trovata una persona, ne comincia un'altra.
+- **Regola di fondo.** Pedinamenti, appostamenti e scassi si raccontano per l'effetto che hanno nel gioco: niente istruzioni buone per la vita vera.
+- **Limiti.** Due casi aperti, tre pratiche e un appostamento al giorno: ci si passa, non ci si vive.
+
+**Misura** (`scripts/agency-bot.ts`, 36 casi per livello). Con attenzione piena, media o scarsa l'automa trova il nome giusto 35 o 36 volte su 36 a ogni livello, in due o tre giorni e mezzo, e non finisce mai il tempo. Le stelle, non il nome, separano chi gioca bene.
+Costruire un caso prende di solito uno o due millesimi di secondo.
+
+**Il disegno.** La strada scorre su 480×160 punti con le case, la gente e il tempo della città; la facciata è 480×270, dodici stanze con ventidue cose da fare; le stanze al buio partono dalle botteghe e dai luoghi già disegnati, e la torcia le schiarisce con un retino;
+l'ufficio cambia con ora, tempo, attrezzi e arredi. Tutto raddoppiato, tutto in 256 colori: il massimo misurato è 215.
+
 ## Cose rotte (0.46.0)
 
 **Perché.** Fin qui si entrava, si guardava, si ascoltava. Mancava un mestiere che lasciasse qualcosa in ordine. Il banco dà una ragione alla gente per venire da te, si gioca da soli in cinque minuti, e ogni oggetto porta la storia di chi l'ha rotto.
@@ -561,7 +586,7 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 1504 traguardi (1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+**Le icone dei traguardi (0.39.0).** 1732 traguardi (1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
 in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..8.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
@@ -1006,7 +1031,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 24 dicembre 2026 (0.46.1).
+Aggiornato al 24 dicembre 2026 (0.47.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

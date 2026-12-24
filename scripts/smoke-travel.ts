@@ -84,8 +84,10 @@ let v = await a.see();
 const home = v.at;
 check("si comincia da casa, con un tabellone pieno", v.home === home && v.board.length >= 3 && KINDS.some((k) => v.board.some((d) => d.kind === k)) && v.trip === null && v.desk.offers.length === 3 && !v.desk.job);
 check("le partenze hanno fermate in ordine, tempi e prezzi che crescono", v.board.every((d) => d.stops.every((s, i) => s.cost > 0 && s.ms > 0 && (!i || (s.ms > d.stops[i - 1]!.ms && s.cost > d.stops[i - 1]!.cost)))));
-const back = (await a.tr("route", { to: "Auckland" })).data as { fast: Hint; cheap: Hint };
-check("il tabellone sa come arrivare dall'altra parte del mondo", back.fast.legs.at(-1)!.to === "Auckland" && back.cheap.legs[0]!.from === home && back.cheap.cost <= back.fast.cost && back.fast.ms <= back.cheap.ms);
+// si comincia da una città a caso: se è proprio Auckland, l'altra parte del mondo è Madrid
+const far0 = home === "Auckland" ? "Madrid" : "Auckland";
+const back = (await a.tr("route", { to: far0 })).data as { fast: Hint; cheap: Hint };
+check("il tabellone sa come arrivare dall'altra parte del mondo", back.fast.legs.at(-1)!.to === far0 && back.cheap.legs[0]!.from === home && back.cheap.cost <= back.fast.cost && back.fast.ms <= back.cheap.ms);
 let ok = 0;
 for (const t of TOWNS) if (t.city !== home) { const r = (await a.tr("route", { to: t.city })).data as { fast: Hint | null }; if (r.fast && r.fast.legs.every((l, i) => !i || l.from === r.fast!.legs[i - 1]!.to)) ok += 1; }
 check("per ogni città c'è una strada, con le coincidenze giuste", ok === TOWNS.length - 1);

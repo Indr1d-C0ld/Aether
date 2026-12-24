@@ -27,6 +27,8 @@ const FITS: Partial<Record<SetId, ItemId[]>> = {
   banco: ["cacciavite", "forbici", "tazza", "cassetta", "penna", "occhiali", "monete", "floppy", "quaderno"], balcone: ["tazza", "conchiglia", "forbici", "occhiali", "fiore", "gru", "chiavi"], tavolino: ["tazza", "monete", "fiammiferi", "chiavi", "penna", "occhiali", "dadi", "fiore", "quaderno"], divano: ["orsetto", "gomitolo", "cuffie", "cioccolata", "occhiali", "tazza", "cassetta"],
   davanzale: ["conchiglia", "gru", "fiore", "tazza", "candela", "cornice", "chiavi"], letto: ["chiavi", "occhiali", "cuffie", "orsetto", "quaderno", "sveglia", "gomitolo"],
 };
+/** Chi ha davvero un animale in casa. */
+export const keepsPet = (r: Resident) => r.hobbies.includes("gatto") || r.hobbies.includes("cane") || roll(`has:${r.id}`) < 0.4;
 export const petOf = (id: string): Pet => {
   const sp = of<Species>(["gatto", "gatto", "gatto", "gatto", "cane", "cane", "cane", "pappagallo", "tartaruga", "pesce", "criceto", "coniglio", "iguana"], `ps:${id}`);
   const r = residentById.get(id);
@@ -83,7 +85,7 @@ export function makePosts(wd: World) {
       const leak = roll(`le:${s}`) < 0.17 ? of(leaks, `lw:${s}`) : null;
       return { pic: tablePic(city, h, day, w, s, of(x.set, `se:${s}`), of(x.main, `ma:${s}`), leak), act, friend: null };
     };
-    const keeps = r.hobbies.includes("gatto") || r.hobbies.includes("cane") || roll(`has:${r.id}`) < 0.4;
+    const keeps = keepsPet(r);
     // chi ha un animale in casa finisce per fotografare quello, qualunque cosa stesse facendo
     const how: Shoot = keeps && ACTS[slot.act]?.at === "casa" && roll(`zz:${s}`) < 0.2 ? { on: "bestia" } : of(SHOOTS[slot.act] ?? SHOOTS.strada!, `ho:${s}`);
     if (how.on === "tavolo") return table(how);

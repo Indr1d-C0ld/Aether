@@ -15,6 +15,8 @@
 //     · cam 480 "strada,quale[,pellicola[,2[,x[,y]]]]" · films 40 "colore"
 //     · bench 480 "ora,pieno|nudo[,arredo=scelta+arredo=scelta]" · piazza 480 "città,ora[,meteo[,feriale]]" · queue 480 "ora[,meteo]" · items 72 "tool:oscillo" "amico:gatto" "part:chip"
 //     · gadgets 96 "apparecchio[,spento[,colore[,adesivo[,edizione[,modificato]]]]]"
+//   e per l'agenzia: tail 480 "città,ora,meteo[,decimo di secondo[,seme[,impermeabile]]]" · stake 480 "città,meteo[,seme[,finestra[,secondo]]]" o "atti,da quale" · lens 64 "da quale atto,…,ms"
+//     · torch 480 "bottega|stanza,quale[,x[,y[,seme[,trovati]]]]" · office 480 "ora,meteo,pieno|nudo|vuoto,casi[,arredo=scelta+…]" · clues 30 "chiave" "mano:destra" "gear:torcia"
 // Stampa per ognuna i ms della prima immagine, quelli delle successive e quanti colori usa.
 import { deflateSync } from "node:zlib";
 import { writeFileSync } from "node:fs";
@@ -56,6 +58,12 @@ import { DH, drawGadget } from "../client/src/bench-devices.ts";
 import type { Gem } from "../shared/bench.ts";
 import { drawHub, drawItem, drawPiazza, drawQueue, HUB_H, ICON_H, PIAZZA_H, QUEUE_H } from "../client/src/bench-room.ts";
 import { banco, fila, piazza } from "./bench-scene.ts";
+import { drawTail, TAIL_H } from "../client/src/agency-tail.ts";
+import { drawLens, drawStake, STAKE_H, WIN_H } from "../client/src/agency-stake.ts";
+import { drawTorch, TORCH_H } from "../client/src/agency-torch.ts";
+import { drawOffice, OFF_H } from "../client/src/agency-office.ts";
+import { atti, buio, finestre, pedina, ufficio } from "./agency-scene.ts";
+import { CH, CLUE_ART, drawClue } from "../client/src/agency-icons.ts";
 
 const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
 const crc = (b: Uint8Array) => { let c = 0xffffffff; for (const x of b) c = crcT[(c ^ x) & 255]! ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
@@ -102,13 +110,13 @@ function foto([k = "strada", n = "0", film = "", z = "", h = "13", q = "0"]: str
 }
 
 const [what, file, w, k, cols, ...voci] = process.argv.slice(2);
-const list = what === "props" && voci[0]?.startsWith("tutti") ? Object.keys(OBJ).slice(+(voci[0].split(",")[1] ?? 0), +(voci[0].split(",")[1] ?? 0) + +(voci[0].split(",")[2] ?? 100)) : what === "sicons" && voci[0] === "tutti" ? Object.keys(SITE_ICON) : voci;
+const list = what === "clues" && voci[0] === "tutti" ? Object.keys(CLUE_ART) : what === "props" && voci[0]?.startsWith("tutti") ? Object.keys(OBJ).slice(+(voci[0].split(",")[1] ?? 0), +(voci[0].split(",")[1] ?? 0) + +(voci[0].split(",")[2] ?? 100)) : what === "sicons" && voci[0] === "tutti" ? Object.keys(SITE_ICON) : voci;
 const sedi = what === "site" || what === "blue" ? (await import("./site-scene.ts")).sede : null;
 if (!file || !list.length) throw new Error("uso: node scripts/scenes.ts rooms|street|shops|cabs|folk <file.png> <larghezza> <scala> <colonne> \"…\" …");
 const W = +w!;
 const tt = list.map((d, i) => {
   const a = d.split(",");
-  const t = new Tela(W, what === "photos" ? 160 : what === "cam" ? CAM_H : what === "films" ? FILM_H : what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "travel" || what === "rx" ? TH : what === "nets" ? (a[3] ? TH : NET_H) : what === "near" ? NEAR_H : what === "fox" ? MAP_H : what === "qsl" ? QSL_H : what === "ricons" ? IC : what === "site" ? SITE_H : what === "blue" ? BLUE_H : what === "props" ? 48 : what === "minis" ? 34 : what === "sicons" ? 24 : what === "shelf" ? SHELF_H : what === "cards" ? 82 : what === "models" ? 112 : what === "keys" ? 24 : what === "blocks" ? BLOCK_H : what === "board" ? BH : what === "gadgets" ? DH + 6 : what === "bench" ? HUB_H : what === "piazza" ? PIAZZA_H : what === "queue" ? QUEUE_H : what === "items" ? ICON_H : STREET_H);
+  const t = new Tela(W, what === "clues" ? CH + 2 : what === "tail" ? TAIL_H : what === "office" ? OFF_H : what === "torch" ? TORCH_H : what === "stake" ? STAKE_H : what === "lens" ? WIN_H : what === "photos" ? 160 : what === "cam" ? CAM_H : what === "films" ? FILM_H : what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "travel" || what === "rx" ? TH : what === "nets" ? (a[3] ? TH : NET_H) : what === "near" ? NEAR_H : what === "fox" ? MAP_H : what === "qsl" ? QSL_H : what === "ricons" ? IC : what === "site" ? SITE_H : what === "blue" ? BLUE_H : what === "props" ? 48 : what === "minis" ? 34 : what === "sicons" ? 24 : what === "shelf" ? SHELF_H : what === "cards" ? 82 : what === "models" ? 112 : what === "keys" ? 24 : what === "blocks" ? BLOCK_H : what === "board" ? BH : what === "gadgets" ? DH + 6 : what === "bench" ? HUB_H : what === "piazza" ? PIAZZA_H : what === "queue" ? QUEUE_H : what === "items" ? ICON_H : STREET_H);
   const g = t as unknown as CanvasRenderingContext2D;
   let draw: (ms: number) => void;
   if (what === "rooms") {
@@ -153,6 +161,12 @@ const tt = list.map((d, i) => {
   else if (what === "piazza") { const v = piazza(a); draw = (ms) => drawPiazza(g, v, v.rows[1]!.id, ms); }
   else if (what === "queue") { const v = fila(a); draw = (ms) => drawQueue(g, v, v.rows[1]?.id ?? null, ms); }
   else if (what === "items") draw = () => drawItem(g, d);
+  else if (what === "tail") { const v = pedina(a); draw = (ms) => drawTail(g, { ...v, frac: (ms % 100) / 100 }, ms); }
+  else if (what === "stake") { const q = a[0]!.startsWith("atti") ? atti(+(a[1] ?? 0)) : finestre(a); draw = (ms) => drawStake(g, q.v, { sec: +(a[4] ?? 24), pick: q.pick, snap: -1e9 }, ms); }
+  else if (what === "lens") { const q = atti(+a[0]!); draw = (ms) => drawLens(g, q.v, 0, 5, ms, -1e9); }
+  else if (what === "torch") { const z = buio(a); draw = (ms) => drawTorch(g, z.v, z.q, ms); }
+  else if (what === "office") { const v = ufficio(a); draw = (ms) => drawOffice(g, v, ms); }
+  else if (what === "clues") draw = () => drawClue(g, d);
   else if (what === "gadgets") draw = (ms) => drawGadget(g, a[0]!, { on: a[1] !== "spento", shell: a[2] || "origine", sticker: a[3] || "nessuno", gem: (a[4] || null) as Gem | null, mods: a[5] ? ["x"] : [], t: ms });
   else if (what === "board") {
     const [model, st = "", tool = "", sel = "", tap = "verde"] = a;
@@ -200,7 +214,7 @@ const tt = list.map((d, i) => {
     const v = { ...strada(a[0]!, +(a[1] ?? 12), a[2] || "sereno", i + 1, 6, +(a[3] ?? 2)), day: +(a[5] ?? 0) };
     draw = (ms) => drawStreet(g, W, v, ms, null, a[6] ? `shop:${a[6]}` : null);
   }
-  const end = ["travel", "rx", "nets", "near", "fox", "site", "blue", "board", "gadgets", "bench", "piazza", "queue", "items"].includes(what!) ? 7300 : +(a[4] ?? 7300);
+  const end = ["travel", "rx", "nets", "near", "fox", "site", "blue", "board", "gadgets", "bench", "piazza", "queue", "items", "tail", "stake", "lens", "torch", "office"].includes(what!) ? 7300 : +(a[4] ?? 7300);
   const t0 = performance.now();
   draw(end - 800);
   const t1 = performance.now();

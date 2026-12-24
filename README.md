@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.46.1](https://img.shields.io/badge/versione-0.46.1-39ff88)
+![Versione 0.47.0](https://img.shields.io/badge/versione-0.47.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -35,6 +35,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Sul posto](#sul-posto)
 - [Istantanee](#istantanee)
 - [Cose rotte](#cose-rotte)
+- [Il filo rosso](#il-filo-rosso)
 - [ReticoloNet](#reticolonet)
 - [Crew, duelli e scambi](#crew-duelli-e-scambi)
 - [Il mondo](#il-mondo)
@@ -613,6 +614,52 @@ Si apre dalla voce **Riparazioni**.
 
 <img src="docs/img/banco-telefono.jpg" width="640" alt="Dal telefono: il banco, una scheda aperta, il mercatino">
 
+## Il filo rosso
+
+Hai un'agenzia al terzo piano, una porta di vetro e un'insegna che lampeggia. Qualcuno bussa, e racconta una faccenda che richiede giorni: una collana sparita, un ricatto, lettere senza firma, una persona che non è tornata.
+Si apre dalla voce **Agenzia**.
+
+![L'ufficio: chi ha bussato aspetta sulla sedia](docs/img/agenzia.jpg)
+
+![Il pannello di sughero, con le tracce, le persone e il filo](docs/img/sughero.jpg)
+
+- **Dodici generi di caso, tre livelli.** Furto, ricatto, lettere anonime, una talpa, una truffa, un sabotaggio, una scomparsa, un testamento, chi manda i fiori, una persona dentro per sbaglio, rumori di notte, una doppia vita.
+  Quarantotto storie, da quattro a sei persone per volta, e fra cinque e sette giorni di tempo. A dieci ore di lavoro al giorno, più un caffè.
+- **Le persone sono quelle vere.** Ognuno dei 365 abitanti ha i suoi segni, e non cambiano mai: con che mano scrive, che scarpe porta, che cosa fuma, di che cosa sa, chi lo aspetta a casa. Quello che impari resta nello
+  schedario, e serve nel caso dopo. Se dorme, tocca aspettare; se è in viaggio, non c'è.
+- **Per strada.** Si pedina tenendo la distanza: troppo vicino ti riconosce, troppo lontano lo perdi. Quando sta per voltarsi ci si ferma a un'edicola, dietro un albero, in una cabina. La strada è quella della sua città,
+  con l'ora, il tempo e la gente che c'è adesso.
+- **Alla finestra.** Dodici finestre accese, una sola è quella giusta, e lo dice l'indirizzo. Dal cruscotto si guarda la sera degli altri, e si scatta al momento buono. Gli scatti sono tre.
+- **Al buio.** Il sopralluogo si fa con la torcia, finché dura la pila: si cerca quello che in quella stanza non dovrebbe stare.
+- **Il filo.** Una traccia e un segno, quello che uno dice e quello che risulta, un perché e un movente: si toccano due cose e si dice se vanno d'accordo o si contraddicono. Il taccuino si riempie da solo, e gli occhi freschi sono sei al giorno.
+- **Le piste passano dal resto del gioco.** Un sistema da aprire, una sede da visitare, una voce da registrare, una foto da scattare, un apparecchio da riparare. Chi preferisce può pagare qualcuno che lo faccia.
+- **Se ti fai notare, chi è stato lo capisce,** e il tempo si accorcia. Le storie vanno avanti anche da sole: ogni giorno succede qualcosa.
+- **Il finale lo scegli tu.** Un nome, un come, un perché. Poi si può dire tutto, andare in questura, trovare un accordo, tacere, farsi pagare. Un nome sbagliato manda dentro la persona sbagliata, e te ne ricorderà.
+- **Quando hai cinque minuti.** Tre pratiche al giorno: seguire qualcuno, guardare una finestra, cercare al buio, riconoscere una faccia fra cinque.
+- **Il caso freddo.** Un fascicolo a settimana, lo stesso per tutti, da risolvere solo con il sughero. I primi tre prendono un premio.
+- **Il filo rosso.** Qualcuno ti manda clienti e non si firma. Dietro ogni biglietto c'è una riga su chi li scrive, e il nome è già nel tuo schedario.
+- **L'ufficio e il registro.** Dieci attrezzi, trentuno arredi, dodici insegne, un gatto che non aiuta. Il registro conta casi, stelle, metri di strada, fili tesi e bugie scoperte, e la classifica ha otto agenzie rivali.
+
+![Un pedinamento a Roma, la sera](docs/img/pedinamento.jpg)
+
+![Le strade: Tokyo con la pioggia, Parigi, Casablanca, Stoccolma con la neve](docs/img/pedinamenti.png)
+
+![Un appostamento: la finestra giusta è al terzo piano](docs/img/finestra.jpg)
+
+![Quattro facciate, quattro sere](docs/img/appostamenti.png)
+
+![Le botteghe di notte, con la torcia](docs/img/al-buio.png)
+
+![Gli indizi, i segni e gli attrezzi](docs/img/indizi.png)
+
+![Il caso risolto, e che cosa farne](docs/img/verdetto.jpg)
+
+![Quattro uffici: insegne, tende, pareti e compagnia](docs/img/uffici.png)
+
+![Il registro dell'agenzia](docs/img/registro-agenzia.jpg)
+
+<img src="docs/img/agenzia-telefono.jpg" width="640" alt="Dal telefono: l'ufficio, il pannello, un pedinamento">
+
 ## ReticoloNet
 
 Dentro il deck c'è una rete IRC come quelle del 1996: è lì che i giocatori si parlano, trattano e si sfidano.
@@ -707,13 +754,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **1504 traguardi**: 376 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **1732 traguardi**: 433 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 1522 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 1750 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 1522 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 1750 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -748,6 +795,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.47.0 | 24 dicembre 2026 | Il filo rosso: un'agenzia investigativa. Casi lunghi di dodici generi sugli abitanti veri, da seguire per strada, alla finestra e al buio; il pannello di sughero con il filo, piste che passano dal resto del gioco, un finale da scegliere, tre pratiche al giorno, un caso freddo a settimana, l'ufficio da arredare e un registro; 228 traguardi nuovi |
 | 0.46.1 | 24 dicembre 2026 | Foto senza parole: una foto di un appuntamento poteva restare senza didascalia e bloccare Davanzale e parte del mondo; ora la frase c'è sempre, e un pezzo che si rompe non ferma gli altri |
 | 0.46.0 | 24 dicembre 2026 | Cose rotte: un banco da riparatore. La gente porta radio, televisori, console e telefoni guasti, 24 apparecchi ognuno con il suo circuito; strumenti, stagno, lavori di quattro tipi, mercatino in piazza, discarica, mensola, sfida della settimana e un registro; 168 traguardi nuovi |
 | 0.45.0 | 24 dicembre 2026 | Istantanee: un telefono con Davanzale, dove 365 abitanti appendono le foto della loro giornata; una macchina fotografica con otto pellicole, tre indagini al giorno da risolvere guardando, messaggi, richieste, la mostra della settimana; 136 traguardi nuovi |
@@ -841,7 +889,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 52 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 54 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-soc.ts 7099      # sala operativa blu: presidi, sensori come prova, analista (AETHER_DEV=1 AETHER_FAST=1)
@@ -941,6 +989,11 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `client/src/views/Phone.tsx`, `client/src/views/PhoneCam.tsx`, `client/src/views/PhoneCases.tsx`, `client/src/views/PhoneBits.tsx` | La pagina Telefono: muro, profili, messaggi e registro; mirino e rullino; indagini; i pezzi in comune |
 | `client/src/photo-art.ts`, `client/src/develop.ts`, `client/src/cam-art.ts` | Dallo scatto alla stampa (240×160), con le otto pellicole; lo sviluppo un po' alla volta; la macchina fotografica (480×270, raddoppiata a 960×540) |
 | `client/src/still-art.ts`, `client/src/still-things.ts`, `client/src/still-mains.ts`, `client/src/pets-art.ts`, `client/src/blob.ts`, `client/src/roof-art.ts`, `client/src/pane-art.ts` | I nove tavoli, i 38 oggetti, i 37 soggetti, i 27 animali e il modo di modellarli; i tetti delle città; le cornici dei finestrini |
+| `server/agency.ts`, `server/agency-gen.ts`, `server/agency-text.ts`, `shared/agency.ts`, `shared/agency-play.ts` | L'agenzia: i passi di un caso, il sughero, il rapporto e quello che succede dopo; chi lascia quali segni e come si costruisce un caso che ha una sola risposta; tutte le frasi; le regole; il pedinamento e l'appostamento, uguali nel browser e sul server |
+| `client/src/views/Agency.tsx`, `client/src/views/AgencyCase.tsx`, `client/src/views/AgencyBoard.tsx`, `client/src/views/AgencyPlay.tsx`, `client/src/views/AgencyBits.tsx` | La pagina Agenzia: ufficio, pratiche, schedario, attrezzi e registro; il caso aperto e il finale; il pannello di sughero e il taccuino; la strada, la finestra e la torcia; i pezzi in comune |
+| `client/src/agency-tail.ts`, `client/src/agency-stake.ts`, `client/src/agency-torch.ts`, `client/src/agency-office.ts`, `client/src/agency-icons.ts` | Il disegno dell'agenzia: la strada che scorre, la facciata con le dodici finestre, le stanze al buio, l'ufficio, le 112 figure degli indizi |
+| `scripts/agency-looks.ts` → `shared/agency-looks.ts` | Che cosa si vede in ogni ritratto (capelli, occhiali, vestito), perché le descrizioni dicano il vero |
+| `scripts/agency-bot.ts` | Un automa che risolve casi con più o meno attenzione e conta giorni, stelle e nomi giusti |
 | `server/bench.ts`, `server/bench-text.ts`, `shared/bench.ts` | Il banco: clienti, misure, riparazioni, mercatino, mensola, sfida della settimana; tutte le frasi; i 24 apparecchi con i loro circuiti, i pezzi, i guasti e i conti |
 | `client/src/views/Bench.tsx`, `client/src/views/BenchWork.tsx`, `client/src/views/BenchShelf.tsx`, `client/src/views/BenchBits.tsx` | La pagina Riparazioni: il banco, i clienti e la piazza; l'apparecchio aperto; mensola, attrezzi e registro; i pezzi in comune |
 | `client/src/bench-parts.ts`, `client/src/bench-board.ts`, `client/src/bench-devices.ts`, `client/src/bench-room.ts` | Il disegno del banco: i 31 tipi di pezzo, le schede (480×270, raddoppiate), gli apparecchi, il laboratorio, la bottega e la piazza |
@@ -1035,6 +1088,7 @@ node scripts/scenes.ts site sedi.png 480 2 2 "casino,notte,14,tutto" "corsia,gio
 ```bash
 node scripts/scenes.ts photos foto.png 240 2 3 strada,9,neon tavolo:sushi,cucina bestia:gatto,2,0,letto
 node scripts/scenes.ts board schede.png 480 2 2 cubo,med=corto polimonda   # le schede del banco; anche gadgets, bench, piazza, queue, items
+node scripts/scenes.ts tail strade.png 480 2 2 Tokyo,21,pioggia,120 Parigi,17,sereno   # un pedinamento; anche stake, lens, torch, office, clues
 ```
 
 ```bash

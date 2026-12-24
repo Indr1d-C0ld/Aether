@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.46.1](https://img.shields.io/badge/version-0.46.1-39ff88)
+![Version 0.47.0](https://img.shields.io/badge/version-0.47.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -318,14 +318,44 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 1504 achievements in 376 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 1732 achievements in 433 series.
 
-Every achievement and every feat has its own pixel art **icon**: 1522 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 1750 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 1522 achievement and feat icons](docs/img/traguardi.png)
+![The 1750 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
+
+## The Red Thread
+
+You have an agency on the third floor, a glass door and a sign that flickers. Someone knocks and tells you about a matter that takes days: a missing necklace, a blackmail, letters with no signature, a person who never came back.
+Open it from **Agency**.
+
+- **Twelve kinds of case, three levels.** Theft, blackmail, anonymous letters, a mole, a scam, a sabotage, a disappearance, a will, whoever sends the flowers, someone locked up by mistake, noises at night, a double life.
+  Forty-eight stories, four to six people at a time, five to seven days to close them. You have ten working hours a day, plus a coffee.
+- **The people are real.** Each of the 365 residents has their own marks, and they never change: which hand they write with, what shoes they wear, what they smoke, what they smell of, who waits for them at home. What you learn stays
+  in the card index and helps with the next case. If they're asleep, you wait; if they're traveling, they aren't there.
+- **On the street.** You tail someone by keeping your distance: too close and they recognize you, too far and you lose them. When they're about to turn, you stop at a newsstand, behind a tree, in a phone booth. The street is
+  the one in their city, with the current hour, weather and crowd.
+- **At the window.** Twelve lit windows, only one is right, and the address tells you which. From the dashboard you watch other people's evenings and shoot at the right moment. You have three shots.
+- **In the dark.** You search the scene with a flashlight for as long as the battery lasts, looking for whatever doesn't belong in that room.
+- **The thread.** A trace and a mark, what someone says and what turns out, a reason and a motive: touch two things and say whether they agree or contradict each other. The notebook fills itself in, and you have fresh eyes six times a day.
+- **Leads run through the rest of the game.** A system to open, a site to visit, a voice to record, a photo to take, a device to repair. If you'd rather not, you can pay someone to do it.
+- **If you get noticed, whoever did it works it out,** and time gets shorter. Stories move on by themselves too: something happens every day.
+- **You choose the ending.** A name, a how, a why. Then you can tell everything, go to the police, find an agreement, keep quiet, or get paid. A wrong name locks up the wrong person, and they'll remember you.
+- **When you have five minutes.** Three odd jobs a day: follow someone, watch a window, search in the dark, recognize one face out of five.
+- **The cold case.** One file a week, the same for everyone, to be solved with the corkboard alone. The top three win a prize.
+- **The red thread.** Someone sends you clients and never signs. Behind each note there's a line about whoever writes them, and the name is already in your card index.
+- **The office and the records.** Ten tools, thirty-one furnishings, twelve signs, a cat that doesn't help. The records count cases, stars, meters walked, threads tied and lies uncovered, and the ranking has eight rival agencies.
+
+![The corkboard: traces, people and the thread](docs/img/en-agency.jpg)
+
+![The streets: Tokyo in the rain, Paris, Casablanca, Stockholm in the snow](docs/img/pedinamenti.png)
+
+![Four façades, four evenings](docs/img/appostamenti.png)
+
+![Four offices: signs, curtains, walls and company](docs/img/uffici.png)
 
 ## Quick start
 
@@ -339,7 +369,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (52 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (54 smoke tests,
 each on a fresh world). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

@@ -33,7 +33,7 @@ Palette di riferimento (da `client/src/styles.css`):
 | `npc/nyx.png`, `npc/kite.png`, `npc/moth.png`, `npc/razor.png`, `npc/warden-sable.png`, `npc/iris.png`, `npc/hound.png` | 64×64 (mostrate a 24) | create_image_pixflux | Ritratti a mezzo busto: hacker rossi con occhiali a specchio, cappuccio, impianti; analisti blu con cuffie e visori |
 | `people/p001.png` … `people/p100.png` | 64×64 | create_image_pixflux | Foto tessera dei cento cittadini dello schedario (prompt da `scripts/people-jobs.ts`) |
 | `crowd/c001.png` … `crowd/c365.png` | 64×64 | `scripts/faces/build.py` | Ritratti degli abitanti, ricavati dalle foto tessera: nessuna generazione PixelLab in più |
-| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 1504 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
+| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 1732 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
 
 ## I ritratti degli abitanti
 
@@ -73,6 +73,10 @@ Ogni foto misura 240×160 punti e sta in 256 colori; il mirino 480×270, raddopp
 Anche il banco (0.46.0) lo disegna il codice: 31 tipi di pezzo con i segni dei loro guasti, 24 schede, 24 apparecchi con dodici vernici, sedici adesivi e tre edizioni rare, 71 oggetti da comprare, il laboratorio, la bottega e la piazza del mercatino.
 Le schede e il laboratorio misurano 480×270 punti, raddoppiati a 960×540; tutto sta in 256 colori. Comandi: `node scripts/scenes.ts board …`, `gadgets …`, `bench …`, `piazza …`, `queue …`, `items …`;
 `scripts/smoke-bench-art.ts` li controlla uno per uno.
+
+Anche l'agenzia (0.47.0) nasce dal codice: la strada del pedinamento, la facciata con le dodici finestre e il cruscotto, il mirino, le stanze al buio, l'ufficio con dieci attrezzi e trentuno arredi, le 112 figure degli indizi. I volti sono i ritratti degli abitanti.
+Le scene sono larghe 480 punti, raddoppiate; tutto sta in 256 colori. Comandi: `node scripts/scenes.ts tail …`, `stake …`, `lens …`, `torch …`, `office …`, `clues …`;
+`scripts/smoke-agency-art.ts` le controlla in ogni città, ora e tempo. `node scripts/agency-looks.ts` rilegge i ritratti e riscrive `shared/agency-looks.ts`.
 
 ## Le icone dei traguardi
 

@@ -675,6 +675,17 @@ export function PersonHost({ ctx }: { ctx: DeckCtx }) {
                   <span className="faint">Di recente:</span> <span>{n}</span>
                 </div>
               ))}
+              {p.signs?.length ? (
+                <div>
+                  <span className="faint">In schedario:</span>{" "}
+                  {p.signs.map((l, i) => (
+                    <span key={l}>
+                      {i ? ", " : ""}
+                      <span>{l}</span>
+                    </span>
+                  ))}
+                </div>
+              ) : null}
             </div>
           ) : null}
           {p.agenda ? (

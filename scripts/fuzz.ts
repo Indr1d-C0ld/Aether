@@ -62,6 +62,9 @@ const { installSite } = await import("../server/site.ts");
 const { DRESS_IDS, TOOL_IDS } = await import("../shared/site.ts");
 const { installPhoto } = await import("../server/photo.ts");
 const { installBench } = await import("../server/bench.ts");
+const { installAgency } = await import("../server/agency.ts");
+const AG = await import("../shared/agency.ts");
+const { tailBot, stakePlan } = await import("../shared/agency-play.ts");
 const { FAULT_IDS, FIXES, GEAR_IDS, MODELS, NAMES, PART_IDS, SETUP, SET_KEYS, SHELL_IDS, STICKER_IDS, LED_IDS, TOOL_IDS: BENCH_TOOLS, modelById } = await import("../shared/bench.ts");
 const { CASE_IDS, FEEDS, FILM_IDS, LEAK_IDS, LIES, TAG_IDS } = await import("../shared/photo.ts");
 const { MSGS } = await import("../server/photo-text.ts");
@@ -110,6 +113,7 @@ const radio = installRadio(game, crowd, shops, block, travel);
 const site = installSite(game, orgs, crowd, shops, block, travel);
 const photo = installPhoto(game, crowd, shops, block, travel, radio, site);
 const bench = installBench(game, crowd, shops, block, travel);
+const agency = installAgency(game, crowd, shops, block, travel, site, bench);
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -119,7 +123,7 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench"];
+const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -131,6 +135,7 @@ const radioCmds = ["view", "rec", "rec", "decode", "decode", "clone", "use", "us
 const siteIn = ["act", "act", "act", "act", "act", "move", "move", "move", "wait", "pad", "pad", "tool", "tool", "send", "grab", "grab", "dev", "quit"];
 const siteOut = ["view", "scout", "enter", "enter", "enter", "job", "job", "buy", "wear", "fate", "judge", "report", "close", "drop", "dev"];
 // il banco: soprattutto mani negli apparecchi, poi il resto della bottega
+const agencyCmds = ["view", "file", "take", "take", "take", "cold", "coffee", "gear", "setup", "sign", "study", "name", "fate", "fate", "chore", "chore", "choreEnd", "choreEnd", "drop", "cross", "link", "link", "link", "link", "link", "link", "report", "scena", "scena", "spot", "spot", "spot", "leave", "lead", "step", "step", "step", "step", "step", "tailEnd", "tailEnd", "stakeEnd", "stakeEnd", "dev", "dev"];
 const benchCmds = ["view", "take", "take", "take", "drop", "week", "buy", "buy", "haggle", "dump", "sell", "sell", "give", "scrap", "use", "tool", "gear", "part", "part", "setup", "sign", "paint", "mod", "thing", "power", "power", "drain", "heat", "look", "look", "probe", "probe", "probe", "fix", "fix", "fix", "fix", "close", "close", "close"];
 const phoneCmds = ["view", "feed", "feed", "who", "post", "like", "like", "say", "say", "follow", "look", "look", "accuse", "decide", "decide", "cam", "shoot", "shoot", "shoot", "caps", "hang", "hang", "unhang", "drop", "give", "enter", "solve", "solve", "help", "answer", "answer", "answer", "read", "load", "buy", "dev"];
 const towns = [...new Set(RESIDENTS.map((r) => r.city))];
@@ -409,6 +414,41 @@ for (let i = 0; i < steps; i += 1) {
     if (me && rnd() < 0.03) me.day.d -= 1;
     if (me && rnd() < 0.004 && me.week) (me.week.n -= 1), (bench.state.week[me.week.n] ??= {})[a.id] = 60;
   }
+  // l'agenzia: casi veri, fili tesi a caso o giusti, sere in strada vere e inventate
+  if (act === "agency" && rnd() < 0.94) {
+    const odd = () => rnd() < 0.05;
+    const v = agency.view(a);
+    const me = agency.state.me[a.id]!;
+    const c = v.cases.length ? pick(v.cases) : null;
+    const real = me.cases.find((x) => x.id === c?.id);
+    const q = pick(v.chores);
+    p.cmd = pick(agencyCmds);
+    p.case = odd() ? pick(nasty) : c?.id;
+    p.id = odd() ? pick(nasty) : p.cmd === "take" ? v.offers[0]?.id : p.cmd === "gear" ? pick(AG.GEAR_IDS) : p.cmd === "fate" ? (v.end?.fates.length ? pick(v.end.fates).id : "") : p.cmd === "lead" ? c?.leads.find((l) => !l.done)?.id : q?.id;
+    p.key = odd() ? pick(nasty) : pick(AG.SET_KEYS);
+    if (p.cmd === "setup" && !odd()) p.id = pick(Object.keys((typeof p.key === "string" && AG.SETUP[p.key as "muro"]?.opts) || { x: 0 }));
+    p.name = odd() ? pick(nasty) : pick(AG.NAMES);
+    p.pid = odd() ? pick(nasty) : p.cmd === "study" || p.cmd === "name" ? (rnd() < 0.2 && me.red.who ? me.red.who : (pick([...Object.keys(me.file), "c001"]))) : p.cmd === "choreEnd" ? (q?.live?.k === "volto" ? pick(q.live.faces).id : "c001") : c ? pick(c.suspects).id : "c001";
+    const cards = c ? [...c.clues.map((x) => x.id), ...c.suspects.map((x) => `p:${x.id}`)] : ["x"];
+    p.a = odd() ? pick(nasty) : pick(cards), p.b = odd() ? pick(nasty) : pick(cards), p.rel = odd() ? pick(nasty) : pick(["si", "no"]);
+    if (real && rnd() < 0.5) (p.b = `v:${pick(real.p.cast)}`), (p.a = `a:${String(p.b).slice(2)}`);
+    p.step = odd() ? pick(nasty) : pick(Object.keys(AG.STEPS)), p.how = odd() ? pick(nasty) : rnd() < 0.2 ? "banco" : pick(["franco", "scherzo", "calma", "complimento", "silenzio"]);
+    p.i = odd() ? pick(nasty) : c?.scene?.spots.length ? pick(c.scene.spots).i : -1;
+    p.spot = odd() ? pick(nasty) : q?.live?.k === "torcia" ? pick(q.live.scene.spots).i : -1;
+    const tail = p.cmd === "choreEnd" ? (q?.live?.k === "segui" ? q.live.spec : null) : c?.tail?.spec;
+    const stake = p.cmd === "choreEnd" ? (q?.live?.k === "finestra" ? q.live.spec : null) : c?.stake?.spec;
+    p.inputs = odd() ? pick(nasty) : tail && rnd() < 0.6 ? tailBot(tail, rnd(), i) : [[Math.floor(rnd() * 90), Math.floor(rnd() * 6)], [100 + Math.floor(rnd() * 400), Math.floor(rnd() * 7)]];
+    p.shots = odd() ? pick(nasty) : stake && rnd() < 0.6 ? stakePlan(stake).filter((e) => e.i >= 0).map((e) => [e.a + 0.8, e.w]) : [[rnd() * 70, Math.floor(rnd() * 13)]];
+    if (p.cmd === "report") Object.assign(p, real && rnd() < 0.6 ? { who: real.p.who, how: real.p.how, why: real.p.why } : { who: p.pid, how: odd() ? pick(nasty) : pick(AG.MEAN_IDS), why: odd() ? pick(nasty) : pick(AG.MOTIVE_IDS) });
+    // ogni tanto è un altro giorno, un'altra settimana, o qualcuno si è accorto di te
+    if (rnd() < 0.05) me.day.d -= 1;
+    if (rnd() < 0.08) (me.day.used = 0), (me.day.focus = 8), (me.day.stake = false);
+    if (real && rnd() < 0.03) real.alarm = Math.floor(rnd() * 11);
+    if (real && rnd() < 0.01) real.due = Date.now() - 1;
+    if (real && rnd() < 0.05) real.at -= 20 * 3600_000;
+    if (me.week && rnd() < 0.01) (me.week.n -= 1), (agency.state.cold[me.week.n] ??= {})[a.id] = 60;
+    if (rnd() < 0.01) me.red.who = pick(Object.keys(me.file).concat("c001"));
+  }
   // per strada: commissioni, regali, partite vere e registrazioni inventate
   if (act === "shop" && rnd() < 0.9) {
     p.cmd = pick(shopCmds);
@@ -474,7 +514,7 @@ for (let i = 0; i < steps; i += 1) {
   }
   if (i % 25 === 0)
     try {
-      if (i % 500 === 0) den.save(), crowd.save(), shops.save(), block.save(), travel.save(), radio.save(), site.save(), photo.save(), bench.save();
+      if (i % 500 === 0) den.save(), crowd.save(), shops.save(), block.save(), travel.save(), radio.save(), site.save(), photo.save(), bench.save(), agency.save();
       JSON.stringify(game.stateFor(a.id, true));
     } catch (e) {
       report(`ECCEZIONE nello stato: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current);

@@ -889,6 +889,10 @@ export function installCrowd(game: Game, orgs: Orgs) {
   }
 
   // ---------------------------------------------------------------- viste
+  /** Quello che un'indagine ha insegnato di una persona: lo riempie server/agency.ts. */
+  const signs: { of: ((a: AgentDoc, pid: string) => string[]) | null } = { of: null };
+  /** Il carattere si legge da come saluta, finché non lo si è capito. */
+  const hello = (a: AgentDoc, r: Resident) => (state.know[a.id]?.[r.id]?.ok ? r.temper.label : HELLO[r.temper.id]![hash(`ag:${r.id}`) % HELLO[r.temper.id]!.length]!);
   function person(a: AgentDoc, r: Resident): PersonView {
     const t = townOf(r);
     const s = slotNow(r);
@@ -901,7 +905,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
     const until = k && now() - k.at < TALK_H * H ? k.at + TALK_H * H : null;
     const no = unreachable(r);
     const hw = handWhy(a, r);
-    const hello = HELLO[r.temper.id]!;
+    const hi = HELLO[r.temper.id]!;
     // il colpo in programma si vede solo a chi lo sa: negli altri casi l'agenda dice che resta in casa
     const plan = planOf(a, r);
     const slots = open ? agenda(r, day).map((x) => (x.act === "colpo" && !plan ? { ...x, act: "tv", place: null, nodeId: null } : x)) : null;
@@ -909,10 +913,10 @@ export function installCrowd(game: Game, orgs: Orgs) {
       id: r.id, name: k ? r.name : cap(tradeOf(r).label), handle: k || ACTS[s.act]?.on ? r.handle : null, age: r.age, trade: tradeOf(r).label, city: t.city, clock: clockLabel(t.x, now()), face: { id: r.id, sex: r.sex },
       trust: tr, met: Boolean(k), temper: k?.ok ? r.temper.label : null, act: s.act === "colpo" && !plan ? ACTS.irc!.label : actText(s), place: s.act === "colpo" && !plan ? null : s.place, with: s.with ?? null,
       works: k ? (j ? { nodeId: j, name: game.nodes.get(j)!.org } : null) : null,
-      say: no ? "" : hello[hash(`he:${r.id}:${Math.floor(now() / H)}`) % hello.length]!,
+      say: no ? "" : hi[hash(`he:${r.id}:${Math.floor(now() / H)}`) % hi.length]!,
       talk: { how: talkSet(a, r), why: no ?? (until ? `riprova ${waitText(until - now())}` : null), until },
       drink: drinkWhy(a, r), hand: { kind: tradeOf(r).hand, ...hw }, intro: introWhy(a, r),
-      agenda: slots, hour: hourAt(t.x),
+      agenda: slots, hour: hourAt(t.x), signs: signs.of?.(a, r.id) ?? [],
       friends: k ? tiesNow(r.id).map((x) => ({ id: x.id, name: met(a, x.id) || tr >= TRUST.agenda ? residentById.get(x.id)!.name : "?", tie: TIE[x.tie], known: met(a, x.id) })) : [],
       likes: tr >= 15 ? r.hobbies.map((h) => ACTS[h]!.label) : [], about: k ? r.about : "",
       plan, story: st ? st.id : null, notes: k ? (state.over[r.id]?.notes ?? []).slice(0, 3).map((x) => x.text) : [],
@@ -1183,7 +1187,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
     },
     /** Quello che serve alle stanze dei mestieri (server/places.ts). */
     api: {
-      row: streetRow, hourAt, plan: (r: Resident) => jobPlan(r, localDay(townOf(r).x, now())), unreachable, clock: (t: Town) => clockLabel(t.x, now()), meet, addTrust, met, trust, say, note, townOf, tradeOf, jobOf, jailed, slotNow, tiesNow, gift, near, extra, tonight, skyNow, agenda, street,
+      row: streetRow, hourAt, plan: (r: Resident) => jobPlan(r, localDay(townOf(r).x, now())), unreachable, clock: (t: Town) => clockLabel(t.x, now()), meet, addTrust, met, trust, say, note, townOf, tradeOf, jobOf, jailed, slotNow, tiesNow, gift, near, extra, tonight, skyNow, agenda, street, hello,
       secret: (a: AgentDoc) => ((dirty = true), secret(a)),
       free(r: Resident) {
         delete over(r.id).jail;
@@ -1205,6 +1209,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
       jail: (r: Resident, hours: number, why: string) => ((dirty = true), arrest(r, hours, why)),
       hired: (r: Resident) => Boolean(state.over[r.id] && "job" in state.over[r.id]! && state.over[r.id]!.job && state.over[r.id]!.job !== r.job),
     },
+    signs,
     /** Per le prove e la simulazione. */
     state,
     regionOf: (city: string) => regionAt(townByName.get(city)!.x, townByName.get(city)!.y),

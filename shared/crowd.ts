@@ -236,6 +236,8 @@ export type PersonView = {
   act: string;
   place: string | null;
   with: string | null;
+  /** quello che un'indagine ha insegnato: che mano usa, che scarpe porta… */
+  signs?: string[];
   works: { nodeId: string | null; name: string } | null;
   say: string;
   talk: { how: How[]; why: string | null; until: number | null };

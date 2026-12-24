@@ -3,7 +3,7 @@
 // in client/src/i18n.ts) e, se si dà una cartella, fotografa ogni vista.
 // Uso: npm run build, poi
 //   AETHER_DEV=1 AETHER_FAST=1 AETHER_DB=/tmp/giro.db AETHER_PORT=7490 node server/main.ts &
-//   node scripts/i18n-crawl.ts 7490 mancanti.json [cartella foto]
+//   node scripts/i18n-crawl.ts 7490 mancanti.json [cartella foto [solo queste schede, in inglese: Agency,Repairs]]
 import WebSocket from "ws";
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
@@ -15,6 +15,7 @@ import { WORLD } from "../server/worldgen.ts";
 const port = process.argv[2] ?? "7490";
 const outFile = process.argv[3] ?? "mancanti.json";
 const shots = process.argv[4];
+const only = process.argv[5]?.split(",") ?? null;
 if (shots) mkdirSync(shots, { recursive: true });
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 type Res = Extract<ServerMsg, { t: "res" }>;
@@ -64,8 +65,8 @@ await red.act("bbs", { cmd: "call", bbs: "sottosuolo" });
 
 // ---------------------------------------------------------------- Chromium
 const prof = mkdtempSync(join(tmpdir(), "aether-giro-"));
-const W = 1440;
-const H = 900;
+// GIRO=375x812 per guardare tutto come su un telefono
+const [W, H] = (process.env.GIRO ?? "1440x900").split("x").map(Number) as [number, number];
 const chrome = spawn("chromium", ["--headless=new", "--remote-debugging-port=9556", `--user-data-dir=${prof}`, `--window-size=${W},${H}`, "--hide-scrollbars", "--mute-audio", "--no-first-run", "about:blank"], { stdio: "ignore" });
 let pageWs = "";
 for (let i = 0; i < 50 && !pageWs; i += 1) {
@@ -106,7 +107,7 @@ const collect = async () => {
 
 await send("Page.enable");
 await send("Runtime.enable");
-await send("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 1, mobile: false });
+await send("Emulation.setDeviceMetricsOverride", { width: W, height: H, deviceScaleFactor: 1, mobile: W < 768 });
 await send("Page.navigate", { url: `http://127.0.0.1:${port}/` });
 await sleep(1500);
 await js(`localStorage.setItem("aether.lang", "en"); localStorage.setItem("aether.cine", "off"); localStorage.setItem("aether.audio", "off"); true`);
@@ -120,31 +121,86 @@ await collect();
 async function tour(who: string) {
   const tabs = Number(await js(`document.querySelectorAll(".nav button").length`));
   for (let i = 0; i < tabs; i += 1) {
+    const name = String(await js(`document.querySelectorAll(".nav button")[${i}].textContent.trim().split(/[\\s0-9]/)[0]`));
+    if (only && !only.includes(name)) continue;
     await js(`document.querySelectorAll(".nav button")[${i}].click(); window.scrollTo(0, 0); true`);
     await sleep(1100);
-    const name = String(await js(`document.querySelectorAll(".nav button")[${i}].textContent.trim().split(/\\s/)[0]`));
     await shot(`${who}-${name}`);
-    const groups = Number(await js(`document.querySelectorAll("main .tabs").length`));
+    const groups = Number(await js(`document.querySelectorAll("main .tabs, main .trip-tabs").length`));
     for (let g = 0; g < groups; g += 1) {
-      const bs = Number(await js(`document.querySelectorAll("main .tabs")[${g}]?.querySelectorAll("button").length ?? 0`));
+      const bs = Number(await js(`document.querySelectorAll("main .tabs, main .trip-tabs")[${g}]?.querySelectorAll("button").length ?? 0`));
       for (let b = 1; b < bs; b += 1) {
-        await js(`document.querySelectorAll("main .tabs")[${g}]?.querySelectorAll("button")[${b}]?.click(); true`);
+        await js(`document.querySelectorAll("main .tabs, main .trip-tabs")[${g}]?.querySelectorAll("button")[${b}]?.click(); true`);
         await sleep(800);
         await shot(`${who}-${name}-${g}${b}`);
         await collect();
       }
-      await js(`document.querySelectorAll("main .tabs")[${g}]?.querySelectorAll("button")[0]?.click(); true`);
+      await js(`document.querySelectorAll("main .tabs, main .trip-tabs")[${g}]?.querySelectorAll("button")[0]?.click(); true`);
     }
     await collect();
   }
 }
 
+/** Preme il primo pulsante libero che comincia così, dentro la scheda aperta. */
+const press = async (text: string, root = "main", wait = 700) => {
+  const ok = await js(`(() => { const b = [...document.querySelectorAll(${JSON.stringify(root)} + " button")].find((x) => !x.disabled && x.textContent.trim().startsWith(${JSON.stringify(text)})); b?.click(); return Boolean(b); })()`);
+  if (!ok) log(`non trovo il pulsante «${text}»`);
+  await sleep(wait);
+  return Boolean(ok);
+};
+/** L'agenzia: un caso con tutto dentro, le sue pagine, i minigiochi aperti, la scelta finale e le quattro pratiche. */
+async function agency(p: typeof red) {
+  type D = { cases: { id: string; p: { who: string; how: string; why: string; cast: string[] } }[]; offers: { id: string }[]; chores: { id: string; kind: string }[] };
+  const dev = async (more: Record<string, unknown> = {}) => (await p.act("agency", { cmd: "dev", ...more })).data as D;
+  const home = async () => { await js(`[...document.querySelectorAll(".nav button")].find((b) => b.textContent.trim().startsWith("Mail"))?.click(); true`); await sleep(300); await js(`[...document.querySelectorAll(".nav button")].find((b) => b.textContent.trim().startsWith("Agency"))?.click(); true`); await sleep(900); };
+  const look = async (name: string) => { await shot(`agenzia-${name}`); if (W < 768) { await js(`document.querySelector(".main").scrollBy(0, ${H - 200}); true`); await shot(`agenzia-${name}-giu`); await js(`document.querySelector(".main").scrollTo(0, 0); true`); } await collect(); };
+  for (const [i, kind] of ["furto", "scomparsa", "ricatto", "lettere", "talpa", "truffa", "sabotaggio", "testamento", "ammiratore", "innocente", "fantasma", "doppiavita"].entries()) {
+    const o = await dev({ offer: kind, level: 1 + (i % 3), seed: 40 + i, credits: 90_000, fresh: i > 0 });
+    if (!(await p.act("agency", { cmd: "take", id: o.offers[0]?.id })).ok) continue;
+    const d = (await dev({ all: true, hours: 80, focus: 8, case: undefined })).cases.at(-1)!;
+    await home();
+    await press("Cases", "main .trip-tabs", 400);
+    await js(`document.querySelector("main button.ag-casebtn")?.click(); true`);
+    await sleep(700);
+    await look(`${kind}-0`);
+    for (const t of ["Board", "People", "Leads", "Report"]) if (await press(t, "main .ag-subs", 500)) await look(`${kind}-${t}`);
+    if (i < 3) {
+      for (const pid of d.p.cast) await p.act("agency", { cmd: "step", case: d.id, pid, step: ["parla", "vicini", "carte"][i], how: "calma" });
+      await p.act("agency", { cmd: "link", case: d.id, a: `a:${d.p.who}`, b: `v:${d.p.who}`, rel: "no" });
+      await dev({ case: d.id, alarm: 9 });
+    }
+    await p.act("agency", { cmd: "report", case: d.id, who: i % 4 === 3 ? d.p.cast.find((x) => x !== d.p.who) : d.p.who, how: d.p.how, why: d.p.why });
+    await home();
+    await look(`${kind}-fine`);
+    await js(`document.querySelectorAll("main .ag-fates button")[${i % 3}]?.click(); true`);
+    await sleep(700);
+    await look(`${kind}-scelta`);
+    await p.act("agency", { cmd: "fate", id: "consegna" }), await p.act("agency", { cmd: "fate", id: "scusa" });
+  }
+  await p.act("agency", { cmd: "cold" });
+  for (const kind of ["segui", "finestra", "torcia", "volto"]) {
+    const d = await dev({ chore: kind, hours: 80 });
+    await p.act("agency", { cmd: "chore", id: d.chores[0]!.id });
+    await home();
+    await press("Odd jobs", "main .trip-tabs", 700);
+    await look(`pratica-${kind}`);
+    await p.act("agency", { cmd: "choreEnd", id: d.chores[0]!.id, inputs: [], shots: [], spot: -1, pid: "c000" });
+  }
+  const pid = "c012";
+  await dev({ learn: "c010,c011,c012,c013", red: pid });
+  await home();
+  for (const t of ["Office", "Cases", "Odd jobs", "Card index", "Tools", "Records"]) if (await press(t, "main .trip-tabs", 700)) { await js(`document.querySelector("main .ag-cards button, main .ag-offers button")?.click(); true`); await sleep(400); await look(`scheda-${t.split(" ")[0]}`); }
+}
+
 for (const [who, p] of [["red", red], ["blue", blue]] as const) {
+  if (only && who === "blue") break;
   log(`giro: ${who}`);
   await js(`localStorage.setItem("aether.token", ${JSON.stringify(p.token())}); true`);
   await send("Page.reload");
   await sleep(3500);
+  if (who === "red") log("l'agenzia"), await agency(p);
   await tour(who);
+  if (only) break;
   // ogni lettera della posta
   const mailTab = Number(await js(`[...document.querySelectorAll(".nav button")].findIndex((b) => b.textContent.trim().startsWith("Mail"))`));
   if (mailTab >= 0) {

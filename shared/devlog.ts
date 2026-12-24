@@ -7,6 +7,35 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.47.0",
+    date: "2026-12-24",
+    title: "Il filo rosso",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "Hai un'agenzia. Terzo piano, una porta di vetro, un'insegna che lampeggia. Qualcuno bussa e racconta una faccenda che richiede giorni: una collana sparita, un ricatto, lettere senza firma, una persona che è uscita a prendere il pane e non è tornata. Dodici generi di caso, su tre livelli.",
+      "Le persone sono quelle vere. Le segui per strada nelle loro ore, tenendo la distanza e fermandoti a un'edicola quando si voltano. Ti apposti in macchina davanti a dodici finestre, con un caffè e tre scatti. Cerchi al buio, con una torcia, quello che non dovrebbe essere lì.",
+      "Poi c'è il pannello di sughero. Appendi tracce, abitudini, alibi e moventi, e tendi il filo fra due cose che vanno d'accordo, o che si contraddicono. Chi scrive in verde, porta il 41 e sa di tabacco dolce esiste davvero, e resta nel tuo schedario anche per il caso dopo.",
+      "Alcune piste passano dal resto del gioco: un sistema da aprire, una sede da visitare, una voce nell'aria, una foto che manca, un apparecchio muto da rimettere in piedi.",
+      "Alla fine firmi un nome, un come e un perché. Se è giusto decidi che cosa farne: dirlo, tacere, trovare un accordo, approfittarne. Se è sbagliato, qualcuno ci va di mezzo. E gli abitanti se ne ricordano.",
+      "Per chi ha poco tempo ci sono tre pratiche veloci al giorno, e ogni settimana un caso freddo uguale per tutti. E c'è qualcuno che ti manda clienti senza firmarsi: il nome è già nel tuo schedario.",
+      "L'ufficio si arreda, gli attrezzi si comprano, il registro conta ogni metro di strada. I traguardi nuovi sono 228, ognuno con la sua icona: in tutto sono 1732.",
+      "Corretto: accusare qualcuno che non avevi mai incontrato gli faceva venire più fiducia in te. Adesso succede il contrario.",
+    ],
+    en: {
+      title: "The Red Thread",
+      items: [
+        "You have an agency. Third floor, a glass door, a sign that flickers. Someone knocks and tells you about a matter that takes days: a missing necklace, a blackmail, letters with no signature, a person who popped out for bread and never came back. Twelve kinds of case, on three levels.",
+        "The people are real residents. You follow them down the street during their own hours, keeping your distance and stopping at a newsstand when they turn around. You sit in a car facing twelve windows, with a coffee and three shots. You search in the dark, with a flashlight, for whatever shouldn't be there.",
+        "Then there's the corkboard. You pin up traces, habits, alibis and motives, and run the thread between two things that agree, or that contradict each other. Whoever writes in green, wears size 41 and smells of sweet tobacco really exists, and stays in your card index for the next case too.",
+        "Some leads run through the rest of the game: a system to open, a site to visit, a voice on the air, a missing photo, a silent device to get working again.",
+        "In the end you sign a name, a how and a why. If it's right, you decide what to do with it: say it, keep quiet, find an agreement, take advantage. If it's wrong, someone pays for it. And the residents remember.",
+        "If you're short on time there are three odd jobs a day, and every week a cold case that's the same for everyone. And someone keeps sending you clients without signing: the name is already in your card index.",
+        "The office can be furnished, the tools can be bought, the records count every meter you walk. There are 228 new achievements, each with its own icon: 1732 in all.",
+        "Fixed: accusing someone you had never met made them trust you more. Now it does the opposite.",
+      ],
+    },
+  },
+  {
     v: "0.46.1",
     date: "2026-12-24",
     title: "Foto senza parole",

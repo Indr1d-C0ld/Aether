@@ -11,7 +11,7 @@ export const STREET_H = 160;
 const BASE = 124; // dove i palazzi toccano terra
 const SHOP = 98; // dove finisce il piano terra
 const CURB = 135;
-const SKY = 254; // il segno del cielo: davanti passano solo nuvole e stelle
+export const SKY = 254; // il segno del cielo: davanti passano solo nuvole e stelle
 export type Hit = { id: string; x: number; y: number; w: number; h: number };
 const NEON = ["#ff3fd0", "#38e8ff", "#4aff8c", "#ffb42a", "#ff4a62", "#a878ff"];
 const SIGN_COL: Record<string, string> = { neg: "#ff3fd0", ban: "#ffb42a", uff: "#38e8ff", pol: "#4a92ff", osp: "#4aff8c", tv: "#ff4a62", uni: "#d6e4ff", gov: "#ffb42a", tel: "#4aff8c", imp: "#ff9048", lab: "#a878ff", mil: "#ff4a62", mer: "#ff3fd0" };
@@ -38,8 +38,8 @@ type Blink = { x: number; y: number; w: number; h: number; c: C; ms: number; k: 
 /** Una strada fatta apposta: un palazzo per ogni rete, nell'ordine dato. */
 export type StreetLot = { key: string; shop: ShopKind | null; sign: string | null; open: boolean };
 export type LotBox = { key: string; x: number; w: number; top: number };
-type View = StreetView & { lots?: StreetLot[] };
-type Scene = { s: Pix; lots: LotBox[]; W: number; /** dove sta il monumento */ lx: number; key: string; slots: Slot[]; tv: Slot[]; blink: Blink[]; smoke: { x: number; y: number }[]; puddle: Float32Array; cafes: number[]; steam: number[]; lamps: number[]; wet: boolean; sky: Sky; town: Town; cats: [number, number, C][]; doors: (Hit & { dx: number })[] };
+type View = StreetView & { lots?: StreetLot[]; /** un altro tratto della stessa città: palazzi diversi, senza piazza */ part?: number };
+export type Scene = { s: Pix; lots: LotBox[]; W: number; /** dove sta il monumento */ lx: number; key: string; slots: Slot[]; tv: Slot[]; blink: Blink[]; smoke: { x: number; y: number }[]; puddle: Float32Array; cafes: number[]; steam: number[]; lamps: number[]; wet: boolean; sky: Sky; town: Town; cats: [number, number, C][]; doors: (Hit & { dx: number })[] };
 /** Quanto è larga, al massimo, la casa di una bottega. */
 const LOT = 60;
 /** Quanto dev'essere lunga la strada perché ci stiano tutte le botteghe, lo slargo e le insegne: su uno schermo stretto si scorre. */
@@ -723,19 +723,21 @@ function fogOf() {
   if (!fogMap) { fogMap = new Float32Array(256 * (STREET_H >> 1)); for (let y = 0; y < STREET_H >> 1; y += 1) for (let x = 0; x < 256; x += 1) { const k = Math.min(1, x / 64); fogMap[y * 256 + x] = smooth(x, y * 2.4, 23, 5) * k + smooth(x + 256, y * 2.4, 23, 5) * (1 - k); } }
   return fogMap;
 }
+/** La parte ferma di un tratto di strada, già illuminata: per chi ci fa muovere sopra qualcos'altro. */
+export const streetPart = (v: StreetView, part: number, W: number): Scene => build({ ...v, part }, W, "");
 function build(v: View, W: number, key: string): Scene {
   const s = new Pix(W, STREET_H);
   const town = townOf(v.city);
   const sky = skyAt(v.hour, v.weather);
   const wet = v.weather === "pioggia" || v.weather === "temporale";
-  const e: Env = { s, W, key, lots: [], slots: [], tv: [], blink: [], smoke: [], puddle: new Float32Array(W * STREET_H), cafes: [], steam: [], lamps: [], wet, sky, town, cats: [], lx: 0, q: rnd(hash(v.city)), night: sky.night, lit: v.all ? (v.all - v.asleep) / v.all : 0.5, shops: new Map(v.shops.map((x) => [x.kind, x.open])), doors: [], signs: v.signs.map((x) => x.kind), snow: v.weather === "neve", lampsQ: [] };
+  const e: Env = { s, W, key, lots: [], slots: [], tv: [], blink: [], smoke: [], puddle: new Float32Array(W * STREET_H), cafes: [], steam: [], lamps: [], wet, sky, town, cats: [], lx: 0, q: rnd(hash(v.part === undefined ? v.city : `${v.city}/${v.part}`)), night: sky.night, lit: v.all ? (v.all - v.asleep) / v.all : 0.5, shops: new Map(v.shops.map((x) => [x.kind, x.open])), doors: [], signs: v.signs.map((x) => x.kind), snow: v.weather === "neve", lampsQ: [] };
   const { q } = e;
   // il cielo, a retino
   s.self = SKY;
   s.fade(0, 0, W, 52, sky.top, sky.mid, 7), s.fade(0, 52, W, 60, sky.mid, sky.low, 8);
   const day = v.hour >= 6 && v.hour < 19;
   const clear = !sky.grey;
-  if (clear || v.weather === "nuvole") {
+  if ((clear || v.weather === "nuvole") && v.part === undefined) {
     const k = day ? (v.hour - 6) / 13 : ((v.hour + 5) % 24) / 11;
     const x = Math.round(18 + k * (W - 36));
     const y = Math.round(50 - Math.sin(k * Math.PI) * 34);
@@ -767,7 +769,7 @@ function build(v: View, W: number, key: string): Scene {
   const signs = e.signs.filter((k) => !(SIGN_SHOP[k] && shops.includes(SIGN_SHOP[k]!)));
   const own = new Set(e.signs.filter((k) => !signs.includes(k)));
   const open = W < 260 ? 62 : 88; // lo slargo da cui si vede il monumento
-  let seen = false;
+  let seen = v.part !== undefined;
   const { lots } = v;
   if (lots) { seen = true; x = Math.floor((W - lots.length * LOT) / 2) - 52; i = -1; shops.length = 0; signs.length = 0; }
   while (x < W) {
@@ -784,7 +786,7 @@ function build(v: View, W: number, key: string): Scene {
       x = Math.round(lx + open / 2);
       continue;
     }
-    const style = town.styles[(i + town.styles.length + (hash(v.city) % 5)) % town.styles.length]!;
+    const style = town.styles[(i + town.styles.length + (hash(v.city) % 5) + (v.part ?? 0) * 3) % town.styles.length]!;
     let w = { haus: 58, brick: 48, terra: 54, gable: 56, med: 46, panel: 72, tower: 52, asia: 38, sand: 48, trop: 46, deco: 58, modern: 56 }[style] + Math.floor(q() * 14);
     let cut = false;
     if (!seen && x + w > lx - open / 2) (w = Math.max(30, Math.round(lx - open / 2 - x))), (cut = w < 46); // si ferma dove comincia lo slargo
@@ -873,7 +875,7 @@ function ground(e: Env) {
 }
 
 // ------------------------------------------------------------------ i mezzi
-function car(s: Pix, x: number, y: number, c: C, c2: C, kind: "taxi" | "auto" | "furgone", on: boolean, dir: number, t: number) {
+export function car(s: Pix, x: number, y: number, c: C, c2: C, kind: "taxi" | "auto" | "furgone", on: boolean, dir: number, t: number) {
   const L = kind === "furgone" ? 46 : 44;
   const X = (i: number, w: number) => (dir > 0 ? x + i : x + L - i - w);
   const p = (i: number, j: number, w: number, h: number, q: C) => s.p(X(i, w), y - j, w, h, q);
@@ -896,7 +898,7 @@ function car(s: Pix, x: number, y: number, c: C, c2: C, kind: "taxi" | "auto" | 
   for (const i of [7, L - 14]) { s.disc(X(i, 7) + 3, y - 3, 4, 4, "#15161e"), s.disc(X(i, 7) + 3, y - 3, 2, 2, "#8a929e"); const a = (t / 60) * dir; s.dot(X(i, 7) + 3 + Math.round(Math.cos(a) * 1.5), y - 3 + Math.round(Math.sin(a) * 1.5), "#3a3e4a"); p(i - 1, 8, 9, 1, tone(c, -0.5)); }
   if (on) for (let i = 0; i < 46; i += 1) for (let j = -3; j < 6 + i * 0.16; j += 1) s.beam(dir > 0 ? x + L + i : x - i, y - 9 + j + i * 0.09, "#fff0c0", 0.42 * (1 - i / 46) * (1 - Math.abs(j - 1) / (7 + i * 0.16)));
 }
-function bus(s: Pix, x: number, y: number, c: C, on: boolean, dir: number, tram: boolean, t: number) {
+export function bus(s: Pix, x: number, y: number, c: C, on: boolean, dir: number, tram: boolean, t: number) {
   const L = tram ? 104 : 84;
   const X = (i: number, w: number) => (dir > 0 ? x + i : x + L - i - w);
   const p = (i: number, j: number, w: number, h: number, q: C) => s.p(X(i, w), y - j, w, h, q);
@@ -926,6 +928,17 @@ function bus(s: Pix, x: number, y: number, c: C, on: boolean, dir: number, tram:
 }
 
 // ------------------------------------------------------------------ ogni immagine
+/** Pioggia, neve, nebbia, vento, lampi: quello che sta davanti a tutto. */
+export function falling(s: Pix, W: number, weather: string, t: number, on: boolean) {
+  const v = { weather };
+  const wet = weather === "pioggia" || weather === "temporale";
+  if (wet) for (let i = 0; i < W * (v.weather === "temporale" ? 0.62 : 0.4); i += 1) { const z = hash(`p${i}`); const sp = 3.4 + (z % 3); const y = ((z % 400) + t / sp) % (STREET_H + 20) - 8; const x = ((z >>> 9) % (W + 60)) - y * 0.22; const l = 4 + (z % 4); for (let k = 0; k < l; k += 1) s.beam(x - k * 0.22, y + k, on ? "#7a98d8" : "#d8e8ff", (on ? 0.32 : 0.26) * (k / l + 0.3)); }
+  if (v.weather === "temporale" && (t % 9000 < 90 || (t % 9000 > 160 && t % 9000 < 230))) { marks.push({ tag: "lampo", x: ((Math.floor(t / 9000) * 137) % W) - 14, y: 0, w: 28, h: 70 }); const bx = (Math.floor(t / 9000) * 137) % W; let x = bx; for (let y = 0; y < 70; y += 1) { x += (grain(y, bx) - 0.5) * 3.4; const X = Math.round(x); if (X >= 0 && X < W && s.e[y * W + X] === SKY) s.g(X, y, 2, 1, "#ffffff"); } s.fog((x, y) => (s.e[y * W + x] === SKY ? 0.34 : 0.17), "#c0d0ff"); }
+  if (v.weather === "neve") for (let i = 0; i < W * 0.5; i += 1) { const z = hash(`n${i}`); const y = ((z % 300) + t / (38 + (z % 30))) % (STREET_H + 4); const x = (((z >>> 8) % W) + Math.sin(t / 900 + i) * 5 + W) % W; s.g(x, y, z % 7 === 0 ? 2 : 1, z % 7 === 0 ? 2 : 1, z % 3 ? "#ffffff" : "#c8d8f0"); }
+  if (v.weather === "nebbia") { const f = fogOf(); const d = Math.floor(t / 130); s.fog((x, y) => (y < 20 ? 0 : f[(y >> 1) * 256 + (((x + d) >> 1) & 255)]! * 0.62 * Math.min(1, (y - 20) / 60) * (y > 130 ? 0.6 : 1)), on ? "#4a5270" : "#c4ccd8"); }
+  if (v.weather === "vento") for (let i = 0; i < W / 40; i += 1) { const z = hash(`v${i}`); const x = ((z % W) + t / (9 + (z % 5))) % (W + 20) - 10; const y = 70 + ((z >>> 6) % 74) + Math.sin(t / 170 + i) * 5; s.p(x, y, 2, 1, i % 2 ? "#c8903c" : "#a85c34"), s.dot(x + (Math.sin(t / 90 + i) > 0 ? 1 : 0), y + 1, "#7a4a2c"); }
+  if (v.weather === "afa") for (let y = BASE + 8; y < STREET_H; y += 1) { const d = Math.round(Math.sin(y * 0.9 + t / 160) * 0.8); if (d) { const o = y * W; if (d > 0) s.out.copyWithin(o + 1, o, o + W - 1); else s.out.copyWithin(o, o + 1, o + W); } }
+}
 const HOME = /casa|dorme|linea|scrive|disegna|compone|guarda la tele|legge|cucina|cura le|litiga|tavola|colazione|scarica|saldatore|onde corte|scacchi|telefono/;
 const ACT_BLUE = /linea|scarica|scrive|scacchi|ANSI|tele/;
 type Ctx = Pick<CanvasRenderingContext2D, "createImageData" | "putImageData">;
@@ -1084,12 +1097,7 @@ export function drawStreet(g: Ctx, W: number, v: View, t: number, pickId: string
     }
   }
   // il tempo davanti a tutto
-  if (wet) for (let i = 0; i < W * (v.weather === "temporale" ? 0.62 : 0.4); i += 1) { const z = hash(`p${i}`); const sp = 3.4 + (z % 3); const y = ((z % 400) + t / sp) % (STREET_H + 20) - 8; const x = ((z >>> 9) % (W + 60)) - y * 0.22; const l = 4 + (z % 4); for (let k = 0; k < l; k += 1) s.beam(x - k * 0.22, y + k, on ? "#7a98d8" : "#d8e8ff", (on ? 0.32 : 0.26) * (k / l + 0.3)); }
-  if (v.weather === "temporale" && (t % 9000 < 90 || (t % 9000 > 160 && t % 9000 < 230))) { marks.push({ tag: "lampo", x: ((Math.floor(t / 9000) * 137) % W) - 14, y: 0, w: 28, h: 70 }); const bx = (Math.floor(t / 9000) * 137) % W; let x = bx; for (let y = 0; y < 70; y += 1) { x += (grain(y, bx) - 0.5) * 3.4; const X = Math.round(x); if (X >= 0 && X < W && s.e[y * W + X] === SKY) s.g(X, y, 2, 1, "#ffffff"); } s.fog((x, y) => (s.e[y * W + x] === SKY ? 0.34 : 0.17), "#c0d0ff"); }
-  if (v.weather === "neve") for (let i = 0; i < W * 0.5; i += 1) { const z = hash(`n${i}`); const y = ((z % 300) + t / (38 + (z % 30))) % (STREET_H + 4); const x = (((z >>> 8) % W) + Math.sin(t / 900 + i) * 5 + W) % W; s.g(x, y, z % 7 === 0 ? 2 : 1, z % 7 === 0 ? 2 : 1, z % 3 ? "#ffffff" : "#c8d8f0"); }
-  if (v.weather === "nebbia") { const f = fogOf(); const d = Math.floor(t / 130); s.fog((x, y) => (y < 20 ? 0 : f[(y >> 1) * 256 + (((x + d) >> 1) & 255)]! * 0.62 * Math.min(1, (y - 20) / 60) * (y > 130 ? 0.6 : 1)), on ? "#4a5270" : "#c4ccd8"); }
-  if (v.weather === "vento") for (let i = 0; i < W / 40; i += 1) { const z = hash(`v${i}`); const x = ((z % W) + t / (9 + (z % 5))) % (W + 20) - 10; const y = 70 + ((z >>> 6) % 74) + Math.sin(t / 170 + i) * 5; s.p(x, y, 2, 1, i % 2 ? "#c8903c" : "#a85c34"), s.dot(x + (Math.sin(t / 90 + i) > 0 ? 1 : 0), y + 1, "#7a4a2c"); }
-  if (v.weather === "afa") for (let y = BASE + 8; y < STREET_H; y += 1) { const d = Math.round(Math.sin(y * 0.9 + t / 160) * 0.8); if (d) { const o = y * W; if (d > 0) s.out.copyWithin(o + 1, o, o + W - 1); else s.out.copyWithin(o, o + 1, o + W); } }
+  falling(s, W, v.weather, t, on);
   after?.(s, m.lots, sky);
   s.flush(g);
   return hits;

@@ -923,6 +923,8 @@ export function installSite(game: Game, orgs: ReturnType<typeof installOrgs>, cr
     },
     /** Per le prove. */
     state, view, nodesOf,
+    /** Le sedi di una città in cui si può entrare di persona. */
+    doors: (a: AgentDoc, city: string) => nodesOf(a, meOf(a), city),
     /** Una dritta su una sede, arrivata da un'altra parte (una foto, server/photo.ts). */
     tip(a: AgentDoc, node: string, t: Tip, ms: number) {
       const m = meOf(a);

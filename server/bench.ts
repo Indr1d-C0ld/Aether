@@ -25,7 +25,7 @@ type Unit = {
 };
 type Wish = { shell: string; mod: string } | null;
 type Offer = { id: string; pid: string; kind: JobKind; text: string; model: ModelId; nf: number; pay: number; symptom: string; wish: Wish; seed: number };
-type Job = { id: string; pid: string; kind: JobKind; text: string; pay: number; due: number; wish: Wish; unit: Unit; week?: number };
+type Job = { id: string; pid: string; kind: JobKind; text: string; pay: number; due: number; wish: Wish; unit: Unit; week?: number; /** arriva da un caso dell'agenzia (server/agency.ts) */ tag?: string };
 type Seek = { id: string; pid: string; model: ModelId; text: string; pay: number; done: boolean };
 type Me = {
   tools: Tool[]; gear: Gear[]; parts: Partial<Record<PartKind, number>>; jobs: Job[]; shelf: Unit[]; know: Record<ModelId, number>; sign: string; setup: Record<SetKey, string>; owned: string[]; seq: number; book: BenchBook;
@@ -423,6 +423,7 @@ export function installBench(game: Game, crowd: ReturnType<typeof installCrowd>,
     score(a, m, u, ok);
     m.jobs = m.jobs.filter((j) => j !== job);
     m.book.kinds[job.kind] = (m.book.kinds[job.kind] ?? 0) + 1;
+    if (job.tag) on.tag?.(a, job.tag, ok);
     const met = people.met(a, r.id);
     if (!ok) {
       m.book.back += 1;
@@ -469,7 +470,7 @@ export function installBench(game: Game, crowd: ReturnType<typeof installCrowd>,
     if (cmd === "take") {
       const o = m.day.offers.find((x) => x.id === p.id);
       if (!o) return no("non c'è più nessuno ad aspettare");
-      if (m.jobs.filter((j) => j.week === undefined).length >= JOBS_MAX) return no(`sul banco ci stanno ${JOBS_MAX} lavori: prima finiscine uno`);
+      if (m.jobs.filter((j) => j.week === undefined && !j.tag).length >= JOBS_MAX) return no(`sul banco ci stanno ${JOBS_MAX} lavori: prima finiscine uno`);
       const model = modelById.get(o.model)!;
       const unit = build(m, model, o.nf, o.seed, { single: o.kind === "stima", thing: "tutti", scale: o.kind === "stima" ? 0.6 : o.kind === "dati" ? 0.85 : o.kind === "rifai" ? 1.15 : 1, from: "cliente" });
       m.day.offers = m.day.offers.filter((x) => x !== o);
@@ -484,6 +485,7 @@ export function installBench(game: Game, crowd: ReturnType<typeof installCrowd>,
       m.jobs = m.jobs.filter((x) => x !== j);
       if (j.week !== undefined) { m.week = null; return reply(a, { says: "La sfida torna nella scatola. Fino a lunedì si può ricominciare da capo." }); }
       const r = residentById.get(j.pid)!;
+      if (j.tag) on.tag?.(a, j.tag, false);
       return reply(a, { says: "L'hai restituito così com'era. Meglio dirlo subito che fra tre giorni.", gains: people.met(a, r.id) ? apply(a, m, r, { trust: -1 }) : [] });
     }
     if (cmd === "week") {
@@ -689,6 +691,7 @@ export function installBench(game: Game, crowd: ReturnType<typeof installCrowd>,
       if (!m || a.npc) continue;
       for (const j of m.jobs.filter((x) => x.week === undefined && x.due < now())) {
         m.jobs = m.jobs.filter((x) => x !== j);
+        if (j.tag) on.tag?.(a, j.tag, false);
         const r = residentById.get(j.pid)!;
         if (people.met(a, r.id)) people.addTrust(a, r.id, -4);
         line(m, `${modelById.get(j.unit.model)!.name}: ${pick(LATE)}`, "no");
@@ -721,6 +724,16 @@ export function installBench(game: Game, crowd: ReturnType<typeof installCrowd>,
     changed(a);
     return { ok: true, data: { truth: [...me.jobs.map((j) => j.unit), ...me.shelf].map((u) => ({ id: u.id, model: u.model, st: u.st, marks: u.marks, thing: u.thing })), offers: me.day.offers.map((o) => ({ id: o.id, kind: o.kind, model: o.model })), book: me.book, city: cityOf(a) } };
   }
+  /** Un apparecchio che arriva da un caso: conta solo quello che ha in memoria. */
+  const on: { tag: ((a: AgentDoc, tag: string, ok: boolean) => void) | null } = { tag: null };
+  function lend(a: AgentDoc, r: Resident, tag: string, text: string) {
+    const m = meOf(a);
+    const seed = hash(`${tag}:${a.id}`);
+    const model = pickModel(null, seeded(seed), (x) => Boolean(x.data) && x.nodes.length < 13);
+    const unit = build(m, model, m.book.done < 3 ? 1 : 2, seed, { scale: 0.85, from: "cliente" });
+    m.jobs.push({ id: `j${m.seq}`, pid: r.id, kind: "dati", text, pay: 60, due: now() + 6 * DAY, wish: null, unit, tag });
+    changed(a);
+  }
   const prevAct = game.socialAct;
   game.socialAct = (a, name, p) => (name === "bench" ? run(a, p) : (prevAct?.(a, name, p) ?? null));
 
@@ -731,7 +744,7 @@ export function installBench(game: Game, crowd: ReturnType<typeof installCrowd>,
       for (const id of Object.keys(state.me)) if (!game.agents.has(id)) delete state.me[id];
       game.store.put("bench", "state", state);
     },
-    state, view,
+    state, view, on, lend,
   };
 }
 export type { Val };

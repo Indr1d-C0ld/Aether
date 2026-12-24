@@ -512,6 +512,9 @@ export function setNumLocale(l: string) {
   NUM_LOCALE = l;
 }
 
+/** Un numero con un decimale solo: 4,5 in italiano, 4.5 in inglese. */
+export const fmtDec = (n: number) => n.toLocaleString(NUM_LOCALE, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
 export function fmtCr(n: number) {
   return `${Math.round(n).toLocaleString(NUM_LOCALE)} CR`;
 }

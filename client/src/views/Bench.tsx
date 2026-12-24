@@ -5,7 +5,7 @@ import {
   type BenchReply, type BenchView, type Gear, type JobKind, type Tool,
 } from "../../../shared/bench.ts";
 import { WEATHER, type Weather } from "../../../shared/crowd.ts";
-import { fmtCr } from "../../../shared/rules.ts";
+import { fmtCr, fmtDec } from "../../../shared/rules.ts";
 import { sfx } from "../audio.ts";
 import { HUB_H, HUB_W, PIAZZA_H, QUEUE_H, drawHub, drawPiazza, drawQueue, hubSpots, queueSpots, stallSpots } from "../bench-room.ts";
 import { net } from "../net.ts";
@@ -281,7 +281,7 @@ function Register({ v }: P) {
   const all = b.stars.reduce((s, n) => s + n, 0);
   const avg = all ? b.stars.reduce((s, n, i) => s + n * (i + 1), 0) / all : 0;
   const stats: [string, string][] = [
-    ["Riparati", fmtN(b.done - b.back)], ["Da cinque stelle", fmtN(five)], ["Media", all ? avg.toFixed(1).replace(".", ",") : "—"], ["Tornati indietro", fmtN(b.back)], ["Ore di lavoro", fmtN(b.min / 60)], ["Guadagnato", fmtCr(b.earned)],
+    ["Riparati", fmtN(b.done - b.back)], ["Da cinque stelle", fmtN(five)], ["Media", all ? fmtDec(avg) : "—"], ["Tornati indietro", fmtN(b.back)], ["Ore di lavoro", fmtN(b.min / 60)], ["Guadagnato", fmtCr(b.earned)],
     ["Speso", fmtCr(b.spent)], ["Fatti gratis", fmtN(b.free)], ["Persone conosciute così", fmtN(b.met)], ["Pezzi buoni cambiati", fmtN(b.wrong)], ["Scosse prese", fmtN(b.shocks)], ["Fusibili saltati", fmtN(b.blown)],
     ["Viti avanzate", fmtN(b.screws)], ["Cose trovate dentro", fmtN(b.found)], ["Sguardi di troppo", fmtN(b.peeked)], ["Comprati in piazza", fmtN(b.bought)], ["Giri in discarica", fmtN(b.dumped)], ["Venduti", fmtN(b.sold)],
     ["Verniciati", fmtN(b.paint)], ["Modifiche montate", fmtN(b.mods)], ["Volte che li hai usati", fmtN(b.uses)], ["Sfide consegnate", fmtN(b.weeks)], ["Sfide vinte", fmtN(b.wins)],

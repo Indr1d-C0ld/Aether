@@ -17,6 +17,14 @@ const ROOMS = { ...ra, ...rb } as unknown as Record<ShopView["kind"], A.ShopRoom
 let made: { key: string; k: RoomKit } | null = null;
 type V = Pick<ShopView, "city" | "kind" | "hour" | "open" | "keeper" | "people"> & { cabs: { id: CabId }[] | null };
 
+/** La bottega chiusa, a luci spente, per chi ci entra con una torcia. */
+export function darkShop(kind: string, seed: number, W: number): RoomKit {
+  const k = makeKit(new Pix(W, PLACE_H), W, false, 2);
+  (ROOMS as Record<string, A.ShopRoom>)[kind]!(k, { seed, cabs: [] });
+  k.finish();
+  return k;
+}
+
 /** I posti dei quattro cabinati, dal centro della sala. */
 export const CAB_X = [-86, -54, 26, 58];
 
