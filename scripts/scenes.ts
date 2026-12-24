@@ -11,7 +11,10 @@
 //   e per l'etere: nets "città,ora,meteo,mezzo,stile,quante" · near 480 "città,ora,meteo,mezzo,quanti,seme" · fox 480 "città,ora,rilevamenti" · qsl 96 "città" · ricons 24 "d:stampante"
 //   e per le sedi: site 480 "mestiere,notte|giorno|ronda,scatti,tutto|poco,quale,stanza,stato della guardia,extra" · blue 240 (uguale) · props 64 "roulette" (o "tutti,da,quanti") · minis 480 "posa,divisa,da quale" · sicons 24 "t:casino" (o "tutti") · shelf 236 "casino,hotel,…"
 //   e per il telefono: photos 240 "strada|bottega|finestrino|tavolo|cielo|tessere,quale[,pellicola[,2 da vicino]]" o "tavolo:sushi,cucina[,pellicola[,2[,ora[,quale]]]]" o "bestia:gatto,2,collare"
+//   e per il banco: board 480 "apparecchio[,pezzo=guasto+pezzo=guasto[,lente|tester|oscillo|termo|ferro[,pezzo scelto[,tappetino[,colore]]]]]"
 //     · cam 480 "strada,quale[,pellicola[,2[,x[,y]]]]" · films 40 "colore"
+//     · bench 480 "ora,pieno|nudo[,arredo=scelta+arredo=scelta]" · piazza 480 "città,ora[,meteo[,feriale]]" · queue 480 "ora[,meteo]" · items 72 "tool:oscillo" "amico:gatto" "part:chip"
+//     · gadgets 96 "apparecchio[,spento[,colore[,adesivo[,edizione[,modificato]]]]]"
 // Stampa per ognuna i ms della prima immagine, quelli delle successive e quanti colori usa.
 import { deflateSync } from "node:zlib";
 import { writeFileSync } from "node:fs";
@@ -46,6 +49,13 @@ import { CAM_H, drawCam, drawFilmBox, FILM_H } from "../client/src/cam-art.ts";
 import type { FilmId, MainId, Pic, SetId, Species } from "../shared/photo.ts";
 import { tablePic } from "../server/photo-gen.ts";
 import { dayOf, facesOf } from "./photo-scene.ts";
+import { BH, BW, liveBoard, paintBoard, type BoardLive } from "../client/src/bench-board.ts";
+import { modelById, nodeOf } from "../shared/bench.ts";
+import { acceso, guasti, unita } from "./bench-scene.ts";
+import { DH, drawGadget } from "../client/src/bench-devices.ts";
+import type { Gem } from "../shared/bench.ts";
+import { drawHub, drawItem, drawPiazza, drawQueue, HUB_H, ICON_H, PIAZZA_H, QUEUE_H } from "../client/src/bench-room.ts";
+import { banco, fila, piazza } from "./bench-scene.ts";
 
 const crcT = Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
 const crc = (b: Uint8Array) => { let c = 0xffffffff; for (const x of b) c = crcT[(c ^ x) & 255]! ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
@@ -98,7 +108,7 @@ if (!file || !list.length) throw new Error("uso: node scripts/scenes.ts rooms|st
 const W = +w!;
 const tt = list.map((d, i) => {
   const a = d.split(",");
-  const t = new Tela(W, what === "photos" ? 160 : what === "cam" ? CAM_H : what === "films" ? FILM_H : what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "travel" || what === "rx" ? TH : what === "nets" ? (a[3] ? TH : NET_H) : what === "near" ? NEAR_H : what === "fox" ? MAP_H : what === "qsl" ? QSL_H : what === "ricons" ? IC : what === "site" ? SITE_H : what === "blue" ? BLUE_H : what === "props" ? 48 : what === "minis" ? 34 : what === "sicons" ? 24 : what === "shelf" ? SHELF_H : what === "cards" ? 82 : what === "models" ? 112 : what === "keys" ? 24 : what === "blocks" ? BLOCK_H : STREET_H);
+  const t = new Tela(W, what === "photos" ? 160 : what === "cam" ? CAM_H : what === "films" ? FILM_H : what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "travel" || what === "rx" ? TH : what === "nets" ? (a[3] ? TH : NET_H) : what === "near" ? NEAR_H : what === "fox" ? MAP_H : what === "qsl" ? QSL_H : what === "ricons" ? IC : what === "site" ? SITE_H : what === "blue" ? BLUE_H : what === "props" ? 48 : what === "minis" ? 34 : what === "sicons" ? 24 : what === "shelf" ? SHELF_H : what === "cards" ? 82 : what === "models" ? 112 : what === "keys" ? 24 : what === "blocks" ? BLOCK_H : what === "board" ? BH : what === "gadgets" ? DH + 6 : what === "bench" ? HUB_H : what === "piazza" ? PIAZZA_H : what === "queue" ? QUEUE_H : what === "items" ? ICON_H : STREET_H);
   const g = t as unknown as CanvasRenderingContext2D;
   let draw: (ms: number) => void;
   if (what === "rooms") {
@@ -139,7 +149,16 @@ const tt = list.map((d, i) => {
     const p = foto(a);
     draw = () => drawCam(g, { pic: p, x: +(a[4] ?? Math.min(p.x, 200)), y: +(a[5] ?? p.y), z: p.z, film: p.film!, left: 24 - i, best: 3, snap: 0 }, p.t);
   } else if (what === "films") draw = () => drawFilmBox(g, d);
-  else if (what === "props") draw = (ms) => drawProp(g, d as ObjKind, W, 48, ms, i + 3);
+  else if (what === "bench") { const v = banco(a); draw = (ms) => drawHub(g, v, ms); }
+  else if (what === "piazza") { const v = piazza(a); draw = (ms) => drawPiazza(g, v, v.rows[1]!.id, ms); }
+  else if (what === "queue") { const v = fila(a); draw = (ms) => drawQueue(g, v, v.rows[1]?.id ?? null, ms); }
+  else if (what === "items") draw = () => drawItem(g, d);
+  else if (what === "gadgets") draw = (ms) => drawGadget(g, a[0]!, { on: a[1] !== "spento", shell: a[2] || "origine", sticker: a[3] || "nessuno", gem: (a[4] || null) as Gem | null, mods: a[5] ? ["x"] : [], t: ms });
+  else if (what === "board") {
+    const [model, st = "", tool = "", sel = "", tap = "verde"] = a;
+    const f = guasti(st), u = unita(model!, f, a[5] ? { shell: a[5], mods: modelById.get(model!)!.mods.slice(0, 1).map((x) => x.id) } : {}), n = sel ? nodeOf(modelById.get(model!)!, sel) : null;
+    draw = (ms) => { const s = new Pix(BW, BH); paintBoard(s, u, { tappeto: tap }); liveBoard(s, modelById.get(model!)!, { sel: sel || null, tool: (tool || null) as BoardLive["tool"], at: n ? [n.x, n.y] : null, on: tool === "ferro" ? null : acceso(u, f), hot: Object.keys(f).filter((k) => f[k] === "corto"), led: "ambra", heat: tool === "ferro" ? 60 : null }, ms); s.flush(g); };
+  } else if (what === "props") draw = (ms) => drawProp(g, d as ObjKind, W, 48, ms, i + 3);
   else if (what === "sicons") draw = () => drawSIcon(g, d);
   else if (what === "shelf") draw = (ms) => void drawShelf(g, a, a[0]!, ms);
   else if (what === "minis") {
@@ -181,7 +200,7 @@ const tt = list.map((d, i) => {
     const v = { ...strada(a[0]!, +(a[1] ?? 12), a[2] || "sereno", i + 1, 6, +(a[3] ?? 2)), day: +(a[5] ?? 0) };
     draw = (ms) => drawStreet(g, W, v, ms, null, a[6] ? `shop:${a[6]}` : null);
   }
-  const end = ["travel", "rx", "nets", "near", "fox", "site", "blue"].includes(what!) ? 7300 : +(a[4] ?? 7300);
+  const end = ["travel", "rx", "nets", "near", "fox", "site", "blue", "board", "gadgets", "bench", "piazza", "queue", "items"].includes(what!) ? 7300 : +(a[4] ?? 7300);
   const t0 = performance.now();
   draw(end - 800);
   const t1 = performance.now();

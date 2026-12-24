@@ -61,6 +61,8 @@ const { installRadio } = await import("../server/radio.ts");
 const { installSite } = await import("../server/site.ts");
 const { DRESS_IDS, TOOL_IDS } = await import("../shared/site.ts");
 const { installPhoto } = await import("../server/photo.ts");
+const { installBench } = await import("../server/bench.ts");
+const { FAULT_IDS, FIXES, GEAR_IDS, MODELS, NAMES, PART_IDS, SETUP, SET_KEYS, SHELL_IDS, STICKER_IDS, LED_IDS, TOOL_IDS: BENCH_TOOLS, modelById } = await import("../shared/bench.ts");
 const { CASE_IDS, FEEDS, FILM_IDS, LEAK_IDS, LIES, TAG_IDS } = await import("../shared/photo.ts");
 const { MSGS } = await import("../server/photo-text.ts");
 const { DEVICES, FOXES, POCKETS, SIGNALS, VANS } = await import("../server/radio-text.ts");
@@ -107,6 +109,7 @@ const travel = installTravel(game, crowd, shops, block);
 const radio = installRadio(game, crowd, shops, block, travel);
 const site = installSite(game, orgs, crowd, shops, block, travel);
 const photo = installPhoto(game, crowd, shops, block, travel, radio, site);
+const bench = installBench(game, crowd, shops, block, travel);
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -116,7 +119,7 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo"];
+const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -127,6 +130,8 @@ const travelCmds = ["view", "go", "go", "go", "card", "card", "card", "card", "t
 const radioCmds = ["view", "rec", "rec", "decode", "decode", "clone", "use", "use", "drop", "net", "net", "net", "word", "word", "device", "device", "tell", "bridge", "pair", "hop", "pocket", "fox", "fox", "fox", "job", "quit", "report", "exam", "cq", "numbers", "scan", "dossier", "buy", "van", "set", "dev", "dev", "dev"];
 const siteIn = ["act", "act", "act", "act", "act", "move", "move", "move", "wait", "pad", "pad", "tool", "tool", "send", "grab", "grab", "dev", "quit"];
 const siteOut = ["view", "scout", "enter", "enter", "enter", "job", "job", "buy", "wear", "fate", "judge", "report", "close", "drop", "dev"];
+// il banco: soprattutto mani negli apparecchi, poi il resto della bottega
+const benchCmds = ["view", "take", "take", "take", "drop", "week", "buy", "buy", "haggle", "dump", "sell", "sell", "give", "scrap", "use", "tool", "gear", "part", "part", "setup", "sign", "paint", "mod", "thing", "power", "power", "drain", "heat", "look", "look", "probe", "probe", "probe", "fix", "fix", "fix", "fix", "close", "close", "close"];
 const phoneCmds = ["view", "feed", "feed", "who", "post", "like", "like", "say", "say", "follow", "look", "look", "accuse", "decide", "decide", "cam", "shoot", "shoot", "shoot", "caps", "hang", "hang", "unhang", "drop", "give", "enter", "solve", "solve", "help", "answer", "answer", "answer", "read", "load", "buy", "dev"];
 const towns = [...new Set(RESIDENTS.map((r) => r.city))];
 let run: { id: string; seed: number; cab: string } | null = null;
@@ -374,6 +379,36 @@ for (let i = 0; i < steps; i += 1) {
     if (p.cmd === "shoot" && rnd() < 0.8) game.act(a.id, "photo", { cmd: "cam", at: pick(v.places).id });
     if (p.cmd === "dev") Object.assign(p, { reset: rnd() < 0.02, luck: rnd(), kit: rnd() < 0.3, fans: rnd() < 0.2 ? Math.floor(rnd() * 900) : undefined, kind: rnd() < 0.5 ? pick(CASE_IDS) : undefined, seed: Math.floor(rnd() * 500), msg: rnd() < 0.6 ? pick(MSGS).id : undefined, fresh: rnd() < 0.2, week: rnd() < 0.2, pulse: rnd() < 0.2, credits: undefined, roll: undefined, scene: undefined, book: undefined });
   }
+  // il banco: apparecchi veri con guasti a caso, attrezzi, mercatino, clienti che non sono più lì
+  if (act === "bench" && rnd() < 0.94) {
+    const odd = () => rnd() < 0.05;
+    p.cmd = pick(benchCmds);
+    const v = bench.view(a);
+    const units = [...v.jobs.map((j) => j.unit), ...v.shelf];
+    const loose = units.filter((u) => !u.fixed);
+    const u = ["sell", "give", "use"].includes(p.cmd as string) && v.shelf.length ? pick(v.shelf) : loose.length ? pick(loose) : units[0];
+    const m = u ? modelById.get(u.model)! : pick(MODELS);
+    const j = v.jobs.find((x) => x.unit.id === u?.id);
+    p.unit = odd() ? pick(nasty) : u?.id;
+    p.id = odd() ? pick(nasty) : p.cmd === "take" ? v.offers[0]?.id : p.cmd === "drop" ? v.jobs[0]?.id : p.cmd === "buy" || p.cmd === "haggle" ? (v.stalls.find((x) => !x.sold) ?? v.stalls[0])?.id : p.cmd === "tool" ? pick(BENCH_TOOLS) : p.cmd === "gear" ? pick(GEAR_IDS) : p.cmd === "mod" ? (j?.wish?.mod ?? pick(m.mods).id) : "x";
+    p.key = odd() ? pick(nasty) : pick(SET_KEYS);
+    if (p.cmd === "setup" && !odd()) p.id = pick(Object.keys(SET_KEYS.find((k) => k === p.key) ? SETUP[p.key as "muro"].opts : { x: 0 }));
+    p.node = odd() ? pick(nasty) : pick(m.nodes).id;
+    p.tool = odd() ? pick(nasty) : pick(BENCH_TOOLS), p.fix = odd() ? pick(nasty) : pick(Object.keys(FIXES)), p.hold = odd() ? pick(nasty) : pick([null, rnd() * 3000]);
+    p.price = odd() ? pick(nasty) : pick(["pieno", "pezzi", "regalo"]), p.guess = odd() ? pick(nasty) : pick(m.nodes).id, p.peek = rnd() < 0.5;
+    p.kind = odd() ? pick(nasty) : pick(PART_IDS), p.n = odd() ? pick(nasty) : pick([1, 5, 10]), p.name = odd() ? pick(nasty) : pick(NAMES);
+    p.shell = odd() ? pick(nasty) : (j?.wish?.shell ?? pick(SHELL_IDS)), p.led = odd() ? pick(nasty) : pick(LED_IDS), p.sticker = odd() ? pick(nasty) : pick(STICKER_IDS);
+    p.pid = odd() || !v.friends.length ? pick(nasty) : pick(v.friends).id, p.seek = odd() ? pick(nasty) : rnd() < 0.3 ? v.seeks[0]?.id : undefined;
+    p.opt = odd() ? pick(nasty) : u?.thing?.opts.length ? pick(u.thing.opts).id : "x";
+    // ogni tanto le mani giuste sul pezzo giusto, se no non si finisce mai niente; e ogni tanto è un altro giorno
+    const me = bench.state.me[a.id];
+    const real = me && [...me.jobs.map((x) => x.unit), ...me.shelf].find((x) => x.id === u?.id);
+    const [node, f] = Object.entries(real?.st ?? {})[0] ?? [];
+    if (p.cmd === "fix" && node && rnd() < 0.7) Object.assign(p, { unit: u!.id, node, fix: { ossido: "pulisci", starato: "regola", saldatura: "risalda" }[f as string] ?? "cambia", hold: null });
+    if (p.cmd === "close" && node && j?.kind === "stima" && rnd() < 0.6) p.guess = node;
+    if (me && rnd() < 0.03) me.day.d -= 1;
+    if (me && rnd() < 0.004 && me.week) (me.week.n -= 1), (bench.state.week[me.week.n] ??= {})[a.id] = 60;
+  }
   // per strada: commissioni, regali, partite vere e registrazioni inventate
   if (act === "shop" && rnd() < 0.9) {
     p.cmd = pick(shopCmds);
@@ -439,7 +474,7 @@ for (let i = 0; i < steps; i += 1) {
   }
   if (i % 25 === 0)
     try {
-      if (i % 500 === 0) den.save(), crowd.save(), shops.save(), block.save(), travel.save(), radio.save(), site.save(), photo.save();
+      if (i % 500 === 0) den.save(), crowd.save(), shops.save(), block.save(), travel.save(), radio.save(), site.save(), photo.save(), bench.save();
       JSON.stringify(game.stateFor(a.id, true));
     } catch (e) {
       report(`ECCEZIONE nello stato: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current);

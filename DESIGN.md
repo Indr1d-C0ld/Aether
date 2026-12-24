@@ -358,6 +358,29 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Cose rotte (0.46.0)
+
+**Perché.** Fin qui si entrava, si guardava, si ascoltava. Mancava un mestiere che lasciasse qualcosa in ordine. Il banco dà una ragione alla gente per venire da te, si gioca da soli in cinque minuti, e ogni oggetto porta la storia di chi l'ha rotto.
+
+- **Il circuito è un grafo, non un indovinello.** Ogni apparecchio (`MODELS` in `shared/bench.ts`) è un elenco di pezzi con da chi prendono corrente o segnale. `solve` propaga: 0 niente, 1 debole, 1.25 storto, 1.5 a tratti, 2 giusto. Un corto scarica
+  anche quello che sta a monte. `scripts/smoke-bench.ts` controlla che da sano ogni apparecchio funzioni e che ogni pezzo, se si interrompe, si noti da qualche parte.
+- **Il client non sa.** Il guasto resta sul server. A chi gioca arrivano solo le uscite, le misure fatte e i segni trovati con la lente: chi legge i messaggi di rete non ci guadagna niente.
+- **Il tempo è la moneta.** Ogni gesto costa minuti, e ogni apparecchio ha un tempo di riferimento (`parOf`) che cresce con pezzi e guasti. Le stelle (`starsFor`) scendono con i pezzi sani cambiati, le scosse, i fusibili, le saldature brutte e il ritardo.
+  Riprovare è sempre possibile: non si perde mai l'apparecchio di nessuno.
+- **Lo stagno.** `jointAt` guarda dove si stacca la punta rispetto alla finestra del pezzo. Chi non vuole o non può tenere premuto manda `hold: null` e ottiene una saldatura buona, mai perfetta: il gesto dà qualcosa in più, non è obbligatorio.
+- **Quattro lavori.** `ripara`, `dati` (basta che la memoria legga, e si sceglie se guardare), `stima` (si indica un pezzo, senza toccarlo), `rifai` (colore e modifica voluti). Tre giorni di tempo, poi la gente si riprende le sue cose.
+- **Le persone.** I clienti sono i 365 abitanti, con il loro mestiere e la loro città. Aiutarli li porta in rubrica; lavorare gratis vale fiducia ed etica. Le cose trovate dentro (`THINGS`, ventisei) hanno sempre almeno due uscite.
+- **Il mercatino** cambia ogni giorno e in ogni città; un giorno su tre, diverso da città a città, è giorno di mercato e gli apparecchi in vendita da tre diventano otto. Una volta su due chi vende racconta il difetto per davvero, l'altra fa scena.
+- **La sfida** ha un seme per settimana: stesso apparecchio e stessi tre guasti per tutti. In classifica ci sono anche gli abitanti, così ha senso anche per chi gioca da solo.
+- **Regola di fondo.** L'alta tensione si racconta per l'effetto che ha nel gioco: niente istruzioni buone per un apparecchio vero.
+- **Limiti.** Cinque clienti al giorno, quattro lavori sul banco, tre trattative, una visita in discarica, due usi al giorno: ci si passa, non ci si vive.
+- **Registro.** `BenchBook` conta stelle, ore, guasti, pezzi, saldature, scosse, viti avanzate, attrezzi, primati per modello e le ultime annotazioni. Serve alla pagina e alle 42 serie di traguardi.
+
+**Misura** (`scripts/bench-bot.ts`, automa di bravura media). Con i tre strumenti di partenza prende in media 4,7 / 4,5 / 3,3 stelle con uno, due e tre guasti; con tutta l'attrezzatura 4,9 / 4,9 / 4,6. Un lavoro rende fra 140 e 275 CR, tolte le spese.
+
+**Il disegno.** Tutto nasce dal codice: 31 tipi di pezzo modellati con luce e ombra (`bench-parts.ts`), 24 schede a 480×270 punti raddoppiate a 960×540 (`bench-board.ts`), 24 apparecchi con vernici, adesivi ed edizioni rare (`bench-devices.ts`), il laboratorio,
+la bottega con la fila e la piazza, che cambia con la città, l'ora e il tempo (`bench-room.ts`). Ogni scena sta in 256 colori, al massimo 167 misurati.
+
 ## Istantanee (0.45.0)
 
 **Perché.** La gente aveva una giornata, ma per vederla bisognava andare a cercarla. Una rete di fotografie la porta in tasca: ogni immagine dice dov'era qualcuno, a che ora, con che tempo e che cosa
@@ -538,8 +561,8 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 1336 traguardi (1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
-in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..7.py` sono gli oggetti, `engine.py` luce,
+**Le icone dei traguardi (0.39.0).** 1504 traguardi (1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..8.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
 - Le scritte dentro le icone non si traducono: solo numeri, sigle e nomi propri.
@@ -983,7 +1006,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 24 dicembre 2026 (0.45.0).
+Aggiornato al 24 dicembre 2026 (0.46.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

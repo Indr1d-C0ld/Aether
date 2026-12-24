@@ -32,12 +32,13 @@ import { openTravel, PersonHost } from "./Crowd.tsx";
 import { TripStrip } from "./Travel.tsx";
 import { RadioPanel, RadioStrip } from "./Radio.tsx";
 import { SitePanel, SiteStrip } from "./Site.tsx";
+import { BenchPanel } from "./Bench.tsx";
 import { PhonePanel } from "./Phone.tsx";
 import { ShopHost } from "./Storefront.tsx";
 import { StocksPanel } from "./Stocks.tsx";
 import { SocialView } from "./Social.tsx";
 
-export type ViewId = "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "photo" | "radio" | "site";
+export type ViewId = "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "photo" | "bench" | "radio" | "site";
 
 export type DeckCtx = {
   state: GameState;
@@ -146,6 +147,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
     { id: "radio", label: "Etere", badge: me.radio?.van ? "!" : me.radio?.job ? 1 : undefined, alert: Boolean(me.radio?.van) },
     { id: "site", label: "Sul posto", badge: me.site?.run ? "!" : me.site ? me.site.loose + Number(Boolean(me.site.job)) || undefined : undefined, alert: Boolean(me.site?.run) },
     { id: "photo", label: "Telefono", badge: (me.photo?.msgs ?? 0) + (me.photo?.cases ?? 0) || undefined },
+    { id: "bench", label: "Riparazioni", badge: me.bench?.jobs || undefined },
     { id: "stocks", label: "Affari" },
     { id: "crew", label: "Crew", badge: state.duels.length + state.trades.filter((x) => x.incoming).length || undefined, alert: state.duels.some((d) => d.incoming || d.state === "live") },
     { id: "career", label: "Carriera" },
@@ -254,6 +256,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
             {view === "radio" && <RadioPanel ctx={ctx} />}
             {view === "site" && <SitePanel ctx={ctx} />}
             {view === "photo" && <PhonePanel ctx={ctx} />}
+            {view === "bench" && <BenchPanel ctx={ctx} />}
             {view === "stocks" && <StocksPanel ctx={ctx} />}
             {view === "crew" && <SocialView ctx={ctx} />}
             {view === "admin" && me.admin && <AdminView ctx={ctx} />}

@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.45.0](https://img.shields.io/badge/version-0.45.0-39ff88)
+![Version 0.46.0](https://img.shields.io/badge/version-0.46.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -280,6 +280,33 @@ who really is there at that moment, at that hour, in that weather. Open it from 
 
 ![Twelve tables: breakfast, a record player, a chessboard, a circuit board, a suitcase, an iguana](docs/img/tavoli.png)
 
+### Broken Things
+
+You have a bench, a soldering iron and a door that opens. People come in with things that no longer work: a 1962 radio, an orange television, an answering machine holding a voice that's gone.
+Open it from **Repairs**.
+
+![The twenty-four devices, from 1961 to 1989](docs/img/apparecchi.png)
+
+- **Twenty-four devices, each with its own circuit.** Ten to seventeen parts, wired for real: if no current gets past the rectifier, everything after it stays dark. You switch it on, see what's
+  missing, and work your way back to the culprit. Thirty-one kinds of part, six ways to fail.
+- **The instruments don't hand you the answer.** The lens shows marks, the multimeter voltage, the oscilloscope the shape of a signal, your hand and ear the rest, the thermal camera who's running hot.
+  Every reading takes minutes, and the customer is watching the clock.
+- **Hands.** Replace, clean, adjust, resolder. Solder is a gesture: hold, then let go at the right moment, which changes from part to part. If you'd rather not, let your hand do it, no rush.
+  Five devices hold high voltage: drain first, touch later.
+- **Four kinds of job.** Repair; recover a memory and decide whether to look inside; just say what broke; or rebuild a device in the color and with the mod somebody dreams of.
+- **You set the bill.** Full price, parts only, or nothing at all. People who go home happy remember you, and become someone you know.
+- **What was left inside.** A note, a ring, a bug, an ant colony: twenty-six forgotten things, and each one asks for a decision.
+- **The square and the dump.** Every city has a flea market, busier on its market day, with sellers, browsers and the real weather. You haggle, and three rare editions wait for a good eye.
+- **The shelf.** What you repair for yourself can be sold, given away, used every day, painted and modded: twelve colors, sixteen stickers, 48 mods. The bench can be furnished too, down to the mug and the company.
+- **The weekly challenge.** The same device with the same three faults for everyone: the fastest wins.
+- **The registry.** Stars, hours, faults, parts replaced, shocks, leftover screws, how well you know each model, and the job diary.
+
+![On the bench: the television's board, with the multimeter probes](docs/img/en-bench.jpg)
+
+![The flea market in snow, rain, fog and sun](docs/img/mercatino.png)
+
+![Four of the twenty-four boards: a synthesizer, a radiation counter, a console, a record player](docs/img/schede.png)
+
 When you come back after an hour or more, a summary tells you what happened: account and heat, trouble, people, turf,
 news. You can also opt in to notifications, per device: encrypted, a few a day, never at night, with no details on the
 lock screen.
@@ -291,12 +318,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 1336 achievements in 334 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 1504 achievements in 376 series.
 
-Every achievement and every feat has its own pixel art **icon**: 1354 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 1522 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 1354 achievement and feat icons](docs/img/traguardi.png)
+![The 1522 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 
@@ -312,7 +339,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (50 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (52 smoke tests,
 each on a fresh world). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

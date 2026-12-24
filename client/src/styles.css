@@ -7344,3 +7344,605 @@ button.chip:hover {
     animation: none;
   }
 }
+
+/* ------------------------------------------------------------------ il banco: apparecchi aperti, clienti, mercatino, mensola */
+.bn-live {
+  width: 100%;
+  max-width: 960px;
+  margin-inline: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background: #07080c;
+  border: 1px solid var(--line-hi);
+}
+.bn-stage {
+  position: relative;
+}
+.bn-stage canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+.bn-stage .ph-spot {
+  min-width: 20px;
+  min-height: 20px;
+}
+.bn-top,
+.bn-global {
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+.bn-name b {
+  font-size: 20px;
+  font-weight: 400;
+}
+.bn-stars {
+  letter-spacing: 2px;
+}
+.bn-how {
+  margin: 0;
+  padding: 10px 14px 10px 34px;
+  border-left: 2px solid var(--cyan);
+  background: var(--panel-2);
+  line-height: 1.45;
+}
+.bn-work {
+  display: grid;
+  grid-template-columns: minmax(0, 960px) minmax(250px, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.bn-main {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.bn-line {
+  margin: 0;
+}
+.bn-part,
+.bn-close {
+  padding: 12px;
+  border: 1px solid var(--line-hi);
+}
+.bn-close {
+  border-color: var(--amber);
+}
+.bn-part p,
+.bn-close p,
+.bn-side p,
+.bn-custom p,
+.bn-week p,
+.bn-offer p,
+.bn-done p {
+  margin: 0;
+  line-height: 1.4;
+}
+.bn-pick {
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--amber);
+}
+.bn-links {
+  display: grid;
+  gap: 6px;
+}
+.bn-chip {
+  min-height: 30px !important;
+  border-left-width: 4px;
+  color: var(--ink);
+}
+.bn-chip.green {
+  border-color: var(--line-hi);
+  border-left-color: var(--green);
+  color: var(--ink);
+}
+.bn-chip.red {
+  border-color: var(--line-hi);
+  border-left-color: var(--red);
+  color: var(--ink);
+}
+.bn-chip.amber {
+  border-color: var(--line-hi);
+  border-left-color: var(--amber);
+  color: var(--ink);
+}
+.bn-chip.cyan {
+  border-color: var(--line-hi);
+  border-left-color: var(--cyan);
+  color: var(--ink);
+}
+.bn-acts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 8px;
+}
+.bn-acts .btn,
+.bn .ph-opts .btn {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1px;
+  height: auto;
+  min-height: 52px;
+  padding: 7px 10px;
+  line-height: 1.2;
+  white-space: normal;
+}
+.bn-acts .btn small,
+.bn .ph-opts .btn small,
+.bn-global .btn small,
+.bn-solder .btn small,
+.bn-close .btn small {
+  color: inherit;
+  opacity: 0.72;
+}
+.bn-global .btn small,
+.bn-solder .btn small,
+.bn-close .btn.small small {
+  margin-left: 7px;
+}
+.bn-list {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bn-list button {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  padding: 3px 8px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.bn-list button:hover {
+  background: var(--panel-2);
+}
+.bn-list button.on {
+  border-color: var(--amber);
+}
+.bn-list span {
+  min-width: 0;
+}
+/* se accanto al nome non ci sta, la misura va sotto */
+.bn-list small {
+  margin-left: auto;
+  max-width: calc(100% - 17px);
+  text-align: right;
+  line-height: 1.15;
+}
+.bn-list i {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--line-hi);
+}
+.bn-list i.green {
+  background: var(--green);
+}
+.bn-list i.red {
+  background: var(--red);
+}
+.bn-list i.amber {
+  background: var(--amber);
+}
+.bn-list i.cyan {
+  background: var(--cyan);
+}
+.bn-list i.old {
+  background: var(--line-hi);
+}
+/* lo stagno */
+.bn-solder {
+  display: grid;
+  gap: 9px;
+}
+.bn-heat {
+  position: relative;
+  height: 30px;
+  border: 1px solid var(--line-hi);
+  background: var(--void);
+  overflow: hidden;
+}
+.bn-heat .band,
+.bn-heat .best,
+.bn-heat b {
+  position: absolute;
+  inset-block: 0;
+}
+.bn-heat .band {
+  background: #5a4a1c;
+}
+.bn-heat .best {
+  background: #a8862c;
+}
+.bn-heat b {
+  left: 0;
+  width: 0;
+  border-right: 3px solid var(--ink);
+  background: linear-gradient(90deg, rgba(232, 117, 42, 0.1), rgba(255, 140, 60, 0.55));
+}
+.bn-heat.perfetta {
+  border-color: var(--amber);
+}
+.bn-heat.bruciata {
+  border-color: var(--red);
+}
+.bn-hold {
+  flex: 1 1 260px;
+  min-height: 56px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bn-peek {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.bn-peek input {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--amber);
+}
+/* finito */
+.bn-done,
+.bn-custom {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.bn-done > div,
+.bn-custom > div,
+.bn-week > div,
+.bn-offer > div {
+  display: grid;
+  gap: 9px;
+  align-content: start;
+  justify-items: start;
+  min-width: 0;
+}
+.bn-custom .spread,
+.bn-offer .spread,
+.bn-seek .spread {
+  width: 100%;
+}
+.bn-done {
+  padding: 16px;
+  border: 1px solid var(--amber);
+  background: var(--panel-2);
+}
+.bn-done .bn-stars {
+  font-size: 34px;
+}
+.bn-swatch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bn-swatch button {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 2px solid var(--line-hi);
+  cursor: pointer;
+}
+.bn-swatch button.on {
+  border-color: var(--ink);
+  outline: 2px solid var(--amber);
+}
+.bn-sel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0;
+}
+.bn-sel select {
+  min-height: 40px;
+  max-width: 100%;
+}
+/* il banco e la sfida */
+.bn-jobs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 8px;
+}
+.bn-job {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid var(--line-hi);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.bn-job:hover {
+  border-color: var(--cyan);
+  background: var(--panel-2);
+}
+.bn-job > span {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.bn-end {
+  justify-items: end;
+}
+.bn-week {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(220px, 300px);
+  gap: 18px;
+}
+.bn-rank {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bn-rank li {
+  display: grid;
+  grid-template-columns: 18px 32px minmax(0, 1fr) auto;
+  gap: 8px;
+  align-items: center;
+}
+.bn-rank li.dim {
+  display: block;
+}
+.bn-rank b {
+  overflow: hidden;
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+.bn-rank .face,
+.bn-rank .ph-ava {
+  width: 32px;
+  height: 32px;
+  font-size: 17px;
+}
+/* chi aspetta */
+.bn-offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 520px), 1fr));
+  gap: 10px;
+}
+.bn-offer {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--line-hi);
+}
+.bn-offer.on {
+  border-color: var(--amber);
+}
+.bn-offer > div > .spread:last-child {
+  margin-top: auto;
+}
+.bn-seek .face {
+  width: 48px;
+  height: 48px;
+}
+.bn-scrap b {
+  flex: 1 1 auto;
+  font-weight: 400;
+}
+/* la mensola e il campionario */
+.bn-shelf,
+.bn-opts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 0;
+  border-bottom: 5px solid #6a4428;
+}
+.bn-opts {
+  grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+  gap: 6px;
+  border: 0;
+}
+figure.bn-dev {
+  margin: 0;
+}
+.bn-dev {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 3px;
+  padding: 10px 4px;
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.2;
+  text-align: center;
+}
+button.bn-dev {
+  cursor: pointer;
+}
+button.bn-dev:hover {
+  background: var(--panel-2);
+  border-color: var(--cyan);
+}
+.bn-dev.on {
+  border-color: var(--amber);
+}
+.bn-dev b {
+  font-weight: 400;
+}
+.bn-shelf .bn-dev {
+  border-bottom: 5px solid #6a4428;
+}
+.bn-opts figcaption {
+  display: grid;
+  gap: 1px;
+  width: 100%;
+  justify-items: center;
+}
+.bn-opts figure canvas {
+  width: 96px !important;
+  height: 78px !important;
+}
+.bn-none {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 62px;
+  color: var(--line-hi);
+  font-size: 26px;
+}
+.bn-dev.none canvas {
+  filter: grayscale(1) brightness(0.62) contrast(0.8);
+}
+.bn-grid .sito-item.have:disabled {
+  opacity: 1;
+}
+.bn-side .rf-meter {
+  grid-template-columns: auto minmax(40px, 1fr) auto;
+  gap: 10px;
+}
+.bn-side .rf-meter small {
+  white-space: nowrap;
+}
+.bn-xp {
+  display: block;
+  width: 72px;
+  height: 4px;
+  background: var(--panel-2);
+}
+.bn-xp b {
+  display: block;
+  height: 100%;
+  background: var(--amber);
+}
+.bn-detail {
+  padding: 14px;
+  border: 1px solid var(--amber);
+}
+/* gli attrezzi */
+.bn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 350px), 1fr));
+  gap: 8px;
+}
+.bn-grid .rf-grow {
+  display: grid;
+  gap: 2px;
+}
+.bn-parts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+.bn-spare {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 8px 4px;
+  border: 1px solid var(--line);
+  text-align: center;
+}
+.bn-spare b {
+  font-weight: 400;
+}
+.bn-spare .rf-row {
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+.bn-spare .btn {
+  min-height: 36px;
+  padding-inline: 8px;
+}
+.bn-set {
+  display: grid;
+  gap: 5px;
+}
+.bn-faults {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+}
+.bn-faults dd {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+}
+@media (max-width: 1100px) {
+  .bn-work {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bn-side .bn-list {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  }
+  .bn-week {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .bn-rank {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .bn-board .bn-stage {
+    width: 680px;
+  }
+  .bn-wide .bn-stage {
+    width: 760px;
+  }
+  .bn-done,
+  .bn-custom,
+  .bn-offer,
+  .bn-week {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bn-done > canvas,
+  .bn-custom > canvas,
+  .bn-offer > canvas,
+  .bn-week > canvas {
+    justify-self: center;
+  }
+  .bn-acts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bn-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bn-shelf .bn-dev canvas {
+    width: 144px !important;
+    height: 117px !important;
+  }
+  .bn-parts,
+  .bn-opts {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+  .bn-opts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .bn-job {
+    grid-template-columns: 72px minmax(0, 1fr) auto;
+  }
+  .bn-job canvas {
+    width: 72px !important;
+    height: auto !important;
+  }
+}

@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.45.0](https://img.shields.io/badge/versione-0.45.0-39ff88)
+![Versione 0.46.0](https://img.shields.io/badge/versione-0.46.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -34,6 +34,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Etere](#etere)
 - [Sul posto](#sul-posto)
 - [Istantanee](#istantanee)
+- [Cose rotte](#cose-rotte)
 - [ReticoloNet](#reticolonet)
 - [Crew, duelli e scambi](#crew-duelli-e-scambi)
 - [Il mondo](#il-mondo)
@@ -575,6 +576,43 @@ che in quel momento è davvero lì, a quell'ora, con quel tempo. Si apre dalla v
 
 <img src="docs/img/istantanee-telefono.jpg" width="640" alt="Dal telefono: il muro, il mirino, i messaggi">
 
+## Cose rotte
+
+Hai un banco, un saldatore e una porta che si apre. La gente entra con quello che non funziona più: una radio del 1962, un televisore arancione, la segreteria con dentro una voce che non c'è più.
+Si apre dalla voce **Riparazioni**.
+
+![Il banco: la parete degli attrezzi, i lavori in attesa, la tazza, il gatto](docs/img/bottega.jpg)
+
+![I ventiquattro apparecchi, dal 1961 al 1989](docs/img/apparecchi.png)
+
+- **Ventiquattro apparecchi, ognuno con il suo circuito.** Da dieci a diciassette pezzi collegati per davvero: se la corrente non passa dal raddrizzatore, tutto quello che c'è dopo resta spento. Si accende,
+  si guarda che cosa manca, e si risale fino al colpevole. Trentuno tipi di pezzo, sei modi di guastarsi.
+- **Gli strumenti non danno la risposta.** La lente mostra i segni, il tester la tensione, l'oscilloscopio la forma di un segnale, la mano e l'orecchio il resto, la termocamera chi scalda. Ogni misura prende minuti,
+  e il cliente guarda l'orologio.
+- **Le mani.** Cambiare, pulire, regolare, risaldare. Lo stagno è un gesto: si tiene premuto e si stacca nel punto giusto, che cambia da pezzo a pezzo. Chi preferisce può lasciar fare alla mano, senza fretta.
+  Cinque apparecchi hanno dentro l'alta tensione: prima si scaricano, poi si toccano.
+- **Quattro mestieri.** Riparare; recuperare una memoria e decidere se guardarci dentro; dire soltanto che cosa si è rotto; rifare un apparecchio con il colore e la modifica che qualcuno sogna.
+- **Il conto lo fai tu.** Prezzo pieno, solo i pezzi, oppure niente. Chi torna a casa contento si ricorda di te, e diventa una persona che conosci.
+- **Quello che era rimasto dentro.** Un biglietto, un anello, una microspia, un formicaio: ventisei cose dimenticate, e ognuna chiede una decisione.
+- **La piazza e la discarica.** In ogni città c'è un mercatino, più affollato nel suo giorno di mercato, con chi vende, chi guarda e il tempo che fa. Si tratta sul prezzo, e tre edizioni rare aspettano chi ha l'occhio.
+- **La mensola.** Quello che ripari per te si vende, si regala, si usa ogni giorno, si vernicia e si modifica: dodici colori, sedici adesivi, 48 modifiche. Anche il banco si arreda, fino alla tazza e a chi ti fa compagnia.
+- **La sfida della settimana.** Lo stesso apparecchio con gli stessi tre guasti per tutti: vince chi ci mette meno.
+- **Il registro.** Stelle, ore, guasti, pezzi cambiati, scosse, viti avanzate, quanto conosci ogni modello, e il diario dei lavori.
+
+![Sul banco: la scheda del televisore, con i puntali del tester](docs/img/banco.jpg)
+
+![Quattro delle ventiquattro schede: un sintetizzatore, un contatore di radiazioni, una console, un giradischi](docs/img/schede.png)
+
+![Il mercatino, con la neve, la pioggia, la nebbia e il sole](docs/img/mercatino.png)
+
+![Chi aspetta, con le cose rotte in mano](docs/img/clienti.jpg)
+
+![La mensola: quello che funziona, e che adesso è tuo](docs/img/mensola.jpg)
+
+![Il registro del banco](docs/img/registro-banco.jpg)
+
+<img src="docs/img/banco-telefono.jpg" width="640" alt="Dal telefono: il banco, una scheda aperta, il mercatino">
+
 ## ReticoloNet
 
 Dentro il deck c'è una rete IRC come quelle del 1996: è lì che i giocatori si parlano, trattano e si sfidano.
@@ -669,13 +707,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **1336 traguardi**: 334 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **1504 traguardi**: 376 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 1354 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 1522 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 1354 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 1522 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -710,6 +748,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.46.0 | 24 dicembre 2026 | Cose rotte: un banco da riparatore. La gente porta radio, televisori, console e telefoni guasti, 24 apparecchi ognuno con il suo circuito; strumenti, stagno, lavori di quattro tipi, mercatino in piazza, discarica, mensola, sfida della settimana e un registro; 168 traguardi nuovi |
 | 0.45.0 | 24 dicembre 2026 | Istantanee: un telefono con Davanzale, dove 365 abitanti appendono le foto della loro giornata; una macchina fotografica con otto pellicole, tre indagini al giorno da risolvere guardando, messaggi, richieste, la mostra della settimana; 136 traguardi nuovi |
 | 0.44.0 | 24 dicembre 2026 | Sul posto: si entra di persona nelle sedi vere, 384 in 73 città, viste dall'alto; guardie, telecamere, serrature, divise e nascondigli, trenta trofei, commissioni, collaudi autorizzati e notti di guardia; 148 traguardi nuovi |
 | 0.43.0 | 24 dicembre 2026 | Etere: una stazione radio portatile per ascoltare, registrare e copiare; le reti Wi-Fi di ogni strada, gli aggeggi Bluetooth di chi passa, incarichi con il permesso scritto, caccia alla volpe, licenza e cartoline da tutto il mondo |
@@ -801,7 +840,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 50 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 52 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-soc.ts 7099      # sala operativa blu: presidi, sensori come prova, analista (AETHER_DEV=1 AETHER_FAST=1)
@@ -901,7 +940,11 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `client/src/views/Phone.tsx`, `client/src/views/PhoneCam.tsx`, `client/src/views/PhoneCases.tsx`, `client/src/views/PhoneBits.tsx` | La pagina Telefono: muro, profili, messaggi e registro; mirino e rullino; indagini; i pezzi in comune |
 | `client/src/photo-art.ts`, `client/src/develop.ts`, `client/src/cam-art.ts` | Dallo scatto alla stampa (240×160), con le otto pellicole; lo sviluppo un po' alla volta; la macchina fotografica (480×270, raddoppiata a 960×540) |
 | `client/src/still-art.ts`, `client/src/still-things.ts`, `client/src/still-mains.ts`, `client/src/pets-art.ts`, `client/src/blob.ts`, `client/src/roof-art.ts`, `client/src/pane-art.ts` | I nove tavoli, i 38 oggetti, i 37 soggetti, i 27 animali e il modo di modellarli; i tetti delle città; le cornici dei finestrini |
+| `server/bench.ts`, `server/bench-text.ts`, `shared/bench.ts` | Il banco: clienti, misure, riparazioni, mercatino, mensola, sfida della settimana; tutte le frasi; i 24 apparecchi con i loro circuiti, i pezzi, i guasti e i conti |
+| `client/src/views/Bench.tsx`, `client/src/views/BenchWork.tsx`, `client/src/views/BenchShelf.tsx`, `client/src/views/BenchBits.tsx` | La pagina Riparazioni: il banco, i clienti e la piazza; l'apparecchio aperto; mensola, attrezzi e registro; i pezzi in comune |
+| `client/src/bench-parts.ts`, `client/src/bench-board.ts`, `client/src/bench-devices.ts`, `client/src/bench-room.ts` | Il disegno del banco: i 31 tipi di pezzo, le schede (480×270, raddoppiate), gli apparecchi, il laboratorio, la bottega e la piazza |
 | `scripts/site-bot.ts` | Un automa che entra nelle sedi a varie bravure e conta come va a finire: serve a tarare la difficoltà |
+| `scripts/bench-bot.ts` | Un automa che ripara apparecchi con attrezzi diversi e conta stelle, minuti e guadagno |
 | `scripts/arcade-sim.ts` | Fa giocare gli automi a varie bravure e stampa punti, durata e tempi: serve a tarare medaglie e record |
 | `client/src/pix.ts` | Il motore delle scene: materia, luce, riflessi, nebbia e una tavolozza fissa di 256 colori |
 | `client/src/street-art.ts`, `client/src/towns-art.ts` | Le strade: palazzi, botteghe, cielo e meteo; lo stile e il monumento di ogni città |
@@ -990,6 +1033,7 @@ node scripts/scenes.ts site sedi.png 480 2 2 "casino,notte,14,tutto" "corsia,gio
 
 ```bash
 node scripts/scenes.ts photos foto.png 240 2 3 strada,9,neon tavolo:sushi,cucina bestia:gatto,2,0,letto
+node scripts/scenes.ts board schede.png 480 2 2 cubo,med=corto polimonda   # le schede del banco; anche gadgets, bench, piazza, queue, items
 ```
 
 ```bash

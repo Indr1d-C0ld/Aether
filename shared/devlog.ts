@@ -7,6 +7,31 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.46.0",
+    date: "2026-12-24",
+    title: "Cose rotte",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "Hai un banco da riparatore. Ogni giorno entra qualcuno con una cosa che non va più: una radio del 1962, un televisore arancione, una console, la segreteria con dentro una voce che non c'è più. Gli apparecchi sono ventiquattro, e ognuno ha il suo circuito.",
+      "Si accende, si guarda che cosa manca e si risale fino al guasto, con la lente, il tester, l'oscilloscopio, la termocamera, le mani. Poi si cambia, si pulisce, si regola, si risalda: tieni premuto, e stacca il saldatore nel momento giusto. Occhio alle scosse.",
+      "Non tutti vogliono la stessa cosa: chi una riparazione, chi solo la memoria, chi un parere, chi l'apparecchio dei suoi sogni, colore compreso. Il prezzo lo decidi tu, e può anche essere zero.",
+      "Dentro si trova di tutto: un anello, due biglietti del cinema, una microspia, un topo con la casa nel manuale di istruzioni. Ventisei cose dimenticate, e ognuna aspetta che tu decida.",
+      "In piazza c'è il mercatino, con le bancarelle, la gente e il tempo che fa. Quello che compri rotto e rimetti in piedi finisce sulla tua mensola: si vernicia, si modifica, si usa, si vende, si regala. E ogni settimana c'è una sfida uguale per tutti.",
+      "Il registro ricorda ogni stella, ogni scossa e ogni vite avanzata. I traguardi nuovi sono 168, ognuno con la sua icona: in tutto sono 1504.",
+    ],
+    en: {
+      title: "Broken Things",
+      items: [
+        "You have a repair bench. Every day someone walks in with something that no longer works: a 1962 radio, an orange television, a console, an answering machine holding a voice that's gone. There are twenty-four devices, and each has its own circuit.",
+        "You switch it on, see what's missing, and work your way back to the fault with the lens, the multimeter, the oscilloscope, the thermal camera and your hands. Then you replace, clean, adjust, resolder: hold down, and lift the iron at the right moment. Mind the shocks.",
+        "Not everyone wants the same thing: some want a repair, some just the memory, some an opinion, some the device of their dreams, color included. You set the price, and it can be zero.",
+        "You find all sorts of things inside: a ring, two movie tickets, a bug, a mouse that made a home out of the instruction manual. Twenty-six forgotten things, each waiting for you to decide.",
+        "The square has a flea market, with stalls, people and the real weather. What you buy broken and bring back to life goes on your shelf: paint it, mod it, use it, sell it, give it away. And every week there's a challenge that's the same for everyone.",
+        "The registry remembers every star, every shock and every leftover screw. There are 168 new achievements, each with its own icon: 1504 in all.",
+      ],
+    },
+  },
+  {
     v: "0.45.0",
     date: "2026-12-24",
     title: "Istantanee",

@@ -317,6 +317,52 @@ ph:night = streetl | tripod -2 3 *.88; moon 10 -10 *.5 | owl -3 0 *.85; palette 
 ph:film = filmcan | tray:tree | safel | filmcan:cyan/50 -7 -5 *.68; filmcan:red/320 5 6 *.68
 ph:walk = pegs:city | guitar -3 0 *.95; coin 8 8 *.45 | pigeon -3 -2 *.85; bread 7 9 *.5 | curtain; tree 0 4 *.7
 ph:ride = trainw | trainw:fast | trainw -3 -4 *.85; seat 7 6 *.6 | cave; train 0 4 *.7
+# ---------------------------------------------------------------- il banco
+bn:done = benchp | merla -5 2 *.8; driver 8 -4 *.7 | moon 8 -10 *.5; benchp:off 0 3 *.9 | globe 0 0 *.95; bandaid 2 2 *.6
+bn:five = merla 0 2 *.9; spark 10 -10; spark -11 -9 | tweez -4 0 *.9; star 8 7 *.5 | doc -2 0 *.95; quill 7 5 *.7 | gira 0 3 *.9; crown 0 -12 *.5
+bn:model = handh -7 -1 *.65; calcp 7 4 *.6 | walkm -6 -2 *.7; gira 7 6 *.55 | openbook 0 6; cubo 0 -6 *.6 | medal:24/plat
+bn:fault:aperto = chain -2 -1 *.95; redx 6 6 *.6 | resis:cut | mmeter:BIP | bulb 0 -3 *.9; bolt 8 7 *.5
+bn:fault:corto = pcb; bolt 2 1 *.7 | nose -2 2 *.95; fire 8 -7 *.5 | mmeter:0.0 | thermi
+bn:fault:stanco = capac:old | heart -5 3 *.8; capac 7 -2 *.65 | syringe -4 -3 *.8; battp 6 6 *.6 | wings 0 -1; valve 0 1 *.75
+bn:fault:ossido = swabp | battp:crust | plug -6 3 *.75; socket 8 -5 *.6 | swabp -5 1 *.8; glassh 8 2 *.65
+bn:fault:starato = driver -4 -3 *.85; loop:orange 6 6 *.55 | fork -4 0 *.95; note 8 -7 *.5 | target 0 0; gear:gold 0 0 *.45 | ear -3 0 *.95; dial 8 7 *.5
+bn:fault:saldatura = jointp:crack | spool | solder 2 -4 *.85; drop:silver -6 8 *.5 | pcb:crack 0 0 *.95; bandaid 2 1 *.6
+bn:joint:perfetta = jointp 0 5 *.85; flames 0 -10 *.4 | jointp; spark 10 -10 | clock -4 -3 *.75; solder 6 6 *.7 | jointp 0 5 *.8; crown 0 -11 *.5
+bn:quick = hand -3 3 *.85; stopw 8 -7 *.5 | coffee -3 1 *.9; driver 8 -4 *.6 | solder -2 2 *.9; snow 9 -8 *.45 | stopw -3 0 *.95; wrench 7 7 *.6
+bn:clean = capac -4 0 *.75; lens 5 4 *.75 | die 0 1 *.9; redx 0 0 *.9 | tweez | bin 0 3 *.9; xmark 8 -8 *.5
+bn:hard = pcb 0 3 *.9; bang -8 -10 *.4; bang 0 -12 *.4; bang 8 -10 *.4 | pcb:crack | tomb -2 1 *.95; merla 8 8 *.45 | gira 0 5 *.85; halo 0 -11 *.55
+bn:hv = glove:orange -3 1 *.9; bolt 8 -7 *.5 | warn 0 0; valve 7 7 *.45 | cubo:line -2 1 *.9; bolt 9 -8 *.5 | hand -2 5 *.85; bolt 2 -8 *.7
+bn:shock = zapf | brain 0 3 *.95; bolt 5 -7 *.6 | zapf:skin2 0 0 *.85; bolt -10 -7 *.4; bolt 10 7 *.4 | mast 0 1 *.95; bolt 6 -8 *.65
+bn:fuse = fusev:blown | fusev 0 -6 *.75; fusev:blown 0 7 *.75 | openbox 0 5; fusev 0 -7 *.65 @-30 | city:dark 0 -2 *.95; fusev:blown 0 10 *.55
+bn:screw = screwp | jarp | robot:orange -2 -1 *.9; screwp 10 8 *.45 @30 | screwp:gold -5 0 *.8; ask 8 1 *.65
+bn:found = merla 0 5 *.85; gem 0 -9 *.5 | pcb:sand 0 3 *.95; letter 2 -4 *.55 | brushp -4 -3 *.75; bones 6 7 *.6 | openbox 0 6; coin -9 -5 *.4; polar:face -1 -8 *.55 @-8; key 9 -6 *.5
+bn:back:thing = hand:skin/palm 0 8 *.85; polar:cat 0 -5 *.62 @-6 | heart 0 -1; key 0 0 *.55 @-45 | cabinet -3 0 *.95; tag 8 8 *.5 | wings 0 -2; parcel 0 1 *.65
+bn:kind:dati = lifeb 0 0; tape 0 0 *.55 | tape -3 4 *.85; bub 7 -8 *.5 | safe -2 0 *.95; tape 8 8 *.5 | eraser -2 2 *.9; redx 5 -3 *.75
+bn:sealed = tape 0 1 *.95; lock 8 7 *.5 | floppy -3 -1 *.9; lock 7 7 *.55 | soap -5 7 *.75; tape 4 -5 *.75 | parcel:blue -2 0 *.95; lock 8 8 *.5
+bn:peek = keyhole; eye:orange 0 -1 *.5 | floppy -5 -5 *.7; hand:skin/point 5 5 *.7 | headset 0 -3 *.95; tape 0 9 *.5 | tape 0 5 *.85; flames 0 -8 *.6
+bn:kind:stima = pcb 0 5 *.85; hand:skin/point 2 -6 *.6 @180 | clip -3 0 *.95; glasses 5 8 *.55 | gavel -2 -2 *.9; capac 8 8 *.45 | eye:green 0 -5 *.9; pcb 0 9 *.5
+bn:kind:rifai = merla:red | tapem -6 -5 *.65; walkm:cyan 6 4 *.7 | scissors -6 5 *.7; handh:pink 6 -2 *.7 | merla:violet 0 5 *.8; cloud 0 -9 *.6
+bn:free = shpris:green -1 0 *.95; heart 9 8 *.5 | hand:skin/palm 0 8 *.85; merla 0 -5 *.65 | face:skin/smile 0 -1 *.9; screwp 10 9 *.4 @30 | crowdp:cyan/orange/green 0 -6 *.75; benchp 0 9 *.5
+bn:met = bust:orange/brown/skin/cap -4 0 *.85; merla 8 8 *.45 | heart 0 1; valve 0 0 *.65 | rolodex -1 0 *.95; cubo 8 8 *.4 | shake 0 -3 *.9; driver 0 9 *.5
+bn:buy = parcel:green -2 1 *.9; ask 9 -9 *.45 | stall 0 1 *.95; gira 0 8 *.4 | lens -3 -3 *.85; merla 5 7 *.55 | stall 0 4 *.85; crown 0 -12 *.45
+bn:haggle = shpris | statue -2 0 *.95; tag:$ 8 8 *.5 | scissors -3 0 *.9; tag:$ 7 6 *.55 | gavel -2 -4 *.85; shpris:red 5 7 *.5
+bn:dump = bootsp | dtruck | heap 0 4 *.9; hardhat 0 -11 *.5 | heap:top 0 3 *.9; crown 0 -11 *.45
+bn:shelf = wallsh | shelf -2 0 *.95; merla 8 8 *.5 | column -6 2 *.85; cubo 5 -5 *.65 | cubo -6 -5 *.6; valve 8 -3 *.6; merla 0 8 *.5
+bn:sold = hand:skin/palm 0 8 *.8; cubo 0 -6 *.6 | shop -1 -1 *.95; merla 7 8 *.45 | rosette:green -2 -2 *.95; handh 8 7 *.45 | cart -1 3 *.95; gira 0 -7 *.5
+bn:seek = walkm:orange -3 2 *.85; ask 10 -8 *.5 | moto 0 5 *.95; parcel -7 -6 *.5 | binoc 0 -5 *.85; merla 0 8 *.55 | crowdp:red/cyan/yellow 0 8 *.75; gira 0 -6 *.6
+bn:give = parcel | parcel:magenta 0 4 *.85; note 6 -9 *.5 | heart:pink 0 -5 *.8; parcel:cyan 0 7 *.55 | tree 0 -2 *.95; parcel 8 9 *.4; parcel:green -8 9 *.4
+bn:gem = oldtag | merla:gold | flipn | gem -6 -6 *.55; walkm:gold 5 3 *.75
+bn:mod = walkm -2 1 *.85; plus:green 9 -9 *.5 | openbook 0 5 *.95; handh:cyan 0 -5 *.55 | blueprt; solder 5 5 *.65 | factory -1 -1 *.95; valve 8 7 *.45
+bn:paint = pcan | palette -2 2 *.9; brushp 7 -7 *.55 | spray:orange -5 1 *.85; cubo 6 4 *.55 | pcan:red -8 5 *.55; pcan:yellow 0 -5 *.55; pcan:cyan 8 5 *.55
+bn:use = sofa 0 5 *.9; merla 0 -7 *.55 | gira | toaster 0 1 *.95; bread 0 -9 *.5 | walkm:blue -5 -3 *.7; handh 8 4 *.55
+bn:week = crate 0 3 *.95; bang 0 -11 *.45 | benchp 0 3 *.85; stopw 8 -9 *.5 | cal:7/blue -2 -1 *.95; driver 7 6 *.65 | crate -6 6 *.55; crate 6 6 *.55; crate 0 -6 *.55
+bn:podium = podium 0 4 *.9; screwp 0 -8 *.5 | podium 0 4; merla 0 -9 *.4 | bust:cyan/black/skin2/glasses -2 1 *.9; laurel 8 8 *.4 | cup -1 0 *.95; driver 8 7 *.55
+bn:gear = scope:#ffb040 | scope -5 -3 *.75; solder:orange 7 5 *.7 | toolbox:red 0 5 *.85; wrench -6 -6 *.5; driver 5 -7 *.5 | thermi -6 -6 *.55; scope 7 -3 *.55; mmeter:5.0 0 7 *.55
+bn:deco = coffee -1 1 *.95; spark 10 -10 | duckp | matb 0 6 *.95; tabby:orange 0 -3 *.7 | house:orange 0 -1 *.95; screwp 9 8 *.5 @30
+bn:master = openbook 0 7 *.9; merla 0 -5 *.6 | blueprt -2 -1 *.95; pencil 7 6 *.6 | brain 0 -4 *.85; pcb 0 9 *.5 | bulb 0 -4 *.85; gear:gold 0 9 *.5
+# ---------------------------------------------------------------- il banco
+# ---------------------------------------------------------------- il banco
+# ---------------------------------------------------------------- il banco
 # fine telefono
 st:run = door:open; steps 7 8 *.5 | wsign 0 0 *.95; burglar 8 8 *.5 | doors; ask 8 7 *.6 | city:dark; key 0 2 *.75 @-45
 st:out = wsign | burglar -2 -1 *.95; sack 9 8 *.5 | van:dark -1 2 *.95; sack:gold 8 -7 *.45 | openbook -1 1; gem 1 -6 *.5

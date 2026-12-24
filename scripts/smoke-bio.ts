@@ -136,10 +136,12 @@ await enter(C);
 check("scanner della retina, campione mancante", bio()?.kind === "retina" && !bio().have);
 const med = WORLD.nodes.find((n) => n.kind === "med" && !n.inner)!;
 await enter(med.id);
-await act("login", { password: med.password });
+const inMed = await act("login", { password: med.password });
+if (!inMed.ok) console.log("  login in clinica:", inMed.error);
 await sleep(300);
 check("in clinica ci sono le cartelle", state!.op!.zones.some((z) => z.id === "cartelle"));
-check("retina copiata dalla cartella clinica", (await zone("cartelle", "retina")).ok);
+const copied = await zone("cartelle", "retina");
+check(`retina copiata dalla cartella clinica${copied.ok ? "" : ` · ${copied.error}`}`, copied.ok);
 await enter(C);
 check("tornati allo scanner: il campione c'è", bio().have);
 

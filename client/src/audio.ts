@@ -324,6 +324,25 @@ export const sfx = {
     if (what === "trovato") for (const [i, f] of [523, 659, 784, 1047].entries()) tone(s.bus, f, s.t + i * 0.06, 0.14, 0.055, { type: "triangle" });
     if (what === "arriva") fm(s.bus, 1047, s.t, 0.14, 0.07, { ratio: 2, index: 1.1, decay: 0.1, sustain: 0.1, release: 0.08 }), fm(s.bus, 1319, s.t + 0.1, 0.18, 0.07, { ratio: 2, index: 1.1, decay: 0.12, sustain: 0.1, release: 0.1 });
   },
+  /** Il banco: le viti, i puntali, lo stagno che frigge, l'apparecchio che si sveglia (o no). */
+  bench: (what: "vite" | "lente" | "punta" | "pezzo" | "stagno" | "perfetta" | "bruciata" | "acceso" | "storto" | "corto" | "scossa" | "scarica" | "chiuso" | "trovato") => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    if (what === "vite") for (let i = 0; i < 5; i += 1) noise(s.bus, s.t + i * 0.045, 0.02, 0.035, { type: "bandpass", freq: 2600 - i * 180 });
+    if (what === "lente") tone(s.bus, 1320, s.t, 0.05, 0.03, { type: "sine", slideTo: 1580 });
+    if (what === "punta") noise(s.bus, s.t, 0.012, 0.08, { type: "highpass", freq: 3600 }), tone(s.bus, 1960, s.t + 0.05, 0.08, 0.035, { type: "sine" });
+    if (what === "pezzo") noise(s.bus, s.t, 0.03, 0.09, { type: "bandpass", freq: 1100 }), noise(s.bus, s.t + 0.13, 0.025, 0.11, { type: "bandpass", freq: 1700 }), tone(s.bus, 240, s.t + 0.13, 0.05, 0.05, { type: "triangle" });
+    if (what === "stagno") noise(s.bus, s.t, 0.5, 0.035, { type: "highpass", freq: 3200, sweepTo: 5200, attack: 0.02, decay: 0.4, sustain: 0.2 });
+    if (what === "perfetta") for (const [i, n] of [88, 92, 95].entries()) fm(s.bus, midi(n), s.t + i * 0.05, 0.12, 0.06, { ratio: 3, index: 0.8, decay: 0.1, sustain: 0.15 });
+    if (what === "bruciata") noise(s.bus, s.t, 0.45, 0.09, { type: "bandpass", freq: 3400, sweepTo: 700 }), tone(s.bus, 160, s.t + 0.1, 0.25, 0.06, { type: "sawtooth", filter: 700 });
+    if (what === "acceso") noise(s.bus, s.t, 0.02, 0.09, { type: "bandpass", freq: 1200 }), tone(s.bus, 100, s.t + 0.02, 0.5, 0.03, { type: "sawtooth", filter: 420 }), [64, 71, 76, 83].forEach((n, i) => tone(s.bus, midi(n), s.t + 0.12 + i * 0.07, 0.16, 0.045, { type: "triangle" }));
+    if (what === "storto") noise(s.bus, s.t, 0.02, 0.09, { type: "bandpass", freq: 1200 }), tone(s.bus, 100, s.t + 0.02, 0.42, 0.04, { type: "sawtooth", filter: 380, slideTo: 68 });
+    if (what === "corto") noise(s.bus, s.t, 0.09, 0.16, { type: "highpass", freq: 1800 }), tone(s.bus, 90, s.t, 0.2, 0.09, { type: "square", filter: 600, slideTo: 40 });
+    if (what === "scossa") for (let i = 0; i < 6; i += 1) noise(s.bus, s.t + i * 0.03, 0.018, 0.16, { type: "highpass", freq: 2400 + (i % 2) * 1600 }), tone(s.bus, 60 + (i % 2) * 30, s.t + i * 0.03, 0.025, 0.1, { type: "square" });
+    if (what === "scarica") tone(s.bus, 1400, s.t, 0.35, 0.04, { type: "sine", slideTo: 90 });
+    if (what === "chiuso") for (let i = 0; i < 4; i += 1) noise(s.bus, s.t + i * 0.11, 0.05, 0.04, { type: "bandpass", freq: 1900 + (i % 2) * 260 }), i === 3 && tone(s.bus, 180, s.t + 0.46, 0.07, 0.08, { type: "triangle" });
+    if (what === "trovato") for (const [i, n] of [76, 81, 85, 88].entries()) fm(s.bus, midi(n), s.t + i * 0.07, 0.2, 0.06, { ratio: 2, index: 1, decay: 0.14, sustain: 0.1 });
+  },
   /** Uno scatto della manopola. */
   dial: () => {
     const s = sfxBusOrNull();
