@@ -471,6 +471,15 @@ $credits = pig | bills | bars | coins 0 7 *.95; tophat 0 -6 *.75
 days = cal:1 | cal:7/blue | cal:30/green | cal:100/violet
 a:buyTool = floppy | toolbox | swords; shield 0 2 *.7 | openbox 0 6 *.95; cd -6 -7 *.55; floppy 6 -7 *.55
 a:buyHw = ram 0 3; arrow 7 -7 *.6 | driver | chip; thermo 7 -3 *.8 | tower 0 2 *.95; crown 0 -11 *.55
+td:aim = checkl:1 | checkl:2 -2 0 *.95; pencil 8 5 *.6 | checkl:3 0 1 *.9; bolt 10 -8 *.5 | ship:sail 0 -2 *.95; checkl:3 0 8 *.5
+td:full = sun -6 -5 *.7; checkl:3 4 4 *.7 | cal:7/orange -1 0 *.95; check 9 9 *.5 | dayrow 0 1 *.95; crown 0 -12 *.5 | sun 0 -6 *.8; moon:ice 0 8 *.55; halo2 0 0 *.7
+td:page = diaryb -1 0 *.95; heart 9 -9 *.45 | diaryb:open 0 0 *.95; moon 10 -11 *.4 | diaryb:navy -5 -3 *.7; diaryb:green 6 4 *.7 | dshelf 0 0 *.98
+td:areas = wheel16:3 0 0 *.95 | dice -6 -4 *.65; wheel16:6 5 4 *.7 | octo 0 0 *.95; checkl:3 0 8 *.4 | wheel16:14 0 1 *.95; crown 0 -13 *.45
+td:big = moon -7 -7 *.6; checkl:1 4 4 *.7 | mount 0 2 *.95; flag 2 -9 *.5 | bread -2 2 *.9; hammer 7 -6 *.55 | anvil 0 6 *.8; checkl:3 0 -7 *.55
+td:mixed = hats3 | apple -7 3 *.6; flower 0 -7 *.55; cheese 7 4 *.6 | plate 0 4 *.95; ask 0 -4 *.7 | swiss 0 1 *.95; wheel16:9 9 -9 *.4
+td:note = quill -1 0 *.95; paper 5 7 *.5 | diaryb:open 0 3 *.9; pencil 5 -8 *.6 | drop:navy 0 -3 *.85; pen 5 6 *.65 | scroll 0 1 *.95; rosette:red 9 9 *.45
+td:spot = pinm -3 0 *.8; keyring 7 6 *.6 | roomw 0 0 *.95 | deskb 0 0 *.95 | roomw:night 0 -2 *.9; pinm 0 7 *.5; eyes 0 -13 *.3
+td:try = plate 0 5 *.85; wheel16:4 0 -4 *.6 | lens 1 1 *.95; wheel16:7 -3 -3 *.5 | glasses 0 6 *.9; wheel16:11 0 -6 *.6 | road 0 2 *.95; wheel16:14 0 -8 *.5
 """
 
 FEATS = """

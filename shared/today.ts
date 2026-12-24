@@ -1,0 +1,157 @@
+// La giornata: la pagina con cui si apre il deck. Che cosa ti aspetta, che cosa succede in giro, che cosa ti proponi tu,
+// e un diario che si scrive da solo. Niente di inventato: ogni riga viene dallo stato vero degli altri sistemi.
+import type { Face } from "./crowd.ts";
+import type { Pic } from "./photo.ts";
+
+// ------------------------------------------------------------------ come giochi
+export type AreaId = "rete" | "caccia" | "gente" | "casa" | "botteghe" | "viaggi" | "etere" | "sedi" | "foto" | "banco" | "agenzia" | "affari" | "virus" | "linea" | "stanze" | "amici";
+export type Area = { label: string; /** la scheda che la contiene */ view: string; color: string; /** che cosa conta, e quanto: contatori dell'agente, con «*» in fondo per tutto un prefisso */ by: [string, number][]; /** «chi fa molto questo è…» */ who: string };
+export const AREAS: Record<AreaId, Area> = {
+  rete: { label: "Intrusioni", view: "map", color: "#39ff88", who: "un'ombra nei sistemi", by: [["t:*", 1], ["mg:*", 1], ["a:connect", 1], ["a:deliver", 3], ["a:transfer", 2], ["a:siphon", 2], ["sys:*", 2]] },
+  caccia: { label: "Difesa e caccia", view: "board", color: "#4ad8ff", who: "chi risale le tracce", by: [["a:preside", 2], ["a:counter", 3], ["a:deploySensor", 1], ["t:forensics", 1], ["t:patch", 1], ["t:honey", 2], ["attrib", 4]] },
+  gente: { label: "La gente", view: "people", color: "#ffb070", who: "chi conosce tutti", by: [["cr:talk", 1], ["cr:met", 2], ["cr:drink", 2], ["cr:meet", 3], ["cr:story", 4], ["cr:hand", 2], ["cr:intro", 2], ["cit:*", 2]] },
+  casa: { label: "Il palazzo", view: "people", color: "#e8c860", who: "chi tiene alla propria casa", by: [["bld:favor", 2], ["bld:rest", 1], ["bld:wall", 1], ["bld:vote", 1], ["bld:own", 2]] },
+  botteghe: { label: "Botteghe e sala giochi", view: "people", color: "#ff8ac8", who: "chi ha sempre un gettone in tasca", by: [["sh:deal", 2], ["gift:hit", 2], ["arc:play", 2]] },
+  viaggi: { label: "Viaggi", view: "people", color: "#8ac8ff", who: "chi non sta mai fermo", by: [["tr:trip", 4], ["tr:sight", 1], ["tr:talk", 1], ["tr:job", 4], ["tr:scene", 1]] },
+  etere: { label: "Etere", view: "radio", color: "#ffd23d", who: "un orecchio nell'aria", by: [["rf:rec", 2], ["rf:sig", 2], ["rf:use", 2], ["rf:net", 2], ["rf:job", 4], ["rf:fox", 3], ["rf:call", 2], ["rf:qsl", 2], ["rf:dev", 1]] },
+  sedi: { label: "Sul posto", view: "site", color: "#c890ff", who: "chi preferisce le porte vere", by: [["st:run", 4], ["st:out", 2], ["st:paper", 1], ["st:scout", 1], ["st:trial", 3]] },
+  foto: { label: "Fotografia", view: "photo", color: "#ff7a9a", who: "chi guarda e scatta", by: [["ph:shot", 1], ["ph:post", 2], ["ph:say", 1], ["ph:case", 3], ["ph:req", 3], ["ph:spot", 2]] },
+  banco: { label: "Riparazioni", view: "bench", color: "#ff9a4a", who: "chi aggiusta le cose", by: [["bn:done", 5], ["bn:sold", 2], ["bn:dump", 1], ["bn:buy", 1], ["bn:mod", 2], ["bn:joint:perfetta", 1]] },
+  agenzia: { label: "Indagini", view: "agency", color: "#ff5a6a", who: "chi segue il filo rosso", by: [["ag:solve", 8], ["ag:chore", 3], ["ag:tail", 3], ["ag:stake", 3], ["ag:torch", 2], ["ag:talk", 1], ["ag:lead", 2]] },
+  affari: { label: "Affari", view: "stocks", color: "#7af0a0", who: "chi fiuta un prezzo", by: [["stock:trade", 1], ["a:fence", 1], ["a:buyListing", 2], ["intel:sold", 3], ["intel:bought", 2], ["loot", 1]] },
+  virus: { label: "Laboratorio", view: "lab", color: "#b4ff5a", who: "chi alleva creature di codice", by: [["mw:build", 4], ["mw:plant", 3], ["mw:seed", 3], ["disinfect", 2], ["av:clean", 2]] },
+  linea: { label: "Chat e bacheche", view: "bbs", color: "#ffb000", who: "chi vive in linea", by: [["ircmsg", 1], ["bbs:post", 2], ["bbs:up", 2], ["bbs:down", 1], ["bbs:door", 2], ["a:wardial", 2]] },
+  stanze: { label: "Il tuo gateway", view: "gateway", color: "#5ae0d0", who: "chi arreda le proprie trappole", by: [["den:*", 3], ["a:equip", 1], ["a:buyHw", 2], ["a:buyTool", 2]] },
+  amici: { label: "Crew e rivali", view: "crew", color: "#d8d0ff", who: "chi non gioca da solo", by: [["heist:*", 5], ["duelwin", 4], ["duellose", 3], ["traded", 2], ["a:crewDonate", 1], ["a:postBounty", 2]] },
+};
+export const AREA_IDS = Object.keys(AREAS) as AreaId[];
+
+/** Quanto vale un gruppo di contatori: per i propositi e per le abitudini. */
+export function tally(c: Record<string, number>, by: readonly [string, number][]): number {
+  let n = 0;
+  for (const [k, w] of by) {
+    if (!k.endsWith("*")) n += (c[k] ?? 0) * w;
+    else for (const x of Object.keys(c)) if (x.startsWith(k.slice(0, -1))) n += c[x]! * w;
+  }
+  return n;
+}
+
+// ------------------------------------------------------------------ i propositi
+/** size: 1 si fa in cinque minuti, 2 vuole un quarto d'ora, 3 è l'impegno della serata. */
+export type Aim = { id: string; area: AreaId; label: string; n: number; keys: string[]; size: 1 | 2 | 3; xp?: number; side?: "red" | "blue" };
+const A = (area: AreaId, l: [id: string, label: string, n: number, keys: string, size: 1 | 2 | 3, side?: "red" | "blue", xp?: number][]): Aim[] => l.map(([id, label, n, keys, size, side, xp]) => ({ id, area, label, n, keys: keys.split(" "), size, ...(side ? { side } : {}), ...(xp ? { xp } : {}) }));
+export const AIMS: Aim[] = [
+  ...A("rete", [
+    ["consegna", "Consegna un contratto", 1, "a:deliver", 2], ["consegne", "Consegna tre contratti", 3, "a:deliver", 3], ["pulito", "Pulisci cinque righe di log", 5, "logs", 1, "red"], ["mano", "Apri un firewall dalla griglia delle regole", 1, "mg:grid", 1, "red"], ["rotori", "Vinci sui rotori di una cifratura", 1, "mg:rotor", 2, "red", 300],
+    ["toni", "Componi una sequenza di toni", 1, "mg:tone", 1, "red", 300], ["copie", "Porta via quattro file", 4, "t:copy", 2, "red"], ["spettro", "Esci da un sistema senza farti notare", 1, "ghost", 2, "red"], ["conti", "Sposta del denaro che non è tuo", 1, "a:transfer a:siphon", 2, "red", 300],
+  ]),
+  ...A("caccia", [
+    ["presidio", "Presidia un nodo", 1, "a:preside", 1, "blue"], ["sensori", "Posa tre sensori", 3, "a:deploySensor", 1, "blue"], ["perizia", "Ricostruisci due log cancellati", 2, "t:forensics", 2, "blue"], ["toppe", "Rinforza tre sistemi", 3, "t:patch", 1, "blue"], ["nome", "Dai un nome a un'intrusione", 1, "attrib", 3, "blue"], ["miele", "Prepara un'esca", 1, "t:honey", 1, "blue", 300],
+  ]),
+  ...A("gente", [
+    ["parole", "Scambia due parole con tre persone", 3, "cr:talk", 1], ["volto", "Conosci qualcuno di nuovo", 1, "cr:met", 1], ["bevuta", "Offri da bere a qualcuno", 1, "cr:drink", 1], ["ritrovo", "Vai a un ritrovo", 1, "cr:meet", 1], ["storia", "Decidi come va avanti la storia di qualcuno", 1, "cr:story", 2], ["presenta", "Fatti presentare a un amico di un amico", 1, "cr:intro", 2],
+  ]),
+  ...A("casa", [["favore", "Fai un favore a chi abita nel palazzo", 1, "bld:favor", 1], ["favori", "Fai tre favori ai vicini", 3, "bld:favor", 2], ["dorme", "Vai a dormire come si deve", 1, "bld:rest", 1], ["mobile", "Porta a casa un mobile nuovo", 1, "bld:own", 2], ["muro", "Appoggia l'orecchio al muro", 1, "bld:wall", 1]]),
+  ...A("botteghe", [["compera", "Compra qualcosa in una bottega", 1, "sh:deal", 1], ["regalo", "Indovina un regalo", 1, "gift:hit", 2], ["gettoni", "Gioca tre gettoni in sala giochi", 3, "arc:play", 1], ["primato", "Batti il primato di un abitante a un cabinato", 1, "arc:beat", 3]]),
+  ...A("viaggi", [["treno", "Parti per una città qualsiasi", 1, "tr:trip", 2], ["vetta", "Guarda fuori: vedi due cose che valgono il biglietto", 2, "tr:sight", 2], ["compagno", "Parla con chi viaggia vicino a te", 1, "tr:talk", 1], ["consegna-v", "Consegna qualcosa in un'altra città", 1, "tr:job", 3]]),
+  ...A("etere", [["nastro", "Registra due segnali", 2, "rf:rec", 1], ["segnale", "Riconosci un segnale mai sentito", 1, "rf:sig", 2], ["volpe", "Trova la trasmittente nascosta", 1, "rf:fox", 2], ["risposta", "Chiama e fatti rispondere", 1, "rf:call", 1], ["rete-w", "Entra in una rete senza fili", 1, "rf:net", 2], ["incarico-r", "Porta a termine un incarico nell'etere", 1, "rf:job", 3]]),
+  ...A("sedi", [["dentro", "Entra in una sede", 1, "st:run", 2, undefined, 300], ["fuori", "Esci da una sede con quello che cercavi", 1, "st:out", 3, undefined, 300], ["sopralluogo", "Fai un sopralluogo", 1, "st:scout", 1, undefined, 300], ["carte", "Leggi tre documenti lasciati in giro", 3, "st:paper", 2, undefined, 300]]),
+  ...A("foto", [["scatti", "Scatta tre fotografie", 3, "ph:shot", 1], ["appendi", "Appendi una foto su Davanzale", 1, "ph:post", 1], ["indagine", "Risolvi un'indagine fra le foto", 1, "ph:case", 2], ["richiesta", "Porta a qualcuno la foto che cercava", 1, "ph:req", 2], ["parole-f", "Scrivi sotto le foto di due persone", 2, "ph:say", 1]]),
+  ...A("banco", [["ripara", "Riporta in vita un apparecchio", 1, "bn:done", 2], ["ripara3", "Finisci tre riparazioni", 3, "bn:done", 3], ["salda", "Fai una saldatura perfetta", 1, "bn:joint:perfetta", 1], ["discarica", "Fruga in discarica", 1, "bn:dump", 1], ["vendi", "Vendi un apparecchio rimesso a nuovo", 1, "bn:sold", 2]]),
+  ...A("agenzia", [["caso", "Chiudi un caso", 1, "ag:solve", 3], ["piccolo", "Finisci un lavoretto da pochi soldi", 1, "ag:chore", 1], ["segui", "Segui qualcuno per tutta la strada", 1, "ag:tail", 1], ["finestra", "Fai un appostamento", 1, "ag:stake", 1], ["domande", "Fai due domande scomode", 2, "ag:talk", 1]]),
+  ...A("affari", [["azioni", "Compra o vendi in Borsa", 1, "stock:trade", 1, undefined, 300], ["ricetta", "Vendi due cose al ricettatore", 2, "a:fence", 1], ["asta", "Compra qualcosa da un altro venditore", 1, "a:buyListing", 1], ["informa", "Vendi un'informazione", 1, "intel:sold", 2, undefined, 300]]),
+  ...A("virus", [["monta", "Monta qualcosa in laboratorio", 1, "mw:build", 2, "red", 600], ["semina", "Lascia un programma dove non dovrebbe stare", 1, "mw:plant", 2, "red", 600], ["cura", "Ripulisci un sistema infetto", 1, "disinfect", 2, "blue", 600]]),
+  ...A("linea", [["chat", "Scrivi cinque righe in chat", 5, "ircmsg", 1, undefined, 300], ["bacheca", "Lascia un messaggio su una bacheca", 1, "bbs:post", 1, undefined, 300], ["porta", "Gioca a una porta di un BBS", 1, "bbs:door", 1, undefined, 300], ["scarica", "Scarica un file da un BBS", 1, "bbs:down", 1, undefined, 300]]),
+  ...A("stanze", [["attrezzo", "Migliora uno strumento", 1, "a:buyTool", 1], ["ferro", "Migliora l'hardware", 1, "a:buyHw", 1]]),
+  ...A("amici", [["colpo", "Partecipa a un colpo in squadra", 1, "heist:won heist:team", 3, undefined, 600], ["taglia", "Metti una taglia", 1, "a:postBounty", 1, undefined, 600]]),
+];
+export const aimById = new Map(AIMS.map((x) => [x.id, x]));
+export const AIMS_MAX = 3;
+/** Che cosa porta un proposito mantenuto, e la giornata piena. */
+export const AIM_GAIN: Record<1 | 2 | 3, { cr: number; xp: number }> = { 1: { cr: 60, xp: 10 }, 2: { cr: 140, xp: 20 }, 3: { cr: 320, xp: 40 } };
+export const FULL_GAIN = { cr: 250, xp: 40 };
+
+// ------------------------------------------------------------------ quello che vede il client
+/** Gli oggetti della stanza: quando una carta li riguarda, si accendono. */
+export type SpotId = "porta" | "telefono" | "terminale" | "radio" | "banco" | "sughero" | "valigia" | "finestra" | "letto" | "borsone" | "giornale" | "diario";
+export type Tone = "urgente" | "aperto" | "invito" | "gusto" | "diverso";
+export type Card = {
+  id: string;
+  area: AreaId;
+  tone: Tone;
+  spot: SpotId;
+  title: string;
+  /** chi parla o di che posto si tratta: sta per conto suo, così la frase resta intera (e trova il suo inglese) */
+  from?: string;
+  text: string;
+  /** dove porta: la scheda, la sotto-scheda, e forse una città o un posto */
+  go: { view: string; tab?: string; at?: string };
+  act: string;
+  until: number | null;
+  pay: number | null;
+  who: { id: string; name: string; face: Face } | null;
+};
+/** Un appuntamento sulla riga della giornata, in ore locali di casa tua. */
+export type Slot = { id: string; from: number; to: number | null; title: string; sub: string; k: "ritrovo" | "scadenza" | "arrivo" | "sistema" | "luce" | "tuo"; go: Card["go"] | null };
+export type AimRow = { id: string; have: number; done: boolean };
+export type News = { at: number | null; from?: string; text: string; k: "mondo" | "gente" | "posto" | "tempo"; go: Card["go"] | null };
+/** Un giorno del diario. */
+export type Page = {
+  d: number;
+  city: string;
+  sky: string;
+  title: string;
+  lines: string[];
+  /** quanto si è fatto, zona per zona */
+  by: Partial<Record<AreaId, number>>;
+  cr: number;
+  xp: number;
+  min: number;
+  aims: AimRow[];
+  full: boolean;
+  pic: Pic | null;
+  mood: MoodId | null;
+  note: string;
+  marks: { at: number; text: string; k: "traguardo" | "grado" | "arresto" | "arrivo" | "storia" }[];
+};
+export type MoodId = "sole" | "luna" | "pioggia" | "fulmine" | "fuoco" | "tazza" | "cuore" | "teschio";
+export const MOODS: Record<MoodId, string> = { sole: "Una bella giornata", luna: "Fino a tardi", pioggia: "Di malumore", fulmine: "Nervi tesi", fuoco: "Niente mi ferma", tazza: "Tranquilla", cuore: "In buona compagnia", teschio: "Da dimenticare" };
+export const MOOD_IDS = Object.keys(MOODS) as MoodId[];
+export const NOTE_MAX = 280;
+export const PAGES_MAX = 120;
+export type Habits = {
+  /** quanta parte del tuo tempo va in ogni cosa, da 0 a 1 (le ultime due settimane contano di più) */
+  share: Partial<Record<AreaId, number>>;
+  who: string;
+  /** minuti di gioco per ora del giorno (di casa tua) e per giorno della settimana */
+  hours: number[];
+  week: number[];
+  days: number;
+  min: number;
+  full: number;
+  kept: number;
+  best: { d: number; n: number } | null;
+  /** le cose mai provate */
+  never: AreaId[];
+};
+export type TodayView = {
+  d: number;
+  city: string;
+  hour: number;
+  clock: string;
+  sky: string;
+  abroad: string | null;
+  hello: string;
+  cards: Card[];
+  slots: Slot[];
+  news: News[];
+  aims: AimRow[];
+  offer: string[];
+  swapped: boolean;
+  full: boolean;
+  home: { use: Record<string, string>; look: number; asleep: boolean };
+  /** oggetti accesi nella stanza, anche quando la loro carta non è fra le prime */
+  lit: SpotId[];
+  pages: number;
+  until: number;
+};

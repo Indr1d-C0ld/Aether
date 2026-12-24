@@ -8978,3 +8978,455 @@ button.ag-card:focus-visible,
     min-width: 46px;
   }
 }
+
+/* ------------------------------------------------------------------ oggi: la stanza, la riga delle ore, le carte, il diario */
+.td-hello {
+  margin: 0;
+  font-family: var(--pixel);
+  font-size: 23px;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.td-far {
+  margin: 0;
+}
+.td-line {
+  position: relative;
+  height: 54px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.td-sky {
+  position: absolute;
+  inset: 0;
+  opacity: 0.55;
+  background: linear-gradient(90deg, #0a0e28 0%, #0e1436 21%, #5a3a6a 25%, #e08a5a 28.5%, #4a86b8 34%, #6ab0d8 50%, #5a98c0 66%, #e0804a 77%, #6a3468 81%, #141a40 87%, #0a0e28 100%);
+}
+.td-h {
+  position: absolute;
+  top: 2px;
+  padding-left: 4px;
+  font-size: 11px;
+  color: #cfd8f4;
+  text-shadow: 1px 1px 0 #05060b;
+  border-left: 1px solid rgb(255 255 255 / 0.22);
+  height: 100%;
+}
+.td-slot {
+  position: absolute;
+  height: 7px;
+  min-width: 7px;
+  width: 7px;
+  background: var(--cyan);
+  box-shadow: 1px 1px 0 #05060b;
+}
+.td-slot.scadenza {
+  background: var(--red);
+}
+.td-slot.arrivo {
+  background: var(--amber);
+}
+.td-slot.tuo {
+  background: var(--green);
+}
+.td-slot.sistema {
+  background: var(--violet);
+}
+.td-slot.past {
+  opacity: 0.35;
+}
+.td-now {
+  position: absolute;
+  top: 18px;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgb(5 6 11 / 0.7);
+}
+.td-next,
+.td-news,
+.td-share {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+.td-next li {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 0 10px;
+  align-items: baseline;
+}
+.td-next small {
+  grid-column: 2;
+}
+.td-link {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 3px 0;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--line-hi);
+  text-underline-offset: 3px;
+}
+.td-link:hover {
+  color: var(--faction);
+}
+.td-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr));
+  gap: 10px;
+}
+.td-card {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line-hi);
+}
+.td-say {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+}
+.td-card.urgente {
+  border-left-color: var(--red);
+}
+.td-card.aperto {
+  border-left-color: var(--amber);
+}
+.td-card.invito {
+  border-left-color: var(--cyan);
+}
+.td-card.gusto {
+  border-left-color: var(--green);
+}
+.td-card.diverso {
+  border-left-color: var(--violet);
+}
+.td-card.on {
+  border-color: var(--amber);
+}
+.td-pic {
+  width: 64px;
+}
+.td-pic canvas,
+.td-aim canvas,
+.td-offer canvas,
+.td-by canvas,
+.td-moods canvas,
+.td-share canvas {
+  image-rendering: pixelated;
+  display: block;
+}
+.td-face {
+  appearance: none;
+  padding: 0;
+  border: 1px solid var(--line-hi);
+  background: var(--void);
+  cursor: pointer;
+  line-height: 0;
+}
+.td-txt {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+}
+.td-txt b {
+  font-weight: 400;
+  font-family: var(--pixel);
+  font-size: 21px;
+  line-height: 1.05;
+}
+.td-txt p {
+  margin: 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.td-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+.td-aims {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 8px;
+}
+.td-aim {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--line-hi);
+  background: var(--panel-2);
+}
+.td-aim b {
+  font-weight: 400;
+}
+.td-aim .meter {
+  display: block;
+  height: 6px;
+  margin-top: 6px;
+  color: var(--amber);
+}
+.td-aim.done {
+  border-color: var(--green);
+}
+.td-aim.done .meter {
+  color: var(--green);
+}
+.td-offers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  gap: 6px;
+}
+.td-offer {
+  appearance: none;
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px dashed var(--line-hi);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.td-offer:hover:not(:disabled) {
+  border-style: solid;
+  border-color: var(--amber);
+}
+.td-offer:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.td-swap {
+  justify-self: start;
+}
+.td-news li {
+  display: grid;
+  grid-template-columns: 66px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+  line-height: 1.4;
+}
+.td-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.td-days button {
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--line-hi);
+  background: var(--panel-2);
+  color: #05060b;
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+.td-days button.on {
+  outline: 2px solid #ffffff;
+  outline-offset: 1px;
+}
+.td-page {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 18px;
+  padding: 16px;
+  border: 1px solid var(--line-hi);
+  background: linear-gradient(90deg, #131a2e, #10172a);
+}
+.td-left-col,
+.td-write {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  min-width: 0;
+}
+.td-write h3 {
+  margin: 0;
+  font-family: var(--pixel);
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1;
+}
+.td-write p {
+  margin: 0;
+  line-height: 1.5;
+}
+.td-by {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.td-by span {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+.td-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin: 4px 0;
+}
+.td-facts div {
+  display: grid;
+}
+.td-facts dt {
+  font-size: 12px;
+  color: var(--dim);
+}
+.td-facts dd {
+  margin: 0;
+  font-family: var(--pixel);
+  font-size: 20px;
+}
+.td-moods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+}
+.td-moods button {
+  appearance: none;
+  padding: 6px;
+  border: 1px solid transparent;
+  background: none;
+  cursor: pointer;
+}
+.td-moods button.on {
+  border-color: var(--amber);
+  background: var(--panel-2);
+}
+.td-note {
+  display: grid;
+  gap: 4px;
+}
+.td-note textarea {
+  width: 100%;
+  resize: vertical;
+}
+.td-share li {
+  display: grid;
+  grid-template-columns: 26px minmax(110px, 190px) minmax(0, 1fr) 44px;
+  gap: 10px;
+  align-items: center;
+}
+.td-share .meter {
+  height: 10px;
+}
+.td-share b {
+  text-align: right;
+  font-weight: 400;
+}
+.td-hist {
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  gap: 2px;
+  height: 84px;
+  padding-bottom: 16px;
+}
+.td-hist.week {
+  grid-template-columns: repeat(7, minmax(0, 60px));
+  height: 74px;
+}
+.td-hist span {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  background: rgb(47 68 114 / 0.16);
+}
+.td-hist i {
+  display: block;
+  width: 100%;
+  min-height: 1px;
+  background: var(--faction);
+}
+.td-hist small {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  font-size: 11px;
+}
+.td-pins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.td .btn.on {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+@media (max-width: 760px) {
+  .td-page {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 12px;
+  }
+  .td-card {
+    grid-template-columns: 52px minmax(0, 1fr);
+    padding: 10px;
+  }
+  .td-pic {
+    width: 52px;
+  }
+  .td-pic .td-face canvas,
+  .td-pic .td-face img {
+    width: 50px;
+    height: 50px;
+  }
+  .td-share li {
+    grid-template-columns: 26px minmax(0, 1fr) 70px 40px;
+  }
+  /* al telefono la stanza è più larga dello schermo e si scorre: gli oggetti restano grandi */
+  .td-home .bn-stage {
+    width: 700px;
+  }
+}
+
+/* ------------------------------------------------------------------ una pagina che si rompe, e il registro dei difetti */
+.safe {
+  border-color: var(--red);
+}
+.fault {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+  background: var(--panel-2);
+  overflow-wrap: anywhere;
+}
+.fault.done {
+  border-left-color: var(--line-hi);
+  opacity: 0.6;
+}
+.weigh {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr) 130px;
+  gap: 12px;
+  align-items: center;
+}
+.weigh > :last-child {
+  text-align: right;
+}

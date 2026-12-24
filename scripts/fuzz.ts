@@ -1,7 +1,9 @@
 // Prova a caso: quattro giocatori mandano al motore ogni azione del gioco con parametri veri, sbagliati e ostili, e dopo
 // ogni azione si controlla che il mondo sia ancora sano (crediti interi, finiti e mai negativi, stato serializzabile,
 // nessun errore interno, nessuna azione lenta, nessun prototipo inquinato). Motore in memoria, orologio finto, seme fisso.
-// Uso: node scripts/fuzz.ts [seme] [azioni]     (predefiniti: 1, 20000; esce con 1 se trova qualcosa)
+// Uso: node scripts/fuzz.ts [seme] [azioni] [giorni]     (predefiniti: 1, 20000, 0; esce con 1 se trova qualcosa)
+// Con i giorni diventa il collaudo del mondo (scripts/collaudo.ts): fra un'azione e l'altra passa il tempo vero, a ogni ora
+// simulata si aprono tutte le pagine del gioco in italiano e in inglese, a ogni giorno si salva e si pesa lo stato di ogni sistema.
 import type { FeedView } from "../shared/photo.ts";
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -9,6 +11,7 @@ import { join } from "node:path";
 
 const seed = Number(process.argv[2] ?? 1);
 const steps = Number(process.argv[3] ?? 20000);
+const days = Number(process.argv[4] ?? 0);
 delete process.env.AETHER_DEV; // come in produzione: niente comandi di prova
 let rs = seed * 2654435761;
 const rnd = () => {
@@ -24,45 +27,14 @@ Date.now = () => fake;
 
 const { Store } = await import("../server/db.ts");
 const { Game } = await import("../server/game.ts");
-const { installSocial } = await import("../server/social.ts");
-const { installIrc } = await import("../server/irc.ts");
-const { installZones } = await import("../server/zones.ts");
-const { installBio } = await import("../server/bio.ts");
-const { installBbs } = await import("../server/bbs.ts");
-const { installMalware } = await import("../server/malware.ts");
-const { installOrgs } = await import("../server/orgs.ts");
-const { installLife } = await import("../server/life.ts");
-const { installCitizens } = await import("../server/citizens.ts");
-const { installStocks } = await import("../server/stocks.ts");
-const { installFence } = await import("../server/fence.ts");
-const { installStartups } = await import("../server/startups.ts");
-const { installFronts } = await import("../server/fronts.ts");
-const { installIntel } = await import("../server/intel.ts");
-const { installLaw } = await import("../server/law.ts");
-const { installBlackMarket } = await import("../server/blackmarket.ts");
-const { installScars } = await import("../server/scars.ts");
-const { installSurprises } = await import("../server/surprises.ts");
-const { installDomino } = await import("../server/domino.ts");
-const { installNemesis } = await import("../server/nemesis.ts");
-const { installTurf } = await import("../server/turf.ts");
-const { installLeaks } = await import("../server/leaks.ts");
-const { installLongOps } = await import("../server/longops.ts");
-const { installRooms } = await import("../server/rooms.ts");
-const { installPlaces } = await import("../server/places.ts");
-const { installShops } = await import("../server/shops.ts");
+const { installWorld } = await import("../server/world.ts");
+const { tour } = await import("./giro.ts");
 const { SHOPS, SHOP_KINDS, GIFTS, cabsOf, shopsOf } = await import("../shared/shops.ts");
-const { installBlock } = await import("../server/block.ts");
 const { PIECES, WORK_IDS } = await import("../shared/block.ts");
 const { FAVORS } = await import("../server/block-text.ts");
-const { installTravel } = await import("../server/travel.ts");
 const { KEY_IDS, SIGHTS } = await import("../shared/travel.ts");
 const { HEAD, SCENES, STOPS } = await import("../server/travel-text.ts");
-const { installRadio } = await import("../server/radio.ts");
-const { installSite } = await import("../server/site.ts");
 const { DRESS_IDS, TOOL_IDS } = await import("../shared/site.ts");
-const { installPhoto } = await import("../server/photo.ts");
-const { installBench } = await import("../server/bench.ts");
-const { installAgency } = await import("../server/agency.ts");
 const AG = await import("../shared/agency.ts");
 const { tailBot, stakePlan } = await import("../shared/agency-play.ts");
 const { FAULT_IDS, FIXES, GEAR_IDS, MODELS, NAMES, PART_IDS, SETUP, SET_KEYS, SHELL_IDS, STICKER_IDS, LED_IDS, TOOL_IDS: BENCH_TOOLS, modelById } = await import("../shared/bench.ts");
@@ -73,57 +45,24 @@ const { ANT_IDS, BAND_IDS, DEMOD_IDS, NET_ACTS, REC_N, SKINS } = await import(".
 const { CABS, Tape, start, step } = await import("../shared/arcade.ts");
 const { bot: player } = await import("../shared/arcade-bots.ts");
 const { deptOf } = await import("../server/place-text.ts");
-const { installCrowd } = await import("../server/crowd.ts");
 const { RESIDENTS } = await import("../server/crowd-gen.ts");
 const { HOW } = await import("../shared/crowd.ts");
 const { autoPlan } = await import("../shared/rooms.ts");
 
 const dir = mkdtempSync(join(tmpdir(), "aether-fuzz-"));
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
-const social = installSocial(game);
-const irc = installIrc(game, social, () => {});
-const zones = installZones(game);
-installBio(game, zones);
-const bbs = installBbs(game);
-installMalware(game, bbs);
-const orgs = installOrgs(game);
-installLife(game, bbs);
-const citizens = installCitizens(game, zones, orgs);
-const stocks = installStocks(game, orgs);
-installFence(game);
-installStartups(game, orgs, citizens);
-installFronts(game, orgs);
-installIntel(game, orgs, citizens);
-installLaw(game, orgs);
-installBlackMarket(game, orgs);
-installScars(game, orgs);
-installSurprises(game, orgs);
-installDomino(game, orgs);
-installNemesis(game, orgs);
-installTurf(game, orgs, social);
-installLeaks(game, orgs);
-installLongOps(game, orgs, zones, citizens);
-const den = installRooms(game);
-const crowd = installCrowd(game, orgs);
-const places = installPlaces(game, { orgs, zones, stocks, crowd });
-const shops = installShops(game, crowd);
-const block = installBlock(game, crowd, shops);
-const travel = installTravel(game, crowd, shops, block);
-const radio = installRadio(game, crowd, shops, block, travel);
-const site = installSite(game, orgs, crowd, shops, block, travel);
-const photo = installPhoto(game, crowd, shops, block, travel, radio, site);
-const bench = installBench(game, crowd, shops, block, travel);
-const agency = installAgency(game, crowd, shops, block, travel, site, bench);
+const world = installWorld(game, () => {});
+const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, away } = world;
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
-const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
+const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts", "world.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
 const words = new Set<string>();
 for (const t of src) for (const m of t.matchAll(/(?:case |[!=]== )"([A-Za-z]+)"/g)) words.add(m[1]!);
 const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency"];
+const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "today"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -198,6 +137,75 @@ console.error = (e: unknown) => {
   report(`errore interno: ${st[0]!.slice(0, 120)} ${(st.find((l) => /server\/|shared\//.test(l)) ?? "").trim().replace(/file:.*?(server|shared)\//, "$1/")}`, current);
 };
 const okBy = new Map<string, number>();
+
+// ---- il collaudo: il tempo passa davvero, e ogni ora si guarda tutto
+/** la riga di diario che scrivono i giocatori finti: è testo loro, non si traduce */
+const NOTE = "Una giornata\ncosì così.";
+const untold = new Map<string, number>();
+const ITA = /(^|[^A-Za-zÀ-ÿ_./-])(il|gli|che|della|dello|degli|delle|nella|nel|sono|è|più|hai|una|questa|questo|dove|quando|perché|c'è)(?=$|[^A-Za-zÀ-ÿ_./-])/i;
+const pageMs = new Map<string, number>();
+const sizes: Record<string, number>[] = [];
+const tickMs: number[] = [];
+const zero = fake;
+let hour = 0;
+let day = 0;
+let tr: ((s: string) => string) | null = null;
+if (days) {
+  (globalThis as { localStorage?: unknown }).localStorage = { getItem: () => "en", setItem() {}, removeItem() {} };
+  const i18n = await import("../client/src/i18n.ts");
+  i18n.load(JSON.parse(readFileSync("client/src/i18n/en.json", "utf8")));
+  tr = i18n.t;
+}
+const seenText = new Set<string>();
+const readAll = (v: unknown, where: string) => {
+  if (typeof v === "string") {
+    if (v.length < 6 || /^[a-z]+:\S/.test(v) || /@.+@|^(Il Cairo|L'Avana):/.test(v) || v.startsWith(NOTE) || seenText.has(v) || !v.includes(" ") || !ITA.test(v) || nasty.includes(v)) return;
+    seenText.add(v);
+    // sullo schermo questi arrivano a pezzi: «che cosa fa | dove»
+    for (const x of v.split(" | ")) {
+      const en = tr!(x);
+      if (ITA.test(x) && ITA.test(en)) untold.set(`${where} · ${en.replace(/\d+/g, "#").replace(/\n+/g, " / ").slice(0, 300)}`, 1);
+    }
+  } else if (Array.isArray(v)) for (const x of v) readAll(x, where);
+  else if (v && typeof v === "object") for (const x of Object.values(v)) readAll(x, where);
+};
+function passTime(i: number) {
+  const goal = zero + ((i + 1) * days * 86400_000) / steps;
+  while (fake + 45_000 <= goal) {
+    fake += 45_000;
+    const t0 = performance.now();
+    try {
+      game.tick(45_000);
+      travel.tick();
+    } catch (e) {
+      report(`ECCEZIONE nel battito: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current);
+    }
+    tickMs.push(performance.now() - t0);
+    const h = Math.floor((fake - zero) / 3600_000);
+    if (h > hour) {
+      hour = h;
+      const who = players[h % players.length]!;
+      current = `giro delle pagine, ora ${h}`;
+      tour(game, who, shops.home(who).city, (pg, data, ms) => {
+        readAll(data, pg.name);
+        pageMs.set(pg.name, Math.max(pageMs.get(pg.name) ?? 0, Math.round(ms)));
+      }, (pg, why) => { if (!/custodia|viaggio|a bordo/.test(why)) report(`pagina che non si apre: ${pg.name}`, `ora ${h}: ${why}`); });
+      try { readAll(game.stateFor(who.id, true), "stato"); } catch (e) { report(`ECCEZIONE nello stato: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current); }
+    }
+    const d = Math.floor((fake - zero) / 86400_000);
+    if (d > day) {
+      day = d;
+      // chi gioca esce e il giorno dopo rientra: il riassunto di quello che è successo parte da qui
+      for (const a of players) (a.lastSeen = fake - 9 * 3600_000), game.online.delete(a.id), away.leave(a), away.back(a, a.lastSeen), game.online.add(a.id), game.bump(a, "days");
+      for (const [name, m] of Object.entries(world.keep)) try { m.save(); } catch (e) { report(`salvataggio di ${name} fallito: ${String(e)}`, `giorno ${d}`); }
+      game.flush();
+      const z: Record<string, number> = {};
+      for (const r of game.store.weigh()) z[r.kind] = r.bytes;
+      sizes.push(z);
+      if (process.env.VERBOSE) console.log(`giorno ${d}: ${Math.round(Object.values(z).reduce((x, y) => x + y, 0) / 1024)} kB`);
+    }
+  }
+}
 const slow = new Map<string, number>();
 const gain = new Map<string, number>();
 for (let i = 0; i < steps; i += 1) {
@@ -415,6 +423,14 @@ for (let i = 0; i < steps; i += 1) {
     if (me && rnd() < 0.004 && me.week) (me.week.n -= 1), (bench.state.week[me.week.n] ??= {})[a.id] = 60;
   }
   // l'agenzia: casi veri, fili tesi a caso o giusti, sere in strada vere e inventate
+  // la giornata: propositi veri e inventati, righe di diario, giorni che finiscono
+  if (act === "today" && rnd() < 0.94) {
+    p.cmd = pick(["view", "aim", "aim", "aim", "aim", "swap", "mood", "note", "diary", "habits"]);
+    const m = world.today.state.me[a.id];
+    p.id = rnd() < 0.05 ? pick(nasty) : p.cmd === "mood" ? pick(["sole", "luna", "teschio", "boh"]) : m && rnd() < 0.9 ? pick([...m.day.offer, ...m.day.aims, "caso"]) : pick(nasty);
+    p.text = rnd() < 0.3 ? pick(nasty) : NOTE;
+    if (rnd() < 0.3) p.d = rnd() < 0.5 ? m?.pages[0]?.d : pick(nasty); else delete p.d;
+  }
   if (act === "agency" && rnd() < 0.94) {
     const odd = () => rnd() < 0.05;
     const v = agency.view(a);
@@ -503,7 +519,8 @@ for (let i = 0; i < steps; i += 1) {
   const d = players.reduce((x, y) => x + y.credits, 0) - total;
   if (d > 0) gain.set(act, Math.max(gain.get(act) ?? 0, Math.round(d)));
   if (({} as Record<string, unknown>).a !== undefined || Object.keys(Object.prototype).length) report(`prototipo inquinato da ${act}`, current);
-  if (i % 7 === 0) {
+  if (days) passTime(i);
+  else if (i % 7 === 0) {
     fake += pick([250, 2000, 20_000]);
     try {
       game.tick(250);
@@ -514,12 +531,36 @@ for (let i = 0; i < steps; i += 1) {
   }
   if (i % 25 === 0)
     try {
-      if (i % 500 === 0) den.save(), crowd.save(), shops.save(), block.save(), travel.save(), radio.save(), site.save(), photo.save(), bench.save(), agency.save();
+      if (i % 500 === 0) for (const m of Object.values(world.keep)) m.save();
       JSON.stringify(game.stateFor(a.id, true));
     } catch (e) {
       report(`ECCEZIONE nello stato: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current);
     }
   if (i % 1500 === 0) players.forEach(refill);
+}
+if (days) {
+  // si spegne e si riaccende: il mondo salvato si deve riaprire intero, e tutte le pagine con lui
+  current = "riaccensione";
+  try {
+    for (const m of Object.values(world.keep)) m.save();
+    game.flush();
+    const again = new Game(new Store(join(dir, "s.db")), { toast() {} });
+    const w2 = installWorld(again, () => {});
+    for (const a of again.agents.values()) if (!a.npc) tour(again, a, w2.shops.home(a).city, () => {}, (pg, why) => { if (!/custodia|viaggio|a bordo/.test(why)) report(`dopo la riaccensione non si apre: ${pg.name}`, why); });
+    for (let k = 0; k < 40; k += 1) (fake += 45_000), again.tick(45_000);
+  } catch (e) {
+    report(`la riaccensione non riesce: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current);
+  }
+  // uno stato che nell'ultima parte cresce ancora a passo costante, prima o poi riempie il disco
+  const last = sizes.at(-1) ?? {};
+  const mid = sizes[Math.floor(sizes.length / 2)] ?? {};
+  const grow = Object.keys(last).map((k) => [k, last[k]!, last[k]! - (mid[k] ?? 0)] as const).sort((x, y) => y[2] - x[2]);
+  console.log(`${days} giorni · stato ${Math.round(Object.values(last).reduce((x, y) => x + y, 0) / 1024)} kB · nella seconda metà: ${grow.slice(0, 8).map(([k, n, g]) => `${k} ${Math.round(n / 1024)} kB (${g >= 0 ? "+" : ""}${Math.round(g / 1024)})`).join(", ")}`);
+  const l = tickMs.sort((x, y) => x - y);
+  console.log(`battito: medio ${(l.reduce((x, y) => x + y, 0) / l.length).toFixed(1)} ms, 99 su 100 sotto ${l[Math.floor(l.length * 0.99)]?.toFixed(0)}, il peggiore ${l.at(-1)?.toFixed(0)}`);
+  console.log(`pagine più lente: ${[...pageMs].sort((x, y) => y[1] - x[1]).slice(0, 6).map((x) => x.join(" ")).join(", ")}`);
+  console.log(`testi letti ${seenText.size} · senza inglese ${untold.size}`);
+  for (const k of [...untold.keys()].slice(0, Number(process.env.TESTI ?? 25))) console.log(`  ${k}`);
 }
 rmSync(dir, { recursive: true, force: true });
 const lazy = [...new Set(actions)].filter((x) => !okBy.has(x));

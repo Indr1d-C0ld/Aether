@@ -3587,6 +3587,8 @@ export class Game {
   onFault: (where: string, err: unknown) => void = (_where, err) => {
     throw err;
   };
+  /** Un'azione che finisce in un errore interno: a chi gioca si risponde comunque, il difetto va nel registro (server/faults.ts). */
+  onActFault: (what: string, err: unknown) => void = (_what, err) => console.error(err);
   /** Il battito: ognuno il suo, e se uno inciampa gli altri vanno avanti. */
   beat() {
     for (const f of this.onPulse)
@@ -3711,6 +3713,7 @@ export class Game {
         case "devGrant": {
           // solo per i test locali: AETHER_DEV=1
           if (process.env.AETHER_DEV !== "1") return { ok: false, error: "azione sconosciuta: devGrant" };
+          if (p.boom) throw new Error("difetto di prova");
           agent.xp += Number(p.xp ?? 0);
           agent.credits += Number(p.credits ?? 0);
           if (p.tools && typeof p.tools === "object") Object.assign(agent.tools, p.tools as Record<string, number>);
@@ -3800,7 +3803,7 @@ export class Game {
           return this.socialAct?.(agent, a, p) ?? { ok: false, error: `azione sconosciuta: ${a}` };
       }
     } catch (err) {
-      console.error(err);
+      this.onActFault(`azione ${/^\w{1,20}$/.test(a) ? a : "?"}${/^\w{1,16}$/.test(String(p.cmd ?? "")) ? `/${String(p.cmd)}` : ""}`, err);
       return { ok: false, error: "errore interno" };
     }
   }

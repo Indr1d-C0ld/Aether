@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.47.0](https://img.shields.io/badge/version-0.47.0-39ff88)
+![Version 0.48.0](https://img.shields.io/badge/version-0.48.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -28,7 +28,7 @@ page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/relea
 The game is played in **Italian** or **English**, and players who picked either language share the same world at the
 same time. The server writes in Italian; each English client translates what it shows (interface, rules, achievements,
 and everything the world writes: mail, notifications, contracts, the Chronicle, residents, BBSes) with a catalog of
-about 12,000 phrases and 2,900 templates. Only IRC stays as people write it. How it works:
+about 15,600 phrases and 3,300 templates. Only IRC stays as people write it. How it works:
 [DESIGN.md, «Due lingue nello stesso mondo»](DESIGN.md) (in Italian).
 
 ## How it plays
@@ -62,6 +62,22 @@ culprit's gateway. The cell with fewer players earns up to 25% more on every con
 ![A team heist, seen from the lookout's seat](docs/img/colpo.jpg)
 
 ![The board: contracts and operations](docs/img/en-board.jpg)
+
+## Your Day
+
+The deck opens in your room: the **Today** tab. The window shows your actual city, with the current hour and weather. Objects that have something for you wear a yellow pin, and you can touch them.
+
+![The Today page](docs/img/en-today.jpg)
+
+- **What's waiting for you.** Up to nine cards, picked from how you play: a contract to finish, someone at the door, a message, a device on the bench, a story that needs your say. Things with a deadline come first, and one card a day suggests something you've never
+  tried. Every card takes you straight to the right place. Nothing in there is made up: every line comes from what is going on in the game.
+- **The day on one line.** The light of the hours, the gatherings in your city, your train's arrival, the deadlines.
+- **Aims.** Seventy-four of them, from delivering a contract to a perfect solder joint. You get six a day and pick up to three. Meeting them pays, and meeting all three pays extra. If nothing comes of it, tomorrow you start over: there are no streaks to keep.
+- **The diary writes itself.** One page for every day you spent at the deck: a title, the things you really did, the faces you met, your achievements, a picture of the street with that weather and that light. You add how it went and a handwritten note.
+- **Habits.** Where your time goes, what hours and what days you sit down, what you've never opened. And a line about who you are, seen from outside.
+- **Your tabs.** The deck has twenty-two: keep only yours in view, the others stay one tap away. If one calls for you, it shows anyway. And you choose whether the deck opens on the room or on the map.
+
+![Eight rooms: different hours, weather, cities and furniture](docs/img/stanza-oggi.png)
 
 ## A world that keeps going without you
 
@@ -318,12 +334,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 1732 achievements in 433 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 1768 achievements in 442 series.
 
-Every achievement and every feat has its own pixel art **icon**: 1750 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 1786 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 1750 achievement and feat icons](docs/img/traguardi.png)
+![The 1786 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 
@@ -369,8 +385,8 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (54 smoke tests,
-each on a fresh world). The full documentation, rules and design notes are in Italian: [README.md](README.md),
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (56 smoke tests,
+each on a fresh world) and `node scripts/collaudo.ts` (simulated weeks of play with every system running). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 
 ## License

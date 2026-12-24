@@ -11,6 +11,8 @@ import { HARDWARE, TOOLS, rankOf } from "../shared/rules.ts";
 import { warrantLevel } from "../shared/depth.ts";
 import type { Faction, HardwareId, ToolId } from "../shared/types.ts";
 
+import type { Faults } from "./faults.ts";
+
 export type NetHooks = {
   sessions(): AdminSession[];
   /** chiude le connessioni di un handle (con un ultimo messaggio); restituisce quante */
@@ -20,6 +22,7 @@ export type NetHooks = {
   dbPath: string;
   startedAt: number;
   adminHandles: Set<string>;
+  faults: Faults;
 };
 
 type R = { ok: boolean; error?: string; note?: string; data?: unknown };
@@ -559,6 +562,15 @@ export function installAdmin(game: Game, net: NetHooks) {
       }
       audit(admin, "amnistia", `${n} handle`);
       return { ok: true, note: `amnistia: ${n} handle` };
+    },
+    // ---------------------------------------------------------------- difetti
+    faults() {
+      return { ok: true, data: { ...net.faults.report(), weigh: game.store.weigh() } };
+    },
+    faultDone(admin, p) {
+      const n = net.faults.close(String(p.id ?? ""));
+      if (n) audit(admin, "difetti", p.id === "*" ? `segnati come visti: ${n}` : "segnato come visto");
+      return { ok: true, note: n ? "segnato come visto" : "non c'era niente" };
     },
     auditLog(_admin, p) {
       const n = Math.min(500, Math.max(10, Number(p.limit) || 200));

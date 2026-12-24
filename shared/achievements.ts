@@ -455,6 +455,16 @@ export const TRACKS: Track[] = [
   T("ag:gear", "mercato", "L'impermeabile giusto|Cassetto degli attrezzi|Bisogna pur vestirsi|Attrezzatura completa", [1, 4, 7, 10], "Compra {n} attrezzi per l'agenzia."),
   T("ag:deco", "mercato", "Insegna alla finestra|Un ufficio con carattere|I clienti si siedono volentieri|Terzo piano, tende di velluto", [1, 8, 16, 23], "Compra {n} cose per l'ufficio."),
   T("ag:coffee", "carriera", "Caffè per chi aspetta|La moka delle tre|La caffettiera non si spegne|Nervi di caffeina", [1, 10, 40, 120], "Tira avanti con {n} caffè."),
+  // la giornata: propositi, diario, la stanza
+  T("td:aim", "carriera", "Detto, fatto|Di parola|Lista corta, mano svelta|Promesse da marinaio, mantenute", [3, 25, 100, 400], "Mantieni {n} propositi."),
+  T("td:full", "carriera", "Neanche una riga avanzata|Una settimana piena|Un mese ben speso|Il sole non basta", [1, 7, 30, 120], "Chiudi {n} giornate con tre propositi su tre."),
+  T("td:page", "carriera", "Caro diario|Dieci sere|Il secondo quaderno|Una vita, a righe", [1, 10, 50, 200], "Riempi {n} pagine di diario."),
+  T("td:areas", "carriera", "Un po' di questo|Un po' di quello|Otto braccia|Quattordici mestieri", [3, 6, 10, 14], "Mantieni propositi in {n} attività diverse."),
+  T("td:big", "carriera", "La serata giusta|Niente di facile|Pane duro|Spalle larghe", [1, 10, 40, 150], "Mantieni {n} propositi da una serata intera."),
+  T("td:mixed", "carriera", "Tre cappelli|Macedonia|Né carne né pesce|L'arte di arrangiarsi", [1, 5, 25, 100], "Chiudi {n} giornate piene con tre cose diverse."),
+  T("td:note", "carriera", "Due righe a mano|Scrittura fitta|Una goccia d'inchiostro|Memorie dal deck", [1, 10, 40, 150], "Aggiungi una nota a mano a {n} pagine."),
+  T("td:spot", "carriera", "Dove ho messo le chiavi|Le mie quattro mura|Ogni cosa al suo posto|A occhi chiusi", [3, 6, 9, 12], "Tocca {n} oggetti della tua stanza."),
+  T("td:try", "carriera", "Un assaggio|Curiosità|Senza pregiudizi|Il giro lungo", [4, 7, 11, 14], "Prova {n} attività diverse."),
   // fine telefono
   T("st:run", "esplorazione", "Permesso?|Conosco la strada|Sempre dalla porta sbagliata|Ogni edificio ha un ingresso", [1, 15, 60, 200], "Entra {n} volte in una sede vera."),
   T("st:out", "intrusione", "Tasche pesanti|Passo svelto, faccia normale|Il furgone dietro l'angolo|Colpo da manuale", [1, 12, 50, 150], "Esci {n} volte con qualcosa in tasca."),

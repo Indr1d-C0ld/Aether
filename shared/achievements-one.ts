@@ -383,4 +383,9 @@ export const ONE: Record<string, string> = {
   "days": "Gioca per un giorno.",
   "a:buyTool": "Compra un software.",
   "a:buyHw": "Compra un componente hardware.",
+  "td:full": "Chiudi una giornata con tre propositi su tre.",
+  "td:page": "Riempi una pagina di diario.",
+  "td:big": "Mantieni un proposito da una serata intera.",
+  "td:mixed": "Chiudi una giornata piena con tre cose diverse.",
+  "td:note": "Aggiungi una nota a mano a una pagina.",
 };

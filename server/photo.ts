@@ -695,7 +695,7 @@ export function installPhoto(game: Game, crowd: ReturnType<typeof installCrowd>,
       stat(a, "case");
       stat(a, { dove: "where", vero: "lie", chi: "find", intruso: "fake", bestia: "lost", ritocco: "fake" }[c.kind]);
     } else if (!soft) (b[1] += 1), (m.book.streak = 0);
-    line(m, `${CASES[c.kind].label} ${ok ? "Risolta." : "Niente da fare."}`, ok ? "ok" : "no");
+    line(m, `${CASES[c.kind].label}: ${ok ? "risolta" : "niente da fare"}.`, ok ? "ok" : "no");
     changed(a);
     return { ok: true, data: { says, gains, bad: !ok && !soft } };
   }

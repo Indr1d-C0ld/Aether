@@ -38,8 +38,11 @@ import { PhonePanel } from "./Phone.tsx";
 import { ShopHost } from "./Storefront.tsx";
 import { StocksPanel } from "./Stocks.tsx";
 import { SocialView } from "./Social.tsx";
+import { TodayPanel } from "./Today.tsx";
+import { oops, Safe } from "./Safe.tsx";
+import { ALWAYS, readPins, TAB_NAMES, usePins } from "../tabs.ts";
 
-export type ViewId = "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "photo" | "agency" | "bench" | "radio" | "site";
+export type ViewId = "today" | "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "photo" | "agency" | "bench" | "radio" | "site";
 
 export type DeckCtx = {
   state: GameState;
@@ -63,7 +66,10 @@ export function traceNow(op: OpView, elapsedMs: number) {
 export function Deck({ snap }: { snap: Snapshot }) {
   const state = snap.state!;
   const me = state.me;
-  const [view, setView] = useState<ViewId>("map");
+  // si apre su Oggi; chi ha la prima missione da fare comincia dalla mappa, con la guida
+  const [view, setView] = useState<ViewId>(() => (me.guide && me.guide.stage !== "off" ? "map" : readPins(me.id).start));
+  const [pins] = usePins(me.id);
+  const [wide, setWide] = useState(false); // con «solo le mie», le altre si aprono a richiesta
   const [route, setRoute] = useState<string[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const [menu, setMenu] = useState(false); // sul telefono: rango, ora e comandi stanno in un menu
@@ -126,38 +132,52 @@ export function Deck({ snap }: { snap: Snapshot }) {
     if (bar && b && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: b.offsetLeft - bar.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
   }, [view]);
 
+  // quello che si rompe fuori dalle pagine (un timer, una promessa) si racconta lo stesso
+  const at = useRef<string>(view);
+  at.current = view;
+  useEffect(() => {
+    const err = (e: ErrorEvent) => e.error && oops(at.current, e.error);
+    const rej = (e: PromiseRejectionEvent) => e.reason instanceof Error && oops(at.current, e.reason);
+    window.addEventListener("error", err);
+    window.addEventListener("unhandledrejection", rej);
+    return () => (window.removeEventListener("error", err), window.removeEventListener("unhandledrejection", rej));
+  }, []);
+
   const irc = useIrc();
   const ctx: DeckCtx = { state, serverNow, route, setRoute, go: setView, selected, setSelected };
   const tabs = useTabs(ctx, view);
   const unread = state.mail.filter((m) => m.unread).length;
   const mine = state.missions.filter((m) => m.mine).length;
 
-  const nav: { id: ViewId; label: string; badge?: string | number; alert?: boolean }[] = [
-    { id: "map", label: "Mappa" },
-    { id: "conn", label: "Console", badge: op ? "LIVE" : undefined, alert: Boolean(trace && trace.frac > 0.75) },
-    { id: "board", label: "Bacheca", badge: mine || undefined, alert: state.heist.room?.phase === "play" },
-    { id: "mail", label: "Posta", badge: unread || undefined },
-    { id: "shop", label: "Mercato" },
-    { id: "gateway", label: "Gateway", badge: state.den.tapes.filter((x) => !x.seen).length || undefined },
-    { id: "ranks", label: "Classifiche" },
-    { id: "irc", label: "IRC", badge: irc.unread ? (irc.unread > 99 ? "99+" : irc.unread) : undefined, alert: irc.hl },
-    { id: "bbs", label: "BBS" },
-    { id: "lab", label: "Laboratorio" },
-    { id: "world", label: "Cronaca" },
-    { id: "people", label: "Persone" },
-    { id: "radio", label: "Etere", badge: me.radio?.van ? "!" : me.radio?.job ? 1 : undefined, alert: Boolean(me.radio?.van) },
-    { id: "site", label: "Sul posto", badge: me.site?.run ? "!" : me.site ? me.site.loose + Number(Boolean(me.site.job)) || undefined : undefined, alert: Boolean(me.site?.run) },
-    { id: "photo", label: "Telefono", badge: (me.photo?.msgs ?? 0) + (me.photo?.cases ?? 0) || undefined },
-    { id: "bench", label: "Riparazioni", badge: me.bench?.jobs || undefined },
-    { id: "agency", label: "Agenzia", badge: me.agency?.end ? "!" : me.agency?.cases || undefined, alert: Boolean(me.agency?.end) },
-    { id: "stocks", label: "Affari" },
-    { id: "crew", label: "Crew", badge: state.duels.length + state.trades.filter((x) => x.incoming).length || undefined, alert: state.duels.some((d) => d.incoming || d.state === "live") },
-    { id: "career", label: "Carriera" },
-    { id: "feed", label: "Feed", badge: state.intrusions.length ? "!" : undefined, alert: state.intrusions.length > 0 },
-    ...(me.admin ? [{ id: "admin" as ViewId, label: "Admin", badge: "★" }] : []),
+  const nav: { id: ViewId; badge?: string | number; alert?: boolean }[] = [
+    { id: "today" },
+    { id: "map" },
+    { id: "conn", badge: op ? "LIVE" : undefined, alert: Boolean(trace && trace.frac > 0.75) },
+    { id: "board", badge: mine || undefined, alert: state.heist.room?.phase === "play" },
+    { id: "mail", badge: unread || undefined },
+    { id: "shop" },
+    { id: "gateway", badge: state.den.tapes.filter((x) => !x.seen).length || undefined },
+    { id: "ranks" },
+    { id: "irc", badge: irc.unread ? (irc.unread > 99 ? "99+" : irc.unread) : undefined, alert: irc.hl },
+    { id: "bbs" },
+    { id: "lab" },
+    { id: "world" },
+    { id: "people" },
+    { id: "radio", badge: me.radio?.van ? "!" : me.radio?.job ? 1 : undefined, alert: Boolean(me.radio?.van) },
+    { id: "site", badge: me.site?.run ? "!" : me.site ? me.site.loose + Number(Boolean(me.site.job)) || undefined : undefined, alert: Boolean(me.site?.run) },
+    { id: "photo", badge: (me.photo?.msgs ?? 0) + (me.photo?.cases ?? 0) || undefined },
+    { id: "bench", badge: me.bench?.jobs || undefined },
+    { id: "agency", badge: me.agency?.end ? "!" : me.agency?.cases || undefined, alert: Boolean(me.agency?.end) },
+    { id: "stocks" },
+    { id: "crew", badge: state.duels.length + state.trades.filter((x) => x.incoming).length || undefined, alert: state.duels.some((d) => d.incoming || d.state === "live") },
+    { id: "career" },
+    { id: "feed", badge: state.intrusions.length ? "!" : undefined, alert: state.intrusions.length > 0 },
+    ...(me.admin ? [{ id: "admin" as ViewId, badge: "★" }] : []),
   ];
   // chi comincia con la guida trova poche schede, e le altre man mano; una che chiama (o quella aperta) si vede sempre
-  const shown = nav.filter((n) => !tabs.closed.includes(n.id) || n.alert || view === n.id);
+  const open = nav.filter((n) => !tabs.closed.includes(n.id) || n.alert || view === n.id);
+  const mineOnly = pins.on && !wide;
+  const shown = mineOnly ? open.filter((n) => ALWAYS.includes(n.id) || pins.ids.includes(n.id) || n.alert || view === n.id || (n.id === "conn" && op)) : open;
 
   return (
     <div className={`deck faction-${me.faction}`}>
@@ -215,13 +235,18 @@ export function Deck({ snap }: { snap: Snapshot }) {
               setView(n.id);
             }}
           >
-            {n.label}
+            {TAB_NAMES[n.id]}
             {n.badge !== undefined ? <span className={`badge ${n.alert ? "alert" : ""}`}>{n.badge}</span> : tabs.fresh(n.id) ? <span className="badge new">nuova</span> : null}
           </button>
         ))}
         {tabs.closed.length ? (
           <button className="nav-all" onClick={tabs.openAll} title="Le schede si aprono da sole man mano che fai esperienza">
             Mostra tutte
+          </button>
+        ) : null}
+        {pins.on && (wide || open.length > shown.length) ? (
+          <button className="nav-all" onClick={() => (sfx.click(), setWide(!wide))}>
+            {wide ? "Solo le mie" : `Altre ${open.length - shown.length}`}
           </button>
         ) : null}
       </nav>
@@ -241,28 +266,31 @@ export function Deck({ snap }: { snap: Snapshot }) {
             {state.notice ? <div className={`notice ${state.notice.tone}`}>{state.notice.text}</div> : null}
             {me.jailUntil > serverNow ? <JailScreen ctx={ctx} /> : null}
             {state.intrusions.length && view !== "feed" ? <IntrusionAlert ctx={ctx} /> : null}
-            {view === "map" && <MapView ctx={ctx} trace={trace?.frac ?? null} />}
-            {view === "conn" && <Connection ctx={ctx} elapsed={elapsed} />}
-            {view === "board" && <Board ctx={ctx} />}
-            {view === "mail" && <Mail ctx={ctx} />}
-            {view === "shop" && <Shop ctx={ctx} />}
-            {view === "gateway" && <Gateway ctx={ctx} />}
-            {view === "ranks" && <Ranks ctx={ctx} />}
-            {view === "feed" && <Feed ctx={ctx} />}
-            {view === "career" && <Career ctx={ctx} />}
-            {view === "irc" && <IrcView />}
-            {view === "bbs" && <BbsView ctx={ctx} />}
-            {view === "lab" && <LabPanel ctx={ctx} />}
-            {view === "world" && <WorldPanel ctx={ctx} />}
-            {view === "people" && <PeoplePanel ctx={ctx} />}
-            {view === "radio" && <RadioPanel ctx={ctx} />}
-            {view === "site" && <SitePanel ctx={ctx} />}
-            {view === "photo" && <PhonePanel ctx={ctx} />}
-            {view === "bench" && <BenchPanel ctx={ctx} />}
-            {view === "agency" && <AgencyPanel ctx={ctx} />}
-            {view === "stocks" && <StocksPanel ctx={ctx} />}
-            {view === "crew" && <SocialView ctx={ctx} />}
-            {view === "admin" && me.admin && <AdminView ctx={ctx} />}
+            <Safe view={view} home={() => setView("today")}>
+              {view === "today" && <TodayPanel ctx={ctx} />}
+              {view === "map" && <MapView ctx={ctx} trace={trace?.frac ?? null} />}
+              {view === "conn" && <Connection ctx={ctx} elapsed={elapsed} />}
+              {view === "board" && <Board ctx={ctx} />}
+              {view === "mail" && <Mail ctx={ctx} />}
+              {view === "shop" && <Shop ctx={ctx} />}
+              {view === "gateway" && <Gateway ctx={ctx} />}
+              {view === "ranks" && <Ranks ctx={ctx} />}
+              {view === "feed" && <Feed ctx={ctx} />}
+              {view === "career" && <Career ctx={ctx} />}
+              {view === "irc" && <IrcView />}
+              {view === "bbs" && <BbsView ctx={ctx} />}
+              {view === "lab" && <LabPanel ctx={ctx} />}
+              {view === "world" && <WorldPanel ctx={ctx} />}
+              {view === "people" && <PeoplePanel ctx={ctx} />}
+              {view === "radio" && <RadioPanel ctx={ctx} />}
+              {view === "site" && <SitePanel ctx={ctx} />}
+              {view === "photo" && <PhonePanel ctx={ctx} />}
+              {view === "bench" && <BenchPanel ctx={ctx} />}
+              {view === "agency" && <AgencyPanel ctx={ctx} />}
+              {view === "stocks" && <StocksPanel ctx={ctx} />}
+              {view === "crew" && <SocialView ctx={ctx} />}
+              {view === "admin" && me.admin && <AdminView ctx={ctx} />}
+            </Safe>
           </>
         )}
       </main>

@@ -15,31 +15,7 @@ Date.now = () => fake;
 
 const { Store } = await import("../server/db.ts");
 const { Game } = await import("../server/game.ts");
-const { installSocial } = await import("../server/social.ts");
-const { installIrc } = await import("../server/irc.ts");
-const { installZones } = await import("../server/zones.ts");
-const { installBio } = await import("../server/bio.ts");
-const { installBbs } = await import("../server/bbs.ts");
-const { installMalware } = await import("../server/malware.ts");
-const { installOrgs } = await import("../server/orgs.ts");
-const { installCrowd } = await import("../server/crowd.ts");
-const { installLife } = await import("../server/life.ts");
-const { installCitizens } = await import("../server/citizens.ts");
-const { installStocks } = await import("../server/stocks.ts");
-const { installFence } = await import("../server/fence.ts");
-const { installStartups } = await import("../server/startups.ts");
-const { installFronts } = await import("../server/fronts.ts");
-const { installIntel } = await import("../server/intel.ts");
-const { installLaw } = await import("../server/law.ts");
-const { installBlackMarket } = await import("../server/blackmarket.ts");
-const { installScars } = await import("../server/scars.ts");
-const { installSurprises } = await import("../server/surprises.ts");
-const { installDomino } = await import("../server/domino.ts");
-const { installNemesis } = await import("../server/nemesis.ts");
-const { installTurf } = await import("../server/turf.ts");
-const { installLeaks } = await import("../server/leaks.ts");
-const { installLongOps } = await import("../server/longops.ts");
-const { installPlaces } = await import("../server/places.ts");
+const { installWorld } = await import("../server/world.ts");
 const { DEPTS, deptOf } = await import("../server/place-text.ts");
 const { INTEL_FEE } = await import("../shared/intel.ts");
 const { PEOPLE } = await import("../server/people.ts");
@@ -51,13 +27,7 @@ const { MOLE_COST } = await import("../shared/longops.ts");
 const NEWS_RE: Record<string, RegExp> = { talpe: /passava informazioni a qualcuno di fuori/,  buio: /al buio dopo il sabotaggio/, traslochi: /dopo l'ennesimo colpo/, aperture: /^Apre /, domino: /^Effetto domino/, retate: /Retata della Guardia/, scandali: /^Scandalo alla Guardia/, conquiste: /passa a /, contese: /Guerra di territorio/, aiuti: /rinforzi alla Guardia|Soldi e attrezzi dall'estero/, nemesi: /prende un caso tutto suo/ };
 const dir = mkdtempSync(join(tmpdir(), "aether-sim-"));
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
-const social = installSocial(game);
-installIrc(game, social, () => {});
-const zones = installZones(game);
-installBio(game, zones);
-const bbs = installBbs(game);
-installMalware(game, bbs);
-const orgs = installOrgs(game);
+const { orgs, crowd, places } = installWorld(game, () => {}); // tutti i sistemi, come nel server
 // le notizie si contano mentre escono (la Cronaca ne mostra solo le ultime)
 const newsCount: Record<string, number> = {};
 const origNews = orgs.news;
@@ -65,24 +35,6 @@ orgs.news = ((kind: Parameters<typeof origNews>[0], text: string, n: Parameters<
   for (const [k, re] of Object.entries(NEWS_RE)) if (re.test(text)) newsCount[k] = (newsCount[k] ?? 0) + 1;
   return origNews(kind, text, n, feed);
 }) as typeof origNews;
-installLife(game, bbs);
-const citizens = installCitizens(game, zones, orgs);
-const stocks = installStocks(game, orgs);
-installFence(game);
-installStartups(game, orgs, citizens);
-installFronts(game, orgs);
-installIntel(game, orgs, citizens);
-installLaw(game, orgs);
-installBlackMarket(game, orgs);
-installScars(game, orgs);
-installSurprises(game, orgs);
-installDomino(game, orgs);
-installNemesis(game, orgs);
-installTurf(game, orgs, social);
-installLeaks(game, orgs);
-installLongOps(game, orgs, zones, citizens);
-const crowd = process.env.SENZA_GENTE ? null : installCrowd(game, orgs); // SENZA_GENTE=1: il mondo com'era prima, per confronto
-const places = crowd ? installPlaces(game, { orgs, zones, stocks, crowd }) : null;
 
 // contatori
 const count: Record<string, number> = {};

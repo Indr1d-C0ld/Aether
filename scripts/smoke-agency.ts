@@ -234,10 +234,10 @@ const look = async (who: Bot, id: string) => (await who.see()).cases.find((x) =>
   check("la foto giusta è una prova", got.ok && got.shots!.every(Boolean) && got.clues!.some((q) => q.k === "prova") && (await a.count("proof")), JSON.stringify(got.shots));
   // il filo
   await a.dev({ all: true });
-  const t0 = p.dims[0]!;
-  const mine = await a.ag("link", { case: id, a: `t:${t0}`, b: `f:${p.who}:${t0}`, rel: "si" });
+  const t0 = p.dims[0]!, sign0 = DIMS[t0].eye ? `p:${p.who}` : `f:${p.who}:${t0}`; // quello che si vede dal volto si lega al ritratto
+  const mine = await a.ag("link", { case: id, a: `t:${t0}`, b: sign0, rel: "si" });
   check("la traccia e il segno di chi è stato vanno d'accordo", mine.ok && !mine.bad && mine.mark?.pid === p.who && mine.mark?.m === "si", mine.error ?? mine.says);
-  check("lo stesso filo non si tende due volte", !(await a.ag("link", { case: id, b: `t:${t0}`, a: `f:${p.who}:${t0}`, rel: "si" })).ok);
+  check("lo stesso filo non si tende due volte", !(await a.ag("link", { case: id, b: `t:${t0}`, a: sign0, rel: "si" })).ok);
   const eyes = (await look(a, id)).focus;
   const wrong = await a.ag("link", { case: id, a: `a:${p.who}`, b: `v:${p.who}`, rel: "si" });
   check("un filo al contrario si spezza, e conta", wrong.ok && wrong.bad === true && (await look(a, id)).focus === eyes + 1 && (await a.count("tangle")));

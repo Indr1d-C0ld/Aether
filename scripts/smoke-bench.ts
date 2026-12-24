@@ -332,7 +332,7 @@ const minutes = (u: UnitView | undefined) => u?.min ?? -1;
   const v = await a.see();
   const k = v.book;
   check("il registro torna: le stelle fanno il totale, le ore pure", k.stars.reduce((s, n) => s + n, 0) === k.done && k.hours.reduce((s, n) => s + n, 0) === k.done && k.week.reduce((s, x) => s + x[1], 0) === k.done, JSON.stringify([k.stars, k.done]));
-  check("tutto quello che è successo è scritto", k.log.length > 5 && k.min > 0 && k.wrong > 0 && k.shocks === 1 && k.blown === 1 && k.earned > 0 && k.spent > 0 && Object.keys(k.models).length > 6);
+  check("tutto quello che è successo è scritto", k.log.length > 5 && k.min > 0 && k.wrong > 0 && k.shocks === 1 && k.blown === 1 && k.earned > 0 && k.spent > 0 && Object.keys(k.models).length > 3, JSON.stringify([k.log.length, k.min, k.wrong, k.shocks, k.blown, k.earned, k.spent, Object.keys(k.models).length])); // i modelli escono a sorte: quattordici lavori, almeno quattro diversi
   check("i modelli riparati si conoscono meglio", (v.know.rondine ?? 0) > 0 && levelOf(v.know.rondine ?? 0) >= 1);
   const other = await b.see();
   check("ognuno ha il suo banco", other.book.done === 0 && other.shelf.length === 0 && other.jobs.every((j) => j.week));

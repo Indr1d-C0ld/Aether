@@ -1,0 +1,76 @@
+// Le icone della giornata: sedici modi di passare il tempo e otto umori. Ventiquattro punti di lato, contorno scuro,
+// la luce dall'alto a sinistra come nel resto del gioco.
+import type { AreaId, MoodId } from "../../shared/today.ts";
+import { sculpt } from "./blob.ts";
+import { Pix, tone, type C } from "./pix.ts";
+
+export const TI = 26;
+const EMPTY = 0xff000001;
+type D = (s: Pix) => void;
+const AREA: Record<AreaId, D> = {
+  // un server con una porta socchiusa e la luce che esce
+  rete: (s) => { s.box(5, 3, 16, 20, "#3a4460", 0.3); for (let i = 0; i < 3; i += 1) s.p(7, 5 + i * 5, 12, 4, "#222a40"), s.p(8, 6 + i * 5, 6, 1, "#5a6a94"), s.dot(17, 7 + i * 5, ["#4affa0", "#ffd23d", "#ff4a6a"][i]!); s.p(14, 11, 9, 13, "#ff2e88"), s.p(14, 11, 9, 1, "#ff9ac8"), s.p(15, 12, 2, 11, "#ffe0f0"), s.p(20, 17, 1, 2, "#5a1030"); },
+  // la lente sull'impronta
+  caccia: (s) => { s.line(16, 16, 22, 22, "#6a4428", 3), s.line(16, 16, 21, 21, "#b88050"), s.disc(10, 10, 8, 8, "#c8d0dc"), s.disc(10, 10, 6, 6, "#12344a"); for (const r of [5, 3, 1]) s.ring(10, 11, r * 0.8, r, "#3ae0ff"); s.p(6, 5, 3, 1, "#ffffff"), s.dot(5, 6, "#ffffff"); },
+  // due teste e un fumetto
+  gente: (s) => { sculpt(s, [{ x: 8, y: 22, rx: 7, ry: 6, c: "#c84a5a" }, { x: 8, y: 13, rx: 4.4, ry: 5, z: 3, c: "#e0b090" }], { line: 0.4 }), s.p(4, 8, 9, 3, "#4a2a1c"), s.p(4, 10, 2, 3, "#4a2a1c"); sculpt(s, [{ x: 19, y: 23, rx: 6, ry: 5, c: "#3a7a9a" }, { x: 19, y: 15, rx: 4, ry: 4.4, z: 3, c: "#a87050" }], { line: 0.4 }), s.p(15, 11, 8, 2, "#1c1820"); s.p(12, 2, 12, 6, "#f4f0e4"), s.p(14, 8, 2, 2, "#f4f0e4"); for (let i = 0; i < 3; i += 1) s.p(14 + i * 3, 4, 2, 2, "#5a5468"); },
+  // il palazzo con le finestre accese
+  casa: (s) => { s.box(4, 5, 18, 19, "#b0644a", 0.25), s.p(3, 4, 20, 2, "#7a3e30"), s.p(3, 4, 20, 1, "#d88a6a"); for (let j = 0; j < 3; j += 1) for (let i = 0; i < 3; i += 1) if (j < 2 || i !== 1) s.p(6 + i * 5, 8 + j * 5, 3, 3, (i + j) % 2 ? "#ffd880" : "#2c3a5a"), s.p(6 + i * 5, 11 + j * 5, 3, 1, "#e8c8a8"); s.p(11, 18, 4, 6, "#3c5a50"), s.dot(13, 21, "#ffd23d"), s.p(17, 1, 2, 3, "#5a5468"); },
+  // il tendone a righe
+  botteghe: (s) => { s.box(4, 9, 18, 15, "#e8dcc0", 0.15), s.p(6, 13, 7, 7, "#5ab0c8"), s.p(6, 13, 7, 1, "#c8f0ff"), s.line(7, 18, 11, 14, "#a8e0f0"), s.p(15, 13, 5, 11, "#7a4a30"), s.dot(16, 18, "#ffd23d"); for (let i = 0; i < 10; i += 1) s.p(3 + i * 2, 3, 2, 7 + (i % 2), i % 2 ? "#f4f0e4" : "#e0483c"); s.p(3, 3, 20, 1, "#ff9a80"), s.p(6, 20, 7, 2, "#b88050"); },
+  // il treno che arriva di muso
+  viaggi: (s) => { s.box(6, 3, 14, 17, "#2c5a8a", 0.3), s.p(8, 6, 10, 6, "#ffe8a8"), s.p(12, 6, 2, 6, "#2c5a8a"), s.p(8, 6, 10, 1, "#ffffff"), s.p(7, 14, 12, 2, "#e84a3a"), s.disc(9, 18, 1, 1, "#fff8d0"), s.disc(17, 18, 1, 1, "#fff8d0"), s.p(10, 1, 6, 2, "#5a6a84"), s.p(5, 20, 16, 2, "#3a3e4c"), s.line(5, 24, 8, 21, "#a8783c"), s.line(21, 24, 18, 21, "#a8783c"), s.p(3, 24, 20, 1, "#8a929e"); },
+  // l'antenna con le onde
+  etere: (s) => { s.line(8, 24, 13, 9, "#8a929e", 1), s.line(18, 24, 13, 9, "#c8ccd8", 1), s.p(10, 17, 7, 1, "#a8b0bc"), s.p(9, 21, 9, 1, "#a8b0bc"), s.line(10, 21, 15, 17, "#6a7280"), s.disc(13, 8, 2, 2, "#ff4a5a"), s.dot(12, 7, "#ffc0c0"); for (const r of [5, 8]) for (let a = -0.75; a <= 0.75; a += 0.08) s.dot(13 + Math.cos(a) * r * 1.2, 8 + Math.sin(a) * r, "#5ae0ff"), s.dot(13 - Math.cos(a) * r * 1.2, 8 + Math.sin(a) * r, "#5ae0ff"); },
+  // la porta blindata e il tesserino
+  sedi: (s) => { s.box(4, 2, 15, 22, "#7a8494", 0.3), s.p(6, 4, 11, 18, "#5a6474"), s.p(6, 4, 11, 1, "#3a424e"), s.p(9, 7, 5, 5, "#22303c"), s.p(9, 7, 5, 1, "#8ac8e0"), s.p(15, 13, 2, 4, "#e0b850"); s.p(14, 15, 10, 8, "#f0ece0"), s.p(14, 15, 10, 2, "#ff8a2a"), s.p(15, 18, 3, 4, "#d8a080"), s.p(19, 18, 4, 1, "#5a5468"), s.p(19, 20, 3, 1, "#8a8698"), s.p(18, 13, 2, 2, "#5a5468"); },
+  // la macchina fotografica
+  foto: (s) => { s.box(3, 7, 20, 14, "#2c2a36", 0.35), s.p(3, 12, 20, 5, "#8a4a34"), s.p(7, 4, 7, 4, "#4a4858"), s.p(7, 4, 7, 1, "#9a98a8"), s.disc(13, 14, 6, 6, "#c8ccd8"), s.disc(13, 14, 5, 5, "#1a1c2c"), s.disc(13, 14, 3, 3, "#3a5aa8"), s.p(11, 12, 2, 2, "#c8e0ff"), s.p(18, 8, 3, 2, "#ffe8a0"), s.p(4, 5, 3, 2, "#e84a4a"); },
+  // il cacciavite e la saldatura
+  banco: (s) => { s.p(3, 14, 20, 9, "#1e6a48"), s.p(3, 14, 20, 1, "#5ac890"), s.p(6, 17, 5, 4, "#16181f"), s.p(5, 18, 7, 1, "#c8ccd8"), s.p(14, 17, 7, 1, "#d8c050"), s.p(17, 17, 1, 5, "#d8c050"), s.disc(20, 20, 1, 1, "#e8ecf4"); s.line(9, 12, 14, 6, "#d8dce4", 2), s.line(14, 7, 20, 1, "#ff8a2a", 4), s.line(15, 6, 20, 1, "#ffc080"), s.dot(8, 13, "#fff8d0"); },
+  // il sughero e il filo
+  agenzia: (s) => { s.p(2, 3, 22, 20, "#6a4424"), s.p(2, 3, 22, 1, "#c08a54"), s.p(4, 5, 18, 16, "#c0905a"); s.p(5, 6, 7, 8, "#f4f0e4"), s.p(6, 7, 5, 4, "#7a98b0"), s.disc(8, 9, 1, 1, "#e0b090"), s.p(14, 12, 7, 7, "#f4e8a0"), s.p(15, 14, 5, 1, "#8a8698"), s.p(15, 16, 3, 1, "#8a8698"), s.p(15, 6, 5, 4, "#c8e0f0"), s.line(8, 6, 17, 12, "#e83040"), s.line(17, 12, 17, 6, "#e83040"); for (const [x, y] of [[8, 6], [17, 12], [17, 6]] as const) s.disc(x, y, 1, 1, "#ff4a5a"); },
+  // il grafico e le monete
+  affari: (s) => { s.p(2, 2, 22, 15, "#141c2c"), s.p(2, 2, 22, 1, "#5a6a94"), s.line(4, 13, 9, 9, "#4affa0", 2), s.line(9, 9, 13, 11, "#4affa0", 2), s.line(13, 11, 21, 4, "#4affa0", 2); for (let i = 0; i < 3; i += 1) s.disc(8 + i * 5, 21 - i, 4, 2, "#a87820"), s.disc(8 + i * 5, 20 - i, 4, 2, "#ffd23d"), s.p(6 + i * 5, 19 - i, 3, 1, "#fff0a8"); },
+  // la creatura in provetta
+  virus: (s) => { s.p(8, 1, 10, 3, "#a87850"), s.p(9, 4, 8, 19, "#b8d8e0"), s.p(10, 9, 6, 13, "#58c040"), s.p(10, 9, 6, 1, "#c8ff90"), s.p(9, 23, 8, 1, "#7a98a8"), s.disc(13, 15, 2, 2, "#2c1c40"), s.dot(12, 14, "#ff4a8a"), s.dot(14, 14, "#ff4a8a"); for (const [x, y] of [[10, 12], [16, 12], [10, 18], [16, 18]] as const) s.line(13, 15, x, y, "#2c1c40"); s.p(10, 5, 1, 16, "#ffffff"); },
+  // la cornetta e il modem
+  linea: (s) => { s.box(3, 14, 20, 9, "#c8c0a8", 0.25); for (let i = 0; i < 5; i += 1) s.p(5 + i * 3, 19, 2, 1, i % 2 ? "#ff4a4a" : "#4affa0"); s.p(5, 16, 9, 1, "#8a8270"), s.tube(4, 5, 18, 4, "#3a3644"), s.box(3, 5, 6, 7, "#3a3644", 0.3), s.box(17, 5, 6, 7, "#3a3644", 0.3), s.p(5, 10, 2, 1, "#8a8698"), s.p(19, 10, 2, 1, "#8a8698"), s.sag(12, 9, 14, 14, 1, "#5a5468"); },
+  // la pianta delle stanze
+  stanze: (s) => { s.p(3, 3, 20, 20, "#12283c"), s.p(3, 3, 20, 1, "#5ac8ff"), s.p(3, 22, 20, 1, "#5ac8ff"), s.p(3, 3, 1, 20, "#5ac8ff"), s.p(22, 3, 1, 20, "#5ac8ff"), s.p(12, 3, 1, 7, "#5ac8ff"), s.p(12, 13, 1, 10, "#5ac8ff"), s.p(3, 13, 6, 1, "#5ac8ff"), s.p(12, 14, 6, 1, "#5ac8ff"), s.disc(7, 8, 1, 1, "#ffd23d"), s.disc(17, 9, 2, 2, "#ff5a8a"), s.p(16, 18, 3, 3, "#4affa0"), s.p(6, 17, 3, 3, "#ff8a2a"); },
+  // lo stemma della crew, con le due lame dietro
+  amici: (s) => { for (const d of [-1, 1]) s.line(13 - d * 10, 3, 13 + d * 9, 22, "#c8d0dc", 2), s.line(13 - d * 10, 3, 13 + d * 9, 22, "#f4f8ff"), s.line(13 + d * 6, 22, 13 + d * 11, 18, "#e0a838", 2), s.p(13 + d * 10 - (d > 0 ? 0 : 1), 22, 2, 3, "#8a4a2c"); for (let j = 0; j < 17; j += 1) { const w = j < 9 ? 7 : 7 * Math.sqrt(Math.max(0, 1 - ((j - 9) / 8.4) ** 2)); s.p(13 - w, 4 + j, w, 1, tone("#e0405a", 0.12 - j * 0.015)), s.p(13, 4 + j, w, 1, tone("#3a6ae0", 0.06 - j * 0.02)); } s.p(6, 4, 14, 1, "#ffe0a0"), s.art(10, 8, ["...a...", "...a...", "aaaaaaa", ".aaaaa.", "..aaa..", ".aa.aa.", ".a...a."], { a: "#ffd23d" }); },
+};
+const face = (s: Pix, c: C) => (s.disc(13, 13, 10, 10, tone(c, -0.25)), s.disc(13, 13, 9, 9, c), s.p(8, 6, 6, 1, tone(c, 0.4)), s.p(6, 8, 2, 3, tone(c, 0.4)));
+const cloud = (s: Pix, y: number, c: C) => sculpt(s, [{ x: 8, y: y + 3, rx: 6, ry: 5, c }, { x: 14, y, rx: 7, ry: 7, z: 2, c }, { x: 19, y: y + 3, rx: 5, ry: 5, c }], { line: 0.35 });
+const MOOD: Record<MoodId, D> = {
+  sole: (s) => { for (let i = 0; i < 8; i += 1) { const a = (i / 8) * 6.2832; s.line(13 + Math.cos(a) * 8, 13 + Math.sin(a) * 8, 13 + Math.cos(a) * 11, 13 + Math.sin(a) * 11, "#ffb42a", 2); } s.disc(13, 13, 6, 6, "#ffd23d"), s.p(10, 9, 4, 1, "#fff8c0"), s.p(11, 12, 1, 2, "#7a4a08"), s.p(15, 12, 1, 2, "#7a4a08"), s.p(11, 16, 5, 1, "#7a4a08"), s.dot(10, 15, "#7a4a08"), s.dot(16, 15, "#7a4a08"); },
+  luna: (s) => { s.disc(12, 13, 10, 10, "#e8e0b0"), s.disc(12, 13, 9, 9, "#fff4c8"); const d: number[] = []; for (let y = 2; y < 25; y += 1) for (let x = 0; x < 26; x += 1) if (Math.hypot(x - 17, y - 10) < 8.6) d.push(y * TI + x); for (const i of d) s.a[i] = EMPTY; s.p(20, 4, 1, 3, "#c8d8ff"), s.p(19, 5, 3, 1, "#c8d8ff"), s.p(22, 13, 1, 1, "#c8d8ff"), s.p(16, 9, 1, 1, "#ffffff"); },
+  pioggia: (s) => { cloud(s, 9, "#8a9ab8"); for (const [x, y] of [[7, 17], [12, 19], [17, 17], [10, 22], [20, 21]] as const) s.line(x, y, x - 1, y + 2, "#5ac0ff"), s.dot(x, y, "#d0f0ff"); },
+  fulmine: (s) => { cloud(s, 8, "#5a5a78"), s.line(14, 13, 10, 18, "#ffd23d", 2), s.p(10, 18, 6, 1, "#ffd23d"), s.line(14, 18, 10, 24, "#ffd23d", 2), s.line(14, 13, 11, 17, "#fff8d0"); },
+  fuoco: (s) => { sculpt(s, [{ x: 13, y: 16, rx: 8, ry: 8, c: "#f0502a" }, { x: 11, y: 9, rx: 4, ry: 7, a: 0.2, z: 1, c: "#f0502a" }, { x: 18, y: 12, rx: 2.6, ry: 5, a: -0.2, z: 1, c: "#f0502a" }], { line: 0.3 }), s.disc(13, 18, 5, 5, "#ffa02a"), s.disc(13, 20, 3, 3, "#fff0a0"); },
+  tazza: (s) => { s.box(5, 11, 13, 11, "#d85a4a", 0.3), s.p(5, 11, 13, 2, "#5a3018"), s.ring(20, 16, 3, 3, "#d85a4a"), s.p(4, 23, 16, 1, "#e8dcc0"); for (const [x, d] of [[8, 0], [12, 2], [15, 1]] as const) for (let i = 0; i < 7; i += 1) s.dot(x + Math.round(Math.sin(i * 0.9 + d)), 9 - i, "#e8e8f4"); s.p(8, 15, 3, 3, "#ffe8d0"); },
+  cuore: (s) => { for (let y = 0; y < 26; y += 1) for (let x = 0; x < 26; x += 1) { const [u, v] = [(x - 12.5) / 9.2, (14 - y) / 9.2]; const q = u * u + v * v - 0.82; if (q * q * q - u * u * v * v * v * 1.5 > 0) continue; const k = (12 - x) * 0.018 + (12 - y) * 0.026; s.dot(x, y, tone("#f03a6a", Math.round(k * 6) / 9)); } s.p(7, 7, 3, 2, "#ffd0e0"), s.dot(6, 9, "#ffd0e0"); },
+  teschio: (s) => { face(s, "#e8e4d8"), s.p(8, 18, 11, 6, "#e8e4d8"), s.p(8, 11, 4, 5, "#2a2432"), s.p(15, 11, 4, 5, "#2a2432"), s.dot(9, 12, "#ff4a6a"), s.dot(16, 12, "#ff4a6a"), s.p(13, 16, 1, 3, "#5a5468"); for (let i = 0; i < 4; i += 1) s.p(10 + i * 2, 20, 1, 4, "#8a8478"); },
+};
+const made = new Map<string, Uint32Array>();
+/** «area:rete» o «umore:sole», su un canvas piccolo e trasparente. */
+export function drawDayIcon(g: Pick<CanvasRenderingContext2D, "createImageData" | "putImageData">, id: string) {
+  let a = made.get(id);
+  if (!a) {
+    const [k, n] = id.split(":");
+    const s = new Pix(TI, TI);
+    s.a.fill(EMPTY);
+    (k === "umore" ? MOOD[n as MoodId] : AREA[n as AreaId])?.(s);
+    a = s.a.slice();
+    const on = (x: number, y: number) => x >= 0 && y >= 0 && x < TI && y < TI && s.a[y * TI + x] !== EMPTY;
+    for (let y = 0; y < TI; y += 1) for (let x = 0; x < TI; x += 1) if (s.a[y * TI + x] === EMPTY && (on(x - 1, y) || on(x + 1, y) || on(x, y - 1) || on(x, y + 1))) a[y * TI + x] = 0x0e0c14;
+    made.set(id, a);
+  }
+  const q = new Pix(TI, TI);
+  for (let i = 0; i < a.length; i += 1) if (a[i] !== EMPTY) q.a[i] = a[i]!;
+  q.ambient("#ffffff"), q.develop(0);
+  const im = g.createImageData(TI, TI);
+  for (let i = 0; i < a.length; i += 1) { if (a[i] === EMPTY) continue; const c = q.base[i]!; (im.data[i * 4] = c >> 16), (im.data[i * 4 + 1] = (c >> 8) & 255), (im.data[i * 4 + 2] = c & 255), (im.data[i * 4 + 3] = 255); }
+  g.putImageData(im, 0, 0);
+}

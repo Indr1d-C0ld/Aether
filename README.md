@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.47.0](https://img.shields.io/badge/versione-0.47.0-39ff88)
+![Versione 0.48.0](https://img.shields.io/badge/versione-0.48.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -24,6 +24,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ## Indice
 
 - [Come si gioca](#come-si-gioca)
+- [La giornata](#la-giornata)
 - [Rossi e blu](#rossi-e-blu)
 - [Operazioni a tappe](#operazioni-a-tappe)
 - [Dentro i sistemi](#dentro-i-sistemi)
@@ -89,6 +90,28 @@ scheda Feed, per dispositivo.
 
 Le notifiche passano dal servizio push del browser (Google, Mozilla, Apple o Microsoft), cifrate: il servizio sa che è
 arrivato qualcosa, non cosa. Il testo è comunque generico, perché finisce sulla schermata di blocco.
+
+## La giornata
+
+Il deck si apre nella tua stanza: la voce **Oggi**. Dalla finestra si vede la tua città vera, con l'ora e il tempo che fa. Gli oggetti che hanno qualcosa per te portano una spilla gialla, e si toccano.
+
+![La tua stanza la sera: il terminale e il telefono hanno qualcosa per te](docs/img/oggi.jpg)
+
+- **Che cosa ti aspetta.** Al massimo nove carte, scelte in base a come giochi: un contratto da finire, chi bussa alla porta, un messaggio, un apparecchio sul banco, una storia in cui dire la tua. Le cose che scadono vengono prima, e una carta al giorno
+  propone qualcosa che non hai mai provato. Ogni carta porta dritto nel posto giusto. Dentro non c'è niente di inventato: ogni riga viene da quello che sta succedendo nel gioco.
+- **La giornata su una riga.** La luce delle ore, i ritrovi della tua città, l'arrivo del treno, le scadenze.
+- **I propositi.** Settantaquattro, dal contratto da consegnare alla saldatura perfetta. Ogni giorno ne trovi sei e ne scegli fino a tre. Mantenerli paga, e chi li mantiene tutti e tre ha un premio in più. Se non se ne fa niente, il giorno dopo si ricomincia: non ci sono serie da non interrompere.
+- **Il diario si scrive da solo.** Una pagina per ogni giorno passato al deck: un titolo, le cose che hai fatto davvero, le facce incontrate, i traguardi, una fotografia della strada con quel tempo e quella luce. Tu aggiungi com'è andata e una nota a mano.
+- **Le abitudini.** Dove va il tuo tempo, a che ora ti siedi, in quali giorni, che cosa non hai mai aperto. E una riga che dice chi sei, a guardarti da fuori.
+- **Le tue schede.** Le voci del deck sono ventidue: puoi tenere in vista solo le tue, le altre restano a un tocco. Se una chiama, si vede comunque. E scegli tu se al ritorno si apre la stanza o la mappa.
+
+![Il diario: una pagina per ogni giorno, con la fotografia della strada](docs/img/diario-giornata.jpg)
+
+![Otto stanze: ore, tempo, città e arredi diversi](docs/img/stanza-oggi.png)
+
+![Le abitudini: come giochi, visto da fuori](docs/img/abitudini.jpg)
+
+<img src="docs/img/oggi-telefono.jpg" width="640" alt="Dal telefono: la stanza, le carte, il diario">
 
 ## Rossi e blu
 
@@ -754,13 +777,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **1732 traguardi**: 433 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **1768 traguardi**: 442 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 1750 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 1786 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 1750 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 1786 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -795,6 +818,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.48.0 | 24 dicembre 2026 | La giornata: il deck si apre nella tua stanza, con la città vera alla finestra, le cose che ti aspettano scelte da come giochi, i propositi del giorno, un diario che si scrive da solo e le abitudini; le schede che non usi si possono mettere via; 36 traguardi nuovi. Il collaudo: settimane di gioco simulate con tutti i sistemi accesi, un registro dei difetti, e una pagina che si rompe non ferma più il resto |
 | 0.47.0 | 24 dicembre 2026 | Il filo rosso: un'agenzia investigativa. Casi lunghi di dodici generi sugli abitanti veri, da seguire per strada, alla finestra e al buio; il pannello di sughero con il filo, piste che passano dal resto del gioco, un finale da scegliere, tre pratiche al giorno, un caso freddo a settimana, l'ufficio da arredare e un registro; 228 traguardi nuovi |
 | 0.46.1 | 24 dicembre 2026 | Foto senza parole: una foto di un appuntamento poteva restare senza didascalia e bloccare Davanzale e parte del mondo; ora la frase c'è sempre, e un pezzo che si rompe non ferma gli altri |
 | 0.46.0 | 24 dicembre 2026 | Cose rotte: un banco da riparatore. La gente porta radio, televisori, console e telefoni guasti, 24 apparecchi ognuno con il suo circuito; strumenti, stagno, lavori di quattro tipi, mercatino in piazza, discarica, mensola, sfida della settimana e un registro; 168 traguardi nuovi |
@@ -889,8 +913,9 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 54 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 56 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
+node scripts/collaudo.ts 14 1 2 3    # il collaudo del mondo: due settimane simulate per tre semi, con tutte le pagine aperte a ogni ora, in due lingue
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-soc.ts 7099      # sala operativa blu: presidi, sensori come prova, analista (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/rooms-sim.ts             # stanze del gateway: quanti intrusi restano presi, per Difese e disposizione (senza server)
@@ -915,6 +940,7 @@ Un account staff (handle in `AETHER_ADMINS`, predefinito `admin`) ha la scheda *
 - **connessioni**: chi è collegato, da dove, cosa sta facendo; indirizzi bloccati;
 - **messaggi**: posta a tutti, a una cellula, ai collegati o a un singolo handle; avvisi istantanei; notizie nel feed;
 - **manutenzione**: salvataggio, copia del database, bacheca rigenerata, mondo calmato, amnistia, operazioni chiuse, tutti scollegati;
+- **difetti**: gli errori del server e le pagine rotte sullo schermo di chi gioca, ognuno una riga sola con quante volte è successo, dove e con quale versione; quanto pesa ogni sistema su disco;
 - **registro**: ogni azione dell'amministrazione, con chi e quando.
 
 L'account non si registra dal gioco: si crea (o se ne cambia la chiave) con
@@ -931,7 +957,8 @@ AETHER è pensato per stare dietro un reverse proxy, anche sotto un percorso:
 - `AETHER_HOST=127.0.0.1` fa ascoltare il server solo in locale, `AETHER_FLUSH_S` decide ogni quanti secondi il mondo va su disco;
 - il server legge l'indirizzo vero da `X-Forwarded-For` (solo se la connessione arriva dal proxy locale) e limita
   login sbagliati (8 in 15 minuti) e registrazioni (4 all'ora) per indirizzo;
-- `/health` risponde con numeri (giocatori, connessi, operazioni in corso, guerra), mai con nomi.
+- `/health` risponde con numeri (giocatori, connessi, operazioni in corso, guerra, versione, difetti dell'ultimo giorno), mai con nomi;
+- `/faults` dà il registro dei difetti in JSON, solo a chi chiama dalla stessa macchina senza passare dal proxy: serve a un bot o a un controllo che avvisi quando ne arriva uno nuovo.
 
 In `deploy/balthasar/` c'è l'installazione completa per un server Debian con Apache:
 Node 26 verificato in `/opt/aether/node`, servizio systemd in sandbox, conf Apache per `/aether/` e `/aether/ws`.
@@ -992,6 +1019,11 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/agency.ts`, `server/agency-gen.ts`, `server/agency-text.ts`, `shared/agency.ts`, `shared/agency-play.ts` | L'agenzia: i passi di un caso, il sughero, il rapporto e quello che succede dopo; chi lascia quali segni e come si costruisce un caso che ha una sola risposta; tutte le frasi; le regole; il pedinamento e l'appostamento, uguali nel browser e sul server |
 | `client/src/views/Agency.tsx`, `client/src/views/AgencyCase.tsx`, `client/src/views/AgencyBoard.tsx`, `client/src/views/AgencyPlay.tsx`, `client/src/views/AgencyBits.tsx` | La pagina Agenzia: ufficio, pratiche, schedario, attrezzi e registro; il caso aperto e il finale; il pannello di sughero e il taccuino; la strada, la finestra e la torcia; i pezzi in comune |
 | `client/src/agency-tail.ts`, `client/src/agency-stake.ts`, `client/src/agency-torch.ts`, `client/src/agency-office.ts`, `client/src/agency-icons.ts` | Il disegno dell'agenzia: la strada che scorre, la facciata con le dodici finestre, le stanze al buio, l'ufficio, le 112 figure degli indizi |
+| `server/today.ts`, `server/today-text.ts`, `shared/today.ts` | La giornata: che cosa ti aspetta e in che ordine, i propositi, il diario, le abitudini; le frasi; le regole |
+| `client/src/views/Today.tsx`, `client/src/home-art.ts`, `client/src/today-icons.ts`, `client/src/tabs.ts` | La pagina Oggi; il disegno della stanza con la città alla finestra; le icone delle attività e degli umori; le schede da tenere in vista |
+| `server/world.ts` | Tutti i sistemi, montati nell'ordine giusto: lo usano il server e ogni simulazione, così nessuno resta fuori dalle prove |
+| `server/faults.ts`, `shared/faults.ts`, `client/src/views/Safe.tsx` | Il registro dei difetti; la rete sotto ogni pagina, che la isola se si rompe e lo dice al server |
+| `scripts/collaudo.ts`, `scripts/giro.ts` | Il collaudo del mondo, e l'elenco delle pagine che devono aprirsi sempre |
 | `scripts/agency-looks.ts` → `shared/agency-looks.ts` | Che cosa si vede in ogni ritratto (capelli, occhiali, vestito), perché le descrizioni dicano il vero |
 | `scripts/agency-bot.ts` | Un automa che risolve casi con più o meno attenzione e conta giorni, stelle e nomi giusti |
 | `server/bench.ts`, `server/bench-text.ts`, `shared/bench.ts` | Il banco: clienti, misure, riparazioni, mercatino, mensola, sfida della settimana; tutte le frasi; i 24 apparecchi con i loro circuiti, i pezzi, i guasti e i conti |
@@ -1089,6 +1121,7 @@ node scripts/scenes.ts site sedi.png 480 2 2 "casino,notte,14,tutto" "corsia,gio
 node scripts/scenes.ts photos foto.png 240 2 3 strada,9,neon tavolo:sushi,cucina bestia:gatto,2,0,letto
 node scripts/scenes.ts board schede.png 480 2 2 cubo,med=corto polimonda   # le schede del banco; anche gadgets, bench, piazza, queue, items
 node scripts/scenes.ts tail strade.png 480 2 2 Tokyo,21,pioggia,120 Parigi,17,sereno   # un pedinamento; anche stake, lens, torch, office, clues
+node scripts/scenes.ts home stanze.png 480 2 2 "Tokyo,22,pioggia,3,12,terminale+telefono" "Roma,9,sereno,1,40,porta"   # la stanza della pagina Oggi; giorno per le icone
 ```
 
 ```bash

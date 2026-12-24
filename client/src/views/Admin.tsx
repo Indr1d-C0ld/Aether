@@ -3,6 +3,7 @@
 // Ogni dato arriva da «admin.<azione>»: il server rifiuta chi non è staff.
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { SETTING_GROUPS, type AdminAccount, type AdminSession, type AuditRow, type IpBan, type SettingDef, type Settings } from "../../../shared/admin.ts";
+import type { FaultReport } from "../../../shared/faults.ts";
 import { ACH_TOTAL, STAT_LABEL, TRACKS, TIER_NAME, achId } from "../../../shared/achievements.ts";
 import { HARDWARE, MISSION_LABEL, TOOLS, fmtCr } from "../../../shared/rules.ts";
 import type { MissionType } from "../../../shared/types.ts";
@@ -10,8 +11,8 @@ import { net } from "../net.ts";
 import { Badge } from "../badges.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 
-type Tab = "panoramica" | "regolazioni" | "account" | "connessioni" | "messaggi" | "bbs" | "manutenzione" | "registro";
-const TABS: Tab[] = ["panoramica", "regolazioni", "account", "connessioni", "messaggi", "bbs", "manutenzione", "registro"];
+type Tab = "panoramica" | "regolazioni" | "account" | "connessioni" | "messaggi" | "bbs" | "manutenzione" | "difetti" | "registro";
+const TABS: Tab[] = ["panoramica", "regolazioni", "account", "connessioni", "messaggi", "bbs", "manutenzione", "difetti", "registro"];
 
 const fmt = (n: number) => Math.round(n).toLocaleString("it-IT");
 const when = (t: number) => (t ? new Date(t).toLocaleString("it-IT", { dateStyle: "short", timeStyle: "short" }) : "—");
@@ -75,6 +76,7 @@ export function AdminView({ ctx }: { ctx: DeckCtx }) {
       {tab === "messaggi" && <Messages ctx={ctx} />}
       {tab === "bbs" && <PlayerBbs />}
       {tab === "manutenzione" && <Maintenance />}
+      {tab === "difetti" && <Faults />}
       {tab === "registro" && <Audit />}
     </div>
   );
@@ -896,6 +898,62 @@ function Maintenance() {
 }
 
 // ------------------------------------------------------------ registro
+
+/** Che cosa si è rotto da solo, e quanto pesa ogni parte del mondo sul disco. */
+function Faults() {
+  const [d, load] = usePoll<FaultReport & { weigh: { kind: string; n: number; bytes: number }[] }>("faults", {}, 10000);
+  if (!d) return <span className="dim">Carico…</span>;
+  const now = Date.now();
+  const done = (id: string) => void net.do("admin.faultDone", { id }).then(load);
+  const top = d.weigh[0]?.bytes || 1;
+  return (
+    <div className="grid2">
+      <Panel title={`Registro dei difetti · versione ${d.version}`} wide>
+        <p className="faint" style={{ margin: 0, fontSize: 12 }}>
+          Lo stesso errore è una riga sola, con quante volte è successo. Il bot di Balthasar avvisa quando ne arriva uno nuovo. Qui non finiscono mai handle o indirizzi.
+        </p>
+        {d.rows.map((r) => (
+          <div key={r.id} className={`fault ${r.done ? "done" : ""}`}>
+            <div className="spread">
+              <b className={r.done ? "dim" : "t-red"}>{r.where}</b>
+              <span className="faint" title={`la prima volta ${when(r.first)}`}>
+                {r.n} {r.n === 1 ? "volta" : "volte"} · {ago(r.last, now)} · v{r.version}
+              </span>
+            </div>
+            <code>{r.text}</code>
+            <div className="spread">
+              <span className="faint">{r.at || "—"}</span>
+              {r.done ? <span className="t-green">visto</span> : (
+                <button className="btn small" onClick={() => done(r.id)}>
+                  Segna come visto
+                </button>
+              )}
+            </div>
+          </div>
+        ))}
+        {!d.rows.length ? <span className="t-green">Nessun difetto da quando il registro è aperto ({when(d.since)}).</span> : null}
+        {d.open > 1 ? (
+          <button className="btn small" onClick={() => done("*")}>
+            Segna tutti come visti
+          </button>
+        ) : null}
+      </Panel>
+      <Panel title="Quanto pesa il mondo" wide>
+        {d.weigh.slice(0, 16).map((w) => (
+          <div key={w.kind} className="weigh">
+            <span>{w.kind}</span>
+            <div className="meter">
+              <i style={{ width: `${(w.bytes / top) * 100}%` }} />
+            </div>
+            <span className="faint">
+              {bytes(w.bytes)} · {fmt(w.n)}
+            </span>
+          </div>
+        ))}
+      </Panel>
+    </div>
+  );
+}
 
 function Audit() {
   const [d] = usePoll<AuditRow[]>("auditLog", { limit: 300 }, 10000);

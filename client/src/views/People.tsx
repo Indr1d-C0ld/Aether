@@ -8,7 +8,7 @@ import { fmtCr, NUM_LOCALE } from "../../../shared/rules.ts";
 import { BlockPanel } from "./Block.tsx";
 import { TravelPanel } from "./Travel.tsx";
 import { net } from "../net.ts";
-import { CityPanel, FriendsPanel, GathersPanel, NowPanel, StoriesPanel, streetWanted, travelWanted, useCrowd, wantStreet } from "./Crowd.tsx";
+import { blockWanted, peopleWanted, CityPanel, FriendsPanel, GathersPanel, NowPanel, StoriesPanel, streetWanted, travelWanted, useCrowd, wantStreet } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 
 type SoulRow = { handle: string; city: string; clock: string; status: "sveglio" | "dorme" | "custodia"; about: string; last: string; ambition: string; progress: number; favor: number; gang: string | null; can: { act: string; label: string; why: string | null }[] };
@@ -18,8 +18,8 @@ type Tab = "now" | "city" | "block" | "travel" | "stories" | "gather" | "book";
 /** Persone: cosa succede adesso, le strade, le storie, i ritrovi, e la rubrica di chi conosci. */
 export function PeoplePanel({ ctx }: { ctx: DeckCtx }) {
   const { now } = useCrowd();
-  const [tab, setTab] = useState<Tab>(() => (travelWanted() ? "travel" : streetWanted() ? "city" : "now"));
-  const [at, setAt] = useState<string | null>(null);
+  const [at, setAt] = useState<string | null>(blockWanted);
+  const [tab, setTab] = useState<Tab>(() => (at ? "block" : (peopleWanted() as Tab | null) ?? (travelWanted() ? "travel" : streetWanted() ? "city" : "now")));
   useEffect(() => {
     const on = (e: Event) => (setAt((e as CustomEvent<string>).detail), setTab("block"), window.scrollTo({ top: 0 }));
     const go = () => setTab("travel");

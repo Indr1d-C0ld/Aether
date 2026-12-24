@@ -62,6 +62,9 @@ import { drawTail, TAIL_H } from "../client/src/agency-tail.ts";
 import { drawLens, drawStake, STAKE_H, WIN_H } from "../client/src/agency-stake.ts";
 import { drawTorch, TORCH_H } from "../client/src/agency-torch.ts";
 import { drawOffice, OFF_H } from "../client/src/agency-office.ts";
+import { drawHome, HOME_H } from "../client/src/home-art.ts";
+import { casa } from "./home-scene.ts";
+import { drawDayIcon, TI } from "../client/src/today-icons.ts";
 import { atti, buio, finestre, pedina, ufficio } from "./agency-scene.ts";
 import { CH, CLUE_ART, drawClue } from "../client/src/agency-icons.ts";
 
@@ -116,7 +119,7 @@ if (!file || !list.length) throw new Error("uso: node scripts/scenes.ts rooms|st
 const W = +w!;
 const tt = list.map((d, i) => {
   const a = d.split(",");
-  const t = new Tela(W, what === "clues" ? CH + 2 : what === "tail" ? TAIL_H : what === "office" ? OFF_H : what === "torch" ? TORCH_H : what === "stake" ? STAKE_H : what === "lens" ? WIN_H : what === "photos" ? 160 : what === "cam" ? CAM_H : what === "films" ? FILM_H : what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "travel" || what === "rx" ? TH : what === "nets" ? (a[3] ? TH : NET_H) : what === "near" ? NEAR_H : what === "fox" ? MAP_H : what === "qsl" ? QSL_H : what === "ricons" ? IC : what === "site" ? SITE_H : what === "blue" ? BLUE_H : what === "props" ? 48 : what === "minis" ? 34 : what === "sicons" ? 24 : what === "shelf" ? SHELF_H : what === "cards" ? 82 : what === "models" ? 112 : what === "keys" ? 24 : what === "blocks" ? BLOCK_H : what === "board" ? BH : what === "gadgets" ? DH + 6 : what === "bench" ? HUB_H : what === "piazza" ? PIAZZA_H : what === "queue" ? QUEUE_H : what === "items" ? ICON_H : STREET_H);
+  const t = new Tela(W, what === "clues" ? CH + 2 : what === "tail" ? TAIL_H : what === "office" ? OFF_H : what === "home" ? HOME_H : what === "giorno" ? TI : what === "torch" ? TORCH_H : what === "stake" ? STAKE_H : what === "lens" ? WIN_H : what === "photos" ? 160 : what === "cam" ? CAM_H : what === "films" ? FILM_H : what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "travel" || what === "rx" ? TH : what === "nets" ? (a[3] ? TH : NET_H) : what === "near" ? NEAR_H : what === "fox" ? MAP_H : what === "qsl" ? QSL_H : what === "ricons" ? IC : what === "site" ? SITE_H : what === "blue" ? BLUE_H : what === "props" ? 48 : what === "minis" ? 34 : what === "sicons" ? 24 : what === "shelf" ? SHELF_H : what === "cards" ? 82 : what === "models" ? 112 : what === "keys" ? 24 : what === "blocks" ? BLOCK_H : what === "board" ? BH : what === "gadgets" ? DH + 6 : what === "bench" ? HUB_H : what === "piazza" ? PIAZZA_H : what === "queue" ? QUEUE_H : what === "items" ? ICON_H : STREET_H);
   const g = t as unknown as CanvasRenderingContext2D;
   let draw: (ms: number) => void;
   if (what === "rooms") {
@@ -166,6 +169,8 @@ const tt = list.map((d, i) => {
   else if (what === "lens") { const q = atti(+a[0]!); draw = (ms) => drawLens(g, q.v, 0, 5, ms, -1e9); }
   else if (what === "torch") { const z = buio(a); draw = (ms) => drawTorch(g, z.v, z.q, ms); }
   else if (what === "office") { const v = ufficio(a); draw = (ms) => drawOffice(g, v, ms); }
+  else if (what === "giorno") draw = () => drawDayIcon(g, d);
+  else if (what === "home") { const v = casa(a); draw = (ms) => drawHome(g, v, ms); }
   else if (what === "clues") draw = () => drawClue(g, d);
   else if (what === "gadgets") draw = (ms) => drawGadget(g, a[0]!, { on: a[1] !== "spento", shell: a[2] || "origine", sticker: a[3] || "nessuno", gem: (a[4] || null) as Gem | null, mods: a[5] ? ["x"] : [], t: ms });
   else if (what === "board") {

@@ -1,7 +1,7 @@
 {
   "name": "aether",
   "private": true,
-  "version": "0.47.0",
+  "version": "0.48.0",
   "license": "GPL-3.0-only",
   "type": "module",
   "scripts": {
@@ -10,7 +10,9 @@
     "dev:client": "vite --config client/vite.config.ts",
     "build": "vite build --config client/vite.config.ts",
     "start": "node server/main.ts",
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "bash scripts/test-all.sh",
+    "collaudo": "node scripts/collaudo.ts"
   },
   "dependencies": {
     "@fontsource/share-tech-mono": "^5.3.0",

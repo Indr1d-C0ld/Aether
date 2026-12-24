@@ -358,6 +358,33 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## La giornata e il collaudo (0.48.0)
+
+**Perché la giornata.** Il deck era arrivato a ventuno schede. Chi torna dopo due giorni non sa da dove cominciare, e chi arriva si perde. Serviva una prima pagina che risponda a due domande: che cosa succede oggi, e che cosa posso fare adesso.
+
+- **Niente di inventato.** `server/today.ts` non genera eventi: chiede agli altri sistemi la loro vista (`crowd`, `block`, `travel`, `radio`, `site`, `photo`, `bench`, `agency`, `den`, `place`) e ne ricava carte, appuntamenti e notizie. Se una vista si rompe, si segna il difetto e la pagina esce lo stesso, senza quella carta.
+- **L'ordine.** Ogni carta ha un punteggio suo: quello che scade entro tre ore prende 40 punti, quello che ti piace ne prende fino a 60, secondo le abitudini. Mai più di due carte dello stesso genere e nove in tutto. Una è sempre qualcosa di mai provato.
+- **Le abitudini.** Sedici attività, contate dai contatori dell'agente con pesi diversi (un caso chiuso vale più di una domanda). La carriera intera pesa quanto un giorno solo; ogni giorno del diario pesa meno man mano che si allontana, fino a due settimane.
+- **I propositi.** Settantaquattro, legati a contatori veri: `smoke-today` controlla che ognuno sia contato da qualche parte nel server. Sei al giorno: tre di quello che fai di più, uno di quello che non fai mai, due a sorte. Se ne scelgono fino a tre, e la lista si cambia una volta.
+  Un proposito già fatto quel giorno si rifiuta. Pagano poco (60, 140, 320 CR), perché sono un invito e non un lavoro.
+- **Niente serie da non interrompere.** Chi salta un giorno non perde niente. Il premio sta nella giornata, non nella catena: un gioco che punisce chi non torna non è quello che vogliamo.
+- **Il diario.** A mezzanotte UTC la giornata diventa una pagina, se si è passato almeno un minuto al deck. Le righe vengono dalla differenza dei contatori, al più due per attività. La fotografia è la strada della città dove si è stati di più, all'ora in cui si è giocato di più. Si tengono 120 pagine, circa un kB l'una.
+- **Le schede.** Chi vuole tiene in vista solo le sue. La scelta sta nel browser, perché su un telefono e su un PC si guarda in modo diverso. Una scheda con un avviso si vede sempre.
+- **I testi interi.** Il nome di chi parla e la frase viaggiano separati, e la frase non si taglia sul server: se no il catalogo inglese non la riconosce più. A schermo ci pensa il CSS.
+
+**La stanza.** 480×190 punti, raddoppiati. La finestra usa la stessa veduta dei tetti con il punto di riferimento della città (`outlook` in `client/src/roof-art.ts`), e la luce della stanza segue l'ora e il tempo. I trentatré arredi sono quelli comprati per la propria casa: quello che si compra si vede.
+Le parti ferme si disegnano una volta per posa e si riusano: da 20 a circa 8 millesimi di secondo per fotogramma.
+
+**Perché il collaudo.** Un errore vero della 0.46.0 è stato trovato solo leggendo a mano il giornale del server. Le prove accendevano un sistema per volta e duravano minuti; il mondo ne ha quasi quaranta e va avanti per mesi.
+
+- **Un montaggio solo.** `server/world.ts` accende tutti i sistemi. Lo usano il server, la prova a caso e le simulazioni: un sistema nuovo entra dappertutto o da nessuna parte.
+- **Il tempo passa.** `scripts/collaudo.ts` lancia `scripts/fuzz.ts` con i giorni: quattro giocatori fanno di tutto, il motore batte ogni 45 secondi simulati, a ogni ora si aprono tutte le pagine di `scripts/giro.ts`, a ogni giorno si salva e si pesa lo stato di ogni sistema.
+  Fallisce se una pagina non si apre, se qualcosa supera il suo peso, se un battito è troppo lento, e conta i testi senza inglese.
+- **Il registro dei difetti.** Lo stesso errore è una riga sola, riconosciuta da dove è successo e dal testo senza numeri. Si salva subito e resta 30 giorni. Chiuso dal pannello, si riapre da solo se ricapita. Non contiene handle, indirizzi o parametri. Dallo schermo dei giocatori arrivano al più cinque segnalazioni per connessione e trenta l'ora in tutto, ripulite.
+- **Una pagina rotta non porta via le altre.** `Safe` la isola, e il resto del deck continua.
+
+**Misura** (seme 5, trenta giorni simulati, 30.000 azioni). Nessun errore. Lo stato su disco passa da 4,6 a 5,5 MB, e cresce di circa 30 kB al giorno con quattro giocatori sempre attivi. Un battito dura in media 14 ms, 99 volte su 100 meno di 66. La pagina più lenta è Oggi: fino a 270 ms la prima volta, poi resta in memoria per 12 secondi.
+
 ## Il filo rosso (0.47.0)
 
 **Perché.** Il gioco aveva già strade, sedi, radio, foto e un banco, ognuno per conto suo. Un caso dà un motivo per usarli insieme, dura giorni invece di minuti, e si gioca da soli. E parla delle persone: è il modo più diretto di far vedere che hanno una vita loro.
@@ -553,7 +580,7 @@ del giorno, più quella delle medaglie nuove, una volta sola. La sala è un post
 
 **Agganci.** I contratti privati prendono come cliente un abitante; il turno di chi fa la guardia sposta la velocità del trace fra 0,95 e 1,15; i colpi degli abitanti riescono, falliscono o finiscono in custodia; su ReticoloNet i nick sono di chi in quel momento è in linea. Più gente c'è in un canale, più si parla (una battuta o uno scambio ogni venti secondi circa con venti persone), e solo se c'è un giocatore ad ascoltare.
 
-**Misura** (`scripts/world-sim.ts`, con e senza gente). Punti guerra, arresti dei personaggi e fiducia nella Guardia restano nella stessa fascia. Una cosa andava corretta: ogni arresto di un abitante contava come quello di un personaggio, e faceva scattare di continuo le retate al mercato nero (72 ore su 120). Ora pesa un quarto: in due prove da cinque giorni le ore di retata sono state 0 e 25, in tre da due giorni nessuna.
+**Misura** (`scripts/world-sim.ts`, con e senza gente; dalla 0.48.0 la prova accende sempre tutto). Punti guerra, arresti dei personaggi e fiducia nella Guardia restano nella stessa fascia. Una cosa andava corretta: ogni arresto di un abitante contava come quello di un personaggio, e faceva scattare di continuo le retate al mercato nero (72 ore su 120). Ora pesa un quarto: in due prove da cinque giorni le ore di retata sono state 0 e 25, in tre da due giorni nessuna.
 
 **Lingua.** Nessun testo dice se una persona è un uomo o una donna. L'IRC resta in italiano, come il resto delle chiacchiere.
 
@@ -586,7 +613,7 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 1732 traguardi (1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+**Le icone dei traguardi (0.39.0).** 1768 traguardi (1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
 in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..8.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
@@ -1031,7 +1058,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 24 dicembre 2026 (0.47.0).
+Aggiornato al 24 dicembre 2026 (0.48.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

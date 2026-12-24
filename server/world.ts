@@ -1,0 +1,94 @@
+// Il mondo intero: tutti i sistemi, nell'ordine in cui si agganciano. Lo montano il server (main.ts) e le prove
+// (scripts/fuzz.ts, scripts/collaudo.ts): un sistema nuovo si aggiunge qui, e nessuno può dimenticarselo.
+import type { Game } from "./game.ts";
+import { installSocial } from "./social.ts";
+import { installIrc } from "./irc.ts";
+import { installZones } from "./zones.ts";
+import { installBio } from "./bio.ts";
+import { installBbs } from "./bbs.ts";
+import { installMalware } from "./malware.ts";
+import { installLife } from "./life.ts";
+import { installOrgs } from "./orgs.ts";
+import { installCitizens } from "./citizens.ts";
+import { installStocks } from "./stocks.ts";
+import { installFence } from "./fence.ts";
+import { installStartups } from "./startups.ts";
+import { installFronts } from "./fronts.ts";
+import { installIntel } from "./intel.ts";
+import { installLaw } from "./law.ts";
+import { installBlackMarket } from "./blackmarket.ts";
+import { installScars } from "./scars.ts";
+import { installSurprises } from "./surprises.ts";
+import { installDomino } from "./domino.ts";
+import { installNemesis } from "./nemesis.ts";
+import { installTurf } from "./turf.ts";
+import { installLeaks } from "./leaks.ts";
+import { installLongOps } from "./longops.ts";
+import { installHeist } from "./heist.ts";
+import { installAway } from "./away.ts";
+import { installRooms } from "./rooms.ts";
+import { installCrowd } from "./crowd.ts";
+import { installBlock } from "./block.ts";
+import { installShops } from "./shops.ts";
+import { installTravel } from "./travel.ts";
+import { installRadio } from "./radio.ts";
+import { installSite } from "./site.ts";
+import { installPhoto } from "./photo.ts";
+import { installAgency } from "./agency.ts";
+import { installBench } from "./bench.ts";
+import { installToday } from "./today.ts";
+import { installPlaces } from "./places.ts";
+
+export type World = ReturnType<typeof installWorld>;
+
+export function installWorld(game: Game, ircOut: Parameters<typeof installIrc>[2]) {
+  const social = installSocial(game);
+  const irc = installIrc(game, social, ircOut);
+  // la chat passa da Game.act come le altre azioni: «irc» (una riga scritta) e «ircSync» (ricollega le finestre)
+  const socialAct = game.socialAct;
+  game.socialAct = (agent, a, p) => {
+    if (a === "irc") return irc.input(agent, String(p.text ?? ""), String(p.where ?? "*"));
+    if (a === "ircSync") return irc.connected(agent), { ok: true };
+    return socialAct?.(agent, a, p) ?? null;
+  };
+
+  const zones = installZones(game);
+  installBio(game, zones);
+  const bbs = installBbs(game);
+  const malware = installMalware(game, bbs);
+  const orgs = installOrgs(game);
+  const life = installLife(game, bbs);
+  const citizens = installCitizens(game, zones, orgs);
+  const stocks = installStocks(game, orgs);
+  const fence = installFence(game);
+  const startups = installStartups(game, orgs, citizens);
+  installFronts(game, orgs);
+  const intel = installIntel(game, orgs, citizens);
+  const law = installLaw(game, orgs);
+  const black = installBlackMarket(game, orgs);
+  const scars = installScars(game, orgs);
+  installSurprises(game, orgs);
+  const domino = installDomino(game, orgs);
+  const nemesis = installNemesis(game, orgs);
+  const turf = installTurf(game, orgs, social);
+  installLeaks(game, orgs);
+  const longops = installLongOps(game, orgs, zones, citizens);
+  const heist = installHeist(game, orgs);
+  const den = installRooms(game);
+  const crowd = installCrowd(game, orgs);
+  const places = installPlaces(game, { orgs, zones, stocks, crowd });
+  const shops = installShops(game, crowd);
+  const block = installBlock(game, crowd, shops);
+  const travel = installTravel(game, crowd, shops, block);
+  const radio = installRadio(game, crowd, shops, block, travel);
+  const site = installSite(game, orgs, crowd, shops, block, travel);
+  const photo = installPhoto(game, crowd, shops, block, travel, radio, site);
+  const bench = installBench(game, crowd, shops, block, travel);
+  const agency = installAgency(game, crowd, shops, block, travel, site, bench);
+  const today = installToday(game, { crowd, shops, block, travel, orgs });
+  const away = installAway(game, orgs);
+
+  /** i sistemi che tengono uno stato proprio, da salvare */
+  const keep = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away, heist, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, today };
+  return { ...keep, social, zones, keep };
+}

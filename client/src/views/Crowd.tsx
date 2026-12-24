@@ -37,7 +37,15 @@ export const photoWanted = () => { const b = pocket; pocket = null; return b; };
 export const wantStreet = (city: string) => (wanted = city);
 /** Chi guarda una strada può entrare nel palazzo della stessa città. */
 const BV = "aether:block";
+let hall: string | null = null;
 export const openBlock = (city: string) => window.dispatchEvent(new CustomEvent(BV, { detail: city }));
+/** Il palazzo da un'altra pagina: la scheda Persone non è ancora aperta, e se lo ricorda. */
+export const goBlock = (ctx: DeckCtx, city: string) => ((hall = city), openBlock(city), ctx.go("people"));
+export const blockWanted = () => { const b = hall; hall = null; return b; };
+let folk: string | null = null;
+/** Una sotto-scheda di Persone («stories», «gather», «book»). */
+export const openPeople = (ctx: DeckCtx, tab: string) => ((folk = tab), ctx.go("people"));
+export const peopleWanted = () => { const b = folk; folk = null; return b; };
 export const ago = (ms: number) => (ms < 60_000 ? "adesso" : ms < 3600_000 ? `${Math.floor(ms / 60_000)} min fa` : `${Math.floor(ms / 3600_000)} h fa`);
 const within = (ms: number) => (ms < 3600_000 ? `fra ${Math.max(1, Math.round(ms / 60_000))} min` : `fra ${Math.round(ms / 3600_000)} h`);
 const hhmm = (h: number) => `${String(Math.floor(h) % 24).padStart(2, "0")}:${String(Math.round((h % 1) * 60) % 60).padStart(2, "0")}`;

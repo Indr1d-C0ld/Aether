@@ -7,6 +7,37 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.48.0",
+    date: "2026-12-24",
+    title: "La giornata",
+    tags: ["interfaccia", "mondo", "grafica"],
+    items: [
+      "Il deck si apre nella tua stanza. Alla finestra c'è la tua città, con l'ora e il tempo che fa davvero; sulla scrivania, il terminale acceso. Gli oggetti con la spilla gialla hanno qualcosa per te: si toccano, e ti portano nel posto giusto. I mobili sono quelli che hai comprato.",
+      "Sotto trovi che cosa ti aspetta, scelto da come giochi: chi bussa, che cosa scade, un lavoro a metà, un messaggio, una storia in cui dire la tua. E ogni giorno una cosa che non hai mai provato.",
+      "I propositi: sei idee al giorno, ne scegli fino a tre. Mantenerli paga, e farli tutti paga di più. Se salti un giorno non perdi niente.",
+      "Il diario si scrive da solo. Una pagina per ogni giorno, con le cose che hai fatto davvero, le facce incontrate e una fotografia della strada con quella luce. Tu ci metti com'è andata e due righe a mano.",
+      "Le abitudini dicono dove va il tuo tempo, a che ora ti siedi e che cosa non hai mai aperto. E provano a dire chi sei.",
+      "Troppe schede? Adesso puoi tenere in vista solo le tue. Le altre restano a un tocco, e se una chiama si vede lo stesso. Puoi anche scegliere se al ritorno si apre la stanza o la mappa.",
+      "Se una pagina si rompe, si ferma solo lei: il resto del deck continua, e il difetto viene segnalato da solo.",
+      "Prima di pubblicare facciamo girare settimane di gioco simulate, con tutto acceso. La prima ha trovato e corretto decine di frasi rimaste in italiano per chi gioca in inglese.",
+      "I traguardi nuovi sono 36, ognuno con la sua icona: in tutto sono 1768.",
+    ],
+    en: {
+      title: "Your Day",
+      items: [
+        "The deck opens in your room. The window shows your city, with its real hour and weather; on the desk, the terminal is on. Objects with a yellow pin have something for you: touch them and they take you to the right place. The furniture is what you've bought.",
+        "Below you'll find what's waiting for you, picked from how you play: who's knocking, what's about to expire, a half-finished job, a message, a story that needs your say. And every day, one thing you've never tried.",
+        "Aims: six ideas a day, and you pick up to three. Meeting them pays, and meeting them all pays more. If you skip a day you lose nothing.",
+        "The diary writes itself. One page per day, with the things you really did, the faces you met and a picture of the street in that light. You add how it went and a couple of lines by hand.",
+        "Habits tell you where your time goes, what hours you sit down and what you've never opened. They even try to say who you are.",
+        "Too many tabs? Now you can keep only yours in view. The others stay one tap away, and if one calls for you it shows anyway. You can also choose whether the deck opens on the room or on the map.",
+        "If a page breaks, only that page stops: the rest of the deck keeps going, and the fault reports itself.",
+        "Before publishing, we now run simulated weeks of play with everything switched on. The first one found and fixed dozens of phrases still in Italian for people playing in English.",
+        "There are 36 new achievements, each with its own icon: 1768 in all.",
+      ],
+    },
+  },
+  {
     v: "0.47.0",
     date: "2026-12-24",
     title: "Il filo rosso",

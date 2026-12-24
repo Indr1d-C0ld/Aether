@@ -141,6 +141,8 @@ async function tour(who: string) {
   }
 }
 
+/** Apre una scheda dal suo nome: la prima non è più la mappa. */
+const nav = (name: string) => js(`[...document.querySelectorAll(".nav button")].find((b) => b.textContent.trim().startsWith(${JSON.stringify(name)}))?.click(); true`);
 /** Preme il primo pulsante libero che comincia così, dentro la scheda aperta. */
 const press = async (text: string, root = "main", wait = 700) => {
   const ok = await js(`(() => { const b = [...document.querySelectorAll(${JSON.stringify(root)} + " button")].find((x) => !x.disabled && x.textContent.trim().startsWith(${JSON.stringify(text)})); b?.click(); return Boolean(b); })()`);
@@ -192,13 +194,46 @@ async function agency(p: typeof red) {
   for (const t of ["Office", "Cases", "Odd jobs", "Card index", "Tools", "Records"]) if (await press(t, "main .trip-tabs", 700)) { await js(`document.querySelector("main .ag-cards button, main .ag-offers button")?.click(); true`); await sleep(400); await look(`scheda-${t.split(" ")[0]}`); }
 }
 
+/** La giornata: qualche giorno alle spalle, propositi a metà, e tutta la pagina da cima a fondo. */
+async function day(p: typeof red) {
+  const td = async (cmd: string, q: Record<string, unknown> = {}) => (await sleep(60), p.act("today", { cmd, ...q }));
+  const past: Record<string, number>[] = [{ "a:deliver": 2, logs: 9, "cr:talk": 4, ghost: 1 }, { "cr:met": 2, "cr:meet": 1, "bld:favor": 2, "bld:rest": 1 }, { "ag:solve": 1, "ag:tail": 2, "ag:stake": 1 }, { "tr:trip": 1, "tr:sight": 3, "ph:shot": 5 }, { "bn:done": 3, "arc:play": 4, "sh:deal": 1 }, { "rf:rec": 2, "st:run": 1, "stock:trade": 2, ircmsg: 6 }];
+  for (const [i, bump] of past.entries()) await td("dev", { bump, min: 30 + i * 17, hour: 9 + i * 2, mood: ["sole", "luna", "pioggia", "fuoco", "tazza", "cuore"][i], turn: true });
+  await td("dev", { offer: ["ripara", "treno", "scatti", "caso", "nastro", "bevuta"], bump: { "ph:shot": 1, "cr:talk": 2 } });
+  await td("aim", { id: "scatti" });
+  await td("dev", { bump: { "ph:shot": 1 } });
+  await nav("Mail");
+  await sleep(500);
+  await nav("Today");
+  await sleep(1500);
+  const down = async (name: string) => {
+    for (let k = 0; k < 8; k += 1) {
+      await shot(`oggi-${name}-${k}`), await collect();
+      const more = await js(`(() => { const m = document.querySelector(".main"); const y = m.scrollTop; m.scrollBy(0, ${H - 190}); return m.scrollTop > y + 20; })()`);
+      await sleep(350);
+      if (!more) break;
+    }
+    await js(`document.querySelector(".main").scrollTo(0, 0); true`);
+  };
+  await down("pagina");
+  await press("Diary", "main .trip-tabs", 900);
+  await down("diario");
+  await press("Previous day", "main", 700);
+  await shot("oggi-ieri"), await collect();
+  await press("Habits", "main .trip-tabs", 900);
+  await press("Just mine", "main", 500);
+  await down("abitudini");
+  await press("All", "main", 400);
+}
+
 for (const [who, p] of [["red", red], ["blue", blue]] as const) {
   if (only && who === "blue") break;
   log(`giro: ${who}`);
   await js(`localStorage.setItem("aether.token", ${JSON.stringify(p.token())}); true`);
   await send("Page.reload");
   await sleep(3500);
-  if (who === "red") log("l'agenzia"), await agency(p);
+  if (who === "red" && (!only || only.includes("Today"))) log("la giornata"), await day(p);
+  if (who === "red" && (!only || only.includes("Agency"))) log("l'agenzia"), await agency(p);
   await tour(who);
   if (only) break;
   // ogni lettera della posta
@@ -215,7 +250,7 @@ for (const [who, p] of [["red", red], ["blue", blue]] as const) {
     }
   }
   // la mappa con alcune schede di nodi, poi una connessione nella console
-  await js(`document.querySelectorAll(".nav button")[0].click(); true`);
+  await nav("Map");
   await sleep(700);
   const nodes = Math.min(25, Number(await js(`document.querySelectorAll("button.map-node").length`)));
   for (let i = 0; i < nodes; i += 1) {
@@ -223,7 +258,7 @@ for (const [who, p] of [["red", red], ["blue", blue]] as const) {
     await sleep(200);
     await collect();
   }
-  await js(`document.querySelectorAll(".nav button")[0].click(); true`);
+  await nav("Map");
   await sleep(700);
   await js(`document.querySelector("button.map-node")?.click(); true`);
   await sleep(700);
@@ -233,7 +268,7 @@ for (const [who, p] of [["red", red], ["blue", blue]] as const) {
   await p.act("devGrant", { cool: true });
   await p.act("connect", { chain: ["r-sable", "r-kiln", corp.id] });
   await sleep(800);
-  await js(`document.querySelectorAll(".nav button")[1].click(); true`);
+  await nav("Console");
   await sleep(1200);
   await shot(`${who}-console`);
   await collect();

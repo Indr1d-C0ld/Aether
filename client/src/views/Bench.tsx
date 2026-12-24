@@ -19,6 +19,8 @@ import { Says, fmtN, type Say } from "./Travel.tsx";
 
 const TABS: Record<BenchTab, string> = { banco: "Banco", clienti: "Chi aspetta", mercatino: "Mercatino", mensola: "Mensola", attrezzi: "Attrezzi", registro: "Registro" };
 let lastTab: BenchTab = "banco";
+/** Da un'altra pagina: apre il banco sulla scheda giusta. */
+export const openBench = (ctx: DeckCtx, tab: string) => (tab in TABS && (lastTab = tab as BenchTab), ctx.go("bench"));
 let lastUnit: string | null = null;
 
 export function BenchPanel({ ctx }: { ctx: DeckCtx }) {

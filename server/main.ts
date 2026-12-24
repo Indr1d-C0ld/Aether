@@ -7,42 +7,8 @@ import { WebSocketServer, type WebSocket } from "ws";
 import { hashPass, Store } from "./db.ts";
 import { Game, type AgentDoc } from "./game.ts";
 import { installAdmin } from "./admin.ts";
-import { installSocial } from "./social.ts";
-import { installIrc } from "./irc.ts";
-import { installZones } from "./zones.ts";
-import { installBio } from "./bio.ts";
-import { installBbs } from "./bbs.ts";
-import { installMalware } from "./malware.ts";
-import { installLife } from "./life.ts";
-import { installOrgs } from "./orgs.ts";
-import { installCitizens } from "./citizens.ts";
-import { installStocks } from "./stocks.ts";
-import { installFence } from "./fence.ts";
-import { installStartups } from "./startups.ts";
-import { installFronts } from "./fronts.ts";
-import { installIntel } from "./intel.ts";
-import { installLaw } from "./law.ts";
-import { installBlackMarket } from "./blackmarket.ts";
-import { installScars } from "./scars.ts";
-import { installSurprises } from "./surprises.ts";
-import { installDomino } from "./domino.ts";
-import { installNemesis } from "./nemesis.ts";
-import { installTurf } from "./turf.ts";
-import { installLeaks } from "./leaks.ts";
-import { installLongOps } from "./longops.ts";
-import { installHeist } from "./heist.ts";
-import { installAway } from "./away.ts";
-import { installRooms } from "./rooms.ts";
-import { installCrowd } from "./crowd.ts";
-import { installBlock } from "./block.ts";
-import { installShops } from "./shops.ts";
-import { installTravel } from "./travel.ts";
-import { installRadio } from "./radio.ts";
-import { installSite } from "./site.ts";
-import { installPhoto } from "./photo.ts";
-import { installAgency } from "./agency.ts";
-import { installBench } from "./bench.ts";
-import { installPlaces } from "./places.ts";
+import { installWorld } from "./world.ts";
+import { installFaults, VERSION } from "./faults.ts";
 import { isResidentHandle } from "./crowd-gen.ts";
 import type { AdminSession } from "../shared/admin.ts";
 import type { ClientMsg, Faction, NodeView, ServerMsg } from "../shared/types.ts";
@@ -77,6 +43,11 @@ const game = new Game(store, {
     for (const ws of sockets.get(agentId) ?? []) send(ws, badge ? { t: "toast", text, tone, badge } : { t: "toast", text, tone });
   },
 });
+
+// Il registro dei difetti si apre per primo: raccoglie anche quelli dell'avvio.
+const faults = installFaults(game);
+game.onFault = faults.server;
+game.onActFault = faults.server;
 
 const MIME: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -119,8 +90,16 @@ const http = createServer(async (req, res) => {
         war: game.meta.war,
         minority: game.minorityNow(),
         uptime: Math.round(process.uptime()),
+        version: VERSION,
+        faults: faults.report().day,
       }),
     );
+    return;
+  }
+  // il dettaglio dei difetti è solo per chi sta sul server (il bot di Balthasar): chi passa dal proxy non lo trova
+  if (url.pathname === "/faults" && isLocal(req) && !req.headers["x-forwarded-for"]) {
+    res.writeHead(200, { "content-type": "application/json" });
+    res.end(JSON.stringify(faults.report()));
     return;
   }
   const path = normalize(pathname).replace(/^(\.\.[/\\])+/, "");
@@ -156,9 +135,10 @@ const HANDLE_RE = /^[A-Za-z0-9_\-]{3,16}$/;
 // ------------------------------------------------------------ difese per un server su internet
 // L'indirizzo vero: se la connessione arriva dal proxy locale, l'ultima voce di X-Forwarded-For
 // (quella scritta da Apache, che un client non può falsificare); altrimenti il socket.
+const isLocal = (req: IncomingMessage) => ["127.0.0.1", "::1", "::ffff:127.0.0.1"].includes(req.socket.remoteAddress ?? "");
 function clientIp(req: IncomingMessage) {
   const sock = req.socket.remoteAddress ?? "?";
-  const local = sock === "127.0.0.1" || sock === "::1" || sock === "::ffff:127.0.0.1";
+  const local = isLocal(req);
   const fwd = String(req.headers["x-forwarded-for"] ?? "").split(",").map((s) => s.trim()).filter(Boolean).at(-1);
   return local && fwd ? fwd : sock;
 }
@@ -203,6 +183,7 @@ class Limiter {
 const DEV = process.env.AETHER_DEV === "1";
 // i limiti si regolano dal pannello dell'amministratore
 const badLogins = new Limiter(() => (DEV ? 1e6 : game.num("loginFails")), 15 * 60_000);
+const oopsAll = new Limiter(() => 30, 60 * 60_000);
 const signups = new Limiter(() => (DEV ? 1e6 : game.num("signupsPerHour")), 60 * 60_000);
 
 // ------------------------------------------------------------ connessioni aperte (per il pannello)
@@ -266,58 +247,17 @@ function gate(a: AgentDoc): string | null {
   return null;
 }
 
-const social = installSocial(game);
-const irc = installIrc(game, social, (agentId, ev) => {
+const world = installWorld(game, (agentId, ev) => {
   for (const ws of sockets.get(agentId) ?? []) send(ws, { t: "irc", ev });
 });
-// la chat passa da Game.act come le altre azioni: «irc» (una riga scritta) e «ircSync» (ricollega le finestre)
-const socialAct = game.socialAct;
-game.socialAct = (agent, a, p) => {
-  if (a === "irc") return irc.input(agent, String(p.text ?? ""), String(p.where ?? "*"));
-  if (a === "ircSync") return irc.connected(agent), { ok: true };
-  return socialAct?.(agent, a, p) ?? null;
-};
-
-const zones = installZones(game);
-installBio(game, zones);
-const bbs = installBbs(game);
-const malware = installMalware(game, bbs);
-const orgs = installOrgs(game);
-const life = installLife(game, bbs);
-const citizens = installCitizens(game, zones, orgs);
-const stocks = installStocks(game, orgs);
-const fence = installFence(game);
-const startups = installStartups(game, orgs, citizens);
-installFronts(game, orgs);
-const intel = installIntel(game, orgs, citizens);
-const law = installLaw(game, orgs);
-const black = installBlackMarket(game, orgs);
-const scars = installScars(game, orgs);
-installSurprises(game, orgs);
-const domino = installDomino(game, orgs);
-const nemesis = installNemesis(game, orgs);
-const turf = installTurf(game, orgs, social);
-installLeaks(game, orgs);
-const longops = installLongOps(game, orgs, zones, citizens);
-const heist = installHeist(game, orgs);
-const den = installRooms(game);
-const crowd = installCrowd(game, orgs);
-const places = installPlaces(game, { orgs, zones, stocks, crowd });
-const shops = installShops(game, crowd);
-const block = installBlock(game, crowd, shops);
-const travel = installTravel(game, crowd, shops, block);
-const radio = installRadio(game, crowd, shops, block, travel);
-const site = installSite(game, orgs, crowd, shops, block, travel);
-const photo = installPhoto(game, crowd, shops, block, travel, radio, site);
-const bench = installBench(game, crowd, shops, block, travel);
-const agency = installAgency(game, crowd, shops, block, travel, site, bench);
-const away = installAway(game, orgs);
+const { irc, bbs, away, heist, travel } = world;
 
 const bbsAdminAct = bbs.adminAct;
 installAdmin(game, {
   dbPath: DB_PATH,
   startedAt: STARTED_AT,
   adminHandles: ADMIN_HANDLES,
+  faults,
   sessions(): AdminSession[] {
     return [...conns].map((c) => {
       const a = c.agentId ? game.agents.get(c.agentId) : null;
@@ -420,6 +360,7 @@ wss.on("connection", (ws, req) => {
     game.dirty.add(id);
   };
 
+  let oops = 0; // pagine rotte raccontate da questa connessione
   let authing = false; // un accesso alla volta: la verifica della chiave non blocca il server
   ws.on("message", (raw) => {
     // qualunque cosa arrivi dalla rete, al peggio si perde quel messaggio
@@ -517,6 +458,11 @@ wss.on("connection", (ws, req) => {
     if (msg.t === "do") {
       if (!agentId) return send(ws, { t: "res", id: msg.id, ok: false, error: "non autenticato" });
       if (typeof msg.a !== "string") return;
+      // una pagina che si è rotta sullo schermo di chi gioca: pochi all'ora, e da ogni connessione al massimo cinque
+      if (msg.a === "oops") {
+        if (oops++ < 5 && !oopsAll.blocked("*")) oopsAll.add("*"), faults.client(msg.p?.view, msg.p?.text);
+        return send(ws, { t: "res", id: msg.id, ok: true });
+      }
       const r = game.act(agentId, msg.a, msg.p ?? {});
       send(ws, { t: "res", id: msg.id, ...r });
       pushState(agentId, true);
@@ -574,30 +520,17 @@ function pushState(agentId: string, full = false) {
   game.dirty.delete(agentId);
 }
 
-/** I moduli che tengono uno stato proprio. */
-const modules = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away, heist, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency };
 function saveAll() {
   // un modulo che non riesce a salvare non deve impedirlo agli altri
-  for (const [name, m] of Object.entries(modules))
+  for (const [name, m] of Object.entries(world.keep))
     try {
       m.save();
     } catch (err) {
-      console.error(`AETHER · salvataggio di ${name} fallito:`, err);
+      faults.server(`salvataggio di ${name}`, err);
     }
+  faults.save();
   game.flush();
 }
-
-/** Un errore ripetuto a ogni battito riempirebbe il registro: lo stesso si scrive al più una volta al minuto. */
-const loggedAt = new Map<string, number>();
-function logOnce(where: string, err: unknown) {
-  const key = `${where} ${String(err)}`;
-  if (Date.now() - (loggedAt.get(key) ?? 0) < 60_000) return;
-  if (loggedAt.size > 200) loggedAt.clear();
-  loggedAt.set(key, Date.now());
-  console.error(`AETHER · errore in ${where}:`, err);
-}
-
-game.onFault = logOnce;
 
 let last = Date.now();
 let tickN = 0;
@@ -608,7 +541,7 @@ setInterval(() => {
     game.tick(t - last);
     if (tickN % 4 === 0) travel.tick();
   } catch (err) {
-    logOnce("tick", err);
+    faults.server("battito", err);
   }
   last = t;
   tickN += 1;
@@ -622,14 +555,14 @@ setInterval(() => {
       try {
         pushState(id);
       } catch (err) {
-        logOnce("stato", err);
+        faults.server("stato", err);
       }
   }
   if (tickN % FLUSH_TICKS === 0)
     try {
       saveAll();
     } catch (err) {
-      logOnce("salvataggio", err);
+      faults.server("salvataggio", err);
     }
 }, 250);
 
@@ -644,6 +577,8 @@ for (const sig of ["SIGINT", "SIGTERM"] as const)
 process.on("uncaughtException", (err) => {
   console.error("AETHER · errore non gestito, salvo e chiudo:", err);
   try {
+    faults.server("fuori da tutto (il server si è riavviato)", err);
+    faults.save(true); // per primo: se il resto non si salva, almeno si sa perché
     saveAll();
   } finally {
     process.exit(1);

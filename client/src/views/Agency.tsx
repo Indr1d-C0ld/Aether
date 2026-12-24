@@ -22,6 +22,8 @@ import { fmtN, Says, Tiny, type Say } from "./Travel.tsx";
 const TABS: Record<AgTab, string> = { ufficio: "Ufficio", casi: "Casi", pratiche: "Pratiche", schedario: "Schedario", attrezzi: "Attrezzi", registro: "Registro" };
 let lastTab: AgTab = "ufficio";
 let lastCase: string | null = null;
+/** Da un'altra pagina: apre l'agenzia sulla scheda giusta. */
+export const openAgency = (ctx: DeckCtx, tab: string) => (tab in TABS && ((lastTab = tab as AgTab), (lastCase = null)), ctx.go("agency"));
 
 export function AgencyPanel({ ctx }: { ctx: DeckCtx }) {
   const [v, setV] = useState<AgencyView | null>(null);

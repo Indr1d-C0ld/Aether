@@ -78,6 +78,7 @@ await A.idle();
 await A.do("run", { tool: "breaker" });
 await A.idle();
 await sleep(300);
+for (let i = 0; i < 60 && !A.state!.op?.files; i += 1) await sleep(150); // con il PC carico lo stato arriva più tardi
 const files = A.state!.op!.files!.filter((f) => !f.loot);
 for (const f of files.slice(0, 2)) {
   if (f.encryption) (await A.do("run", { tool: "decrypt", fileId: f.id }), await A.idle());

@@ -33,7 +33,7 @@ Palette di riferimento (da `client/src/styles.css`):
 | `npc/nyx.png`, `npc/kite.png`, `npc/moth.png`, `npc/razor.png`, `npc/warden-sable.png`, `npc/iris.png`, `npc/hound.png` | 64×64 (mostrate a 24) | create_image_pixflux | Ritratti a mezzo busto: hacker rossi con occhiali a specchio, cappuccio, impianti; analisti blu con cuffie e visori |
 | `people/p001.png` … `people/p100.png` | 64×64 | create_image_pixflux | Foto tessera dei cento cittadini dello schedario (prompt da `scripts/people-jobs.ts`) |
 | `crowd/c001.png` … `crowd/c365.png` | 64×64 | `scripts/faces/build.py` | Ritratti degli abitanti, ricavati dalle foto tessera: nessuna generazione PixelLab in più |
-| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 1732 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
+| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 1768 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
 
 ## I ritratti degli abitanti
 
@@ -77,6 +77,8 @@ Le schede e il laboratorio misurano 480×270 punti, raddoppiati a 960×540; tutt
 Anche l'agenzia (0.47.0) nasce dal codice: la strada del pedinamento, la facciata con le dodici finestre e il cruscotto, il mirino, le stanze al buio, l'ufficio con dieci attrezzi e trentuno arredi, le 112 figure degli indizi. I volti sono i ritratti degli abitanti.
 Le scene sono larghe 480 punti, raddoppiate; tutto sta in 256 colori. Comandi: `node scripts/scenes.ts tail …`, `stake …`, `lens …`, `torch …`, `office …`, `clues …`;
 `scripts/smoke-agency-art.ts` le controlla in ogni città, ora e tempo. `node scripts/agency-looks.ts` rilegge i ritratti e riscrive `shared/agency-looks.ts`.
+
+La stanza della pagina Oggi (0.48.0) è disegnata dal codice: `client/src/home-art.ts` per la stanza e i trentatré arredi, `client/src/today-icons.ts` per le ventiquattro icone di attività e umori. Comandi: `node scripts/scenes.ts home …` e `giorno …`.
 
 ## Le icone dei traguardi
 

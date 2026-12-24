@@ -111,8 +111,6 @@ function byPattern(s: string): { p: Pat; out: string; words: boolean } | null {
 function lookup(s: string): string | null {
   const hit = exact.get(s);
   if (hit !== undefined) return hit;
-  const found = byPattern(s);
-  if (found?.words) return found.out;
   // una frase scelta da un elenco e messa in maiuscolo dal server («Un ex dipendente»), o in minuscolo
   // («Commissione: portare via un file»)
   const c0 = s.charAt(0);
@@ -123,6 +121,13 @@ function lookup(s: string): string | null {
     const up = exact.get(c0.toUpperCase() + s.slice(1));
     if (up !== undefined && !/^[A-Z]{2}/.test(up)) return up.charAt(0).toLowerCase() + up.slice(1);
   }
+  // il punto in fondo lo mette il server: la frase intera senza punto vince su qualunque modello
+  if (s.length > 12 && s.endsWith(".") && !s.endsWith("..")) {
+    const bare = exact.get(s.slice(0, -1));
+    if (bare !== undefined) return `${bare}.`;
+  }
+  const found = byPattern(s);
+  if (found?.words) return found.out;
   // una frase nota con in fondo un importo («la linea canta di nuovo: 540 CR») o il punto messo dal server
   const tail = /^(.{8,}?)(: [\d.]+ CR|\.)$/s.exec(s);
   if (tail) {
@@ -130,6 +135,37 @@ function lookup(s: string): string | null {
     if (head !== null) return head + enNum(tail[2]!);
   }
   return found?.out ?? null;
+}
+
+/** Un elenco messo insieme dal server («è una donna; di mestiere fa: musicista; è nata a Orsini»): se ogni voce è nota. */
+function list(s: string): string | null {
+  if (!s.includes("; ") || SENTENCE.test(s) || exact.has(s)) return null;
+  const out: string[] = [];
+  for (const x of s.split("; ")) {
+    const tr = lookup(x.trim());
+    if (tr === null) return null;
+    out.push(tr);
+  }
+  return out.join("; ");
+}
+/** Pezzi messi in fila («Il primo disco: Al mercato hanno visto l'oggetto. Per dieci minuti.»): se ognuno, o un gruppo di vicini, è una frase esatta. */
+function row(s: string): string | null {
+  const parts = s.split(/((?<=[.!?…»:])\s+)/); // pezzo, spazio, pezzo…
+  if (parts.length < 3 || parts.length > 41 || exact.has(s)) return null;
+  let out = "";
+  for (let i = 0; i < parts.length; ) {
+    let j = parts.length - 1;
+    let hit: string | undefined;
+    for (; j >= i; j -= 2) {
+      const run = parts.slice(i, j + 1).join("");
+      hit = exact.get(run) ?? (run.endsWith(":") && exact.has(run.slice(0, -1)) ? `${exact.get(run.slice(0, -1))}:` : undefined);
+      if (hit !== undefined) break;
+    }
+    if (hit === undefined) return null;
+    out += hit + (parts[j + 1] ?? "");
+    i = j + 2;
+  }
+  return out;
 }
 
 const memo = new Map<string, string | null>();
@@ -140,7 +176,7 @@ const memo = new Map<string, string | null>();
 function translate(s: string): string | null {
   const hit = memo.get(s);
   if (hit !== undefined) return hit;
-  let out = lookup(s);
+  let out = list(s) ?? row(s) ?? lookup(s);
   // una riga d'elenco: «3. Prima di staccare…», «- …», «· …»
   const item = out === null ? /^(\d+[.)]|[-•·*])(\s+)(.+)$/s.exec(s) : null;
   if (item) {
@@ -151,6 +187,13 @@ function translate(s: string): string | null {
     const pieces = SPLITS.map((re) => s.split(re)).find((x) => x.length > 1) ?? [];
     if (pieces.length > 1) {
       let any = false;
+      // due periodi di un elenco sono una voce sola del catalogo: si ricuciono prima di tradurre
+      for (let i = 0; i < pieces.length; i += 1)
+        for (let j = pieces.length - 1; j > i; j -= 1) {
+          if (!exact.has(pieces.slice(i, j + 1).join(""))) continue;
+          pieces.splice(i, j - i + 1, pieces.slice(i, j + 1).join(""));
+          break;
+        }
       out = pieces
         .map((x) => {
           const core = x.trim();

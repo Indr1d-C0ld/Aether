@@ -1,6 +1,6 @@
 // Generato da scripts/badges/build.py: non modificare a mano.
 // Dove sta l'icona di ogni traguardo: foglio e riga (una colonna per grado); per le imprese, la casella.
-export const ACH_ROWS: Record<string, number> = { intrusione: 52, dati: 36, sociale: 68, difesa: 34, denaro: 19, contratti: 29, esplorazione: 64, sistemi: 37, giustizia: 31, mercato: 28, carriera: 35, imprese: 5 };
+export const ACH_ROWS: Record<string, number> = { intrusione: 52, dati: 36, sociale: 68, difesa: 34, denaro: 19, contratti: 29, esplorazione: 64, sistemi: 37, giustizia: 31, mercato: 28, carriera: 44, imprese: 5 };
 export const ACH_AT: Record<string, [string, number]> = {
   "t:proxy": ["intrusione", 0],
   "t:firewall": ["intrusione", 1],
@@ -426,15 +426,24 @@ export const ACH_AT: Record<string, [string, number]> = {
   "ag:hush": ["carriera", 23],
   "ag:podium": ["carriera", 24],
   "ag:coffee": ["carriera", 25],
-  "st:steps": ["carriera", 26],
-  "arc:medals": ["carriera", 27],
-  "arc:top": ["carriera", 28],
-  "$xp": ["carriera", 29],
-  "$fame": ["carriera", 30],
-  "$credits": ["carriera", 31],
-  "days": ["carriera", 32],
-  "a:buyTool": ["carriera", 33],
-  "a:buyHw": ["carriera", 34],
+  "td:aim": ["carriera", 26],
+  "td:full": ["carriera", 27],
+  "td:page": ["carriera", 28],
+  "td:areas": ["carriera", 29],
+  "td:big": ["carriera", 30],
+  "td:mixed": ["carriera", 31],
+  "td:note": ["carriera", 32],
+  "td:spot": ["carriera", 33],
+  "td:try": ["carriera", 34],
+  "st:steps": ["carriera", 35],
+  "arc:medals": ["carriera", 36],
+  "arc:top": ["carriera", 37],
+  "$xp": ["carriera", 38],
+  "$fame": ["carriera", 39],
+  "$credits": ["carriera", 40],
+  "days": ["carriera", 41],
+  "a:buyTool": ["carriera", 42],
+  "a:buyHw": ["carriera", 43],
 };
 export const FEAT_AT: Record<string, number> = {
   first: 0,

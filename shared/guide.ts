@@ -255,6 +255,7 @@ export const TAB_XP: Record<string, number> = {
 };
 /** A cosa serve una scheda, in una riga: si legge la prima volta che la si apre. */
 export const TAB_HINT: Record<string, string> = {
+  today: "La tua stanza e la tua giornata: gli oggetti con la spilla gialla hanno qualcosa per te, e le carte qui sotto ti portano nel posto giusto. Quando non sai che cosa fare, si comincia da qui.",
   shop: "Qui i crediti diventano strumenti e hardware. Il primo acquisto sensato: un Proxy Bypass per i rossi, un Forensics migliore per i blu. Più avanti, mercato nero, informazioni e taglie.",
   gateway: "Il tuo terminale. Ha un indirizzo e un log: se qualcuno ci entra, lo vedi qui.",
   career: "Traguardi, specializzazioni e statistiche. Quello che fai spesso ti riesce sempre meglio.",

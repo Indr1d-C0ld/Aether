@@ -89,6 +89,13 @@ function build(v: RoofView, key: string): Scene {
   s.develop();
   return (made = { key, s, sky, birds, cloth, blink, smoke, lx, sun });
 }
+/** Lo stesso panorama visto da dentro, per le finestre di casa: la parte ferma già finita, e dov'è il monumento. */
+export function outlook(v: RoofView): { px: Uint32Array; lx: number } {
+  const q = made;
+  const { s, lx } = build(v, "finestra");
+  made = q;
+  return { px: s.base, lx };
+}
 export function drawRoofs(g: G, v: RoofView, t: number): (Hit & { tag?: string })[] {
   const key = `${v.city}|${Math.floor(v.hour * 4)}|${v.weather}|${v.seed}`;
   const m = made?.key === key ? made : build(v, key);

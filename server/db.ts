@@ -52,6 +52,11 @@ export class Store {
     this.db.prepare("delete from docs where kind = ? and id = ?").run(kind, id);
   }
 
+  /** Quanto pesa ogni genere di documento, in byte (collaudo e pannello dell'amministratore). */
+  weigh(): { kind: string; n: number; bytes: number }[] {
+    return this.db.prepare("select kind, count(*) as n, sum(length(cast(data as blob))) as bytes from docs group by kind order by bytes desc").all() as { kind: string; n: number; bytes: number }[];
+  }
+
   transaction(fn: () => void) {
     this.db.exec("begin");
     try {
