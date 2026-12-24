@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.46.0](https://img.shields.io/badge/versione-0.46.0-39ff88)
+![Versione 0.46.1](https://img.shields.io/badge/versione-0.46.1-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -748,6 +748,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.46.1 | 24 dicembre 2026 | Foto senza parole: una foto di un appuntamento poteva restare senza didascalia e bloccare Davanzale e parte del mondo; ora la frase c'è sempre, e un pezzo che si rompe non ferma gli altri |
 | 0.46.0 | 24 dicembre 2026 | Cose rotte: un banco da riparatore. La gente porta radio, televisori, console e telefoni guasti, 24 apparecchi ognuno con il suo circuito; strumenti, stagno, lavori di quattro tipi, mercatino in piazza, discarica, mensola, sfida della settimana e un registro; 168 traguardi nuovi |
 | 0.45.0 | 24 dicembre 2026 | Istantanee: un telefono con Davanzale, dove 365 abitanti appendono le foto della loro giornata; una macchina fotografica con otto pellicole, tre indagini al giorno da risolvere guardando, messaggi, richieste, la mostra della settimana; 136 traguardi nuovi |
 | 0.44.0 | 24 dicembre 2026 | Sul posto: si entra di persona nelle sedi vere, 384 in 73 città, viste dall'alto; guardie, telecamere, serrature, divise e nascondigli, trenta trofei, commissioni, collaudi autorizzati e notti di guardia; 148 traguardi nuovi |

@@ -245,7 +245,7 @@ export function installNemesis(game: Game, orgs: Orgs) {
       if (p.move && state.nem[a.id]) move(a, state.nem[a.id]!);
       if (typeof p.calm === "number" && state.nem[a.id]) state.nem[a.id]!.calmSince = now() - p.calm * H;
       if (typeof p.favor === "string") offer(a, p.favor);
-      if (p.pulse) for (const f of game.onPulse) f();
+      if (p.pulse) game.beat();
       dirty = true;
       return { ok: true, data: view(a) };
     }

@@ -595,6 +595,8 @@ function logOnce(where: string, err: unknown) {
   console.error(`AETHER · errore in ${where}:`, err);
 }
 
+game.onFault = logOnce;
+
 let last = Date.now();
 let tickN = 0;
 setInterval(() => {

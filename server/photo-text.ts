@@ -58,7 +58,7 @@ export const SAYS: Record<string, string[]> = {
   karaoke: ["Chiedo scusa a chi abita di sopra.", "Il pubblico era in piedi. Se ne stava andando.", "Nota giusta, canzone sbagliata."],
   giochi: ["Un gettone solo, ho detto due ore fa.", "Il record è lì. Mi guarda.", "Ci ho lasciato mezzo stipendio in monetine."],
   foto: ["Ho aspettato venti minuti che si accendesse. Eccola.", "La luce giusta dura quanto un respiro.", "Una foto al giorno. Questa è quella di oggi."],
-  incontro: ["Con {a}. Avevamo detto dieci minuti.", "{a} dice che non viene bene in foto. Ha torto.", "Due caffè, tre ore, e {a}."],
+  incontro: ["Con {a}. Avevamo detto dieci minuti.", "{a} dice che non viene bene in foto. Ha torto.", "Due caffè, tre ore, e {a}.", "Un tavolo per due, e il telefono in tasca. Quasi sempre.", "Chi è arrivato prima ha scelto il posto. Male.", "Ci siamo detti tutto, tranne quello che dovevamo dirci."],
   ritrovo: ["Eravamo una folla. Nella macchinetta ci si stava in due.", "Serata di quelle che poi si raccontano.", "C'era anche {a}, e si vede."],
   corso: ["Alla mia età si impara ancora. A qualunque età, credo.", "Lezione due: ho già dimenticato la uno.", "Appunti presi benissimo, capiti dopo."],
   visita: ["Niente di grave. Ma guardate quante scatole.", "Tre al giorno, dopo i pasti. E riposo, dicono.", "Il medico dice di stare senza schermi. Vi saluto da qui."],

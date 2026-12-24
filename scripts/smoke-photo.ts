@@ -6,8 +6,9 @@ import type { GameState, ServerMsg } from "../shared/types.ts";
 import { ACTS } from "../shared/crowd.ts";
 import { CASE_IDS, FILM_IDS, ITEMS, LEAK_IDS, LIKES_DAY, LOOKS_MAX, MAINS, POSTS_DAY, ROLL, SAYS_DAY, SPECIES, THEMES, TWIN, WARM, judge, meets, partOf, type CaseKind, type FeedView, type PhotoView, type Pic, type PostRow, type Profile, type Reply, type Tag } from "../shared/photo.ts";
 import { ASKS, COMPLAINT, HASH, LATE, MSGS, REPLIES, SAYS, SAYS_PART, SAYS_SKY, SHOOTS, TAKEN, WARNED, WHERE } from "../server/photo-text.ts";
-import { petOf } from "../server/photo-gen.ts";
-import { RESIDENTS, TOWNS, residentById } from "../server/crowd-gen.ts";
+import { makePosts, petOf } from "../server/photo-gen.ts";
+import { RESIDENTS, TOWNS, agendaOf, residentById, tiesOf, townByName } from "../server/crowd-gen.ts";
+import { Game } from "../server/game.ts";
 
 const port = process.argv[2] ?? "7077";
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -74,6 +75,28 @@ async function bot(h: string, faction: "red" | "blue") {
 }
 const A = await bot("FOTO", "blue");
 const B = await bot("LENTE", "red");
+
+// ---- le giornate storte: qualunque cosa capiti a chiunque, la foto deve avere una frase (fino alla 0.46.0 gli
+// appuntamenti senza l'amico nell'inquadratura restavano muti, e con loro si fermava tutto il battito del mondo)
+{
+  const today = Math.floor(Date.now() / 86400_000);
+  const mute = new Map<string, number>();
+  let shot = 0;
+  for (const act of Object.keys(ACTS))
+    for (const named of [true, false]) {
+      const g = makePosts({ agenda: (r, d) => agendaOf(r, d, { city: r.city, trade: r.trade, job: r.job, extras: [{ day: d, from: 9, to: 21.5, act, place: act === "trasferta" ? TOWNS.find((t) => t.city !== r.city)!.city : "al bar sotto casa", ...(named ? { with: RESIDENTS[(RESIDENTS.indexOf(r) + 1) % RESIDENTS.length]!.name } : {}) }] }), townOf: (r) => townByName.get(r.city)!, jobOf: () => null, node: () => undefined, jailed: () => false, ties: (id) => tiesOf(id) } as Parameters<typeof makePosts>[0]);
+      for (const r of RESIDENTS)
+        try {
+          for (const p of g.postsOf(r, today)) if ((shot += 1) && (!p.text || /\{\w\}/.test(p.text) || !p.tags.length)) mute.set(act, (mute.get(act) ?? 0) + 1);
+        } catch {
+          mute.set(act, (mute.get(act) ?? 0) + 1);
+        }
+    }
+  check(`qualunque impegno capiti a chiunque, la sua foto ha una frase (${shot} foto)`, !mute.size && shot > 5000, [...mute].map(([a, n]) => `${a} ${n}`).join(" "));
+  const heard: string[] = [];
+  Game.prototype.beat.call({ onPulse: [() => { throw new Error("rotto"); }, () => heard.push("dopo")], onFault: (w: string, e: unknown) => heard.push(`${w}: ${(e as Error).message}`) } as unknown as Game);
+  check("un pezzo del mondo che si rompe non ferma quelli dopo", heard.join(" | ") === "battito: rotto | dopo", heard.join(" | "));
+}
 
 // ---- Davanzale
 await A.dev({ reset: 1, credits: 50_000 });

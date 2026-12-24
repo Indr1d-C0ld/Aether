@@ -7,6 +7,23 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.46.1",
+    date: "2026-12-24",
+    title: "Foto senza parole",
+    tags: ["correzioni"],
+    items: [
+      "Quando due abitanti si davano appuntamento, ogni tanto una loro foto restava senza didascalia, e Davanzale non si apriva più per tutti. Adesso le parole si trovano sempre.",
+      "Lo stesso inciampo fermava una parte del mondo: gli incarichi nuovi, i rivali, le piccole cose che succedono da sole. Ora, se un pezzo si rompe, gli altri vanno avanti.",
+    ],
+    en: {
+      title: "Lost for Words",
+      items: [
+        "When two residents arranged to meet, one of their photos sometimes ended up without a caption, and Windowsill stopped opening for everyone. Now they always find the words.",
+        "The same stumble was stopping part of the world: new jobs, rivals, the small things that happen on their own. Now, if one piece breaks, the others keep going.",
+      ],
+    },
+  },
+  {
     v: "0.46.0",
     date: "2026-12-24",
     title: "Cose rotte",

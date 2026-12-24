@@ -158,7 +158,9 @@ export function makePosts(wd: World) {
         const node = wd.jobOf(r) ? wd.node(wd.jobOf(r)!) : undefined;
         const base = SAYS[pic.k === "cielo" ? "cielo" : act] ?? SAYS.strada!;
         const lines = pic.k !== "strada" || act === "trasferta" || roll(`sk:${id}`) > 0.4 ? base : [...(SAYS_SKY[w] ?? []), ...SAYS_PART[partOf(h)]];
-        const text = of(friend || !lines.some((l) => l.includes("{a}")) ? lines : lines.filter((l) => !l.includes("{a}")), `tx:${id}`).replaceAll("{c}", pic.city).replaceAll("{o}", node?.org ?? "il posto").replaceAll("{a}", friend?.name ?? "").replaceAll("{n}", pic.pet?.name ?? "");
+        // senza un amico nella foto si tolgono le frasi che lo nominano; se non ne resta nessuna, va bene una frase da strada
+        const fit = friend ? lines : lines.filter((l) => !l.includes("{a}"));
+        const text = of(fit.length ? fit : SAYS.strada!, `tx:${id}`).replaceAll("{c}", pic.city).replaceAll("{o}", node?.org ?? "il posto").replaceAll("{a}", friend?.name ?? "").replaceAll("{n}", pic.pet?.name ?? "");
         const tags = [...new Set([of(HASH[pic.k === "cielo" ? "cielo" : act] ?? HASH.strada!, `ha:${id}`), ...(pic.k === "strada" || pic.k === "cielo" ? [SKY_TAG[w]] : [])].filter((x): x is string => Boolean(x)))];
         const pals = wd.ties(r.id).filter((x) => x.tie !== "vecchi conti").map((x) => residentById.get(x.id)!).filter((x) => x && x !== friend);
         out.push({ id, pid: r.id, at, act, city: pic.city, text, tags, pic, leak: (pic.items ?? []).findIndex((x) => (LEAK_IDS as string[]).includes(x)), pop: Math.round((6 + roll(`pop:${r.id}`) ** 2 * 150) * (0.6 + roll(`q:${id}`) * 0.9) * (pic.main === "bestia" ? 1.7 : pic.k === "tessere" ? 1.3 : 1)), says: saysFor(id, pic, at, r, pals, 4) });

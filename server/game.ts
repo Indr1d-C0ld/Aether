@@ -3347,7 +3347,7 @@ export class Game {
     if (t - this.meta.lastPulse > 45_000) {
       this.meta.lastPulse = t;
       this.wormTick();
-      for (const f of this.onPulse) f();
+      this.beat();
       this.pulse();
       this.dropLoot();
       this.fillBoard();
@@ -3581,6 +3581,19 @@ export class Game {
   /** Il riassunto di quello che è successo mentre era via (server/away.ts). */
   awayView: ((a: Agent) => import("../shared/away.ts").AwayReport | null) | null = null;
   onPulse: (() => void)[] = [];
+  /** Un pezzo del mondo che si rompe non deve fermare gli altri: il server lo scrive nel registro, le prove invece si fermano. */
+  onFault: (where: string, err: unknown) => void = (_where, err) => {
+    throw err;
+  };
+  /** Il battito: ognuno il suo, e se uno inciampa gli altri vanno avanti. */
+  beat() {
+    for (const f of this.onPulse)
+      try {
+        f();
+      } catch (err) {
+        this.onFault("battito", err);
+      }
+  }
   // barriere biometriche (server/bio.ts)
   bioKind: ((n: WNode) => string | null) | null = null;
   bioBlock: ((op: Op, agent: Agent, target: WNode) => string | null) | null = null;
