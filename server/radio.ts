@@ -1262,6 +1262,11 @@ export function installRadio(game: Game, crowd: ReturnType<typeof installCrowd>,
     },
     /** Per le prove. */
     state, view, signals, nets, nearby, clones: CLONES,
+    /** Un viaggio in treno già pagato (da chi, meglio non chiederlo). */
+    pass(a: AgentDoc) {
+      meOf(a).pass = true;
+      dirty = true;
+    },
   };
 }
 /** Che cosa si sa di chi ha scelto la parola, secondo la passione. */

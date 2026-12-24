@@ -358,6 +358,29 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Istantanee (0.45.0)
+
+**Perché.** La gente aveva una giornata, ma per vederla bisognava andare a cercarla. Una rete di fotografie la porta in tasca: ogni immagine dice dov'era qualcuno, a che ora, con che tempo e che cosa
+aveva sul tavolo. Ed è un gioco fatto di sguardi, che si fa in due minuti dal telefono e da soli.
+
+- **Regola di fondo.** Le foto non si inventano: nascono dall'agenda. `makePosts` (`server/photo-gen.ts`) guarda che cosa sta facendo ognuno dei 365 abitanti e ne ricava soggetto, luogo, ora, tempo, oggetti e
+  didascalia (`SHOOTS`, `SAYS`). È deterministico: la stessa giornata dà sempre le stesse 320 foto circa, e in memoria restano solo i gesti dei giocatori.
+- **Il server manda una descrizione, il client la disegna.** `Pic` pesa poche centinaia di byte; `developPhoto` la trasforma in 240×160 punti. Le strade, le botteghe e i mezzi sono gli stessi del resto del gioco, fermati a un istante.
+- **Che cosa sa il client.** Per disegnare la foto deve conoscerne la città, quindi chi legge i messaggi di rete può risolvere da sé l'indagine «dov'è stata scattata?». È una scelta: ci si imbroglia da soli, il compenso è piccolo e non
+  tocca gli altri. La risposta giusta, l'oggetto pericoloso e le domande da rifiutare restano invece sul server.
+- **La lente.** Sette cose che non dovevano finire in una foto (`LEAKS`), ognuna con una gemella innocua dallo stesso nome: va letta, non solo trovata. Cinque occhiate per foto, un'accusa sola. Avvisare dà fiducia, etica
+  e una conoscenza; approfittarne dà un vantaggio che esisteva già (accesso, badge, viaggio, turni, crediti) e prima o poi qualcuno capisce. Se nessuno interviene, dopo nove ore può accorgersene chi ha scattato.
+- **Proteggere conviene.** Coprire i volti, rifiutarsi di dire dove vive chi si nasconde, segnalare un raggiro: tutte e tre le cose pagano almeno quanto il contrario. Le tecniche si raccontano solo per l'effetto che hanno nel gioco.
+- **Il mirino.** `drawCam` disegna la scena viva; `readFrame` dice che cosa c'è dentro e dov'è il soggetto. Allo scatto il client manda posizione e istante, il server controlla che quelle cose potessero esserci in quel posto e a
+  quell'ora, poi giudica (`judge`): luce, momento, composizione, pellicola, e meno se è la copia di un'altra.
+- **Indagini.** Tre al giorno su sei generi. Fra le domande sul luogo, tre su dieci vengono da chi non dovrebbe saperlo: vince chi non risponde. Nella folla nessuno sta dietro a un altro (`place` in `street-art.ts`), e vale anche per la strada di tutti i giorni.
+- **Pubblico.** Chi guarda cresce con le stelle e cala piano. Tre foto al giorno, quaranta cuori, otto commenti: ci si passa ogni tanto, non ci si vive.
+- **Messaggi.** Uno ogni qualche ora, solo a chi è in linea; cinque sono raggiri. Chi non risponde non perde niente.
+- **Registro.** `PhotoBook` tiene conteggi, ore, cieli, luci, pellicole, cose fermate, città, animali e le ultime annotazioni: serve alla pagina e alle 34 serie di traguardi.
+
+**Il disegno.** Le nature morte sono modellate, non decorate: `sheet`, `oval` e `bowl` stendono piani e volumi con la loro luce, `sculpt` (`blob.ts`) fonde ellissi in un corpo solo per gli animali. Ogni foto resta entro 256 colori con tutte
+le pellicole (al massimo 207 misurati). La macchina fotografica misura 480×270 punti, raddoppiati a 960×540. Le foto si sviluppano una alla volta (`develop.ts`), così il muro scorre senza scatti.
+
 ## Sul posto (0.44.0)
 
 **Perché.** I nodi avevano un nome, una città, degli impiegati con i loro orari, ma restavano dietro uno schermo. Entrare di persona fa contare tutto quello che c'era già: l'ora della città, il tempo
@@ -515,8 +538,8 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 1200 traguardi (1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
-in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..6.py` sono gli oggetti, `engine.py` luce,
+**Le icone dei traguardi (0.39.0).** 1336 traguardi (1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..7.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
 - Le scritte dentro le icone non si traducono: solo numeri, sigle e nomi propri.
@@ -960,7 +983,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 24 dicembre 2026 (0.44.0).
+Aggiornato al 24 dicembre 2026 (0.45.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

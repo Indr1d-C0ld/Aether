@@ -87,6 +87,7 @@ export type AgentView = {
   crew: string | null; // sigla della crew
   travel: import("./travel.ts").TravelPulse; // in viaggio verso dove, e fino a quando
   site: import("./site.ts").SitePulse; // dentro una sede, un incarico, qualcosa da decidere
+  photo: import("./photo.ts").PhotoPulse | null; // messaggi da leggere e indagini aperte
   radio: import("./radio.ts").RadioPulse; // chi ti cerca nell'aria, e un incarico in corso
   cooldowns: Record<string, number>; // gadget: quando tornano pronti
   buffs: Record<string, number>; // effetti attivi (scadenza) o in attesa (contatore)

@@ -1183,7 +1183,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
     },
     /** Quello che serve alle stanze dei mestieri (server/places.ts). */
     api: {
-      row: streetRow, hourAt, plan: (r: Resident) => jobPlan(r, localDay(townOf(r).x, now())), unreachable, clock: (t: Town) => clockLabel(t.x, now()), meet, addTrust, met, trust, say, note, townOf, tradeOf, jobOf, jailed, slotNow, tiesNow, gift, near, extra, tonight, skyNow,
+      row: streetRow, hourAt, plan: (r: Resident) => jobPlan(r, localDay(townOf(r).x, now())), unreachable, clock: (t: Town) => clockLabel(t.x, now()), meet, addTrust, met, trust, say, note, townOf, tradeOf, jobOf, jailed, slotNow, tiesNow, gift, near, extra, tonight, skyNow, agenda, street,
       secret: (a: AgentDoc) => ((dirty = true), secret(a)),
       free(r: Resident) {
         delete over(r.id).jail;

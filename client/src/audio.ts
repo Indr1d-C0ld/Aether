@@ -313,6 +313,17 @@ export const sfx = {
     if (what === "tempo") tone(s.bus, 660, s.t, 0.02, 0.025, { type: "square", filter: 1600 });
     if (what === "sera") for (const [i, f] of [196, 233, 294, 349].entries()) tone(s.bus, f, s.t + i * 0.13, 0.4, 0.045, { type: "triangle" });
   },
+  /** La macchina fotografica: le tendine, la leva che riavvolge; e i rumori piccoli di Davanzale. */
+  photo: (what: "scatto" | "leva" | "cuore" | "lente" | "trovato" | "arriva") => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    if (what === "scatto") noise(s.bus, s.t, 0.018, 0.16, { type: "highpass", freq: 2200 }), noise(s.bus, s.t + 0.05, 0.03, 0.12, { type: "bandpass", freq: 1500 }), tone(s.bus, 140, s.t, 0.05, 0.08, { type: "square", slideTo: 70, filter: 900 });
+    if (what === "leva") for (let i = 0; i < 6; i += 1) noise(s.bus, s.t + i * 0.032, 0.014, 0.05, { type: "bandpass", freq: 1900 + i * 160 });
+    if (what === "cuore") tone(s.bus, 784, s.t, 0.07, 0.06, { type: "triangle" }), tone(s.bus, 1175, s.t + 0.07, 0.12, 0.06, { type: "triangle" });
+    if (what === "lente") tone(s.bus, 1480, s.t, 0.05, 0.035, { type: "sine", slideTo: 1760 });
+    if (what === "trovato") for (const [i, f] of [523, 659, 784, 1047].entries()) tone(s.bus, f, s.t + i * 0.06, 0.14, 0.055, { type: "triangle" });
+    if (what === "arriva") fm(s.bus, 1047, s.t, 0.14, 0.07, { ratio: 2, index: 1.1, decay: 0.1, sustain: 0.1, release: 0.08 }), fm(s.bus, 1319, s.t + 0.1, 0.18, 0.07, { ratio: 2, index: 1.1, decay: 0.12, sustain: 0.1, release: 0.1 });
+  },
   /** Uno scatto della manopola. */
   dial: () => {
     const s = sfxBusOrNull();

@@ -923,6 +923,12 @@ export function installSite(game: Game, orgs: ReturnType<typeof installOrgs>, cr
     },
     /** Per le prove. */
     state, view, nodesOf,
+    /** Una dritta su una sede, arrivata da un'altra parte (una foto, server/photo.ts). */
+    tip(a: AgentDoc, node: string, t: Tip, ms: number) {
+      const m = meOf(a);
+      (m.tips[node] ??= {})[t] = Math.max(m.tips[node]?.[t] ?? 0, now() + ms);
+      dirty = true;
+    },
   };
 }
 export const costOf = (id: ToolId, have: number) => (id === "grimaldelli" || id === "suole" ? TOOLS[id].cost * (have + 1) : TOOLS[id].cost);

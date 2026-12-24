@@ -7,6 +7,31 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.45.0",
+    date: "2026-12-24",
+    title: "Istantanee",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "Hai un telefono in tasca. Dentro c'è Davanzale, dove la gente appende le foto della sua giornata: circa trecento al giorno, da tutte le città. Chi le fa è davvero lì, a quell'ora, con quel tempo e con quella tazza sul tavolo. Puoi seguire, mettere un cuore, commentare, e a forza di gentilezze fare conoscenza.",
+      "La gente non guarda che cosa c'è sullo sfondo. Con la lente si toccano gli oggetti: una parola d'ordine su un foglietto, una tessera, i turni appesi al muro. Puoi avvisare chi ha sbagliato, o approfittarne.",
+      "E c'è una macchina fotografica. Nel mirino la scena è viva: aspetti che passi il tram, che il gatto si fermi, che la luce sia quella giusta. Otto pellicole, un teleobiettivo, ventitré cose da fermare. Si scatta in strada, dai tetti, nelle botteghe, dal finestrino.",
+      "Le foto migliori si appendono, si consegnano a chi le cerca o vanno alla mostra della settimana. Prima di pubblicare puoi coprire i volti: chi si riconosce, a volte, ti scrive.",
+      "Ogni giorno arrivano tre indagini da risolvere guardando: dov'è stata scattata, chi è nella folla, che cosa è stato ritoccato, qual è il gatto giusto. Non tutti quelli che chiedono «dove vive?» meritano una risposta.",
+      "Il registro disegna le tue ore, le tue città e i tuoi cieli, e ha un album con ventisette animali. I traguardi nuovi sono 136, ognuno con la sua icona: in tutto sono 1336.",
+    ],
+    en: {
+      title: "Snapshots",
+      items: [
+        "You have a phone in your pocket. On it is Windowsill, where people hang photos of their day: about three hundred a day, from every city. Whoever takes them is really there, at that hour, in that weather, with that cup on the table. You can follow, leave a heart, comment, and make friends one kindness at a time.",
+        "People don't check what's in the background. With the lens you tap on things: a password on a sticky note, a badge, the shift schedule on the wall. You can warn whoever slipped up, or take advantage.",
+        "And there's a camera. The scene in the viewfinder is alive: you wait for the tram to pass, for the cat to stop, for the right light. Eight films, a telephoto lens, twenty-three things to capture. You can shoot in the street, from the rooftops, in shops, out of the train window.",
+        "The best photos get hung up, handed to whoever is looking for them, or sent to the show of the week. Before posting you can cover the faces: people who recognize themselves sometimes write to you.",
+        "Every day brings three cases to solve by looking: where it was taken, who's in the crowd, what was retouched, which cat is the right one. Not everyone who asks “where do they live?” deserves an answer.",
+        "The registry charts your hours, your cities and your skies, and has an album with twenty-seven animals. There are 136 new achievements, each with its own icon: 1336 in all.",
+      ],
+    },
+  },
+  {
     v: "0.44.0",
     date: "2026-12-24",
     title: "Sul posto",

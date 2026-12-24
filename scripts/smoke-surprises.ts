@@ -171,10 +171,18 @@ check("ogni imprevisto conta", (red.state().me.counters["sur:seen"] ?? 0) >= 12)
 
 // ---- da soli: dopo i primi secondi di una connessione, uno fra quelli possibili lì e in quel momento
 await red.act("surprise", { dev: true, auto: true, chance: 1, roll: null });
-await connect(red);
-for (let i = 0; i < 40 && !red.state().op?.surprise; i += 1) await sleep(500);
-s = red.state().op?.surprise;
-check("gli imprevisti arrivano anche da soli, scelti fra quelli possibili qui (di giorno: niente controllo notturno)", Boolean(s) && ["admin", "rival", "reboot", "static"].includes(s!.kind));
+// con l'orologio veloce la traccia su due relè può chiudersi prima dei secondi di grazia: catena più lunga, e se cade si riprova
+const lunga = ["r-sable", "r-kiln", ...WORLD.nodes.filter((n) => n.kind === "relay" && !n.hidden && !["r-sable", "r-kiln"].includes(n.id)).slice(0, 2).map((n) => n.id), corp.id];
+s = undefined;
+for (let k = 0; k < 3 && !s; k += 1) {
+  if (red.state().op) await red.act("disconnect");
+  await red.act("devGrant", { cool: true });
+  await red.act("connect", { chain: lunga });
+  await sleep(500);
+  for (let i = 0; i < 90 && red.state().op && !red.state().op?.surprise; i += 1) await sleep(300);
+  s = red.state().op?.surprise;
+}
+check(`gli imprevisti arrivano anche da soli, scelti fra quelli possibili qui (di giorno: niente controllo notturno): ${s?.kind ?? (red.state().op ? "nessuno, ma la connessione c'è" : "connessione caduta")}`, Boolean(s) && ["admin", "rival", "reboot", "static"].includes(s!.kind));
 await red.act("surprise", { dev: true, auto: false });
 
 console.log(fails.length ? `\n${fails.length} FALLITI` : "\ntutto ok");

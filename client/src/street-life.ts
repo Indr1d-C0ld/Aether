@@ -5,6 +5,10 @@ import { hash, tone, type C, type Pix } from "./pix.ts";
 import type { Town } from "./towns-art.ts";
 
 export type Spot = { y: number; f: () => void };
+/** Quello che passa per strada adesso, e dove: lo riconosce chi fotografa (client/src/photo-art.ts). */
+export type Mark = { tag: string; x: number; y: number; w: number; h: number };
+export const marks: Mark[] = [];
+const mark = (tag: string, x: number, y: number, w: number, h: number) => { marks.push({ tag, x: x - w / 2, y: y - h, w, h }); };
 type Sort = "musica" | "piccioni" | "carretto" | "pallone" | "skate" | "pittura" | "scopa" | "carrozzina";
 
 /** Un ragazzo, alto diciotto. */
@@ -69,6 +73,7 @@ export function streetLife(s: Pix, v: { city: string; hour: number; weather: str
     const kit: Kit = { hat: cold ? "wool" : null };
     const add = (y: number, f: () => void) => out.push({ y, f });
     if (kind === "musica") {
+      mark("musica", x, base + 9, 22, 34);
       add(base + 8, () => {
         under(s, x, base + 8), person(s, x, base + 8, null, { pose: "guitar", frame: Math.floor(t / 210), seed: 60 + (z % 20), kit });
         stamp(s, "custodia", x + 17, base + 11, false, (q, X, Y) => { q.p(X - 7, Y - 3, 15, 4, "#2a1c1c"), q.p(X - 6, Y - 2, 13, 2, "#8c2c40"), q.p(X - 8, Y - 9, 15, 6, "#3a2828"), q.p(X - 7, Y - 8, 13, 4, "#6a2030"), q.p(X - 8, Y - 9, 15, 1, "#5a4038"); for (const [a, c] of [[-4, "#ffd23d"], [-1, "#d8dce8"], [1, "#ffd23d"], [4, "#c88a3c"], [2, "#e8c050"]] as const) q.dot(X + a, Y - 2 + (a & 1), c); });
@@ -77,6 +82,7 @@ export function streetLife(s: Pix, v: { city: string; hour: number; weather: str
       });
       if (n > 1) add(base + 6, () => (under(s, x + 36, base + 6), person(s, x + 36, base + 6, null, { pose: "stand", dir: -1, seed: 80 + (z % 15), kit })));
     } else if (kind === "piccioni") {
+      mark("piccioni", x, base + 13, 46, 14);
       // beccano, si alzano tutti insieme quando qualcuno si avvicina, fanno un giro e tornano
       for (let k = 0; k < 7; k += 1) {
         const q = hash(`p${k}${z}`);
@@ -93,6 +99,7 @@ export function streetLife(s: Pix, v: { city: string; hour: number; weather: str
         });
       }
     } else if (kind === "carretto") {
+      mark("carretto", x + 8, base + 9, 38, 48);
       const asia = town.script === "jp" || town.script === "cn" || town.script === "kr";
       const what = cold || (!asia && v.hour >= 17.5) ? "castagne" : asia ? "ramen" : v.weather === "sereno" || v.weather === "afa" ? "gelati" : "panini";
       const [c1, c2] = { castagne: ["#8c3a28", "#e8b45c"], ramen: ["#a82c34", "#f0e4c8"], gelati: ["#f0a0c0", "#f8f4ec"], panini: ["#d8a02c", "#d84a34"] }[what] as [string, string];
@@ -116,6 +123,7 @@ export function streetLife(s: Pix, v: { city: string; hour: number; weather: str
       });
       add(base + 10, () => (under(s, x + 34, base + 10), person(s, x + 34, base + 10, null, { pose: Math.floor(t / 5000) % 2 ? "cup" : "stand", dir: -1, seed: 30 + (Math.floor(t / 40000 + z) % 30), kit })));
     } else if (kind === "pallone") {
+      mark("pallone", x, base + 10, 50, 24);
       const T = 1500;
       const u = (t % T) / T;
       const go = Math.floor(t / T) % 2 ? 1 : -1;
@@ -129,8 +137,10 @@ export function streetLife(s: Pix, v: { city: string; hour: number; weather: str
       const dir = Math.floor((t + z) / T) % 2 ? 1 : -1;
       const sx = dir > 0 ? -20 + u * (W + 40) : W + 20 - u * (W + 40);
       const jump = Math.max(0, Math.sin(((t + z) % 2600) / 2600 * Math.PI * 6)) * (((t + z) % 2600) < 433 ? 9 : 0);
+      mark("skate", sx, base + 11, 18, 34);
       add(base + 11, () => { under(s, sx, base + 11, 6), stamp(s, "tavola", sx, base + 11 - jump, dir < 0, (q, X, Y) => (q.p(X - 6, Y - 2, 13, 1, "#d84a8c"), q.dot(X - 7, Y - 3, "#d84a8c"), q.dot(X + 7, Y - 3, "#d84a8c"), q.p(X - 5, Y - 1, 2, 2, "#f0f0e0"), q.p(X + 4, Y - 1, 2, 2, "#f0f0e0"))), kid(s, sx, base + 8 - jump, z >>> 3, 0, dir, "skate"); });
     } else if (kind === "pittura") {
+      mark("pittura", x + 8, base + 8, 34, 34);
       add(base + 7, () => {
         under(s, x, base + 7), under(s, x + 17, base + 7, 5);
         stamp(s, `tela${z % 3}`, x + 17, base + 8, false, (q, X, Y) => {
@@ -141,12 +151,14 @@ export function streetLife(s: Pix, v: { city: string; hour: number; weather: str
       });
     } else if (kind === "scopa") {
       const sx = x + Math.sin(t / 9000) * 16;
+      mark("scopa", sx, base + 8, 20, 32);
       add(base + 8, () => (under(s, sx, base + 8), person(s, sx, base + 8, null, { pose: "sweep", frame: Math.floor(t / 260), dir: Math.cos(t / 9000) > 0 ? 1 : -1, seed: 140 + (z % 9), kit: { coat: "gilet", hat: "cap" } })));
     } else {
       const T = 62000;
       const dir = z % 2 ? 1 : -1;
       const u = ((t + (z % 9000) + T * 0.4) % T) / T;
       const sx = dir > 0 ? -30 + u * (W + 60) : W + 30 - u * (W + 60);
+      mark("carrozzina", sx + dir * 8, base + 8, 34, 32);
       add(base + 7, () => {
         under(s, sx, base + 7), under(s, sx + dir * 16, base + 7, 6);
         const c = ["#3c6ca8", "#b84a5c", "#4a8c6c"][z % 3]!;
@@ -176,6 +188,7 @@ export function twoWheels(s: Pix, v: { city: string; hour: number; weather: stri
   const x = Math.round(dir > 0 ? -30 + (c / dur) * (W + 60) : W + 30 - (c / dur) * (W + 60));
   const col = ["#d84a4a", "#3c9cc8", "#f0c040", "#5cb07a", "#e8e4d8", "#e07ab0"][(z >>> 4) % 6]!;
   under(s, x, y, 14, 0.5);
+  if (!scooter) mark("bici", x, y, 30, 32);
   if (scooter) {
     person(s, x - dir * 3, y - 6, null, { pose: "type", dir, seed: 170 + (z % 20), kit: { hat: "moto", bag: z % 2 ? "#e8743c" : null } });
     stamp(s, `vespa${col}`, x, y, dir < 0, (q, X, Y) => {

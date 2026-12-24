@@ -465,7 +465,7 @@ const parts: Record<string, (a: Bot, go: (city: string) => Promise<RadioView>) =
       const cr = (await a.dev({ credits: 1000 })).me && 1000;
       const ans = Object.fromEntries(v.quiz!.map((q, i) => [q.id, t === TOWNS[0] ? (key[i]! + 1) % 3 : key[i]!]));
       r = await a.rf("report", { ans });
-      await sleep(60);
+      for (let i = 0; i < 50 && a.state().me.credits <= cr; i += 1) await sleep(60);
       if (!r.ok || a.state().me.credits <= cr) bad.push(`rapporto: ${r.error}`);
       if (t === TOWNS[0] && !r.bad) bad.push("tutto sbagliato e nessuno se n'è accorto");
       if (r.gains?.some((g) => g.startsWith("reputazione +10"))) full += 1;

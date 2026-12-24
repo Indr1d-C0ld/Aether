@@ -2978,6 +2978,7 @@ export class Game {
       crew: this.crewOf?.(a) ?? null,
       travel: this.travelPulse?.(a) ?? null,
       site: this.sitePulse?.(a) ?? null,
+      photo: this.photoPulse?.(a) ?? null,
       radio: this.radioPulse?.(a) ?? null,
       cooldowns: a.cooldowns ?? {},
       buffs: a.buffs ?? {},
@@ -3570,6 +3571,7 @@ export class Game {
   freeRide: ((agent: Agent, use: boolean) => boolean) | null = null;
   // l'etere (server/radio.ts): chi ti cerca nell'aria, e un incarico in corso
   sitePulse: ((agent: Agent) => import("../shared/site.ts").SitePulse) | null = null;
+  photoPulse: ((agent: Agent) => import("../shared/photo.ts").PhotoPulse) | null = null;
   radioPulse: ((agent: Agent) => import("../shared/radio.ts").RadioPulse) | null = null;
   crowdOnline: (() => CrowdUser[]) | null = null;
   crowdPm: ((agent: Agent, handle: string) => { name: string; trust: number; first: boolean } | null) | null = null;

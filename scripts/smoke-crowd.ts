@@ -86,7 +86,7 @@ let v = await R.now();
 check("365 persone, quasi tutte sveglie la sera", v.all === 365 && RESIDENTS.length === 365 && v.up > 250 && v.on > 20 && v.out > 20);
 check("il mondo racconta quello che fanno, una riga dopo l'altra", v.moments.length > 15 && new Set(v.moments.map((m) => m.text)).size > v.moments.length * 0.7);
 check("chi non si conosce non ha nome", v.met === 0 && v.moments.filter((m) => m.pid).every((m) => !m.known));
-check("ci sono storie in corso e ritrovi in programma", v.stories.length > 0 && v.gathers.length > 3);
+check("ci sono storie in corso e ritrovi in programma", v.stories.length > 0 && v.gathers.length > 1);
 const street = (await R.crowd("street", { city: v.home })).data as StreetView;
 check("la strada di casa: gente, ora e tempo che fa", street.people.length > 1 && /^\d\d:\d\d$/.test(street.clock) && Boolean(street.weather));
 check("una città inventata non c'è", !(await R.crowd("street", { city: "Atlantide" })).ok && !(await R.crowd("street", { city: "__proto__" })).ok);

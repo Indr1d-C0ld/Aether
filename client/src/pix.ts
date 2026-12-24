@@ -111,6 +111,10 @@ const PLAB = PALETTE.map(lab);
 const LUT = new Int32Array(262144).fill(-1);
 /** Il colore della palette più vicino. Il conto si fa una volta sola per ogni gradazione incontrata. */
 export function snap(r: number, g: number, b: number): number {
+  // una luce oltre il bianco resta bianca, invece di diventare un punto nero
+  if (r > 255) r = 255;
+  if (g > 255) g = 255;
+  if (b > 255) b = 255;
   const k = ((r >> 2) << 12) | ((g >> 2) << 6) | (b >> 2);
   const v = LUT[k]!;
   if (v >= 0) return v;

@@ -16,6 +16,8 @@ type G = Pick<CanvasRenderingContext2D, "createImageData" | "putImageData">;
 export type SceneView = {
   kind: Kind; style: Style; cls: "seconda" | "prima" | "senza"; city: string; hour: number; at: number; weather: Weather; trip: TripView | null;
   me: number; pick: string | null; line: string;
+  /** solo quello che si vede dal vetro, senza il mezzo: è la vista di chi fotografa */
+  pane?: boolean;
 };
 const SPEED: Record<Kind, number> = { treno: 170, nave: 46, aereo: 260 };
 const EASE: Record<Kind, number> = { treno: 9, nave: 12, aereo: 15 };
@@ -185,7 +187,7 @@ export function drawTrip(g: G, v: SceneView, now: number): Hit[] {
   const ck = `${v.style}|${v.cls}|${Math.round(hour * 3)}|${weather}|${v.line}`;
   const fresh = !last || last.seed !== w.seed || Math.abs(last.S - p.S) > 900 || Math.abs(last.h - hour) > 1;
   last = { seed: w.seed, S: p.S, h: hour };
-  if (car?.key !== ck) {
+  if (!v.pane && car?.key !== ck) {
     s.live = false;
     s.self = 0;
     s.depth = 0;
@@ -196,8 +198,6 @@ export function drawTrip(g: G, v: SceneView, now: number): Hit[] {
     s.develop();
     car = { key: ck, car: c, mask };
   }
-  const { car: C, mask } = car;
-
   // ---- fuori
   setBudget(fresh ? 40 : 1);
   s.live = true;
@@ -247,7 +247,10 @@ export function drawTrip(g: G, v: SceneView, now: number): Hit[] {
   const dark = v.kind === "treno" && tunnel(s, w, p.S, now);
   storm(s, weather, now, p.speed, dark ? null : sky);
 
+  if (v.pane) { s.live = false; s.flush(g); return hits; }
+
   // ---- il mezzo
+  const { car: C, mask } = car!;
   const jolt = v.kind === "treno" ? (p.speed > 0.2 && Math.sin(p.S / 61) > 0.93 ? 1 : 0) : v.kind === "nave" ? Math.round(Math.sin(now / 1900) * 1.2) : p.alt > 0.2 ? Math.round(Math.sin(now / 2600) * 1.6) : 0;
   const { base } = s;
   for (let y = 0; y < TH; y += 1) { const Y = y + jolt; if (Y < 0 || Y >= TH) continue; for (let x = 0, i = y * TW, o = Y * TW; x < TW; x += 1, i += 1, o += 1) if (mask[i]) out[o] = base[i]!; }

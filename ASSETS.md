@@ -33,7 +33,7 @@ Palette di riferimento (da `client/src/styles.css`):
 | `npc/nyx.png`, `npc/kite.png`, `npc/moth.png`, `npc/razor.png`, `npc/warden-sable.png`, `npc/iris.png`, `npc/hound.png` | 64×64 (mostrate a 24) | create_image_pixflux | Ritratti a mezzo busto: hacker rossi con occhiali a specchio, cappuccio, impianti; analisti blu con cuffie e visori |
 | `people/p001.png` … `people/p100.png` | 64×64 | create_image_pixflux | Foto tessera dei cento cittadini dello schedario (prompt da `scripts/people-jobs.ts`) |
 | `crowd/c001.png` … `crowd/c365.png` | 64×64 | `scripts/faces/build.py` | Ritratti degli abitanti, ricavati dalle foto tessera: nessuna generazione PixelLab in più |
-| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 1200 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
+| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 1336 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
 
 ## I ritratti degli abitanti
 
@@ -66,11 +66,15 @@ Anche le sedi (0.44.0) le disegna il codice: pavimenti, muri, 113 arredi, person
 La scena misura 480×270 punti, raddoppiati a 960×540, al massimo 256 colori. Comandi: `node scripts/scenes.ts site …`, `blue …`, `props …`, `minis …`, `sicons …`, `shelf …`;
 `scripts/smoke-site-art.ts` controlla tutti e trenta i mestieri, di notte e di giorno.
 
+Le fotografie del telefono (0.45.0) nascono dal codice come tutto il resto: nove tavoli, 38 oggetti, 37 soggetti, 27 animali, i tetti, le cornici dei finestrini, otto pellicole, la macchina fotografica e le scatole dei rullini.
+Ogni foto misura 240×160 punti e sta in 256 colori; il mirino 480×270, raddoppiati a 960×540. Le fototessere usano i ritratti degli abitanti. Comandi: `node scripts/scenes.ts photos …`, `cam …`, `films …`;
+`scripts/smoke-photo-art.ts` sviluppa due giornate intere e controlla oggetti, animali, pellicole e folla.
+
 ## Le icone dei traguardi
 
 `python3 scripts/badges/build.py` rifà i dodici fogli di `ach/` e `client/src/ach-data.ts` in una quindicina di secondi; con `--poster FILE`
 scrive invece una tavola con tutte le icone (`docs/img/traguardi.png`). Che cosa si vede in ognuna sta in `scripts/badges/plan.py`,
-gli oggetti in `things1.py` … `things5.py`, luce e cornici in `engine.py`. Va rilanciato quando si aggiunge o si rinomina una serie di
+gli oggetti in `things1.py` … `things7.py`, luce e cornici in `engine.py`. Va rilanciato quando si aggiunge o si rinomina una serie di
 `shared/achievements.ts`. Servono Python 3 con numpy, scipy e Pillow, e Node per leggere i nomi delle serie.
 
 Costo stimato: circa 30-45 generazioni PixelLab

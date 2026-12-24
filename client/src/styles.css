@@ -6810,3 +6810,537 @@ button.trip-key {
     width: 100%;
   }
 }
+
+/* ------------------------------------------------------------------ il telefono: Davanzale, macchina, indagini, messaggi */
+.ph-photo {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  background: #0b0c12;
+  border: 1px solid var(--line-hi);
+  overflow: hidden;
+}
+.ph-photo canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  opacity: 0;
+}
+.ph-photo canvas.ready {
+  opacity: 1;
+  animation: ph-bagno 0.5s steps(5);
+}
+.ph-photo.fresh canvas.ready {
+  animation: ph-bagno 1.7s steps(9);
+}
+@keyframes ph-bagno {
+  from {
+    opacity: 0;
+    filter: brightness(2.2) saturate(0);
+  }
+}
+.ph-wait {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.ph-open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.ph-spot {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  min-width: 24px;
+  min-height: 24px;
+}
+button.ph-spot {
+  cursor: pointer;
+}
+button.ph-spot:hover,
+button.ph-spot:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 0;
+}
+.ph-spot.on {
+  outline: 2px solid var(--amber);
+}
+.ph-spot.off {
+  outline: 1px dotted var(--dim);
+}
+.ph-spot.bad {
+  outline: 2px solid var(--red);
+}
+.ph-bar {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ph-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin: 0;
+}
+.ph-tags > .t-cyan {
+  margin-right: 5px;
+}
+button.chip {
+  min-height: 26px;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+button.chip:hover {
+  color: var(--ink);
+}
+.ph-post {
+  display: grid;
+  grid-template-columns: minmax(0, 482px) minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  align-items: start;
+}
+.ph-side {
+  display: grid;
+  gap: 9px;
+  align-content: start;
+  min-width: 0;
+}
+.ph-side header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.ph-who {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ph-who:disabled {
+  cursor: default;
+}
+.ph-who:not(:disabled):hover b {
+  text-decoration: underline;
+}
+.ph-who > span:last-child {
+  display: grid;
+}
+.ph-who .face {
+  width: 48px;
+  height: 48px;
+}
+.ph-ava {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--line-hi);
+  background: var(--panel-2);
+  color: var(--dim);
+  font-size: 24px;
+}
+.ph-ava.mine {
+  color: var(--amber);
+}
+.ph-text {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.35;
+}
+.ph-like.on span {
+  color: var(--red);
+}
+.ph .btn.on.ph-like {
+  border-color: var(--red);
+}
+.ph-lens {
+  display: grid;
+  gap: 7px;
+  justify-items: start;
+  padding: 9px 11px;
+  border-left: 2px solid var(--amber);
+  background: var(--panel-2);
+}
+.ph-lens p {
+  margin: 0;
+}
+.ph-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  width: 100%;
+}
+.ph-opts .btn {
+  flex: 1 1 150px;
+  max-width: 340px;
+}
+.ph-says,
+.ph-notes,
+.ph-log {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  line-height: 1.35;
+}
+.ph-says {
+  padding-left: 10px;
+  border-left: 1px solid var(--line-hi);
+}
+.ph-link {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cyan);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.ph-more {
+  justify-self: center;
+  min-width: 200px;
+  min-height: 44px;
+}
+.ph-card,
+.ph-letter {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 12px;
+  border: 1px solid var(--line);
+}
+.ph-letter.open {
+  border-color: var(--line-hi);
+}
+.ph-letter .face-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.ph-letter .face {
+  width: 48px;
+  height: 48px;
+}
+.ph-letter .btn {
+  height: auto;
+  padding: 8px 14px;
+  line-height: 1.3;
+  white-space: normal;
+}
+.ph-card > div,
+.ph-letter > div {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+.ph-card p,
+.ph-letter p {
+  margin: 0;
+}
+.ph-name {
+  margin: 0;
+  font-size: 20px;
+}
+.ph-in,
+.ph-out {
+  justify-self: start;
+  max-width: 62ch;
+  padding: 7px 11px;
+  background: var(--panel-2);
+  line-height: 1.4;
+}
+.ph-out {
+  justify-self: end;
+  border: 1px solid var(--line-hi);
+  background: none;
+  color: var(--amber);
+}
+/* la macchina */
+.ph-cam {
+  position: relative;
+  max-width: 960px;
+  width: 100%;
+  margin-inline: auto;
+}
+.ph-cam canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  image-rendering: pixelated;
+  background: #07080c;
+  touch-action: none;
+  cursor: crosshair;
+}
+.ph-cam canvas:focus-visible {
+  outline: 2px solid var(--amber);
+}
+.ph-err {
+  position: absolute;
+  inset: 0 0 40%;
+  display: grid;
+  place-items: center;
+}
+.ph-under {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 14px;
+  max-width: 960px;
+  width: 100%;
+  margin-inline: auto;
+}
+.ph-seen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 10px;
+  flex: 1 1 260px;
+  min-height: 44px;
+  align-content: center;
+}
+.ph-fire {
+  min-width: 150px;
+}
+.ph-films {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 6px;
+  margin: 6px 0;
+}
+.ph-films .sito-item > small {
+  flex: none;
+  text-align: right;
+}
+.ph-films .rf-grow {
+  display: grid;
+  gap: 1px;
+}
+.ph-stars {
+  font-size: 22px;
+  letter-spacing: 3px;
+}
+.ph-hang {
+  display: grid;
+  gap: 8px;
+}
+.ph-hang label {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  margin: 0;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.ph-hang input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--amber);
+  flex: none;
+}
+.ph-roll {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 6px;
+}
+.ph figure {
+  margin: 0;
+}
+.ph-roll figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 13px;
+}
+.ph-roll .on .ph-photo {
+  border-color: var(--amber);
+}
+.ph-small {
+  max-width: 242px;
+}
+/* le indagini */
+.ph-cases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.ph-case {
+  display: grid;
+  gap: 12px;
+}
+.ph-big {
+  max-width: 722px;
+}
+.ph-line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.ph-pano {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ph-pano .ph-photo:first-child {
+  border-right: 0;
+}
+.ph-pano .ph-photo:last-child {
+  border-left: 0;
+}
+.ph-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.ph-grid.six {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ph-pick.on .ph-photo {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 1px var(--amber);
+}
+.ph-pick.good .ph-photo {
+  border-color: var(--green);
+}
+.ph-pick.bad .ph-photo {
+  border-color: var(--red);
+}
+.ph-pick.cut {
+  opacity: 0.32;
+}
+.ph-towns {
+  display: grid;
+  gap: 8px;
+}
+.ph-towns .btn {
+  min-height: 32px;
+  padding-inline: 8px;
+}
+/* il registro */
+.ph-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 84px;
+  margin: 6px 0;
+  border-bottom: 1px solid var(--line-hi);
+}
+.ph-chart i {
+  flex: 1 1 0;
+  max-width: 26px;
+  background: var(--cyan);
+}
+.ph-chart i.gold {
+  background: var(--amber);
+}
+.ph-chart i.night {
+  background: var(--violet);
+}
+.ph-chart.hours i {
+  max-width: none;
+}
+.ph-axis {
+  margin-top: -4px;
+}
+.ph-pets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(122px, 1fr));
+  gap: 8px;
+  margin: 6px 0;
+}
+.ph-pets figcaption {
+  font-size: 12px;
+  line-height: 1.25;
+}
+.ph-blank {
+  display: grid;
+  place-items: center;
+  border-style: dashed;
+  color: var(--line-hi);
+  font-size: 28px;
+}
+@media (max-width: 899px) {
+  .ph-post,
+  .ph-line {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ph-post {
+    padding: 0 0 14px;
+    border: 0;
+    border-bottom: 1px solid var(--line-hi);
+  }
+}
+@media (max-width: 600px) {
+  .ph-cases,
+  .ph-grid.six {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ph-cases {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ph-grid:not(.six),
+  .ph-pano {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ph-pano .ph-photo {
+    border: 1px solid var(--line-hi) !important;
+  }
+  .ph-roll {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .ph-places {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+  }
+  .ph-places .btn {
+    flex: none;
+  }
+  .ph-cam {
+    overflow: hidden;
+  }
+  .ph-cam canvas {
+    width: 150%;
+    transform: translateX(var(--pan));
+  }
+  .ph-pets {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .ph-fire {
+    flex: 1 1 100%;
+    min-height: 52px;
+  }
+  .ph-under .rf-row {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-photo canvas.ready {
+    animation: none;
+  }
+}

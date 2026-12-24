@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ACTS, HAND, HOW, HELP_COST, DRINK_COST, TRUST, WEATHER, trustName, type CrowdNow, type GatherRow, type How, type Moment, type NodeCrowd, type PersonView, type StoryRow, type StreetRow, type StreetView } from "../../../shared/crowd.ts";
 import { fmtCr } from "../../../shared/rules.ts";
 import { net } from "../net.ts";
+import { closedTabs } from "../../../shared/guide.ts";
 import { sfx } from "../audio.ts";
 import { Art, art } from "../art.tsx";
 import { STREET_H, drawStreet, streetWidth, type Hit } from "../street-art.ts";
@@ -29,11 +30,15 @@ export const radioWanted = () => { const b = band; band = null; return b; };
 let door: { tab: string; node?: string } | null = null;
 export const openSite = (ctx: DeckCtx, tab: string, node?: string) => ((door = { tab, node }), window.dispatchEvent(new CustomEvent("aether:site", { detail: door })), ctx.go("site"));
 export const siteWanted = () => { const b = door; door = null; return b; };
+/** Il telefono, sulla scheda che serve, e magari sul davanzale di una persona. */
+let pocket: { tab: string; who?: string } | null = null;
+export const openPhoto = (ctx: DeckCtx, tab: string, who?: string) => ((pocket = { tab, who }), window.dispatchEvent(new CustomEvent("aether:photo")), ctx.go("photo"));
+export const photoWanted = () => { const b = pocket; pocket = null; return b; };
 export const wantStreet = (city: string) => (wanted = city);
 /** Chi guarda una strada può entrare nel palazzo della stessa città. */
 const BV = "aether:block";
 export const openBlock = (city: string) => window.dispatchEvent(new CustomEvent(BV, { detail: city }));
-const ago = (ms: number) => (ms < 60_000 ? "adesso" : ms < 3600_000 ? `${Math.floor(ms / 60_000)} min fa` : `${Math.floor(ms / 3600_000)} h fa`);
+export const ago = (ms: number) => (ms < 60_000 ? "adesso" : ms < 3600_000 ? `${Math.floor(ms / 60_000)} min fa` : `${Math.floor(ms / 3600_000)} h fa`);
 const within = (ms: number) => (ms < 3600_000 ? `fra ${Math.max(1, Math.round(ms / 60_000))} min` : `fra ${Math.round(ms / 3600_000)} h`);
 const hhmm = (h: number) => `${String(Math.floor(h) % 24).padStart(2, "0")}:${String(Math.round((h % 1) * 60) % 60).padStart(2, "0")}`;
 
@@ -208,6 +213,12 @@ export function CityPanel({ now, ctx }: { now: CrowdNow; ctx: DeckCtx }) {
               <button className="btn block-door" onClick={() => (sfx.click(), openSite(ctx, "palazzi"))}>
                 <span>Le sedi di chi conta</span>
                 <small className="faint">porte vere, guardie vere: si entra di giorno o di notte</small>
+              </button>
+            ) : null}
+            {ctx.state.me.radio?.city === v.city && !closedTabs(ctx.state).includes("photo") ? (
+              <button className="btn block-door" onClick={() => (sfx.click(), openPhoto(ctx, "macchina"))}>
+                <span>Tira fuori la macchina</span>
+                <small className="faint">la strada, i tetti, le botteghe aperte: si inquadra e si scatta</small>
               </button>
             ) : null}
             <ShopDoors city={v.city} shops={v.shops} />
@@ -603,6 +614,13 @@ export function PersonHost({ ctx }: { ctx: DeckCtx }) {
             <p className="faint" style={{ margin: 0, fontSize: 13 }}>
               Scegli come attaccare discorso: quello che dice fa capire che tipo è.
             </p>
+          )}
+          {closedTabs(ctx.state).includes("photo") ? null : (
+            <div>
+              <button className="btn small" onClick={() => (sfx.click(), setId(null), openPhoto(ctx, "davanzale", p.id))}>
+                Le sue foto
+              </button>
+            </div>
           )}
           {p.plan ? (
             <div className="who-plan">

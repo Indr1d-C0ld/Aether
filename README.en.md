@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.44.0](https://img.shields.io/badge/version-0.44.0-39ff88)
+![Version 0.45.0](https://img.shields.io/badge/version-0.45.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -28,7 +28,7 @@ page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/relea
 The game is played in **Italian** or **English**, and players who picked either language share the same world at the
 same time. The server writes in Italian; each English client translates what it shows (interface, rules, achievements,
 and everything the world writes: mail, notifications, contracts, the Chronicle, residents, BBSes) with a catalog of
-about 5,800 phrases and 1,800 templates. Only IRC stays as people write it. How it works:
+about 12,000 phrases and 2,900 templates. Only IRC stays as people write it. How it works:
 [DESIGN.md, «Due lingue nello stesso mondo»](DESIGN.md) (in Italian).
 
 ## How it plays
@@ -253,6 +253,33 @@ and pick up the next day. Open it from On Site. It's all made up: nothing writte
 
 ![A night on guard at Traffic Control](docs/img/ronda.jpg)
 
+### Snapshots
+
+The phone in your pocket has **Windowsill** on it, where people hang photos of their day: about 320 a day, from 73 cities. They aren't random pictures: whoever takes them is a resident
+who really is there at that moment, at that hour, in that weather. Open it from Phone, from a city's street or from a person's card.
+
+![Twelve photos from Windowsill: streets, tables, animals, a train window, four booth photos, rooftops, a bar](docs/img/davanzale.png)
+
+- **The wall.** The whole world, people you follow, your city, your own. Leave hearts, comment in whatever tone feels right, and after a few kindnesses you really get to know each other:
+  they end up in your contacts, with everything that follows.
+- **What wasn't meant to be seen.** There are 38 objects on people's tables, and seven of them spell trouble: a password on a sticky note, a badge, the guard shifts. You find them with the lens.
+  Then you choose: warn the photographer, take advantage, or pretend you saw nothing. Warning people pays at least as well as exploiting them.
+- **The camera.** The viewfinder looks at a living scene: the tram goes by, the cat stops, the light changes. Five stars take the right moment, composition, hour and film. Shoot in the
+  street, from the rooftops, in open shops, and from the windows of trains, ships and planes.
+- **Eight films and a telephoto lens.** Black and white, sepia, night, slide, neon, infrared, instant: each one is at its best with a different subject or sky.
+- **What to do with them.** Hang them (three a day), deliver them to someone looking for just that, or send one to the show of the week. Before posting you can cover the faces: people who
+  recognize themselves sometimes write, and not always to say thank you.
+- **Three cases a day.** Where it was taken, whether the story adds up, who's in the crowd, which photo doesn't belong, which is the lost animal, what was retouched. You solve them by looking.
+  And not everyone who asks “where do they live?” deserves an answer.
+- **Messages.** People you've met, people who'd like to meet you, and a few who are pretending: prizes you never won, old friends with no name, links with one wrong letter.
+- **The registry.** Eighteen counters, your audience day by day, the hours you shoot, stars, light, skies, films, the things you've captured, and an album with twenty-seven animals.
+
+![The same street on eight films](docs/img/pellicole.png)
+
+![A case: the crowd, and the face to find](docs/img/en-phone.jpg)
+
+![Twelve tables: breakfast, a record player, a chessboard, a circuit board, a suitcase, an iguana](docs/img/tavoli.png)
+
 When you come back after an hour or more, a summary tells you what happened: account and heat, trouble, people, turf,
 news. You can also opt in to notifications, per device: encrypted, a few a day, never at night, with no details on the
 lock screen.
@@ -264,12 +291,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 1200 achievements in 300 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 1336 achievements in 334 series.
 
-Every achievement and every feat has its own pixel art **icon**: 1218 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 1354 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 1218 achievement and feat icons](docs/img/traguardi.png)
+![The 1354 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 
@@ -285,7 +312,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (48 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (50 smoke tests,
 each on a fresh world). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

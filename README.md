@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.44.0](https://img.shields.io/badge/versione-0.44.0-39ff88)
+![Versione 0.45.0](https://img.shields.io/badge/versione-0.45.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -33,6 +33,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [In viaggio](#in-viaggio)
 - [Etere](#etere)
 - [Sul posto](#sul-posto)
+- [Istantanee](#istantanee)
 - [ReticoloNet](#reticolonet)
 - [Crew, duelli e scambi](#crew-duelli-e-scambi)
 - [Il mondo](#il-mondo)
@@ -539,6 +540,41 @@ riprendere il giorno dopo. Si apre dalla voce Sul posto. È tutto inventato: nie
 
 <img src="docs/img/sul-posto-telefono.jpg" width="640" alt="Dal telefono: gli uffici di notte e la cassaforte">
 
+## Istantanee
+
+Nel telefono che hai in tasca c'è **Davanzale**, dove la gente appende le foto della sua giornata: circa 320 al giorno, da 73 città. Non sono figurine a caso: chi scatta è un abitante
+che in quel momento è davvero lì, a quell'ora, con quel tempo. Si apre dalla voce Telefono, dalla strada di una città o dalla scheda di una persona.
+
+![Dodici foto da Davanzale: strade, tavoli, animali, un finestrino, quattro fototessere, i tetti, un bar](docs/img/davanzale.png)
+
+- **Il muro.** Tutto il mondo, chi segui, la tua città, le tue. Si mettono cuori, si commenta con il tono che ti pare giusto, e dopo qualche gentilezza ci si conosce davvero:
+  la persona finisce in rubrica, con tutto quello che ne segue.
+- **Quello che non si doveva vedere.** Sui tavoli ci sono 38 oggetti, e sette di loro sono un guaio: una parola d'ordine su un foglietto, una tessera, i turni di guardia. Si trovano con la lente.
+  Poi scegli: avvisare chi ha scattato, approfittarne, fare finta di niente. Avvisare conviene almeno quanto approfittarne.
+- **La macchina fotografica.** Il mirino guarda la scena viva: passa il tram, il gatto si ferma, cambia la luce. Cinque stelle si prendono con il momento, la composizione, l'ora e la pellicola
+  giusta. Si scatta in strada, dai tetti, nelle botteghe aperte e dal finestrino di treni, navi e aerei.
+- **Otto pellicole e un teleobiettivo.** Bianco e nero, seppia, notte, diapositiva, neon, infrarosso, istantanea: ognuna dà il meglio con un soggetto o un cielo diverso.
+- **Che farne.** Si appendono (tre al giorno), si consegnano a chi cerca proprio quella, si mandano alla mostra della settimana. Prima di pubblicare si possono coprire i volti:
+  chi si riconosce a volte scrive, e non sempre per ringraziare.
+- **Tre indagini al giorno.** Dov'è stata scattata, se il racconto torna, chi è nella folla, quale foto è di troppo, qual è l'animale smarrito, che cosa è stato ritoccato. Si risolvono guardando.
+  E non tutti quelli che chiedono «dove vive?» meritano una risposta.
+- **Messaggi.** Chi hai conosciuto, chi vorrebbe conoscerti, e qualcuno che finge: premi mai vinti, vecchi amici senza nome, collegamenti con una lettera sbagliata.
+- **Il registro.** Diciotto conteggi, il pubblico giorno per giorno, le ore in cui scatti, stelle, luci, cieli, pellicole, le cose fermate e un album con ventisette animali.
+
+![Il muro di Davanzale](docs/img/davanzale-muro.jpg)
+
+![Nel mirino: la strada vera di una città, adesso](docs/img/macchina-foto.jpg)
+
+![La stessa strada con otto pellicole](docs/img/pellicole.png)
+
+![Dodici tavoli: colazione, un giradischi, una scacchiera, una scheda da saldare, una valigia, un'iguana](docs/img/tavoli.png)
+
+![Un'indagine: una di queste foto non viene dalla stessa città](docs/img/indagini.jpg)
+
+![Il registro delle foto](docs/img/registro-foto.jpg)
+
+<img src="docs/img/istantanee-telefono.jpg" width="640" alt="Dal telefono: il muro, il mirino, i messaggi">
+
 ## ReticoloNet
 
 Dentro il deck c'è una rete IRC come quelle del 1996: è lì che i giocatori si parlano, trattano e si sfidano.
@@ -633,13 +669,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **1200 traguardi**: 300 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **1336 traguardi**: 334 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 1218 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 1354 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 1218 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 1354 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -674,6 +710,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.45.0 | 24 dicembre 2026 | Istantanee: un telefono con Davanzale, dove 365 abitanti appendono le foto della loro giornata; una macchina fotografica con otto pellicole, tre indagini al giorno da risolvere guardando, messaggi, richieste, la mostra della settimana; 136 traguardi nuovi |
 | 0.44.0 | 24 dicembre 2026 | Sul posto: si entra di persona nelle sedi vere, 384 in 73 città, viste dall'alto; guardie, telecamere, serrature, divise e nascondigli, trenta trofei, commissioni, collaudi autorizzati e notti di guardia; 148 traguardi nuovi |
 | 0.43.0 | 24 dicembre 2026 | Etere: una stazione radio portatile per ascoltare, registrare e copiare; le reti Wi-Fi di ogni strada, gli aggeggi Bluetooth di chi passa, incarichi con il permesso scritto, caccia alla volpe, licenza e cartoline da tutto il mondo |
 | 0.42.0 | 23 dicembre 2026 | In viaggio: treni, navi e aerei fra le 73 città, con il paesaggio che scorre, abitanti a bordo, controlli, dati portati nella testa; dodici mezzi con il loro carattere, album e libro di bordo |
@@ -764,7 +801,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 48 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 50 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-soc.ts 7099      # sala operativa blu: presidi, sensori come prova, analista (AETHER_DEV=1 AETHER_FAST=1)
@@ -860,6 +897,10 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/site.ts`, `server/site-text.ts`, `shared/site.ts`, `shared/site-plan.ts` | Le sedi: chi entra, chi guarda, incarichi, ronde, trofei, registro; tutti i testi; le regole di vista, udito e movimento; le piante, le stanze e gli arredi |
 | `client/src/views/Site.tsx` | La pagina Sul posto: palazzi, la visita, incarichi, armadio, trofei, registro |
 | `client/src/site-art.ts`, `client/src/site-props.ts`, `client/src/site-figure.ts`, `client/src/site-icons.ts` | La sede vista dall'alto (480×270, raddoppiata a 960×540), con luci, coni e la pianta azzurra; i 113 arredi; le persone e i cani; le icone e la mensola |
+| `server/photo.ts`, `server/photo-gen.ts`, `server/photo-text.ts`, `shared/photo.ts` | Le istantanee: cuori, commenti, lente, scatti, indagini, messaggi, mostra, registro; chi fotografa che cosa, dalla giornata di ognuno; tutti i testi; oggetti, pellicole, giudizio |
+| `client/src/views/Phone.tsx`, `client/src/views/PhoneCam.tsx`, `client/src/views/PhoneCases.tsx`, `client/src/views/PhoneBits.tsx` | La pagina Telefono: muro, profili, messaggi e registro; mirino e rullino; indagini; i pezzi in comune |
+| `client/src/photo-art.ts`, `client/src/develop.ts`, `client/src/cam-art.ts` | Dallo scatto alla stampa (240×160), con le otto pellicole; lo sviluppo un po' alla volta; la macchina fotografica (480×270, raddoppiata a 960×540) |
+| `client/src/still-art.ts`, `client/src/still-things.ts`, `client/src/still-mains.ts`, `client/src/pets-art.ts`, `client/src/blob.ts`, `client/src/roof-art.ts`, `client/src/pane-art.ts` | I nove tavoli, i 38 oggetti, i 37 soggetti, i 27 animali e il modo di modellarli; i tetti delle città; le cornici dei finestrini |
 | `scripts/site-bot.ts` | Un automa che entra nelle sedi a varie bravure e conta come va a finire: serve a tarare la difficoltà |
 | `scripts/arcade-sim.ts` | Fa giocare gli automi a varie bravure e stampa punti, durata e tempi: serve a tarare medaglie e record |
 | `client/src/pix.ts` | Il motore delle scene: materia, luce, riflessi, nebbia e una tavolozza fissa di 256 colori |
@@ -867,12 +908,12 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `client/src/figure.ts`, `client/src/folk-art.ts` | Le figurine: corpo, pettinature, vestiti e pose; chi è alla finestra, i passanti, la memoria dei disegni già fatti |
 | `client/src/street-life.ts` | Le scenette sui marciapiedi (musicisti, carretti, ragazzi, piccioni…), bici e scooter |
 | `client/src/badges.tsx`, `client/src/ach-data.ts` | L'icona di un traguardo o di un'impresa, anche spenta o colorata a metà; dove sta ognuna nei fogli |
-| `scripts/badges/` | Le icone dei traguardi: disegna le 1218 icone e i fogli in `client/public/art/ach/` (`python3 scripts/badges/build.py`) |
+| `scripts/badges/` | Le icone dei traguardi: disegna le 1354 icone e i fogli in `client/public/art/ach/` (`python3 scripts/badges/build.py`) |
 | `scripts/faces/` | I ritratti degli abitanti: smonta i cento ritratti PixelLab dello schedario e ne ricava uno diverso per ognuno dei 365 (`python3 scripts/faces/build.py`) |
 | `server/places.ts`, `server/place-text.ts`, `server/place-scenes.ts`, `server/doc-text.ts`, `shared/places.ts` | Dentro i sistemi: stanze dei mestieri, quadri, leve, documenti, giornate e le operazioni che ne nascono |
 | `client/src/views/Place.tsx`, `client/src/place-art.ts` | La stanza nella Console, il lettore dei documenti, le giornate sulla mappa; chi c'è nella stanza e la ronda di notte |
 | `client/src/room-kit.ts`, `client/src/rooms-a.ts`, `client/src/rooms-b.ts` | I mobili, le lampade e gli schermi; le trenta stanze |
-| `scripts/scenes.ts` | Disegna strade, stanze, botteghe, palazzi, viaggi, stazioni radio, cartoline, cabinati e figurine senza browser e scrive un PNG: per guardarle tutte e per le figure di questa pagina |
+| `scripts/scenes.ts` | Disegna strade, stanze, botteghe, palazzi, viaggi, stazioni radio, cartoline, cabinati, figurine e fotografie senza browser e scrive un PNG: per guardarle tutte e per le figure di questa pagina |
 | `server/irc-crowd.ts` | Che cosa dicono gli abitanti su ReticoloNet, e come rispondono |
 | `server/irc.ts`, `server/irc-text.ts` | ReticoloNet: canali, comandi, bot; MOTD, chiacchiere e voci di corridoio |
 | `server/admin.ts` | Il pannello dell'amministratore |
@@ -906,7 +947,7 @@ I 365 ritratti degli abitanti nascono da quei disegni: `scripts/faces/build.py` 
 dello schedario e li ricompone con altre tinte, altri busti e altri dettagli. Il risultato dipende solo dall'elenco degli abitanti.
 Lo stesso programma annota pettinatura, barba, occhiali e vestiti di ognuno, e con quelli `client/src/figure.ts` disegna la figurina.
 
-Le icone dei traguardi le disegna `scripts/badges/build.py`: ogni foglio sta in **256 colori**, e tutti insieme pesano circa 440 kB.
+Le icone dei traguardi le disegna `scripts/badges/build.py`: ogni foglio sta in **256 colori**, e tutti insieme pesano circa 690 kB.
 
 ```bash
 python3 scripts/badges/build.py
@@ -945,6 +986,10 @@ node scripts/scenes.ts cards cartoline.png 120 2 4 Roma Tokyo balena vulcano
 
 ```bash
 node scripts/scenes.ts site sedi.png 480 2 2 "casino,notte,14,tutto" "corsia,giorno,9,tutto" "hotel,ronda,12,tutto"
+```
+
+```bash
+node scripts/scenes.ts photos foto.png 240 2 3 strada,9,neon tavolo:sushi,cucina bestia:gatto,2,0,letto
 ```
 
 ```bash

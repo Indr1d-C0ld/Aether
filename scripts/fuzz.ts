@@ -2,6 +2,7 @@
 // ogni azione si controlla che il mondo sia ancora sano (crediti interi, finiti e mai negativi, stato serializzabile,
 // nessun errore interno, nessuna azione lenta, nessun prototipo inquinato). Motore in memoria, orologio finto, seme fisso.
 // Uso: node scripts/fuzz.ts [seme] [azioni]     (predefiniti: 1, 20000; esce con 1 se trova qualcosa)
+import type { FeedView } from "../shared/photo.ts";
 import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -59,6 +60,9 @@ const { HEAD, SCENES, STOPS } = await import("../server/travel-text.ts");
 const { installRadio } = await import("../server/radio.ts");
 const { installSite } = await import("../server/site.ts");
 const { DRESS_IDS, TOOL_IDS } = await import("../shared/site.ts");
+const { installPhoto } = await import("../server/photo.ts");
+const { CASE_IDS, FEEDS, FILM_IDS, LEAK_IDS, LIES, TAG_IDS } = await import("../shared/photo.ts");
+const { MSGS } = await import("../server/photo-text.ts");
 const { DEVICES, FOXES, POCKETS, SIGNALS, VANS } = await import("../server/radio-text.ts");
 const { ANT_IDS, BAND_IDS, DEMOD_IDS, NET_ACTS, REC_N, SKINS } = await import("../shared/radio.ts");
 const { CABS, Tape, start, step } = await import("../shared/arcade.ts");
@@ -102,6 +106,7 @@ const block = installBlock(game, crowd, shops);
 const travel = installTravel(game, crowd, shops, block);
 const radio = installRadio(game, crowd, shops, block, travel);
 const site = installSite(game, orgs, crowd, shops, block, travel);
+const photo = installPhoto(game, crowd, shops, block, travel, radio, site);
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -111,7 +116,7 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site"];
+const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -122,6 +127,7 @@ const travelCmds = ["view", "go", "go", "go", "card", "card", "card", "card", "t
 const radioCmds = ["view", "rec", "rec", "decode", "decode", "clone", "use", "use", "drop", "net", "net", "net", "word", "word", "device", "device", "tell", "bridge", "pair", "hop", "pocket", "fox", "fox", "fox", "job", "quit", "report", "exam", "cq", "numbers", "scan", "dossier", "buy", "van", "set", "dev", "dev", "dev"];
 const siteIn = ["act", "act", "act", "act", "act", "move", "move", "move", "wait", "pad", "pad", "tool", "tool", "send", "grab", "grab", "dev", "quit"];
 const siteOut = ["view", "scout", "enter", "enter", "enter", "job", "job", "buy", "wear", "fate", "judge", "report", "close", "drop", "dev"];
+const phoneCmds = ["view", "feed", "feed", "who", "post", "like", "like", "say", "say", "follow", "look", "look", "accuse", "decide", "decide", "cam", "shoot", "shoot", "shoot", "caps", "hang", "hang", "unhang", "drop", "give", "enter", "solve", "solve", "help", "answer", "answer", "answer", "read", "load", "buy", "dev"];
 const towns = [...new Set(RESIDENTS.map((r) => r.city))];
 let run: { id: string; seed: number; cab: string } | null = null;
 const denCmds = ["enter", "go", "go", "go", "probe", "leave", "save", "seen"];
@@ -339,6 +345,35 @@ for (let i = 0; i < steps; i += 1) {
     if (p.cmd === "dev") Object.assign(p, { reset: rnd() < 0.02, day: pick([true, false, null]), luck: rnd(), tools: { grimaldelli: Math.floor(rnd() * 4), corda: 1, moneta: 5, spray: 3, bocconcini: 2, termos: 2, disturbatore: 2 }, wear: pick([...DRESS_IDS, null]), late: rnd() < 0.05, fresh: rnd() < 0.3, node: undefined, run: undefined, book: undefined, shelf: undefined, loose: undefined, job: undefined, me: undefined, credits: undefined, heat: undefined });
     if (r && rnd() < 0.05) site.state.me[a.id]!.run!.t = 415;
   }
+  // il telefono: foto degli altri e proprie, indagini, messaggi, la macchina
+  if (act === "photo" && rnd() < 0.94) {
+    const odd = () => rnd() < 0.05;
+    p.cmd = pick(phoneCmds);
+    const v = photo.view(a);
+    const rows = (game.act(a.id, "photo", { cmd: "feed", how: pick(["tutti", "tutti", "mie", "vicino"]), from: Math.floor(rnd() * 60) }).data as FeedView | undefined)?.rows ?? [];
+    const row = rows.length ? (rows.find((x) => x.pic.items && rnd() < 0.3) ?? pick(rows)) : null;
+    const shot = v.roll.length ? pick(v.roll) : null;
+    const open = v.msgs.filter((x) => !x.chosen);
+    const c = v.cases.length ? pick(v.cases) : null;
+    const msg = open.length ? pick(open) : null;
+    const leaky = row?.pic.items?.findIndex((x) => (LEAK_IDS as string[]).includes(x)) ?? -1;
+    p.id = odd() ? pick(nasty) : ["caps", "hang", "drop", "enter"].includes(p.cmd as string) ? shot?.id : p.cmd === "give" ? v.reqs[0]?.id : p.cmd === "solve" || p.cmd === "help" ? c?.id : p.cmd === "answer" || p.cmd === "read" ? msg?.id : p.cmd === "who" || p.cmd === "follow" ? row?.who.id : row?.id;
+    p.how = odd() ? pick(nasty) : p.cmd === "feed" ? pick(Object.keys(FEEDS)) : p.cmd === "decide" ? pick(["avvisa", "usa", "lascia"]) : pick(row?.hows.length ? row.hows : Object.keys(HOW));
+    p.item = odd() ? pick(nasty) : leaky >= 0 && rnd() < 0.8 ? leaky : Math.floor(rnd() * 4);
+    p.from = odd() ? pick(nasty) : Math.floor(rnd() * 300);
+    p.at = odd() ? pick(nasty) : p.cmd === "cam" ? pick(v.places).id : [rnd(), rnd()];
+    p.x = odd() ? pick(nasty) : rnd() * 300, p.y = odd() ? pick(nasty) : rnd() * 100, p.z = pick([1, 1, 2]);
+    p.t = odd() ? pick(nasty) : Math.floor(rnd() * 1e7);
+    p.tags = odd() ? pick(nasty) : [pick(TAG_IDS), pick(TAG_IDS), "persona"];
+    p.who = odd() ? pick(nasty) : [pick(RESIDENTS).id];
+    p.cap = odd() ? pick(nasty) : Math.floor(rnd() * 3), p.blur = rnd() < 0.5;
+    p.shot = odd() ? pick(nasty) : shot?.id;
+    p.pick = odd() ? pick(nasty) : c?.kind === "dove" ? pick([...towns, "no"]) : c?.kind === "vero" ? pick(Object.keys(LIES)) : c?.kind === "chi" ? pick(c.pics[0]!.who).id : String(Math.floor(rnd() * 6));
+    p.opt = odd() || !msg?.opts.length ? pick(nasty) : pick(msg.opts).id;
+    p.film = odd() ? pick(nasty) : pick(FILM_IDS), p.what = odd() ? pick(nasty) : pick([...FILM_IDS, "tele"]);
+    if (p.cmd === "shoot" && rnd() < 0.8) game.act(a.id, "photo", { cmd: "cam", at: pick(v.places).id });
+    if (p.cmd === "dev") Object.assign(p, { reset: rnd() < 0.02, luck: rnd(), kit: rnd() < 0.3, fans: rnd() < 0.2 ? Math.floor(rnd() * 900) : undefined, kind: rnd() < 0.5 ? pick(CASE_IDS) : undefined, seed: Math.floor(rnd() * 500), msg: rnd() < 0.6 ? pick(MSGS).id : undefined, fresh: rnd() < 0.2, week: rnd() < 0.2, pulse: rnd() < 0.2, credits: undefined, roll: undefined, scene: undefined, book: undefined });
+  }
   // per strada: commissioni, regali, partite vere e registrazioni inventate
   if (act === "shop" && rnd() < 0.9) {
     p.cmd = pick(shopCmds);
@@ -404,7 +439,7 @@ for (let i = 0; i < steps; i += 1) {
   }
   if (i % 25 === 0)
     try {
-      if (i % 500 === 0) den.save(), crowd.save(), shops.save(), block.save(), travel.save(), radio.save(), site.save();
+      if (i % 500 === 0) den.save(), crowd.save(), shops.save(), block.save(), travel.save(), radio.save(), site.save(), photo.save();
       JSON.stringify(game.stateFor(a.id, true));
     } catch (e) {
       report(`ECCEZIONE nello stato: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current);
