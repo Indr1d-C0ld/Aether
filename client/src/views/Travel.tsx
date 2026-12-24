@@ -130,7 +130,7 @@ export function Says({ s }: { s: Say | null }) {
   if (!s || (!s.text && !s.gains.length)) return null;
   return (
     <div className={`who-says ${s.bad ? "t-red" : ""}`} aria-live="polite">
-      <span className="cap">{s.text}</span>
+      <span className="cap">{s.text.split("\n").map((x, i) => <Fragment key={i}>{i ? <br /> : null}{x}</Fragment>)}</span>
       {s.gains.length ? <Gains l={s.gains} /> : null}
     </div>
   );

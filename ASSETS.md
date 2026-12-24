@@ -33,7 +33,7 @@ Palette di riferimento (da `client/src/styles.css`):
 | `npc/nyx.png`, `npc/kite.png`, `npc/moth.png`, `npc/razor.png`, `npc/warden-sable.png`, `npc/iris.png`, `npc/hound.png` | 64×64 (mostrate a 24) | create_image_pixflux | Ritratti a mezzo busto: hacker rossi con occhiali a specchio, cappuccio, impianti; analisti blu con cuffie e visori |
 | `people/p001.png` … `people/p100.png` | 64×64 | create_image_pixflux | Foto tessera dei cento cittadini dello schedario (prompt da `scripts/people-jobs.ts`) |
 | `crowd/c001.png` … `crowd/c365.png` | 64×64 | `scripts/faces/build.py` | Ritratti degli abitanti, ricavati dalle foto tessera: nessuna generazione PixelLab in più |
-| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 1052 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
+| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 1200 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
 
 ## I ritratti degli abitanti
 
@@ -61,6 +61,10 @@ Comandi: `node scripts/scenes.ts travel …`, `cards …`, `keys …`, `models �
 E per l'etere (0.43.0): il ricevitore, la via delle reti, la piazza, la mappa della caccia alla volpe, le cartoline di conferma e le 65 icone degli oggetti sono disegnati dal codice.
 Le sedici immagini dei satelliti stanno in `shared/radio-pics.ts`, 24×20 punti in bianco e nero. Comandi: `node scripts/scenes.ts rx …`, `nets …`, `near …`, `fox …`, `qsl …`, `ricons …`;
 `scripts/smoke-radio-art.ts` li controlla in tutte le città e a bordo di tutti i mezzi.
+
+Anche le sedi (0.44.0) le disegna il codice: pavimenti, muri, 113 arredi, persone e cani visti dall'alto, luci, coni delle telecamere, la pianta azzurra, le 51 icone e la mensola dei trofei.
+La scena misura 480×270 punti, raddoppiati a 960×540, al massimo 256 colori. Comandi: `node scripts/scenes.ts site …`, `blue …`, `props …`, `minis …`, `sicons …`, `shelf …`;
+`scripts/smoke-site-art.ts` controlla tutti e trenta i mestieri, di notte e di giorno.
 
 ## Le icone dei traguardi
 

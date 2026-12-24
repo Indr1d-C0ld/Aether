@@ -31,11 +31,12 @@ import { PeoplePanel } from "./People.tsx";
 import { openTravel, PersonHost } from "./Crowd.tsx";
 import { TripStrip } from "./Travel.tsx";
 import { RadioPanel, RadioStrip } from "./Radio.tsx";
+import { SitePanel, SiteStrip } from "./Site.tsx";
 import { ShopHost } from "./Storefront.tsx";
 import { StocksPanel } from "./Stocks.tsx";
 import { SocialView } from "./Social.tsx";
 
-export type ViewId = "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "radio";
+export type ViewId = "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "radio" | "site";
 
 export type DeckCtx = {
   state: GameState;
@@ -142,6 +143,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
     { id: "world", label: "Cronaca" },
     { id: "people", label: "Persone" },
     { id: "radio", label: "Etere", badge: me.radio?.van ? "!" : me.radio?.job ? 1 : undefined, alert: Boolean(me.radio?.van) },
+    { id: "site", label: "Sul posto", badge: me.site?.run ? "!" : me.site ? me.site.loose + Number(Boolean(me.site.job)) || undefined : undefined, alert: Boolean(me.site?.run) },
     { id: "stocks", label: "Affari" },
     { id: "crew", label: "Crew", badge: state.duels.length + state.trades.filter((x) => x.incoming).length || undefined, alert: state.duels.some((d) => d.incoming || d.state === "live") },
     { id: "career", label: "Carriera" },
@@ -228,6 +230,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
             {op || view === "mail" ? null : <AwayCard ctx={ctx} />}
             {me.travel && view !== "people" ? <TripStrip trip={me.travel} serverNow={serverNow} onOpen={() => openTravel(ctx)} /> : null}
             {me.radio?.van && view !== "radio" ? <RadioStrip radio={me.radio} serverNow={serverNow} onOpen={() => setView("radio")} /> : null}
+            {me.site?.run && view !== "site" ? <SiteStrip onOpen={() => setView("site")} /> : null}
             {tabs.hint ? <p className="tab-hint">{tabs.hint}</p> : null}
             {state.notice ? <div className={`notice ${state.notice.tone}`}>{state.notice.text}</div> : null}
             {me.jailUntil > serverNow ? <JailScreen ctx={ctx} /> : null}
@@ -247,6 +250,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
             {view === "world" && <WorldPanel ctx={ctx} />}
             {view === "people" && <PeoplePanel ctx={ctx} />}
             {view === "radio" && <RadioPanel ctx={ctx} />}
+            {view === "site" && <SitePanel ctx={ctx} />}
             {view === "stocks" && <StocksPanel ctx={ctx} />}
             {view === "crew" && <SocialView ctx={ctx} />}
             {view === "admin" && me.admin && <AdminView ctx={ctx} />}

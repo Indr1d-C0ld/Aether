@@ -358,6 +358,28 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Sul posto (0.44.0)
+
+**Perché.** I nodi avevano un nome, una città, degli impiegati con i loro orari, ma restavano dietro uno schermo. Entrare di persona fa contare tutto quello che c'era già: l'ora della città, il tempo
+che fa, chi ci lavora, chi si fida di te. E dà ai blu un mestiere fisico, dalla parte della torcia.
+
+- **Regola di fondo.** Come per la radio, le tecniche si raccontano per l'effetto che hanno nel gioco, mai per come si fanno. I trofei sono ricordi, non beni di valore; le commissioni riportano a qualcuno una cosa sua.
+- **Piante** (`shared/site-plan.ts`). Griglia di 24×15, dieci tracciati, trenta mestieri (`SITES`) con sala, stanze, arredi obbligatori e regole proprie (`Rule`: rumore, cane, raggi, luci automatiche…). `buildLevel` è
+  deterministica: nome, mestiere, livello e difesa danno sempre la stessa sede. Dopo ogni arredo controlla che tutto resti raggiungibile, e che ogni cosa abbia accanto un posto da cui usarla.
+- **Tempo a scatti** (`shared/site.ts`). Un passo tuo è un passo loro. Niente riflessi: conta leggere i giri. Si può chiudere la pagina a metà, perché il mondo dentro aspetta. Per questo non c'è rischio per chi non è in linea.
+- **Il client non sa.** Riceve solo quello che si vede o si sente (`RunView`): le stanze mai viste sono carta da progetto, chi è dietro un muro lascia al massimo un cerchio.
+- **Vista e udito.** Coni con linea di vista, luce della stanza, distanza, travestimento (`exposure`); rumore con un raggio che i muri accorciano. L'allerta ha soglie: sospetto, ricerca, allarme.
+- **Travestimenti.** Ogni divisa vale in certe stanze e a certe ore. Da vicino, chi conosce i colleghi non ci casca.
+- **Tre maniere.** Colpo, collaudo con il permesso, ronda. Nella ronda le parti si scambiano: chi scappa segue le stesse regole di vista e udito.
+- **Limiti.** Sei uscite al giorno, sei ore prima di tornare nella stessa sede, cinque giorni perché rimettano qualcosa nella teca, tre cose in tasca. Dopo un furto la sorveglianza sale per un po', per tutti.
+- **Sotto terra.** Le 66 sale calcolo interne si vedono solo se scoperte dal Reticolo o dopo essere usciti dal palazzo di sopra. È sempre notte, e non hanno tetto.
+- **Registro.** `SiteBook` tiene i conteggi, le vie, gli esiti e gli ultimi percorsi, che si rivedono sulla pianta.
+
+**Misura** (`scripts/site-bot.ts`, automa di bravura media, circa 770 visite). Di notte esce con qualcosa nel 64% dei casi, di giorno nel 63%; con tutta l'attrezzatura, di notte, sale al 69%.
+
+**Il disegno.** `site-art.ts` compone la sede a 480×270 punti (raddoppiati: 960×540, al massimo 256 colori): pavimenti per tipo di stanza, muri con lo spessore, ombre, lampade, luna dalle finestre, terra e tubi intorno alle sale sotterranee. Le persone sono
+piccole ma hanno faccia, capelli e vestiti di chi abita davvero nella simulazione.
+
 ## Etere (0.43.0)
 
 **Perché.** Fin qui si entrava nei sistemi solo dal Reticolo. La radio aggiunge una strada fisica: conta dove sei, che ora è, chi ti sta accanto. Dà un motivo
@@ -493,8 +515,8 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 1052 traguardi (964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
-in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..5.py` sono gli oggetti, `engine.py` luce,
+**Le icone dei traguardi (0.39.0).** 1200 traguardi (1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..6.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
 - Le scritte dentro le icone non si traducono: solo numeri, sigle e nomi propri.
@@ -938,7 +960,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 24 dicembre 2026 (0.43.0).
+Aggiornato al 24 dicembre 2026 (0.44.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

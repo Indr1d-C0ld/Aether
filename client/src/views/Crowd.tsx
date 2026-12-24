@@ -25,6 +25,10 @@ export const travelWanted = () => { const b = board; board = false; return b; };
 let band: string | null = null;
 export const openRadio = (ctx: DeckCtx, tab: string) => ((band = tab), window.dispatchEvent(new CustomEvent("aether:radio", { detail: tab })), ctx.go("radio"));
 export const radioWanted = () => { const b = band; band = null; return b; };
+/** Le sedi vere, sulla scheda che serve, e magari su un palazzo preciso. */
+let door: { tab: string; node?: string } | null = null;
+export const openSite = (ctx: DeckCtx, tab: string, node?: string) => ((door = { tab, node }), window.dispatchEvent(new CustomEvent("aether:site", { detail: door })), ctx.go("site"));
+export const siteWanted = () => { const b = door; door = null; return b; };
 export const wantStreet = (city: string) => (wanted = city);
 /** Chi guarda una strada può entrare nel palazzo della stessa città. */
 const BV = "aether:block";
@@ -198,6 +202,12 @@ export function CityPanel({ now, ctx }: { now: CrowdNow; ctx: DeckCtx }) {
               <button className="btn block-door" onClick={() => (sfx.click(), openRadio(ctx, "reti"))}>
                 <span>Che cosa c'è nell'aria</span>
                 <small className="faint">reti, segnali, aggeggi di chi passa</small>
+              </button>
+            ) : null}
+            {ctx.state.me.radio?.city === v.city ? (
+              <button className="btn block-door" onClick={() => (sfx.click(), openSite(ctx, "palazzi"))}>
+                <span>Le sedi di chi conta</span>
+                <small className="faint">porte vere, guardie vere: si entra di giorno o di notte</small>
               </button>
             ) : null}
             <ShopDoors city={v.city} shops={v.shops} />

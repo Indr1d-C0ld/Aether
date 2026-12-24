@@ -6490,3 +6490,323 @@ button.trip-key {
     margin-left: auto;
   }
 }
+
+/* ------------------------------------------------------------------ sul posto */
+.sito-scene {
+  position: relative;
+}
+.sito .rf-meter {
+  grid-template-columns: 124px minmax(60px, 1fr) minmax(74px, auto);
+}
+.sito-stop {
+  margin: 0;
+}
+.sito-cols {
+  grid-template-columns: minmax(280px, 5fr) minmax(0, 8fr);
+}
+.sito-list,
+.sito-runs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  align-content: start;
+}
+.sito-place,
+.sito-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 6px 10px;
+  border: 1px solid var(--line-hi);
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.sito-place canvas,
+.sito-item canvas,
+.sito-offer canvas,
+.sito-face canvas {
+  flex: none;
+}
+.sito-place:hover,
+.sito-item:hover:not(:disabled) {
+  background: var(--panel-2);
+  border-color: var(--cyan);
+}
+.sito-place.on,
+.sito-item.on {
+  border-color: var(--amber);
+}
+.sito-item:disabled {
+  cursor: default;
+}
+.sito-item:disabled:not(.have) {
+  opacity: 0.62;
+}
+.sito-place small,
+.sito-item small {
+  line-height: 1.25;
+}
+.sito-tags {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  flex: none;
+  text-align: right;
+}
+.sito-top {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+}
+.sito-top canvas,
+.sito-replay canvas {
+  border: 1px solid var(--line-hi);
+  max-width: 100%;
+}
+.sito-top > div {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+}
+.sito-top p {
+  margin: 0;
+}
+.sito-name {
+  font-size: 20px;
+}
+.rf-stats dd.sito-wrap {
+  white-space: normal;
+}
+.sito-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sito-bar .btn {
+  min-height: 42px;
+}
+.sito-act {
+  display: grid;
+  gap: 6px;
+}
+.sito-key {
+  display: inline-block;
+  min-width: 18px;
+  margin-right: 7px;
+  padding: 0 4px;
+  border: 1px solid var(--line-hi);
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 12px;
+  text-align: center;
+}
+@media (hover: none) {
+  .sito-key {
+    display: none;
+  }
+}
+.sito .btn small .t-red {
+  margin-left: 8px;
+}
+.sito-run.busy {
+  opacity: 0.72;
+}
+.sito-goal {
+  display: flex;
+  gap: 8px;
+}
+.sito-notes {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--dim);
+}
+.sito-log {
+  display: grid;
+  gap: 3px;
+  min-height: 118px;
+  align-content: start;
+  line-height: 1.3;
+}
+.sito-log small {
+  display: inline-block;
+  min-width: 26px;
+}
+.sito-over {
+  padding: 12px;
+  border: 1px solid var(--line-hi);
+}
+.sito-over.bad {
+  border-color: var(--red);
+}
+.sito-over.good {
+  border-color: var(--green);
+}
+.sito-over p {
+  margin: 0;
+}
+.sito-stars {
+  font-size: 20px;
+  letter-spacing: 3px;
+}
+.sito-face,
+.sito-offer {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.sito-face > div,
+.sito-offer > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.sito-face p {
+  margin: 0;
+}
+.sito-offer .face-btn {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.sito-pad {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--line-hi);
+}
+.sito-code {
+  display: flex;
+  gap: 6px;
+}
+.sito-code b {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 38px;
+  background: #08160f;
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 22px;
+}
+.sito-keys {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  gap: 6px;
+}
+.sito-keys .btn {
+  min-height: 44px;
+  padding: 0;
+  justify-content: center;
+}
+.sito-keys .btn.worn {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.sito-dials {
+  display: flex;
+  gap: 12px;
+}
+.sito-dials span {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.sito-dials .btn {
+  width: 52px;
+  min-height: 40px;
+  padding: 0;
+  justify-content: center;
+}
+.sito-dials b {
+  font-family: var(--mono);
+  font-size: 26px;
+  color: var(--amber);
+}
+.sito-tries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-family: var(--mono);
+}
+.sito-tries span {
+  display: flex;
+  gap: 5px;
+}
+.sito-tries b {
+  display: grid;
+  justify-items: center;
+  color: var(--dim);
+}
+.sito-tries b.ok {
+  color: var(--green);
+}
+.sito-tries i {
+  font-style: normal;
+  font-size: 11px;
+}
+.sito-replay {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 14px;
+}
+.sito .trip-offer {
+  display: flex;
+  flex-direction: column;
+}
+.sito .trip-offer > .btn {
+  margin-top: auto;
+}
+.sito-shelf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.sito-shelf p {
+  margin: 0;
+}
+.sito-loose .who-acts {
+  margin-top: 8px;
+}
+.sito-runs {
+  grid-auto-rows: max-content;
+  max-height: 268px;
+  overflow-y: auto;
+}
+@media (max-width: 899px) {
+  .sito-shelf,
+  .sito-top,
+  .sito-replay {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sito-replay canvas,
+  .sito-top canvas {
+    width: 100% !important;
+    height: auto !important;
+    image-rendering: pixelated;
+  }
+  .sito-cols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .sito-runs .sito-tags {
+    max-width: 42%;
+  }
+  .sito-bar .btn {
+    flex: 1 1 30%;
+    padding-inline: 6px;
+  }
+  .sito-keys {
+    grid-template-columns: repeat(3, minmax(52px, 1fr));
+    width: 100%;
+  }
+}

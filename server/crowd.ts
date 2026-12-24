@@ -1202,6 +1202,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
         state.line[a.id] = Math.max(state.line[a.id] ?? 0, now() + ms);
         dirty = true;
       },
+      jail: (r: Resident, hours: number, why: string) => ((dirty = true), arrest(r, hours, why)),
       hired: (r: Resident) => Boolean(state.over[r.id] && "job" in state.over[r.id]! && state.over[r.id]!.job && state.over[r.id]!.job !== r.job),
     },
     /** Per le prove e la simulazione. */

@@ -64,32 +64,37 @@ const MUTED = [["#5a6c9c", "#3e4a70"], ["#84608c", "#5c4266"], ["#4a8078", "#345
 const FACES3: [string, string, string][] = [["#e0b090", "#b88468", "#8c5c4c"], ["#c08a64", "#946448", "#6c4434"], ["#94603f", "#704630", "#4c2e22"], ["#e8c4a8", "#c49880", "#946c5c"]];
 const HAIRS2: [string, string][] = [["#33262a", "#1e181e"], ["#5a4030", "#3c2a22"], ["#7a7480", "#56525e"], ["#241e28", "#16121a"], ["#8a6a44", "#604830"]];
 export type Who = { face: Face } | null;
+/** I colori e i tratti di una persona: dal suo ritratto, o tirati a sorte per chi passa e basta. */
+export function dressOf(who: Who, seed: number): Dress {
+  let d: Dress;
+  if (who) {
+    const l: Look = lookOf(who.face);
+    // i tre toni della pelle in ordine, dal più chiaro
+    const sk = l.skin.map(hex).sort((p, q) => lum(q) - lum(p));
+    const hr = l.hair.map(hex).sort((p, q) => lum(q) - lum(p));
+    d = { ...l, skin: [mix(sk[0]!, sk[1]!, 0.4), mix(sk[1]!, sk[2]!, 0.12), tone(sk[2]!, 0.02)], hair: [tone(hr[0]!, 0.06), hr[1]!], cloth: [l.cloth[0]!, l.cloth[1]!], seed: l.seed >>> 0, girl: who.face.sex === "f" };
+  } else {
+    const z = hash(`passante${seed}`);
+    const y = hash(`tratti${seed}`);
+    const sk = FACES3[z % 4]!;
+    const girl = (z >>> 10) % 2 === 0;
+    const of = (set: string, n: number) => set[(y >>> n) % set.length]!;
+    const age = of("aaaaaagv", 3);
+    const grey = age === "v" ? 2 : -1;
+    d = {
+      skin: sk.map((c) => mix(c, "#6a6880", 0.04)) as [number, number, number], hair: HAIRS2[grey >= 0 ? grey : z % 4 === 1 || z % 4 === 2 ? [0, 2, 3][(z >>> 4) % 3]! : (z >>> 4) % 5]!, cloth: MUTED[(z >>> 7) % 10] as [string, string], seed: y >>> 0, girl, age,
+      cut: girl ? of("mmlwtduscl", 6) : of("sssszbcsmr", 6), wear: of("DDCCHSNGT", 9), chin: girl ? "-" : of("---fgms-", 12), eyes: of("-----oon", 15), top: of("---------c---c--W-", 18), mark: "-",
+    };
+  }
+  return d;
+}
 /** Una persona in piedi, che cammina, che legge: row null è un passante qualunque, dai colori spenti. */
 export function person(s: Pix, x: number, y: number, who: Who, o: { pose?: Pose; frame?: number; dir?: number; seed?: number; kit?: Kit; dim?: number; depth?: number } = {}) {
   const { pose = "stand", frame = 0, dir = 1, seed = 0, kit = {}, dim = 0 } = o;
   const f = pose === "walk" || pose === "run" || pose === "push" || pose === "ride" ? ((frame % 8) + 8) % 8 : pose === "type" ? frame & 1 : pose === "talk" || pose === "guitar" || pose === "sweep" || pose === "brush" ? frame & 3 : 0;
   const key = `${who ? who.face.id : `?${seed}`}|${pose}|${f}|${kit.hat ?? ""}|${kit.coat ?? ""}|${kit.umbrella ?? ""}|${kit.bag ?? ""}|${kit.phones ? 1 : 0}`;
   blit(s, keep(key, () => {
-    let d: Dress;
-    if (who) {
-      const l: Look = lookOf(who.face);
-      // i tre toni della pelle in ordine, dal più chiaro
-      const sk = l.skin.map(hex).sort((p, q) => lum(q) - lum(p));
-      const hr = l.hair.map(hex).sort((p, q) => lum(q) - lum(p));
-      d = { ...l, skin: [mix(sk[0]!, sk[1]!, 0.4), mix(sk[1]!, sk[2]!, 0.12), tone(sk[2]!, 0.02)], hair: [tone(hr[0]!, 0.06), hr[1]!], cloth: [l.cloth[0]!, l.cloth[1]!], seed: l.seed >>> 0, girl: who.face.sex === "f" };
-    } else {
-      const z = hash(`passante${seed}`);
-      const y = hash(`tratti${seed}`);
-      const sk = FACES3[z % 4]!;
-      const girl = (z >>> 10) % 2 === 0;
-      const of = (set: string, n: number) => set[(y >>> n) % set.length]!;
-      const age = of("aaaaaagv", 3);
-      const grey = age === "v" ? 2 : -1;
-      d = {
-        skin: sk.map((c) => mix(c, "#6a6880", 0.04)) as [number, number, number], hair: HAIRS2[grey >= 0 ? grey : z % 4 === 1 || z % 4 === 2 ? [0, 2, 3][(z >>> 4) % 3]! : (z >>> 4) % 5]!, cloth: MUTED[(z >>> 7) % 10] as [string, string], seed: y >>> 0, girl, age,
-        cut: girl ? of("mmlwtduscl", 6) : of("sssszbcsmr", 6), wear: of("DDCCHSNGT", 9), chin: girl ? "-" : of("---fgms-", 12), eyes: of("-----oon", 15), top: of("---------c---c--W-", 18), mark: "-",
-      };
-    }
+    const d = dressOf(who, seed);
     return crop(paint(d, pose, f, kit), SW, SH, MID, FOOT);
   }), x, y, dir < 0, dim, o.depth);
 }

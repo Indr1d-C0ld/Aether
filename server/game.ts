@@ -2130,7 +2130,7 @@ export class Game {
     if (was < 100 && agent.heat >= 100 && !agent.npc) this.bump(agent, "heatmax");
     this.touch("agent", agent.id);
     this.dirty.add(agent.id);
-    if (delta > 0 && !agent.npc) this.out.toast(agent.id, `Calore +${delta}: ${reason}`, "warn");
+    if (delta > 0 && !agent.npc) this.out.toast(agent.id, reason ? `Calore +${delta}: ${reason}` : `Calore +${delta}`, "warn");
     if (agent.heat >= HEAT_BURN) this.arrest(agent, "troppa attenzione addosso: la Guardia del Reticolo ha chiuso il cerchio");
   }
 
@@ -2977,6 +2977,7 @@ export class Game {
       level: levelOf(a.xp),
       crew: this.crewOf?.(a) ?? null,
       travel: this.travelPulse?.(a) ?? null,
+      site: this.sitePulse?.(a) ?? null,
       radio: this.radioPulse?.(a) ?? null,
       cooldowns: a.cooldowns ?? {},
       buffs: a.buffs ?? {},
@@ -3568,6 +3569,7 @@ export class Game {
   /** Una tessera clonata vale una corsa in treno: la consuma chi parte (server/radio.ts). */
   freeRide: ((agent: Agent, use: boolean) => boolean) | null = null;
   // l'etere (server/radio.ts): chi ti cerca nell'aria, e un incarico in corso
+  sitePulse: ((agent: Agent) => import("../shared/site.ts").SitePulse) | null = null;
   radioPulse: ((agent: Agent) => import("../shared/radio.ts").RadioPulse) | null = null;
   crowdOnline: (() => CrowdUser[]) | null = null;
   crowdPm: ((agent: Agent, handle: string) => { name: string; trust: number; first: boolean } | null) | null = null;

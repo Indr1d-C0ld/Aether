@@ -246,6 +246,7 @@ export const TAB_XP: Record<string, number> = {
   crew: 600,
   people: 600,
   radio: 700,
+  site: 800,
   lab: 1000,
   stocks: 1000,
 };
@@ -263,6 +264,7 @@ export const TAB_HINT: Record<string, string> = {
   people: "Dietro ogni sistema c'è qualcuno con dei debiti e un segreto. E forse qualcuno che ce l'ha con te.",
   lab: "Virus, trojan e antivirus si montano qui. Prima di installare qualcosa preso in giro, scansionalo.",
   radio: "Tutto quello che non ha un filo parla nell'aria: radio, telecomandi, reti, auricolari. Si ascolta gratis.",
+  site: "Le sedi vere, con le porte e le guardie. Di giorno si entra con una scusa, di notte in silenzio. Il tempo passa solo quando ti muovi.",
   stocks: "La Borsa delle organizzazioni: i colpi muovono i prezzi. E le attività di copertura.",
 };
 /** Le schede ancora chiuse per questo giocatore. Chi non ha avuto la guida le vede tutte. */

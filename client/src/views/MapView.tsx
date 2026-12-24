@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { NodeKind, NodeView } from "../../../shared/types.ts";
 import type { TurfView } from "../../../shared/turf.ts";
 import type { CrowdPulse } from "../../../shared/crowd.ts";
-import { NodeCrowdBox, openStreet } from "./Crowd.tsx";
+import { NodeCrowdBox, openSite, openStreet } from "./Crowd.tsx";
+import { ORG_KINDS } from "../../../shared/zones.ts";
 import { DaysList, NodeDayBox } from "./Place.tsx";
 import { KIND_LABEL, KIND_PROFILE, MISSION_LABEL, SCAN_COST, SENSOR_COST, scanFinds, socPresidia, socSensors, REGION_NAME, RELAY_CLASS, WARDIAL_COST, fmtCr, heatTraceFactor, regionAt, routeTrace, type HopInput } from "../../../shared/rules.ts";
 import { DialLog } from "../cinema.tsx";
@@ -761,6 +762,11 @@ function NodePanel({ ctx, node }: { ctx: DeckCtx; node: NodeView }) {
             {node.city ? (
               <button className="btn small" style={{ justifySelf: "start" }} onClick={() => openStreet(ctx, node.city)}>
                 La strada, a {node.city}
+              </button>
+            ) : null}
+            {node.city && node.city === ctx.state.me.radio?.city && ORG_KINDS.includes(node.kind) ? (
+              <button className="btn small" style={{ justifySelf: "start" }} onClick={() => openSite(ctx, "palazzi", node.id)}>
+                Il palazzo vero: vacci
               </button>
             ) : null}
           </>

@@ -296,6 +296,23 @@ export const sfx = {
     const s = sfxBusOrNull();
     if (s) tone(s.bus, [262, 311, 349, 392, 466, 523, 622, 698][i % 8]!, s.t, dur, 0.09, { type: "triangle" });
   },
+  /** Dentro una sede: tutto piano, perché chi gioca sta trattenendo il fiato. */
+  site: (what: "passo" | "corsa" | "porta" | "tasto" | "sospetto" | "visto" | "camera" | "sirena" | "moneta" | "tempo" | "sera") => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    const r = Math.random();
+    if (what === "passo") noise(s.bus, s.t, 0.035, 0.028, { type: "lowpass", freq: 420 + r * 160 });
+    if (what === "corsa") noise(s.bus, s.t, 0.05, 0.06, { type: "lowpass", freq: 640 + r * 200 }), noise(s.bus, s.t + 0.06, 0.05, 0.05, { type: "lowpass", freq: 560 });
+    if (what === "porta") noise(s.bus, s.t, 0.05, 0.05, { type: "bandpass", freq: 900 }), tone(s.bus, 170, s.t + 0.03, 0.16, 0.03, { type: "sawtooth", slideTo: 240, filter: 700 }), noise(s.bus, s.t + 0.2, 0.04, 0.05, { type: "lowpass", freq: 500 });
+    if (what === "tasto") tone(s.bus, 1240, s.t, 0.05, 0.05, { type: "square", filter: 2400 });
+    if (what === "sospetto") tone(s.bus, 392, s.t, 0.09, 0.07, { type: "triangle" }), tone(s.bus, 554, s.t + 0.1, 0.14, 0.07, { type: "triangle" });
+    if (what === "visto") for (const [i, f] of [880, 932, 880, 932].entries()) tone(s.bus, f, s.t + i * 0.055, 0.05, 0.075, { type: "square", filter: 3200 });
+    if (what === "camera") tone(s.bus, 1480, s.t, 0.05, 0.05, { type: "sine" }), tone(s.bus, 1480, s.t + 0.09, 0.05, 0.05, { type: "sine" });
+    if (what === "sirena") tone(s.bus, 620, s.t, 0.3, 0.06, { type: "sawtooth", slideTo: 940, filter: 1800 }), tone(s.bus, 940, s.t + 0.3, 0.3, 0.06, { type: "sawtooth", slideTo: 620, filter: 1800 });
+    if (what === "moneta") for (let i = 0; i < 4; i += 1) fm(s.bus, 2300 + (i % 2) * 340, s.t + i * (0.11 - i * 0.018), 0.05, 0.05, { ratio: 3.4, index: 1.4, decay: 0.05, sustain: 0.1, release: 0.04 });
+    if (what === "tempo") tone(s.bus, 660, s.t, 0.02, 0.025, { type: "square", filter: 1600 });
+    if (what === "sera") for (const [i, f] of [196, 233, 294, 349].entries()) tone(s.bus, f, s.t + i * 0.13, 0.4, 0.045, { type: "triangle" });
+  },
   /** Uno scatto della manopola. */
   dial: () => {
     const s = sfxBusOrNull();

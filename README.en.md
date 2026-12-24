@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.43.0](https://img.shields.io/badge/version-0.43.0-39ff88)
+![Version 0.44.0](https://img.shields.io/badge/version-0.44.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -226,6 +226,33 @@ shop. It's all made up, like the rest of the game: nothing written here is of an
 
 ![The receiver in Lisbon](docs/img/en-radio.jpg)
 
+### On Site
+
+There's a building behind every node, and now you can walk into it: **384 real buildings in 73 cities**, plus 66 computer halls underground. You see them from
+above, with the rooms of their trade, guards with flashlights, cameras sweeping. Time only passes when you move: you can stop and think, close the page halfway through
+and pick up the next day. Open it from On Site. It's all made up: nothing written here is of any use outside the game.
+
+![Six buildings: a casino at night, a clinic by day, the stock exchange during a chase, a school, an underground computer hall, a hotel during a guard shift](docs/img/sedi.png)
+
+- **Thirty trades, thirty different places.** The casino never turns off the lights, the library's wooden floor creaks, the power station's noise covers your steps, banks have
+  beams across the hall and the pawnshop has a dog. Ten floor plans, fifteen kinds of room, 113 pieces of furniture. A building always keeps the same plan: come back and you already know it.
+- **Night and day.** The hour is the city's real one. At night there are only the guards; by day the people you know are at work, and you get by with an excuse and the right outfit.
+- **Seeing, hearing, hiding.** Whoever looks has a cone, whoever listens has a radius, and the dark halves everything. There are wardrobes, hampers and air ducts. The alert
+  rises when something doesn't add up, and if the alarm goes off, help comes from outside.
+- **Doors and locks.** Keys, badges, keypads to work out from the worn keys, three-dial safes to listen to. Or you wait for somebody else to open up.
+- **Ten tools and five outfits.** Coins to roll, spray cans for the cameras, chamomile for the night shift, treats for the dog. An outfit opens some rooms and gives you away in others.
+- **Talking.** Ten ways to strike up a conversation, and six ways out when they catch you: run, find an excuse, count on a friendship.
+- **The prize piece.** Every trade has one, in a display case: thirty trophies, each with its story. Sell them, return them in an envelope, or keep them on the shelf.
+- **Before going in.** Stake the place out, ask someone who works there, or look from the Lattice: you come back with the plan, the rounds, the shifts, a code or a badge.
+- **Commissions.** Residents who want something of theirs back: a notebook, page four of a contract, a cat's health booklet.
+- **Authorized tests.** A company asks you to try its security, with written permission. Note the flaws, then write the report with the right fixes.
+- **Guard shifts.** A night on the other side, with the flashlight and the keys: someone got in, and you have to find them before dawn. Then it's up to you what to do about it.
+- **The log.** Thirty-two entries, how you get in, how it ends, the cities, and your latest runs redrawn on the blueprint, step by step.
+
+![A bank branch in Dhaka by day, with the right jacket](docs/img/en-site.jpg)
+
+![A night on guard at Traffic Control](docs/img/ronda.jpg)
+
 When you come back after an hour or more, a summary tells you what happened: account and heat, trouble, people, turf,
 news. You can also opt in to notifications, per device: encrypted, a few a day, never at night, with no details on the
 lock screen.
@@ -237,12 +264,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 1052 achievements in 263 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 1200 achievements in 300 series.
 
-Every achievement and every feat has its own pixel art **icon**: 1070 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 1218 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 1070 achievement and feat icons](docs/img/traguardi.png)
+![The 1218 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 
@@ -258,7 +285,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (46 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (48 smoke tests,
 each on a fresh world). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

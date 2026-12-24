@@ -57,6 +57,8 @@ const { installTravel } = await import("../server/travel.ts");
 const { KEY_IDS, SIGHTS } = await import("../shared/travel.ts");
 const { HEAD, SCENES, STOPS } = await import("../server/travel-text.ts");
 const { installRadio } = await import("../server/radio.ts");
+const { installSite } = await import("../server/site.ts");
+const { DRESS_IDS, TOOL_IDS } = await import("../shared/site.ts");
 const { DEVICES, FOXES, POCKETS, SIGNALS, VANS } = await import("../server/radio-text.ts");
 const { ANT_IDS, BAND_IDS, DEMOD_IDS, NET_ACTS, REC_N, SKINS } = await import("../shared/radio.ts");
 const { CABS, Tape, start, step } = await import("../shared/arcade.ts");
@@ -99,6 +101,7 @@ const shops = installShops(game, crowd);
 const block = installBlock(game, crowd, shops);
 const travel = installTravel(game, crowd, shops, block);
 const radio = installRadio(game, crowd, shops, block, travel);
+const site = installSite(game, orgs, crowd, shops, block, travel);
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -108,7 +111,7 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio"];
+const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -117,6 +120,8 @@ const shopCmds = ["view", "deal", "deal", "deal", "buy", "buy", "bag", "give", "
 const blockCmds = ["view", "view", "help", "help", "help", "wall", "wall", "rest", "work", "work", "look", "buy", "buy", "use", "vote", "sway", "sway", "dev"];
 const travelCmds = ["view", "go", "go", "go", "card", "card", "card", "card", "talk", "talk", "treat", "roam", "look", "look", "off", "hail", "take", "take", "deliver", "drop", "implant", "route", "dev", "dev"];
 const radioCmds = ["view", "rec", "rec", "decode", "decode", "clone", "use", "use", "drop", "net", "net", "net", "word", "word", "device", "device", "tell", "bridge", "pair", "hop", "pocket", "fox", "fox", "fox", "job", "quit", "report", "exam", "cq", "numbers", "scan", "dossier", "buy", "van", "set", "dev", "dev", "dev"];
+const siteIn = ["act", "act", "act", "act", "act", "move", "move", "move", "wait", "pad", "pad", "tool", "tool", "send", "grab", "grab", "dev", "quit"];
+const siteOut = ["view", "scout", "enter", "enter", "enter", "job", "job", "buy", "wear", "fate", "judge", "report", "close", "drop", "dev"];
 const towns = [...new Set(RESIDENTS.map((r) => r.city))];
 let run: { id: string; seed: number; cab: string } | null = null;
 const denCmds = ["enter", "go", "go", "go", "probe", "leave", "save", "seen"];
@@ -310,6 +315,30 @@ for (let i = 0; i < steps; i += 1) {
     if (p.cmd === "dev") Object.assign(p, { reset: rnd() < 0.05, late: rnd() < 0.05, band: undefined, luck: rnd(), sig: pick(SIGNALS).id, call: rnd() < 0.1 ? "AE1ABC" : undefined, blanks: Math.floor(rnd() * 9), gear: rnd() < 0.3 ? { rx: Math.floor(rnd() * 4), card: Math.floor(rnd() * 3), dongle: Math.floor(rnd() * 3), bat: Math.floor(rnd() * 3) } : undefined, inside: undefined, hs: undefined, paired: undefined, van: undefined, numbers: undefined, dossier: undefined, fresh: undefined, charge: undefined, expo: undefined, q: undefined });
     void BAND_IDS;
   }
+  // le sedi: dentro si usa quello che c'è a portata di mano, fuori si entra, si compra, si decide
+  if (act === "site" && rnd() < 0.94) {
+    const v = site.view(a);
+    const r = v.run && !v.run.end ? v.run : null;
+    const odd = () => rnd() < 0.05;
+    p.cmd = r ? (r.caught && rnd() < 0.7 ? "grab" : pick(siteIn)) : pick(siteOut);
+    const w = r?.acts.length ? pick(r.acts) : null;
+    const pl = v.places.length ? pick(v.places) : null;
+    p.k = odd() ? pick(nasty) : w?.k;
+    p.ref = odd() ? pick(nasty) : w?.ref;
+    p.opt = odd() ? pick(nasty) : p.cmd === "grab" ? r?.caught && pick(r.caught.opts).id : w?.opts.length ? pick(w.opts).id : undefined;
+    p.v = odd() ? pick(nasty) : String(Math.floor(rnd() * 9000) + (w?.k === "door" ? 1000 : 0)).slice(0, w?.k === "door" ? 4 : 3);
+    p.c = odd() ? pick(nasty) : r && rnd() < 0.7 ? (r.objs.length ? pick(r.objs).y * 24 + pick(r.objs).x : 40) : Math.floor(rnd() * 360);
+    p.n = odd() ? pick(nasty) : Math.floor(rnd() * 13);
+    p.fast = rnd() < 0.3;
+    p.node = odd() ? pick(nasty) : pl?.id;
+    p.way = odd() ? pick(nasty) : (pl?.ways.find((q) => !q.why)?.id ?? "main");
+    p.how = odd() ? pick(nasty) : pick(["strada", "chi", "rete"]);
+    p.id = odd() ? pick(nasty) : p.cmd === "job" ? v.jobs[0] && pick(v.jobs).id : p.cmd === "fate" ? v.loose[0]?.id : p.cmd === "wear" ? pick([...DRESS_IDS, null]) : pick([...TOOL_IDS, ...DRESS_IDS]);
+    p.what = odd() ? pick(nasty) : p.cmd === "judge" ? pick(["consegna", "ascolta", "lascia"]) : pick(["vendi", "tieni", "restituisci"]);
+    p.ans = odd() ? pick(nasty) : Object.fromEntries((v.report?.qs ?? []).map((q) => [q.id, odd() ? pick(nasty) : Math.floor(rnd() * 3)]));
+    if (p.cmd === "dev") Object.assign(p, { reset: rnd() < 0.02, day: pick([true, false, null]), luck: rnd(), tools: { grimaldelli: Math.floor(rnd() * 4), corda: 1, moneta: 5, spray: 3, bocconcini: 2, termos: 2, disturbatore: 2 }, wear: pick([...DRESS_IDS, null]), late: rnd() < 0.05, fresh: rnd() < 0.3, node: undefined, run: undefined, book: undefined, shelf: undefined, loose: undefined, job: undefined, me: undefined, credits: undefined, heat: undefined });
+    if (r && rnd() < 0.05) site.state.me[a.id]!.run!.t = 415;
+  }
   // per strada: commissioni, regali, partite vere e registrazioni inventate
   if (act === "shop" && rnd() < 0.9) {
     p.cmd = pick(shopCmds);
@@ -375,7 +404,7 @@ for (let i = 0; i < steps; i += 1) {
   }
   if (i % 25 === 0)
     try {
-      if (i % 500 === 0) den.save(), crowd.save(), shops.save(), block.save(), travel.save(), radio.save();
+      if (i % 500 === 0) den.save(), crowd.save(), shops.save(), block.save(), travel.save(), radio.save(), site.save();
       JSON.stringify(game.stateFor(a.id, true));
     } catch (e) {
       report(`ECCEZIONE nello stato: ${String((e as Error).stack).split("\n").slice(0, 2).join(" ")}`, current);

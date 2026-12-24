@@ -151,6 +151,8 @@ export class Pix {
   /** 0 mentre si dipinge la parte ferma; 1 quando si dipinge quello che si muove */
   live = false;
   self = 0;
+  /** in movimento, si disegna solo dietro a chi poggia più vicino di così: 255 = davanti a tutto */
+  near = 255;
   private img: ImageData | null = null;
   constructor(w: number, h: number) {
     this.w = w;
@@ -174,6 +176,7 @@ export class Pix {
   };
   private put(i: number, c: number) {
     if (this.live) {
+      if (this.z[i]! > this.near) return;
       if (this.self) this.out[i] = snap(c >> 16, (c >> 8) & 255, c & 255);
       else this.out[i] = snap(clamp((c >> 16) * this.lr[i]!), clamp(((c >> 8) & 255) * this.lg[i]!), clamp((c & 255) * this.lb[i]!));
     } else {
@@ -443,6 +446,7 @@ export class Pix {
     this.out.set(this.base);
     this.live = true;
     this.self = 0;
+    this.near = 255;
   }
   /** Quanta luce c'è in un punto, 0-1 e oltre. */
   lightAt(x: number, y: number) {

@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.43.0](https://img.shields.io/badge/versione-0.43.0-39ff88)
+![Versione 0.44.0](https://img.shields.io/badge/versione-0.44.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -32,6 +32,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Il palazzo](#il-palazzo)
 - [In viaggio](#in-viaggio)
 - [Etere](#etere)
+- [Sul posto](#sul-posto)
 - [ReticoloNet](#reticolonet)
 - [Crew, duelli e scambi](#crew-duelli-e-scambi)
 - [Il mondo](#il-mondo)
@@ -505,6 +506,39 @@ di una città o dal negozio di elettronica. È tutto inventato, come il resto de
 
 <img src="docs/img/etere-telefono.jpg" width="640" alt="Dal telefono: il ricevitore e la piazza di Tokyo">
 
+## Sul posto
+
+Dietro ogni nodo c'è un edificio, e adesso ci si può entrare di persona: **384 sedi vere in 73 città**, più 66 sale calcolo sotto terra. Si vedono dall'alto,
+con le stanze del loro mestiere, le guardie con la torcia, le telecamere che girano. Il tempo passa solo quando ti muovi: si può pensare, chiudere la pagina a metà e
+riprendere il giorno dopo. Si apre dalla voce Sul posto. È tutto inventato: niente di quello che c'è scritto serve fuori di qui.
+
+![Sei sedi: un casinò di notte, una clinica di giorno, la Borsa durante un inseguimento, una scuola, una sala calcolo sotto terra, un albergo durante la ronda](docs/img/sedi.png)
+
+- **Trenta mestieri, trenta posti diversi.** Il casinò non spegne mai le luci, in biblioteca il parquet scricchiola, nella centrale elettrica il rumore copre i passi, le banche hanno i raggi
+  nella sala e il banco dei pegni un cane. Dieci piante, quindici tipi di stanza, 113 arredi. La stessa sede ha sempre la stessa pianta: chi ci torna la conosce già.
+- **Di notte e di giorno.** L'ora è quella vera della città. Di notte ci sono solo le guardie; di giorno ci lavora la gente che conosci, e si passa con una scusa e il vestito giusto.
+- **Vedere, sentire, nascondersi.** Chi guarda ha un cono, chi ascolta un raggio, il buio dimezza tutto. Ci sono armadi, ceste e condotti dell'aria. L'allerta sale quando qualcosa non torna,
+  e se suona l'allarme arrivano da fuori.
+- **Porte e serrature.** Chiavi, badge, tastierini da indovinare guardando i tasti consumati, casseforti a tre ghiere da ascoltare. Oppure si aspetta che apra qualcun altro.
+- **Dieci attrezzi e cinque divise.** Monete da far rotolare, bombolette per le telecamere, camomilla per chi fa la notte, bocconcini per il cane. Una divisa apre certe stanze e ne tradisce altre.
+- **Parlare.** Dieci modi di attaccare discorso, e sei di cavarsela quando ti prendono: correre, trovare una scusa, contare su un'amicizia.
+- **Il pezzo forte.** Ogni mestiere ne ha uno, in una teca: trenta trofei con la loro storia. Si vendono, si restituiscono in una busta o si tengono sulla mensola.
+- **Prima di entrare.** Ci si può appostare, chiedere a chi ci lavora o guardare dal Reticolo: si torna con la pianta, i giri, i turni, un codice o un badge.
+- **Commissioni.** Abitanti che rivogliono una cosa loro: un quaderno, la pagina quattro di un contratto, il libretto di un gatto.
+- **Collaudi autorizzati.** Un'azienda chiede di provare la sua sicurezza, con il permesso scritto. Si annotano i difetti e si scrive il rapporto con i rimedi giusti.
+- **Ronde.** Una notte dall'altra parte, con la torcia e le chiavi: qualcuno è entrato, e bisogna trovarlo prima dell'alba. Poi tocca a te decidere che cosa farne.
+- **Il registro.** Trentadue voci, da dove entri, come va a finire, le città, e le ultime uscite ridisegnate sulla pianta azzurra, passo per passo.
+
+![Di notte in un emporio di Roma, davanti alla cassaforte](docs/img/sul-posto.jpg)
+
+![Una notte di guardia al Controllo del Traffico](docs/img/ronda.jpg)
+
+![Il registro: le ultime uscite sulla pianta, e i numeri](docs/img/registro-sedi.jpg)
+
+![La mensola dei trofei](docs/img/trofei.jpg)
+
+<img src="docs/img/sul-posto-telefono.jpg" width="640" alt="Dal telefono: gli uffici di notte e la cassaforte">
+
 ## ReticoloNet
 
 Dentro il deck c'è una rete IRC come quelle del 1996: è lì che i giocatori si parlano, trattano e si sfidano.
@@ -599,13 +633,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **1052 traguardi**: 263 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **1200 traguardi**: 300 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 1070 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 1218 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 1070 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 1218 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -640,6 +674,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.44.0 | 24 dicembre 2026 | Sul posto: si entra di persona nelle sedi vere, 384 in 73 città, viste dall'alto; guardie, telecamere, serrature, divise e nascondigli, trenta trofei, commissioni, collaudi autorizzati e notti di guardia; 148 traguardi nuovi |
 | 0.43.0 | 24 dicembre 2026 | Etere: una stazione radio portatile per ascoltare, registrare e copiare; le reti Wi-Fi di ogni strada, gli aggeggi Bluetooth di chi passa, incarichi con il permesso scritto, caccia alla volpe, licenza e cartoline da tutto il mondo |
 | 0.42.0 | 23 dicembre 2026 | In viaggio: treni, navi e aerei fra le 73 città, con il paesaggio che scorre, abitanti a bordo, controlli, dati portati nella testa; dodici mezzi con il loro carattere, album e libro di bordo |
 | 0.41.0 | 23 dicembre 2026 | Il palazzo: in ogni città la casa degli abitanti vista in sezione; nella tua hai un appartamento da arredare, favori ai vicini, muri sottili e un voto ogni lunedì |
@@ -729,7 +764,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 46 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 48 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-soc.ts 7099      # sala operativa blu: presidi, sensori come prova, analista (AETHER_DEV=1 AETHER_FAST=1)
@@ -822,13 +857,17 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/radio.ts`, `server/radio-text.ts`, `shared/radio.ts`, `shared/radio-pics.ts` | L'etere: segnali, copie, reti, aggeggi, incarichi, caccia, licenza, chi ti cerca, statistiche; tutti i testi; le sedici immagini dei satelliti |
 | `client/src/views/Radio.tsx` | La pagina Etere: ricevitore, Wi-Fi, Bluetooth, banco, incarichi, diario |
 | `client/src/radio-art.ts`, `client/src/radio-air.ts`, `client/src/radio-icons.ts` | Il ricevitore sulla scrivania con la cascata che scorre; la via delle reti, la piazza, la mappa della caccia, le immagini a righe, le cartoline; le icone degli oggetti |
+| `server/site.ts`, `server/site-text.ts`, `shared/site.ts`, `shared/site-plan.ts` | Le sedi: chi entra, chi guarda, incarichi, ronde, trofei, registro; tutti i testi; le regole di vista, udito e movimento; le piante, le stanze e gli arredi |
+| `client/src/views/Site.tsx` | La pagina Sul posto: palazzi, la visita, incarichi, armadio, trofei, registro |
+| `client/src/site-art.ts`, `client/src/site-props.ts`, `client/src/site-figure.ts`, `client/src/site-icons.ts` | La sede vista dall'alto (480×270, raddoppiata a 960×540), con luci, coni e la pianta azzurra; i 113 arredi; le persone e i cani; le icone e la mensola |
+| `scripts/site-bot.ts` | Un automa che entra nelle sedi a varie bravure e conta come va a finire: serve a tarare la difficoltà |
 | `scripts/arcade-sim.ts` | Fa giocare gli automi a varie bravure e stampa punti, durata e tempi: serve a tarare medaglie e record |
 | `client/src/pix.ts` | Il motore delle scene: materia, luce, riflessi, nebbia e una tavolozza fissa di 256 colori |
 | `client/src/street-art.ts`, `client/src/towns-art.ts` | Le strade: palazzi, botteghe, cielo e meteo; lo stile e il monumento di ogni città |
 | `client/src/figure.ts`, `client/src/folk-art.ts` | Le figurine: corpo, pettinature, vestiti e pose; chi è alla finestra, i passanti, la memoria dei disegni già fatti |
 | `client/src/street-life.ts` | Le scenette sui marciapiedi (musicisti, carretti, ragazzi, piccioni…), bici e scooter |
 | `client/src/badges.tsx`, `client/src/ach-data.ts` | L'icona di un traguardo o di un'impresa, anche spenta o colorata a metà; dove sta ognuna nei fogli |
-| `scripts/badges/` | Le icone dei traguardi: disegna le 1070 icone e i fogli in `client/public/art/ach/` (`python3 scripts/badges/build.py`) |
+| `scripts/badges/` | Le icone dei traguardi: disegna le 1218 icone e i fogli in `client/public/art/ach/` (`python3 scripts/badges/build.py`) |
 | `scripts/faces/` | I ritratti degli abitanti: smonta i cento ritratti PixelLab dello schedario e ne ricava uno diverso per ognuno dei 365 (`python3 scripts/faces/build.py`) |
 | `server/places.ts`, `server/place-text.ts`, `server/place-scenes.ts`, `server/doc-text.ts`, `shared/places.ts` | Dentro i sistemi: stanze dei mestieri, quadri, leve, documenti, giornate e le operazioni che ne nascono |
 | `client/src/views/Place.tsx`, `client/src/place-art.ts` | La stanza nella Console, il lettore dei documenti, le giornate sulla mappa; chi c'è nella stanza e la ronda di notte |
@@ -902,6 +941,10 @@ node scripts/scenes.ts travel viaggi.png 480 2 2 "oriente,Vienna,120,18.1,sereno
 
 ```bash
 node scripts/scenes.ts cards cartoline.png 120 2 4 Roma Tokyo balena vulcano
+```
+
+```bash
+node scripts/scenes.ts site sedi.png 480 2 2 "casino,notte,14,tutto" "corsia,giorno,9,tutto" "hotel,ronda,12,tutto"
 ```
 
 ```bash

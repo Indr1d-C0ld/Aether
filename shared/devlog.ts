@@ -7,6 +7,31 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.44.0",
+    date: "2026-12-24",
+    title: "Sul posto",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "Adesso nelle aziende si entra di persona. Le sedi vere sono 384 in 73 città, viste dall'alto, ognuna con le stanze del suo mestiere. Il tempo passa solo quando ti muovi: puoi pensarci, e anche riprendere domani.",
+      "Di notte ci sono le guardie, le telecamere, qualche volta un cane. Di giorno c'è la gente che ci lavora davvero, e si passa con una scusa e il vestito giusto. Ci si nasconde negli armadi e si striscia nei condotti dell'aria.",
+      "Porte da aprire, tastierini da indovinare guardando i tasti consumati, casseforti a tre ghiere. Nell'armadio hai dieci attrezzi e cinque divise, dalle monete da far rotolare alla camomilla per chi fa la notte.",
+      "Ogni mestiere ha il suo pezzo forte: trenta trofei da vendere, restituire o tenere sulla mensola. Prima di entrare puoi appostarti, chiedere a chi ci lavora o guardare dal Reticolo.",
+      "Certi abitanti rivogliono una cosa loro. E chi sta dalla parte della difesa ha i collaudi, con il permesso scritto e il rapporto, e le notti di guardia: qualcuno è entrato, e va trovato prima dell'alba.",
+      "Il registro ridisegna le tue ultime uscite sulla pianta, passo per passo, e tiene trentadue voci. I traguardi nuovi sono 148, ognuno con la sua icona: in tutto sono 1200.",
+    ],
+    en: {
+      title: "On Site",
+      items: [
+        "You can now walk into companies in person. There are 384 real buildings in 73 cities, seen from above, each with the rooms of its trade. Time only passes when you move: you can think it over, and even pick up tomorrow.",
+        "At night there are guards, cameras, sometimes a dog. By day you find the people who really work there, and you get by with an excuse and the right outfit. You can hide in wardrobes and crawl through the air ducts.",
+        "Doors to open, keypads to work out from the worn keys, three-dial safes. Your closet holds ten tools and five outfits, from coins to roll down the hall to chamomile for the night shift.",
+        "Every trade has its prize piece: thirty trophies to sell, return or keep on the shelf. Before going in you can stake the place out, ask someone who works there or look from the Lattice.",
+        "Some residents want something of theirs back. And on the defending side there are authorized tests, with written permission and a report, and guard shifts: someone got in, and has to be found before dawn.",
+        "The log redraws your latest runs on the blueprint, step by step, and keeps thirty-two entries. There are 148 new achievements, each with its own icon: 1200 in all.",
+      ],
+    },
+  },
+  {
     v: "0.43.0",
     date: "2026-12-24",
     title: "Etere",
