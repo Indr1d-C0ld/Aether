@@ -138,6 +138,32 @@ export const RESIDENTS = buildPeople();
 export const residentById = new Map(RESIDENTS.map((r) => [r.id, r]));
 export const residentByHandle = new Map(RESIDENTS.map((r) => [r.handle.toLowerCase(), r]));
 
+/** I tre della rivista (server/loners.ts): non stanno fra i trecentosessantacinque e non hanno una città, vivono nel loro furgone. */
+export const LONERS: Resident[] = (() => {
+  const t = (id: string, label: string): Trade => ({ ...tradeById.get(id)!, label, kinds: [], shift: "libero", spot: undefined });
+  const temper = (id: string) => TEMPERS.find((x) => x.id === id)!;
+  const home = TOWNS.find((x) => x.city === "New York")!;
+  const base = { sex: "m" as const, folk: "anglo", city: home.city, x: home.x, y: home.y, job: null, net: 0.95 };
+  return [
+    { ...base, id: "l01", name: "John", handle: "Carta_Carbone", age: 46, trade: t("giornalista", "giornalista in giacca e cravatta"), temper: temper("guardingo"), hobbies: ["legge", "scacchi", "radio"], side: "blue", about: "ha lasciato un impiego sicuro per tre stanze di carta: dice che dormiva peggio prima" },
+    { ...base, id: "l02", name: "Melvin", handle: "Grandangolo", age: 63, trade: t("fotoreporter", "fotoreporter con il gilet pieno di tasche"), temper: temper("ciarla"), hobbies: ["foto", "cucina", "saldatore"], side: "any", about: "vede tutto, arriva alla spalla di tutti, e balla il tango meglio di chiunque in questa città" },
+    { ...base, id: "l03", name: "Ringo", handle: "Signore_dei_Bit", age: 39, trade: t("reti", "specialista di reti con la maglietta di un gruppo"), temper: temper("allegro"), hobbies: ["codice", "giochi", "irc"], side: "red", about: "entra dovunque ci sia un cavo, tranne che in palestra" },
+  ];
+})();
+export const isLoner = (id: string) => id === "l01" || id === "l02" || id === "l03";
+for (const r of LONERS) residentById.set(r.id, r), residentByHandle.set(r.handle.toLowerCase(), r);
+/** La loro giornata: si dorme a turno, si litiga a pranzo, si stampa di notte. */
+export function lonerDay(r: Resident, day: number): Slot[] {
+  const z = (n: number, tag: string) => hash(`${r.id}:${day}:${tag}`) % n;
+  const L: Record<string, [number, string, (string | null)?][]> = {
+    l01: [[0, "impagina il prossimo numero", "nel furgone"], [1.5, "dorme"], [7, "stira la camicia", "nel furgone"], [7.5, "sveglia"], [8, "aspetta una fonte che non arriva", "su una panchina"], [10.5, ["scrive l'editoriale", "corregge le bozze", "risponde ai lettori, uno per uno"][z(3, "a")]!, "nel furgone"], [13, "discute di chi doveva fare la spesa", "nel furgone"], [14, ["legge", "è allo sportello di un archivio", "telefona a un numero che non risponde"][z(3, "b")]!], [17, "strada"], [19, "cena"], [20, "rilegge tutto una terza volta", "nel furgone"], [22, "stampa"]],
+    l02: [[0, "tiene d'occhio un parcheggio", "dal furgone"], [2.5, "dorme"], [8.5, "cucina", "nel furgone"], [9.5, "foto", "dietro una siepe"], [12, "spesa"], [13, "discute di chi doveva fare la spesa", "nel furgone"], [14, "sviluppa un rullino", "nel furgone"], [16.5, ["saldatore", "monta un obiettivo troppo grande", "cerca il tappo dell'obiettivo"][z(3, "a")]!], [18.5, "cucina"], [19, "cena"], [20.5, z(2, "t") ? "balla il tango" : "foto", z(2, "t") ? "in una sala con il parquet" : "sotto un'insegna"], [23, "tiene d'occhio un parcheggio", "dal furgone"]],
+    l03: [[0, "irc"], [4, "dorme"], [11.5, "sveglia"], [12.5, "irc"], [13, "discute di chi doveva fare la spesa", "nel furgone"], [14, "codice"], [17, ["giochi", "accorda una chitarra senza tre corde", "smonta un modem per vedere se è cambiato"][z(3, "a")]!], [19, "cena"], [20, "guida quattro amici in un sotterraneo, con i dadi", "nel furgone"], [22, "irc"]],
+  };
+  const l = L[r.id]!;
+  return l.map(([from, act, place], i) => ({ from, to: l[i + 1]?.[0] ?? 24, act: act === "stampa" ? "stampa in ciclostile" : act, place: act === "stampa" ? "nel furgone" : (place ?? null) }));
+}
+
 // ------------------------------------------------------------------ amici, nemici, amori
 export type Tie = "amicizia" | "in linea" | "famiglia" | "coppia" | "vecchi conti";
 export const TIE: Record<Tie, string> = { amicizia: "si vedono spesso", "in linea": "si scrivono", famiglia: "parenti", coppia: "stanno insieme", "vecchi conti": "non si parlano" };
@@ -156,6 +182,7 @@ const TIES = new Map<string, { id: string; tie: Tie }[]>();
       link(a.id, b.id, from(["coppia", "famiglia", "vecchi conti", "coppia"] as Tie[], `ct:${t.city}`));
     }
   }
+  for (const [a, b] of [["l01", "l02"], ["l02", "l03"], ["l01", "l03"]] as const) link(a, b, "amicizia");
   for (const r of RESIDENTS) if (r.net > 0.45) link(r.id, from(RESIDENTS.filter((x) => x.city !== r.city && x.net > 0.45), `ln:${r.id}`).id, "in linea");
 }
 export const tiesOf = (id: string) => TIES.get(id) ?? [];

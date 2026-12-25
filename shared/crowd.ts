@@ -219,7 +219,7 @@ export type CrowdNow = {
 /** Il polso della gente, per la mappa: solo numeri e telefonate. */
 export type CrowdPulse = Pick<CrowdNow, "at" | "up" | "on" | "all" | "out" | "jobs" | "cities" | "calls">;
 export type Sign = { nodeId: string; label: string; kind: string };
-export type StreetView = { city: string; clock: string; hour: number; day?: number; weather: Weather; people: StreetRow[]; asleep: number; working: number; home: number; signs: Sign[]; all: number; shops: ShopDoor[] };
+export type StreetView = { city: string; clock: string; hour: number; day?: number; weather: Weather; people: StreetRow[]; /** il furgone della rivista è qui sotto */ lone?: boolean; asleep: number; working: number; home: number; signs: Sign[]; all: number; shops: ShopDoor[] };
 export type PlanRow = { pid: string; who: string; org: string; nodeId: string; at: number; helped: boolean; told: boolean };
 export type PersonView = {
   id: string;

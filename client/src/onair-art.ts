@@ -25,7 +25,7 @@ export function town(s: Pix, x: number, y: number, w: number, h: number, sky: Sk
   s.self = 235;
   s.fade(x, y, w, h, sky.top, sky.low, 7);
   const r = rnd(seed);
-  if (sky.night > 0.5) for (let i = 0; i < w * h * 0.006; i += 1) s.dot(x + r() * w, y + r() * h * 0.5, i % 3 ? "#8a94c8" : "#e8ecff");
+  if (sky.night > 0.5 && !sky.grey) for (let i = 0; i < w * h * 0.006; i += 1) s.dot(x + r() * w, y + r() * h * 0.5, i % 3 ? "#8a94c8" : "#e8ecff");
   for (let k = 0; k < 2; k += 1) for (let u = x - 5; u < x + w; ) {
     const bw = 7 + r() * 13;
     const bh = ((k ? 10 : 20) + r() * h * 0.42) * floor;

@@ -751,4 +751,6 @@ export function tile(id: LayerId, k: number, v: View): Tile | null {
 export const layerSpan = SPAN;
 /** Un oggetto dei dintorni da solo, per le cartoline. */
 export const sceneEnv = (s: Pix, sky: Sky, seed: number, snow = false): Env => ({ s, sky, night: sky.night, snow, wind: false, q: rnd(seed) });
+/** Che cosa cresce da vicino in un paesaggio, i suoi colori e il profilo in fondo. */
+export const biomeOf = (l: Land) => B[l];
 export { big as nearThing, conifer, cottage, flats, herd, leaves, palm, small as midThing, umbrella };

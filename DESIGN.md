@@ -358,6 +358,22 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Il furgone (0.51.0)
+
+**Perché.** Il gioco aveva luoghi, persone e viaggi, ma niente che appartenesse a chi gioca e si spostasse con lui. Il furgone è una casa che cambia città: la si riempie, la si vernicia, e da lì si guarda il mondo senza doverci entrare.
+
+- **Il carattere sta nel modello.** Otto furgoni, otto effetti che cambiano il modo di giocare, non solo i numeri. Ognuno ha pezzi e un motivo solo suoi.
+- **Lo spazio è la scelta.** Caselle piene per vegliare, vuote per trasportare. `statsOf` somma i pezzi e le coppie vicine; le coppie non sono scritte finché non si trovano.
+- **La guida è rigiocata dal server.** `runDrive` in `shared/van.ts` va a passi di un ventesimo di secondo: il browser manda solo i tasti premuti. «Vai con calma» arriva sempre, perché i riflessi non devono chiudere il mondo.
+- **La veglia è una domanda: ancora un po'?** Quattordici quarti d'ora, tre sensi, tre barre. A passare sono gli abitanti di `crowd`, con quello che stanno facendo davvero. Chi bussa si convince con una risposta coerente con l'insegna.
+- **Solo effetti di gioco.** Nessuna indicazione utile a seguire o sorvegliare qualcuno fuori di qui. Dare in pasto ai lettori un nome qualunque costa in etica e in fiducia, e John certe storie non le pubblica.
+- **I tre della rivista sono un omaggio.** Solo nomi di battesimo, nessun cognome, nessun marchio, nessuna battuta copiata: allusioni che riconosce chi sa. Vivono con le regole degli altri abitanti, più un furgone che gira da solo (`server/loners.ts`).
+- **La rivista è una sola per tutti.** `press` compone un numero ogni due giorni dalle notizie del mondo. Copie, letture, fiducia e sotterraneo sono di ciascuno. Le bozze si verificano nel gioco: tre righe vere, una falsa.
+
+**Misura** (`scripts/van-sim.ts`). Con il furgone di serie una mano attenta fa 0,7 ritratti per veglia e 56 CR, con l'allestimento migliore 1,7 e 107 CR. Chi vuole tutto si fa riconoscere fino a una volta su due. Alla guida una mano sicura prende da 97 a 100 con ogni modello, una distratta da 50 a 67.
+
+**I disegni.** Cortile 480×190, interni 480×128, strada 480×200, piazzale 480×180, copertine 132×176; la veglia riusa le vie disegnate delle città. `smoke-van-art` controlla che ogni modello, pezzo, vernice, insegna, paesaggio e copertina sia diverso, sotto i 256 colori.
+
 ## Il centralino (0.50.0)
 
 **Perché.** Con gli abitanti si parlava per strada, scegliendo un tono e ricevendo una risposta. Mancava una conversazione con un andamento: qualcuno che si scioglie, si insospettisce, cambia argomento, e chi gioca che decide fin dove spingersi.
@@ -646,8 +662,8 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 2204 traguardi (1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
-in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..12.py` sono gli oggetti, `engine.py` luce,
+**Le icone dei traguardi (0.39.0).** 2540 traguardi (2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..13.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
 - Le scritte dentro le icone non si traducono: solo numeri, sigle e nomi propri.
@@ -1091,7 +1107,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 25 dicembre 2026 (0.50.0).
+Aggiornato al 25 dicembre 2026 (0.51.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

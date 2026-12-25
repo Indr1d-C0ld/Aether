@@ -7,6 +7,41 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.51.0",
+    date: "2026-12-25",
+    title: "Il furgone",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "Nel cortile c'è un vecchio furgone del pane, con le chiavi nel forno. Lo trovi nella nuova scheda «Furgone»: si allestisce, si vernicia, si guida.",
+      "Otto modelli molto diversi, dal treruote al camper, dal camioncino dei gelati a un'ambulanza in pensione. Ognuno ha un suo carattere, un pezzo e una vernice che gli altri non hanno.",
+      "Dentro ci sono le caselle da riempire: trentotto pezzi, dal periscopio alla cuccia del gatto. Dieci coppie, messe vicine, rendono di più: quali, lo scopri tu.",
+      "Venti colori, diciannove motivi, sei tipi di ruote, un nome sul portellone e un adesivo per ogni città vista.",
+      "Novantacinque strade e traghetti uniscono tutte le città. Guidi tu, con buche, cantieri, limiti e cartoline al volo, oppure vai con calma e arrivi lo stesso.",
+      "Tre veglie al giorno: parcheggi, spegni tutto e guardi una via dal finestrino. Un'occhiata, una frase e uno scatto fanno un ritratto. Se la strada si insospettisce, qualcuno bussa: rispondi secondo quello che c'è scritto sulla fiancata.",
+      "Gli abitanti ti chiedono passaggi, traslochi, consegne delicate e ritratti. Per strada può capitare di tutto.",
+      "In giro c'è anche un altro furgone, con la faccia tonda e tre antenne. Dentro, tre persone stampano una rivista che dice cose incredibili, e ogni tanto vere. Se lo incontri, bussa.",
+      "La rivista esce ogni due giorni: notizie prese dal mondo di gioco, copertine, lettere, annunci e una firma da decifrare. Puoi seguirne le piste, scriverci, correggere le bozze, portare in giro le copie.",
+      "Il registro tiene viaggi, veglie, chilometri, incontri e telemetria di ogni guida.",
+      "I traguardi nuovi sono 336, ognuno con la sua icona: in tutto sono 2540.",
+    ],
+    en: {
+      title: "The Van",
+      items: [
+        "There's an old bread van in the yard, and the keys are in the oven. You'll find it in the new Van tab: fit it out, paint it, drive it.",
+        "Eight very different models, from a three-wheeler to a camper, from an ice cream truck to a retired ambulance. Each has its own character, plus one part and one paint job the others can't have.",
+        "Inside there are slots to fill: thirty-eight parts, from a periscope to a cat bed. Ten pairs work better side by side, and it's up to you to find out which.",
+        "Twenty colors, nineteen patterns, six kinds of wheels, a name on the back door and a sticker for every city you've seen.",
+        "Ninety-five roads and ferries connect all the cities. Drive yourself, with potholes, roadworks, speed limits and postcards to catch, or take it easy and get there all the same.",
+        "Three stakeouts a day: you park, switch everything off and watch a street through the window. A look, a line and a shot make a portrait. If the street gets suspicious, someone knocks: answer to match the sign on your van.",
+        "Residents ask you for rides, moves, fragile deliveries and portraits. On the road, anything can happen.",
+        "There's another van out there, with a round face and three antennas. Inside, three people print a magazine full of unbelievable things, some of them true. If you come across it, knock.",
+        "The magazine comes out every two days: news taken from the game world, covers, letters, classifieds and a signature to decipher. You can follow its leads, write for it, correct proofs and deliver copies.",
+        "The records keep trips, stakeouts, kilometers, encounters and the telemetry of every drive.",
+        "There are 336 new achievements, each with its own icon: 2540 in all.",
+      ],
+    },
+  },
+  {
     v: "0.50.0",
     date: "2026-12-25",
     title: "Il centralino",

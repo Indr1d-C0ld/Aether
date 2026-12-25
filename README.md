@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.50.0](https://img.shields.io/badge/versione-0.50.0-39ff88)
+![Versione 0.51.0](https://img.shields.io/badge/versione-0.51.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -35,6 +35,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Etere](#etere)
 - [Radio pirata](#radio-pirata)
 - [Il centralino](#il-centralino)
+- [Il furgone](#il-furgone)
 - [Sul posto](#sul-posto)
 - [Istantanee](#istantanee)
 - [Cose rotte](#cose-rotte)
@@ -604,6 +605,47 @@ Si gioca tutto a pulsanti. È tutto inventato: niente di quello che c'è scritto
 
 <img src="docs/img/centralino-telefono.jpg" width="640" alt="Dal telefono: il quadro, una telefonata e un turno">
 
+## Il furgone
+
+In un cortile c'è un vecchio furgone del pane, e le chiavi sono nel forno. Diventa quello che serve: un'officina, una casa, una camera oscura. Si allestisce casella per casella, si vernicia, si guida da una città all'altra. E quando si ferma, con l'insegna giusta sulla fiancata, nessuno si chiede che cosa ci faccia lì.
+Anche qui è tutto inventato e si gioca a pulsanti: niente di quello che c'è scritto serve fuori dal gioco.
+
+![Il cortile: come sta il furgone, chi c'è in strada, chi ha bisogno di un passaggio](docs/img/furgone.jpg)
+
+- **Otto modelli.** Pagnotta, Calabrone, Lumaca, Sorbetto, Espresso 9, Sirena, Stambecco, Silenzio. Cambiano velocità, tenuta, robustezza e spazio, ma soprattutto il carattere: al camioncino dei gelati la gente si avvicina da sola, davanti all'ambulanza in pensione tutti si scostano. Ognuno ha pezzi e una vernice che gli altri non possono avere.
+- **Trentotto pezzi.** Periscopio, bobine, camera oscura, branda, fornello, giardino pensile, cuccia del gatto. Occupano una o due caselle, e chi trasporta merce ha bisogno di caselle vuote. Dieci coppie, vicine, rendono di più.
+- **La carrozzeria.** Venti colori per il corpo e la rifinitura, diciannove motivi, sei tipi di ruote, un nome sul portellone, gli adesivi delle città. Il furgone si sporca, si consuma, si lava e si ripara.
+- **Novantacinque strade.** Uniscono tutte le 73 città, ventisette sono traghetti. Attraversano quattordici paesaggi, con l'ora e il tempo del posto. Al volante il motore spinge da solo: si sterza, si frena ai limiti, si suona a chi dorme. Il server rifà lo stesso viaggio e dà il voto. Con calma si arriva lo stesso.
+- **Le veglie.** Tre al giorno. Si parcheggia in uno di otto posti e si guarda la via: a passare sono gli abitanti veri, con le loro giornate. Per ognuno servono un'occhiata, una frase e uno scatto. L'attenzione della strada sale, i nervi e la batteria scendono, e ogni tanto passa la Guardia.
+- **Quindici insegne.** Panificio, idraulico, televisori, orchestra: ognuna convince in certi posti e a certe ore. Se qualcuno bussa al vetro, bisogna rispondere a tono con quello che c'è scritto fuori.
+- **I lavori e gli incontri.** Passaggi, trasporti, roba delicata, ritratti chiesti da un parente lontano. E ventisei incontri lungo la strada, ognuno con le sue scelte.
+- **Il registro.** Viaggi con la scatola nera, veglie con la curva dell'attenzione, chilometri per modello, paesaggi, strade fatte, persone viste. Con la rivista fanno 336 traguardi.
+
+![Una veglia: la via dal finestrino, chi passa, il taccuino](docs/img/veglia.jpg)
+
+![Gli otto modelli nel cortile](docs/img/furgoni.png)
+
+![Al volante: sei dei quattordici paesaggi](docs/img/strade-furgone.png)
+
+![Gli interni, casella per casella](docs/img/interni-furgone.jpg)
+
+<img src="docs/img/furgone-telefono.jpg" width="640" alt="Dal telefono: il cortile, la guida, la rivista">
+
+### L'altro furgone
+
+Nel mondo ce n'è un secondo, con la faccia tonda, tre antenne e le tende tirate. Dentro vivono John, Melvin e Ringo, che stampano **Tiratura Solitaria**. È un omaggio: chi li riconosce saprà il perché, chi non li conosce trova tre persone con cui è bello passare la notte.
+
+- **Una rivista vera.** Esce ogni due giorni, uguale per tutti, e parla di quello che succede nel gioco. Ci sono una copertina, notizie, una fotografia, consigli di ferraglia, lettere degli abitanti, annunci, e la colonna di qualcuno che si firma ogni volta in un altro modo.
+- **Si leggono, si trovano, si conoscono.** Il loro furgone gira per le città: chi è abbonato sa sempre dove, gli altri vanno a voci. Ci si bussa, e con la fiducia arrivano diciotto confidenze.
+- **Si lavora con loro.** Consegne, passaggi, bozze con una riga falsa da trovare controllando il mondo. I ritratti delle veglie diventano articoli: a volti coperti, con nome e cognome, o lasciando decidere a John.
+- **E si gioca.** Ringo ha un sotterraneo di sette stanze, con i dadi e un drago in fondo.
+
+![Tiratura Solitaria, un numero aperto](docs/img/rivista.jpg)
+
+![I tre, e quello che raccontano](docs/img/tre-della-rivista.jpg)
+
+![Otto copertine](docs/img/copertine-rivista.png)
+
 ## Sul posto
 
 Dietro ogni nodo c'è un edificio, e adesso ci si può entrare di persona: **384 sedi vere in 73 città**, più 66 sale calcolo sotto terra. Si vedono dall'alto,
@@ -849,13 +891,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **2204 traguardi**: 551 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **2540 traguardi**: 635 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 2222 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 2558 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 2222 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 2558 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -890,6 +932,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.51.0 | 25 dicembre 2026 | Il furgone: otto modelli, trentotto pezzi per gli interni, vernici e insegne, novantacinque strade da guidare fra le 73 città, veglie dal finestrino, lavori e incontri; e il furgone di una rivista, con tre persone da conoscere, un numero nuovo ogni due giorni, bozze, articoli, consegne e un sotterraneo; 336 traguardi nuovi |
 | 0.50.0 | 25 dicembre 2026 | Il centralino: telefonate dal vivo con i 365 abitanti, scegliendo chi fingere di essere, che cosa chiedere e quando riagganciare; sedici voci, nove motivi, ventitré storie sulle spie, incarichi, un numero difficile a settimana, il turno alle spine, la Guardia che ascolta, una stanza da arredare e un registro; 212 traguardi nuovi. Nelle BBS, ogni giorno almeno un pacchetto è alla portata di chi è appena validato |
 | 0.49.0 | 25 dicembre 2026 | Radio pirata: una stazione propria, con il palinsesto di sedici programmi e dieci musiche, le dirette al banco, la redazione, la posta, gli ospiti, settanta dischi, otto stazioni rivali e la Guardia che cerca da dove trasmetti; ad ascoltare sono i 365 abitanti, secondo la loro giornata; 224 traguardi nuovi |
 | 0.48.0 | 24 dicembre 2026 | La giornata: il deck si apre nella tua stanza, con la città vera alla finestra, le cose che ti aspettano scelte da come giochi, i propositi del giorno, un diario che si scrive da solo e le abitudini; le schede che non usi si possono mettere via; 36 traguardi nuovi. Il collaudo: settimane di gioco simulate con tutti i sistemi accesi, un registro dei difetti, e una pagina che si rompe non ferma più il resto |
@@ -987,7 +1030,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 60 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 62 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/collaudo.ts 14 1 2 3    # il collaudo del mondo: due settimane simulate per tre semi, con tutte le pagine aperte a ogni ora, in due lingue
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
@@ -1098,6 +1141,10 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/onair.ts`, `server/onair-text.ts`, `shared/onair.ts` | La radio pirata: palinsesto, ascolti, redazione, posta, rivali, il cerchio della Guardia; le frasi, i dischi e le stazioni; le regole e la diretta, uguale nel browser e sul server |
 | `client/src/views/OnAir.tsx`, `client/src/views/OnAirDesk.tsx`, `client/src/views/OnAirAir.tsx`, `client/src/views/OnAirLive.tsx`, `client/src/views/OnAirBits.tsx` | La pagina In onda: studio e apertura; palinsesto, redazione, posta e dischi; segnale, stazioni e diario di bordo; la diretta; i pezzi in comune |
 | `client/src/onair-art.ts` | Il disegno della radio: gli otto studi, il banco della diretta, la mappa con il cerchio, le settanta copertine, le figure dei programmi |
+| `server/van.ts`, `server/van-text.ts`, `shared/van.ts` | Il furgone: officina, strade, veglie, lavori, incontri, registro; tutte le frasi; le regole e la guida, uguale nel browser e sul server |
+| `server/loners.ts`, `server/loners-text.ts`, `shared/loners.ts` | La rivista e i tre che la fanno: dove sono, i numeri, le bozze, gli articoli, i lavori, il sotterraneo |
+| `client/src/views/Van*.tsx` | La pagina Furgone: cortile e strade, officina, guida, veglia, registro, rivista |
+| `client/src/van-art.ts`, `van-room.ts`, `van-road.ts`, `van-stake.ts`, `van-press.ts` | I disegni: i modelli e il cortile, gli interni, la strada, la via dal finestrino, il furgone della rivista e le copertine |
 | `server/calls.ts`, `server/calls-text.ts`, `shared/calls.ts` | Il centralino: chi risponde e come, la telefonata battuta per battuta, le spie, gli incarichi, chi ascolta; tutte le frasi; le regole e il turno, uguale nel browser e sul server |
 | `client/src/views/Calls.tsx`, `client/src/views/CallsDesk.tsx`, `client/src/views/CallsLive.tsx`, `client/src/views/CallsShift.tsx`, `client/src/views/CallsBits.tsx` | La pagina Centralino: il quadro; numeri, incarichi, voci, stanza e registro; la telefonata; il turno; i pezzi in comune |
 | `client/src/calls-art.ts` | Il disegno del centralino: la stanza, i nove posti dove squilla un telefono, il quadro del turno, le figurine di voci, motivi e destinazioni |

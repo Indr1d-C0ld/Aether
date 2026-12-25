@@ -37,6 +37,8 @@ import { installPhoto } from "./photo.ts";
 import { installAgency } from "./agency.ts";
 import { installBench } from "./bench.ts";
 import { installCalls } from "./calls.ts";
+import { installVan } from "./van.ts";
+import { installLoners } from "./loners.ts";
 import { installOnAir } from "./onair.ts";
 import { installToday } from "./today.ts";
 import { installPlaces } from "./places.ts";
@@ -89,10 +91,13 @@ export function installWorld(game: Game, ircOut: Parameters<typeof installIrc>[2
   const agency = installAgency(game, crowd, shops, block, travel, site, bench);
   const onair = installOnAir(game, { crowd, shops, travel, orgs, law, agency, radio });
   const calls = installCalls(game, { crowd, shops, law, agency, onair, site });
+  const van = installVan(game, { crowd, shops, travel, site, agency, onair, calls });
+  onair.wheels = van.ready;
+  const loners = installLoners(game, { crowd, travel, onair, van });
   const today = installToday(game, { crowd, shops, block, travel, orgs });
   const away = installAway(game, orgs);
 
   /** i sistemi che tengono uno stato proprio, da salvare */
-  const keep = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away, heist, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, today };
+  const keep = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away, heist, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, today };
   return { ...keep, social, zones, keep };
 }

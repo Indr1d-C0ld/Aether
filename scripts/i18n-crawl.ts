@@ -236,6 +236,42 @@ async function calls(p: typeof red) {
   await ce("shiftQuit"), await again();
 }
 
+/** Il furgone e la rivista: tutte le schede, una guida, una veglia, i tre nel loro piazzale. */
+async function van(p: typeof red) {
+  const fu = async (cmd: string, q: Record<string, unknown> = {}) => (await sleep(60), p.act("van", { cmd, ...q })) as Promise<{ data?: { view?: { roads: { id: string; ferry: boolean; why: string | null }[]; spots: { id: string }[]; jobs: { id: string }[]; stake: { things: { id: string; k: string }[]; knock: { opts: { id: string }[] } | null } | null; card: { opts: { id: string }[] } | null } } }>;
+  const lg = async (cmd: string, q: Record<string, unknown> = {}) => (await sleep(60), p.act("lone", { cmd, ...q })) as Promise<{ data?: { view?: { issues: { n: number }[]; jobs: { id: string }[]; tales: { id: string }[] } } }>;
+  const down = async (name: string) => { for (let k = 0; k < 9; k += 1) { await shot(`furgone-${name}-${k}`), await collect(); const more = await js(`(() => { const m = document.querySelector(".main"); const y = m.scrollTop; m.scrollTop += m.clientHeight * 0.85; return m.scrollTop > y + 4; })()`); await sleep(250); if (!more) break; } };
+  const again = async () => { await nav("Mail"), await sleep(300), await nav("Van"), await sleep(900); };
+  await nav("Van"), await sleep(1200), await down("vuoto");
+  await fu("open"), await fu("view", { dev: 1, credits: 90_000 });
+  for (const id of ["scanner", "bobine", "tele", "camera", "gatto", "fornello"]) await fu("buyMod", { id });
+  for (const [id, at] of [["scanner", 0], ["bobine", 1], ["tele", 2]] as const) await fu("place", { id, at });
+  await fu("buyVan", { id: "sorbetto" }), await fu("sign", { id: "fiori" });
+  const j = (await fu("view")).data?.view?.jobs[0]; if (j) await fu("job", { id: j.id });
+  const veglia = async (n: number) => {
+    await fu("view", { dev: 1, fresh: 1 });
+    const sp = (await fu("view")).data?.view?.spots[0]; if (!sp) return;
+    let v = (await fu("stake", { spot: sp.id })).data?.view;
+    for (let k = 0; k < n && v?.stake; k += 1) v = (await (v.stake.knock ? fu("knock", { id: v.stake.knock.opts[0]!.id }) : v.stake.things.find((x) => x.k !== "pattuglia") ? fu("take", { id: v.stake.things.find((x) => x.k !== "pattuglia")!.id }) : fu("rest"))).data?.view;
+  };
+  for (let i = 0; i < 4; i += 1) await veglia(20), await fu("leave");
+  for (let i = 0; i < 5; i += 1) { const r = (await fu("view")).data?.view?.roads.find((x) => !x.why); if (r) await fu("easy", { id: r.id }), await sleep(600), await again(), await collect(); const c = (await fu("view")).data?.view?.card; if (c) await fu("card", { id: c.opts[i % c.opts.length]!.id }); }
+  await again();
+  for (const t of ["Yard", "Roads", "Stakeouts", "Interior", "Body Shop", "Records"]) if (await press(t, ".fg .rf-tabs", 900)) await down(t.toLowerCase());
+  await lg("view", { dev: 1, city: "Roma" }), await fu("view", { dev: 1, at: "Roma" });
+  if (await press("Magazine", ".fg .rf-tabs", 900)) await down("rivista-prima");
+  await lg("knock");
+  for (const who of ["l01", "l02", "l03"]) await lg("topic", { who, id: who === "l01" ? "nome" : who === "l02" ? "cucina" : "maglia" });
+  await lg("sub"); for (let k = 0; k < 4; k += 1) await lg("view", { dev: 1, press: 1 });
+  await lg("sheet"), await lg("dun"), await lg("dun", { way: "astuzia" });
+  await again(), await press("Magazine", ".fg .rf-tabs", 900), await down("rivista");
+  for (let k = 0; k < 4; k += 1) { if (!(await js(`(() => { const b = document.querySelectorAll(".lg-shelf article.have .btn")[${k}]; b?.click(); return !!b; })()`))) break; await sleep(700), await down(`numero-${k}`), await press("Close the magazine", ".lg", 500); }
+  for (const t of ["The three", "Lend a hand", "The books"]) if (await press(t, ".lg-rooms", 700)) await down(t.toLowerCase().replace(/ /g, "-"));
+  await veglia(5), await again(), await down("veglia"), await fu("leave");
+  const r = (await fu("view")).data?.view?.roads.find((x) => !x.why && !x.ferry);
+  if (r) await fu("drive", { id: r.id }), await again(), await down("guida"), await fu("driveQuit");
+}
+
 /** La giornata: qualche giorno alle spalle, propositi a metà, e tutta la pagina da cima a fondo. */
 async function day(p: typeof red) {
   const td = async (cmd: string, q: Record<string, unknown> = {}) => (await sleep(60), p.act("today", { cmd, ...q }));
@@ -278,6 +314,7 @@ for (const [who, p] of [["red", red], ["blue", blue]] as const) {
   if (who === "red" && (!only || only.includes("Agency"))) log("l'agenzia"), await agency(p);
   if (who === "red" && (!only || only.includes("On"))) log("la radio"), await onair(p);
   if (who === "red" && (!only || only.includes("Sw"))) log("il centralino"), await calls(p);
+  if (who === "red" && (!only || only.includes("Van"))) log("il furgone"), await van(p);
   await tour(who);
   if (only) break;
   // ogni lettera della posta

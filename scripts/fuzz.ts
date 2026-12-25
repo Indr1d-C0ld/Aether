@@ -38,6 +38,8 @@ const { DRESS_IDS, TOOL_IDS } = await import("../shared/site.ts");
 const AG = await import("../shared/agency.ts");
 const OA = await import("../shared/onair.ts");
 const CE = await import("../shared/calls.ts");
+const FG = await import("../shared/van.ts");
+const LG = await import("../shared/loners.ts");
 const { tailBot, stakePlan } = await import("../shared/agency-play.ts");
 const { FAULT_IDS, FIXES, GEAR_IDS, MODELS, NAMES, PART_IDS, SETUP, SET_KEYS, SHELL_IDS, STICKER_IDS, LED_IDS, TOOL_IDS: BENCH_TOOLS, modelById } = await import("../shared/bench.ts");
 const { CASE_IDS, FEEDS, FILM_IDS, LEAK_IDS, LIES, TAG_IDS } = await import("../shared/photo.ts");
@@ -54,7 +56,7 @@ const { autoPlan } = await import("../shared/rooms.ts");
 const dir = mkdtempSync(join(tmpdir(), "aether-fuzz-"));
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
 const world = installWorld(game, () => {});
-const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, away } = world;
+const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, away } = world;
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts", "world.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -64,7 +66,7 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "today"];
+const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -78,6 +80,8 @@ const siteOut = ["view", "scout", "enter", "enter", "enter", "job", "job", "buy"
 // il banco: soprattutto mani negli apparecchi, poi il resto della bottega
 const agencyCmds = ["view", "file", "take", "take", "take", "cold", "coffee", "gear", "setup", "sign", "study", "name", "fate", "fate", "chore", "chore", "choreEnd", "choreEnd", "drop", "cross", "link", "link", "link", "link", "link", "link", "report", "scena", "scena", "spot", "spot", "spot", "leave", "lead", "step", "step", "step", "step", "step", "tailEnd", "tailEnd", "stakeEnd", "stakeEnd", "dev", "dev"];
 const onairCmds = ["view", "discs", "open", "open", "sign", "raid", "raid", "cell", "cell", "fill", "fill", "copy", "power", "power", "prudence", "move", "decoy", "lookout", "kit", "short", "relay", "setup", "box", "check", "check", "prepare", "prepare", "prepare", "letter", "letter", "letter", "guest", "guest", "disc", "disc", "rival", "rival", "live", "live", "liveEnd", "liveEnd", "liveQuit"];
+const vanCmds = ["view", "open", "drive", "drive", "drive", "driveEnd", "driveEnd", "driveQuit", "easy", "easy", "easy", "card", "card", "tow", "job", "job", "job", "fuel", "fuel", "fix", "wash", "paint", "sign", "name", "buyMod", "buyMod", "place", "place", "pull", "buyVan", "switch", "stake", "stake", "stake"];
+const loneCmds = ["view", "buy", "sub", "read", "lead", "air", "ana", "ad", "ad", "knock", "knock", "topic", "topic", "sell", "sell", "job", "sheet", "proof", "hint", "dun", "dun", "dun", "trick"];
 const callsCmds = ["view", "open", "easy", "dial", "dial", "dial", "say", "say", "say", "say", "say", "say", "fact", "fact", "ask", "ask", "ask", "hint", "bye", "ring", "ring", "ring", "tap", "tap", "learn", "kit", "setup", "shift", "shift", "shiftEnd", "shiftEnd", "shiftQuit"];
 const benchCmds = ["view", "take", "take", "take", "drop", "week", "buy", "buy", "haggle", "dump", "sell", "sell", "give", "scrap", "use", "tool", "gear", "part", "part", "setup", "sign", "paint", "mod", "thing", "power", "power", "drain", "heat", "look", "look", "probe", "probe", "probe", "fix", "fix", "fix", "fix", "close", "close", "close"];
 const phoneCmds = ["view", "feed", "feed", "who", "post", "like", "like", "say", "say", "follow", "look", "look", "accuse", "decide", "decide", "cam", "shoot", "shoot", "shoot", "caps", "hang", "hang", "unhang", "drop", "give", "enter", "solve", "solve", "help", "answer", "answer", "answer", "read", "load", "buy", "dev"];
@@ -457,6 +461,37 @@ for (let i = 0; i < steps; i += 1) {
     if (rnd() < 0.05) me.ring = Math.floor(rnd() * 105);
     if (rnd() < 0.05) onair.hourEnds(Date.now());
     if (rnd() < 0.05) me.lived = null;
+  }
+  if (act === "van" && rnd() < 0.94) {
+    const odd = () => rnd() < 0.05;
+    const v = van.view(a);
+    const me = van.state.me[a.id]!;
+    p.cmd = pick(vanCmds);
+    delete p.dev;
+    if (v.drive && rnd() < 0.8) p.cmd = "driveEnd", me.drive!.at -= 200_000;
+    if (v.stake && rnd() < 0.9) p.cmd = v.stake.knock ? "knock" : pick(["take", "take", "take", "take", "rest", "hide", "leave"]);
+    p.input = odd() || !v.drive ? pick(nasty) : FG.driveBot(v.drive.spec, rnd(), i);
+    p.spot = odd() ? pick(nasty) : v.spots.length ? pick(v.spots).id : pick(FG.SPOT_IDS);
+    const from = (l: readonly { id: string }[]) => (l.length ? pick(l).id : "x");
+    p.id = odd() ? pick(nasty) : p.cmd === "take" ? from(v.stake?.things ?? []) : p.cmd === "knock" ? from(v.stake?.knock?.opts ?? []) : p.cmd === "card" ? from(v.card?.opts ?? []) : p.cmd === "drive" || p.cmd === "easy" ? from(v.roads) : p.cmd === "job" ? from(v.jobs) : p.cmd === "fix" ? pick(FG.PART_IDS) : p.cmd === "sign" ? pick(FG.SIGN_IDS) : p.cmd === "place" && v.bag.length ? pick(v.bag) : p.cmd === "buyVan" || p.cmd === "switch" ? pick(FG.MODEL_IDS) : pick(FG.MOD_IDS);
+    p.at = odd() ? pick(nasty) : Math.floor(rnd() * 10);
+    p.paint = odd() ? pick(nasty) : { body: Math.floor(rnd() * 14), trim: Math.floor(rnd() * 14), pattern: pick(FG.PATTERN_IDS), wheels: Math.floor(rnd() * 6) };
+    if (me.road && rnd() < 0.6) me.road.until = 0;
+    if (rnd() < 0.06) me.day.d -= 1;
+  }
+  if (act === "lone" && rnd() < 0.94) {
+    const odd = () => rnd() < 0.05;
+    const v = loners.view(a);
+    p.cmd = pick(loneCmds);
+    delete p.dev;
+    if (rnd() < 0.2) loners.state.place = { ...loners.state.place, road: null, city: travel.cityNow(a) ?? "Roma", leave: Date.now() + 3600_000 };
+    if (rnd() < 0.05) loners.state.place.leave = 0;
+    if (rnd() < 0.05 && loners.state.place.road) loners.state.place.road.until = 0;
+    if (v.dun && rnd() < 0.6) p.cmd = "dun";
+    if (v.proof && rnd() < 0.4) p.cmd = "proof";
+    p.n = odd() || !v.issues.length ? pick(nasty) : pick(v.issues).n, p.i = odd() ? pick(nasty) : Math.floor(rnd() * 4), p.way = odd() ? pick(nasty) : pick([...LG.WAY_IDS, "out"]), p.sense = odd() ? pick(nasty) : pick(FG.SENSE_IDS), p.how = odd() ? pick(nasty) : pick(Object.keys(LG.ANGLES));
+    const w = pick(v.who);
+    p.who = odd() ? pick(nasty) : w.id, p.id = odd() ? pick(nasty) : p.cmd === "topic" ? pick(w.topics).id : p.cmd === "sell" ? (v.tales.length ? pick(v.tales).id : "x") : v.jobs.length ? pick(v.jobs).id : "x";
   }
   if (act === "calls" && rnd() < 0.94) {
     const odd = () => rnd() < 0.05;

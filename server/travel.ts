@@ -800,6 +800,16 @@ export function installTravel(game: Game, crowd: ReturnType<typeof installCrowd>
     },
     /** Per le prove. */
     state, deps: DEPS, route, at,
+    /** Arrivati in città con un mezzo proprio (server/van.ts). Falso se intanto si è a bordo di altro. */
+    moveTo(a: AgentDoc, city: string): boolean {
+      const t = state.trip[a.id];
+      if (t) { if (now() < endOf(t)) return false; arrive(a, t); }
+      state.at[a.id] = city;
+      const al = album(a);
+      if (!al.c.includes(city)) al.c.push(city), game.bump(a, "tr:city");
+      changed(a);
+      return true;
+    },
     /** Dove si è adesso, con che cielo e con chi intorno: a bordo, o in città (lo usa la radio). */
     /** Solo la città, senza contare chi c'è: costa niente. Null a bordo. */
     cityNow(a: AgentDoc): string | null {

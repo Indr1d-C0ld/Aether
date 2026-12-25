@@ -374,12 +374,15 @@ export function installOnAir(game: Game, w: { crowd: ReturnType<typeof installCr
   // ---------------------------------------------------------------- la Guardia alla porta
   const friend = (a: AgentDoc) => RESIDENTS.filter((r) => ["agente", "pm", "analista"].includes(people.tradeOf(r).id) && people.trust(a, r.id) >= 40 && !people.jailed(r)).sort((x, y) => people.trust(a, y.id) - people.trust(a, x.id))[0] ?? null;
   const fine = (m: Me) => 180 + m.power * 160 + m.kit.antenna * 60;
+  /** Il furgone sotto casa, se c'è: lo dice server/van.ts. */
+  const hub: { wheels: ((a: AgentDoc, city: string) => boolean) | null } = { wheels: null };
   function raidOpts(a: AgentDoc, m: Me): Opt[] {
     const f = friend(a);
     return [
       { id: "scappa", label: RAID_OPTS.scappa.label, note: RAID_OPTS.scappa.note, why: null },
       { id: "paga", label: RAID_OPTS.paga.label, note: fmtCr(fine(m)), why: a.credits < fine(m) ? `servono ${fmtCr(fine(m))}` : null },
       { id: "ultimo", label: RAID_OPTS.ultimo.label, note: RAID_OPTS.ultimo.note, why: null },
+      ...(hub.wheels?.(a, homeOf(a).city) ? [{ id: "furgone", label: RAID_OPTS.furgone.label, note: RAID_OPTS.furgone.note, why: null }] : []),
       { id: "amico", label: RAID_OPTS.amico.label, note: f ? f.name : RAID_OPTS.amico.note, why: f ? null : "non conosci nessuno che possa farlo" },
     ];
   }
@@ -397,6 +400,11 @@ export function installOnAir(game: Game, w: { crowd: ReturnType<typeof installCr
       if (ok) a.xp += 25;
       line(m, out.says, ok ? "ok" : "no");
       return out;
+    }
+    if (how === "furgone") {
+      m.ring = 15; m.place = "soffitta"; m.seed = hash(`${a.id}:${now()}`); m.book.escaped += 1;
+      stat(a, "escape"); game.bump(a, "fu:getaway"); a.xp += 20; line(m, RAID_OPTS.furgone.ok, "ok");
+      return { says: RAID_OPTS.furgone.ok, gains: ["+20 XP"], bad: false };
     }
     if (how === "paga") { const cr = fine(m); spend(a, m, cr); m.ring = 15; stat(a, "fine"); line(m, RAID_OPTS.paga.ok, "info"); return { says: RAID_OPTS.paga.ok, gains: [`−${fmtCr(cr)}`], bad: false }; }
     if (how === "ultimo") {
@@ -763,7 +771,7 @@ export function installOnAir(game: Game, w: { crowd: ReturnType<typeof installCr
   const prevAct = game.socialAct;
   game.socialAct = (a, name, p) => (name === "onair" ? run(a, p) : (prevAct?.(a, name, p) ?? null));
 
-  return {
+  return Object.assign(hub, {
     save() {
       if (!dirty) return;
       dirty = false;
@@ -778,5 +786,5 @@ export function installOnAir(game: Game, w: { crowd: ReturnType<typeof installCr
       dirty = true;
       return m.open;
     },
-  };
+  });
 }

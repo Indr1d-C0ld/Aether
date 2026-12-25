@@ -269,7 +269,7 @@ const orig = new WeakMap<Text, string>(); // quello che ha scritto React
 const written = new WeakMap<Text, string>(); // quello che abbiamo scritto noi
 const attrWritten = new WeakMap<Element, Map<string, string>>();
 // i campi di testo non si toccano (il loro testo è di chi scrive), ma il loro placeholder sì
-const SKIP = "[data-i18n-skip], script, style";
+const SKIP = '[data-i18n-skip], [data-i18n="off"], script, style';
 
 function setText(n: Text, v: string) {
   written.set(n, v);

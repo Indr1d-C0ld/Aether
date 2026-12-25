@@ -89,6 +89,8 @@ export type AgentView = {
   site: import("./site.ts").SitePulse; // dentro una sede, un incarico, qualcosa da decidere
   photo: import("./photo.ts").PhotoPulse | null; // messaggi da leggere e indagini aperte
   bench: import("./bench.ts").BenchPulse | null; // lavori sul banco e gente in attesa
+  lone: import("./loners.ts").LonePulse; // la rivista: un numero da leggere, il loro furgone in città
+  van: import("./van.ts").VanPulse; // il furgone: lavori in mano, se è in viaggio, se qualcosa aspetta
   calls: import("./calls.ts").CallsPulse; // il centralino: quante spie accese, e se qualcuno ascolta
   onair: import("./onair.ts").OnAirPulse; // la stazione pirata: se è in onda, che musica passa, chi bussa
   agency: import("./agency.ts").AgencyPulse | null; // casi aperti, e quello che c'è da decidere

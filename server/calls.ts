@@ -758,6 +758,8 @@ export function installCalls(game: Game, w: { crowd: ReturnType<typeof installCr
       game.store.put("calls", "state", state);
     },
     state, view, pickup,
+    /** Che cosa fa oggi una persona, visto da un'altra parte (server/van.ts). */
+    plan(a: AgentDoc, pid: string, ms: number) { const f = (meOf(a).file[pid] ??= {}); f.plan = Math.max(f.plan ?? 0, now() + ms); dirty = true; },
   };
 }
 void AIM_IDS, KIT_KEYS;

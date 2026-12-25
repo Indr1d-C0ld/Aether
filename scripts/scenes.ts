@@ -44,6 +44,12 @@ import { COVER, LIVE_H, MAP_H as RING_H, OI, STU_H, drawCover, drawLive, drawRin
 import { copertina, diretta, studio } from "./onair-scene.ts";
 import { CALL_H, ICONS, ROOM_H, SHIFT_H, drawCall, drawCallIcon, drawRoom, drawShift } from "../client/src/calls-art.ts";
 import { centralino, telefonata, turno } from "./calls-scene.ts";
+import { drawYard, YARD_H } from "../client/src/van-art.ts";
+import { drawVanRoom, ROOM_H as VAN_H } from "../client/src/van-room.ts";
+import { drawRoad, ROAD_H } from "../client/src/van-road.ts";
+import { drawStakeout, STK_H } from "../client/src/van-stake.ts";
+import { COVER_H, drawCover as drawMag, drawPress, PRESS_H } from "../client/src/van-press.ts";
+import { copertina as numero, cortile, guida, interno, piazzale, veglia } from "./van-scene.ts";
 import { MAP_H, NEAR_H, NET_H, QSL_H, drawFox, drawNear, drawNets, drawQsl } from "../client/src/radio-air.ts";
 import { IC, drawRIcon } from "../client/src/radio-icons.ts";
 import { ricevitore, reti, vicini, volpe } from "./radio-scene.ts";
@@ -125,7 +131,7 @@ if (!file || !list.length) throw new Error("uso: node scripts/scenes.ts rooms|st
 const W = +w!;
 const tt = list.map((d, i) => {
   const a = d.split(",");
-  const t = new Tela(W, what === "clues" ? CH + 2 : what === "studio" ? STU_H : what === "board" ? ROOM_H : what === "call" ? CALL_H : what === "plugs" ? SHIFT_H : what === "cicons" ? 24 : what === "live" ? LIVE_H : what === "ring" ? RING_H : what === "covers" ? COVER : what === "shows" ? OI : what === "tail" ? TAIL_H : what === "office" ? OFF_H : what === "home" ? HOME_H : what === "giorno" ? TI : what === "torch" ? TORCH_H : what === "stake" ? STAKE_H : what === "lens" ? WIN_H : what === "photos" ? 160 : what === "cam" ? CAM_H : what === "films" ? FILM_H : what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "travel" || what === "rx" ? TH : what === "nets" ? (a[3] ? TH : NET_H) : what === "near" ? NEAR_H : what === "fox" ? MAP_H : what === "qsl" ? QSL_H : what === "ricons" ? IC : what === "site" ? SITE_H : what === "blue" ? BLUE_H : what === "props" ? 48 : what === "minis" ? 34 : what === "sicons" ? 24 : what === "shelf" ? SHELF_H : what === "cards" ? 82 : what === "models" ? 112 : what === "keys" ? 24 : what === "blocks" ? BLOCK_H : what === "board" ? BH : what === "gadgets" ? DH + 6 : what === "bench" ? HUB_H : what === "piazza" ? PIAZZA_H : what === "queue" ? QUEUE_H : what === "items" ? ICON_H : STREET_H);
+  const t = new Tela(W, what === "clues" ? CH + 2 : what === "studio" ? STU_H : what === "board" ? ROOM_H : what === "yard" ? YARD_H : what === "press" ? PRESS_H : what === "cover" ? COVER_H : what === "veglia" ? STK_H : what === "road" ? ROAD_H : what === "vanroom" ? VAN_H : what === "call" ? CALL_H : what === "plugs" ? SHIFT_H : what === "cicons" ? 24 : what === "live" ? LIVE_H : what === "ring" ? RING_H : what === "covers" ? COVER : what === "shows" ? OI : what === "tail" ? TAIL_H : what === "office" ? OFF_H : what === "home" ? HOME_H : what === "giorno" ? TI : what === "torch" ? TORCH_H : what === "stake" ? STAKE_H : what === "lens" ? WIN_H : what === "photos" ? 160 : what === "cam" ? CAM_H : what === "films" ? FILM_H : what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "travel" || what === "rx" ? TH : what === "nets" ? (a[3] ? TH : NET_H) : what === "near" ? NEAR_H : what === "fox" ? MAP_H : what === "qsl" ? QSL_H : what === "ricons" ? IC : what === "site" ? SITE_H : what === "blue" ? BLUE_H : what === "props" ? 48 : what === "minis" ? 34 : what === "sicons" ? 24 : what === "shelf" ? SHELF_H : what === "cards" ? 82 : what === "models" ? 112 : what === "keys" ? 24 : what === "blocks" ? BLOCK_H : what === "board" ? BH : what === "gadgets" ? DH + 6 : what === "bench" ? HUB_H : what === "piazza" ? PIAZZA_H : what === "queue" ? QUEUE_H : what === "items" ? ICON_H : STREET_H);
   const g = t as unknown as CanvasRenderingContext2D;
   let draw: (ms: number) => void;
   if (what === "rooms") {
@@ -176,6 +182,12 @@ const tt = list.map((d, i) => {
   else if (what === "torch") { const z = buio(a); draw = (ms) => drawTorch(g, z.v, z.q, ms); }
   else if (what === "office") { const v = ufficio(a); draw = (ms) => drawOffice(g, v, ms); }
   else if (what === "board") { const v = centralino(a); draw = (ms) => drawRoom(g, v, ms); }
+  else if (what === "yard") { const v = cortile(a); draw = (ms) => drawYard(g, v, ms); }
+  else if (what === "vanroom") { const v = interno(a); draw = (ms) => drawVanRoom(g, v, ms, a[6] ? +a[6] : null); }
+  else if (what === "road") { const v = guida(a); draw = (ms) => drawRoad(g, v, ms); }
+  else if (what === "press") { const v = piazzale(a); draw = (ms) => drawPress(g, v, ms); }
+  else if (what === "cover") { const v = numero(a); draw = () => drawMag(g, v); }
+  else if (what === "veglia") { const v = veglia(a); draw = (ms) => drawStakeout(g, v, ms); }
   else if (what === "call") { const v = telefonata(a); draw = (ms) => drawCall(g, v, ms); }
   else if (what === "plugs") { const v = turno(a); draw = (ms) => drawShift(g, v.spec, v.t, v.marks, v.sel, v.fx, ms); }
   else if (what === "cicons") draw = () => drawCallIcon(g, d);
@@ -234,7 +246,7 @@ const tt = list.map((d, i) => {
     const v = { ...strada(a[0]!, +(a[1] ?? 12), a[2] || "sereno", i + 1, 6, +(a[3] ?? 2)), day: +(a[5] ?? 0) };
     draw = (ms) => drawStreet(g, W, v, ms, null, a[6] ? `shop:${a[6]}` : null);
   }
-  const end = ["travel", "rx", "nets", "near", "fox", "site", "blue", "board", "gadgets", "bench", "piazza", "queue", "items", "tail", "stake", "lens", "torch", "office", "studio", "live", "ring", "covers", "shows", "call", "plugs", "cicons"].includes(what!) ? 7300 : +(a[4] ?? 7300);
+  const end = ["travel", "rx", "nets", "near", "fox", "site", "blue", "board", "gadgets", "bench", "piazza", "queue", "items", "tail", "stake", "lens", "torch", "office", "studio", "live", "ring", "covers", "shows", "call", "plugs", "cicons", "yard", "press", "cover", "veglia", "road", "vanroom"].includes(what!) ? 7300 : +(a[4] ?? 7300);
   const t0 = performance.now();
   draw(end - 800);
   const t1 = performance.now();

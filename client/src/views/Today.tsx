@@ -13,6 +13,7 @@ import { drawDayIcon, TI } from "../today-icons.ts";
 import { openAgency } from "./Agency.tsx";
 import { openOnAir } from "./OnAir.tsx";
 import { openCalls } from "./Calls.tsx";
+import { openVan } from "./Van.tsx";
 import { openBench } from "./Bench.tsx";
 import { Left, Live } from "./BenchBits.tsx";
 import { FaceImg, goBlock, openPeople, openPerson, openPhoto, openRadio, openSite, openStreet, openTravel } from "./Crowd.tsx";
@@ -42,6 +43,7 @@ function visit(ctx: DeckCtx, go: Card["go"], home: string) {
   if (view === "agency") return openAgency(ctx, tab ?? "");
   if (view === "onair") return openOnAir(ctx, tab ?? "");
   if (view === "calls") return openCalls(ctx, tab ?? "");
+  if (view === "van") return openVan(ctx, tab ?? "");
   if (view === "bench") return openBench(ctx, tab ?? "");
   ctx.go(view as ViewId);
 }

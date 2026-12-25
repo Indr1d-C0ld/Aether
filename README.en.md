@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.50.0](https://img.shields.io/badge/version-0.50.0-39ff88)
+![Version 0.51.0](https://img.shields.io/badge/version-0.51.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -284,6 +284,24 @@ At the end of a hallway sits an old telephone board: thirty-two lamps, sixty plu
 
 ![The board, with lamps, jobs and the tough number](docs/img/en-switchboard.jpg)
 
+### The Van
+
+There's an old bread van in a yard, and the keys are in the oven. It becomes whatever you need: a workshop, a home, a darkroom. You fit it out slot by slot, paint it and drive it from city to city. And when it stops, with the right sign on its side, nobody wonders what it's doing there. It's all buttons, and it's all invented: nothing written there is of any use outside the game.
+
+- **Eight models, thirty-eight parts.** From a three-wheeler to a retired ambulance, each with its own character, its own parts and its own paint job. Haulers need empty slots, watchers need all the others, and ten pairs of parts work better side by side.
+- **Paint, wheels, signs, stickers.** Twenty colors, nineteen patterns, six kinds of wheels, and fifteen signs that are convincing in some places at some hours.
+- **Ninety-five roads.** They connect all 73 cities across fourteen landscapes, with local time and weather. Drive yourself and the server replays the trip to score it, or take it easy and get there all the same.
+- **Stakeouts.** Three a day, in eight kinds of places. The people walking by are the real residents, living their own day. A look, a line and a shot make a portrait, while the street grows suspicious and the Guard drives past. If someone knocks, answer to match your sign.
+- **Jobs, encounters, records.** Rides, moves, fragile goods, portraits, twenty-six roadside encounters, a black box for every drive. Together with the magazine, that's 336 achievements.
+
+**The other van.** There's a second one in the world, with a round face, three antennas and drawn curtains. John, Melvin and Ringo live in it and print *Tiratura Solitaria* (“Lone Print Run”). It's an homage: if you recognize them you'll know why, and if you don't, they're still three good people to spend a night with. The magazine comes out every two days and covers what really happens in the game. You can subscribe, track them down, knock, hear eighteen confidences, find the false line in the proofs, write stories from your stakeouts, deliver copies, and play a dice dungeon with a dragon at the bottom.
+
+![A stakeout: the street through the window](docs/img/en-stakeout.jpg)
+
+![The yard](docs/img/en-van.jpg)
+
+![Eight covers](docs/img/copertine-rivista.png)
+
 ### On Site
 
 There's a building behind every node, and now you can walk into it: **384 real buildings in 73 cities**, plus 66 computer halls underground. You see them from
@@ -376,12 +394,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 2204 achievements in 551 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 2540 achievements in 635 series.
 
-Every achievement and every feat has its own pixel art **icon**: 2222 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 2558 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 2222 achievement and feat icons](docs/img/traguardi.png)
+![The 2558 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 

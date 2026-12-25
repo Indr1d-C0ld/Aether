@@ -363,6 +363,43 @@ export const sfx = {
     if (what === "accende") tone(s.bus, 60, s.t, 0.8, 0.08, { type: "triangle", slideTo: 120 }), [0.1, 0.22, 0.3, 0.42, 0.47, 0.56].forEach((d) => noise(s.bus, s.t + d, 0.012, 0.09, { type: "bandpass", freq: 1500 + d * 2000 }));
     if (what === "fine") tone(s.bus, 988, s.t, 0.5, 0.06, { type: "sine" }), tone(s.bus, 1319, s.t + 0.02, 0.6, 0.045, { type: "sine" }), tone(s.bus, 988, s.t + 0.35, 0.6, 0.05, { type: "sine" });
   },
+  /** Il furgone: la chiave, il clacson di ognuno, gli urti, le cose della veglia. */
+  van: (what: "avvia" | "fermo" | "clacson" | "peppe" | "sirena" | "carillon" | "urto" | "sfiora" | "cartolina" | "multa" | "arrivo" | "scatto" | "guarda" | "ascolta" | "bussa" | "buio" | "tasto" | "scoperti" | "spruzzo" | "chiave" | "monta" | "pompa" | "stampa" | "alieno") => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    if (what === "tasto") noise(s.bus, s.t, 0.014, 0.09, { type: "bandpass", freq: 1500 });
+    if (what === "avvia") { for (let i = 0; i < 4; i += 1) tone(s.bus, 52 + i * 3, s.t + i * 0.13, 0.09, 0.1, { type: "sawtooth", filter: 420 }), noise(s.bus, s.t + i * 0.13, 0.05, 0.07, { type: "bandpass", freq: 700 }); tone(s.bus, 48, s.t + 0.56, 0.7, 0.12, { type: "sawtooth", filter: 520, slideTo: 82 }); }
+    if (what === "fermo") tone(s.bus, 70, s.t, 0.5, 0.09, { type: "sawtooth", filter: 420, slideTo: 32 }), noise(s.bus, s.t + 0.42, 0.09, 0.07, { type: "lowpass", freq: 700 });
+    if (what === "clacson") for (const f of [349, 440]) tone(s.bus, f, s.t, 0.32, 0.06, { type: "sawtooth", filter: 1700 });
+    if (what === "peppe") for (const i of [0, 0.16]) tone(s.bus, 620, s.t + i, 0.1, 0.07, { type: "square", filter: 2200 });
+    if (what === "sirena") for (let i = 0; i < 4; i += 1) tone(s.bus, i % 2 ? 466 : 622, s.t + i * 0.22, 0.21, 0.06, { type: "triangle" });
+    if (what === "carillon") for (const [i, n] of [76, 79, 84, 83, 79, 81, 76].entries()) fm(s.bus, midi(n), s.t + i * 0.13, 0.24, 0.055, { ratio: 3, index: 1.2, decay: 0.12, sustain: 0.1 });
+    if (what === "urto") noise(s.bus, s.t, 0.2, 0.22, { type: "lowpass", freq: 1100 }), tone(s.bus, 90, s.t, 0.2, 0.16, { type: "square", filter: 500, slideTo: 40 }), noise(s.bus, s.t + 0.1, 0.12, 0.05, { type: "highpass", freq: 3600 });
+    if (what === "sfiora") noise(s.bus, s.t, 0.3, 0.09, { type: "bandpass", freq: 2200, sweepTo: 500 });
+    if (what === "cartolina") for (const [i, n] of [84, 91].entries()) fm(s.bus, midi(n), s.t + i * 0.07, 0.2, 0.06, { ratio: 2, index: 0.8, decay: 0.12, sustain: 0.1 });
+    if (what === "multa") noise(s.bus, s.t, 0.04, 0.16, { type: "highpass", freq: 3000 }), tone(s.bus, 1900, s.t + 0.02, 0.18, 0.05, { type: "sine" }), tone(s.bus, 220, s.t + 0.22, 0.25, 0.06, { type: "square", filter: 900 });
+    if (what === "arrivo") for (const [i, n] of [60, 64, 67, 72, 76].entries()) fm(s.bus, midi(n), s.t + i * 0.09, 0.32, 0.055, { ratio: 2, index: 1, decay: 0.16, sustain: 0.2 });
+    if (what === "scatto") noise(s.bus, s.t, 0.012, 0.16, { type: "highpass", freq: 2600 }), noise(s.bus, s.t + 0.07, 0.016, 0.12, { type: "bandpass", freq: 1700 });
+    if (what === "guarda") noise(s.bus, s.t, 0.12, 0.05, { type: "bandpass", freq: 1200, sweepTo: 2600 }), tone(s.bus, 740, s.t + 0.1, 0.09, 0.03, { type: "sine" });
+    if (what === "ascolta") noise(s.bus, s.t, 0.34, 0.06, { type: "bandpass", freq: 2600, sweepTo: 1100 }), tone(s.bus, 520, s.t + 0.2, 0.16, 0.025, { type: "sine", slideTo: 460 });
+    if (what === "bussa") for (const i of [0, 0.17, 0.34]) noise(s.bus, s.t + i, 0.04, 0.2, { type: "bandpass", freq: 420 }), tone(s.bus, 170, s.t + i, 0.06, 0.1, { type: "triangle" });
+    if (what === "buio") noise(s.bus, s.t, 0.02, 0.1, { type: "bandpass", freq: 1500 }), tone(s.bus, 160, s.t + 0.03, 0.4, 0.05, { type: "sine", slideTo: 70 });
+    if (what === "scoperti") tone(s.bus, 330, s.t, 0.2, 0.08, { type: "sawtooth", filter: 1100 }), tone(s.bus, 311, s.t + 0.2, 0.2, 0.08, { type: "sawtooth", filter: 1000 }), tone(s.bus, 208, s.t + 0.42, 0.6, 0.09, { type: "sawtooth", filter: 800, slideTo: 150 });
+    if (what === "spruzzo") noise(s.bus, s.t, 0.5, 0.11, { type: "highpass", freq: 4200 }), noise(s.bus, s.t + 0.6, 0.02, 0.08, { type: "bandpass", freq: 1900 });
+    if (what === "chiave") for (let i = 0; i < 6; i += 1) noise(s.bus, s.t + i * 0.055, 0.012, 0.13, { type: "bandpass", freq: 2100 + (i % 2) * 400 });
+    if (what === "monta") noise(s.bus, s.t, 0.05, 0.15, { type: "lowpass", freq: 900 }), tone(s.bus, 196, s.t, 0.09, 0.07, { type: "triangle" }), noise(s.bus, s.t + 0.13, 0.015, 0.12, { type: "bandpass", freq: 2400 });
+    if (what === "pompa") noise(s.bus, s.t, 0.9, 0.06, { type: "bandpass", freq: 480, sweepTo: 1300 }), tone(s.bus, 1175, s.t + 0.95, 0.14, 0.05, { type: "sine" });
+    if (what === "stampa") for (let i = 0; i < 9; i += 1) noise(s.bus, s.t + i * 0.1, 0.05, 0.11, { type: "bandpass", freq: i % 2 ? 520 : 860 }), tone(s.bus, 98, s.t + i * 0.1, 0.05, 0.05, { type: "square", filter: 400 });
+    if (what === "alieno") for (const [i, n] of [69, 76, 74, 76, 79, 76].entries()) fm(s.bus, midi(n), s.t + i * 0.19, 0.4, 0.05, { ratio: 1.5, index: 1.4, decay: 0.3, sustain: 0.3 });
+  },
+  /** Il motore mentre si guida: un colpo basso ogni quarto di secondo, più alto quando si corre. */
+  engine: (v: number, soft: boolean) => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    const f = 34 + v * 0.42;
+    if (soft) tone(s.bus, f * 6, s.t, 0.27, 0.012, { type: "sine" });
+    else tone(s.bus, f, s.t, 0.27, 0.045, { type: "sawtooth", filter: 240 + v * 2 }), tone(s.bus, f * 1.5, s.t + 0.02, 0.22, 0.018, { type: "square", filter: 300 });
+  },
   /** Chi risponde ha una voce sua: sillabe sintetiche dentro la banda stretta di un telefono, alte o basse, svelte o lente. */
   voice: (seed: number, mood: "sereno" | "curioso" | "teso" | "brusco", len: number) => {
     const s = sfxBusOrNull();

@@ -875,6 +875,24 @@ function ground(e: Env) {
 }
 
 // ------------------------------------------------------------------ i mezzi
+/** Il furgone della rivista, parcheggiato: la faccia tonda, le tendine, le antenne storte. */
+export function loneCar(s: Pix, x: number, y: number, on: boolean, t: number) {
+  const top = "#e6dcc4", low = "#5f8288";
+  s.veil(x + 1, y - 1, 48, 3, "#05060b", 0.5);
+  for (let i = 0; i < 50; i += 1) {
+    const h = i < 2 ? 23 + i : i > 40 ? 25 - ((i - 40) / 10) ** 2 * 12 : 25;
+    for (let j = 4; j < h; j += 1) s.p(x + i, y - j, 1, 1, tone(j > (i > 42 ? 13 - (i - 42) * 0.7 : 13) ? top : low, j > h - 2 ? 0.26 : j < 6 ? -0.34 : i > 46 ? -0.12 : 0));
+  }
+  s.p(x, y - 13, 43, 1, "#d8dee6");
+  for (const [i, w] of [[3, 10], [16, 10], [30, 7]] as const) for (let a = 0; a < w; a += 1) for (let j = 0; j < 7; j += 1) { const c: C = i === 30 ? (on ? "#7ad8f0" : "#6a9cb4") : (a + j) % 2 ? "#c86a4a" : "#ecd8b0"; if (on) s.g(x + i + a, y - 22 + j, 1, 1, c, 170); else s.p(x + i + a, y - 22 + j, 1, 1, tone(c, -0.12)); }
+  for (let j = 0; j < 7; j += 1) s.p(x + 39, y - 22 + j, 4 + j * 0.45, 1, on ? "#27304a" : "#7ab0c8");
+  s.p(x + 28, y - 24, 1, 19, tone(low, -0.4)), s.p(x + 38, y - 24, 1, 19, tone(low, -0.4)), s.p(x + 34, y - 12, 2, 1, "#e8ecf2");
+  s.p(x - 1, y - 7, 4, 2, "#d8dee6"), s.p(x + 47, y - 7, 5, 2, "#d8dee6"), s.p(x, y - 13, 1, 4, "#c83040"), s.p(x + 48, y - 11, 2, 3, "#fff4d0");
+  s.box(x + 5, y - 29, 11, 4, "#6a5038", 0.25), s.box(x + 18, y - 28, 6, 3, "#3a5a4a", 0.25);
+  for (const [i, h] of [[27, 11], [35, 14]] as const) s.p(x + i, y - 25 - h, 1, h, "#a8b0bc"); if (on && Math.floor(t / 700) % 2) s.g(x + 35, y - 40, 1, 1, "#ff5a5a");
+  s.disc(x + 6, y - 9, 2, 1.4, "#f4f0e0"), s.dot(x + 6, y - 9, "#2a6a5a"), s.dot(x + 12, y - 10, "#ffd23d"), s.dot(x + 11, y - 9, "#ffd23d"), s.dot(x + 12, y - 8, "#ffd23d");
+  for (const i of [11, 40]) s.disc(x + i, y - 4, 4, 4, "#15161e"), s.disc(x + i, y - 4, 2.4, 2.4, "#e6dcc4"), s.dot(x + i, y - 4, "#8a929e");
+}
 export function car(s: Pix, x: number, y: number, c: C, c2: C, kind: "taxi" | "auto" | "furgone", on: boolean, dir: number, t: number) {
   const L = kind === "furgone" ? 46 : 44;
   const X = (i: number, w: number) => (dir > 0 ? x + i : x + L - i - w);
@@ -932,12 +950,12 @@ export function bus(s: Pix, x: number, y: number, c: C, on: boolean, dir: number
 export function falling(s: Pix, W: number, weather: string, t: number, on: boolean) {
   const v = { weather };
   const wet = weather === "pioggia" || weather === "temporale";
-  if (wet) for (let i = 0; i < W * (v.weather === "temporale" ? 0.62 : 0.4); i += 1) { const z = hash(`p${i}`); const sp = 3.4 + (z % 3); const y = ((z % 400) + t / sp) % (STREET_H + 20) - 8; const x = ((z >>> 9) % (W + 60)) - y * 0.22; const l = 4 + (z % 4); for (let k = 0; k < l; k += 1) s.beam(x - k * 0.22, y + k, on ? "#7a98d8" : "#d8e8ff", (on ? 0.32 : 0.26) * (k / l + 0.3)); }
+  if (wet) for (let i = 0; i < W * (v.weather === "temporale" ? 0.62 : 0.4); i += 1) { const z = hash(`p${i}`); const sp = 3.4 + (z % 3); const y = ((z % 400) + t / sp) % (s.h + 20) - 8; const x = ((z >>> 9) % (W + 60)) - y * 0.22; const l = 4 + (z % 4); for (let k = 0; k < l; k += 1) s.beam(x - k * 0.22, y + k, on ? "#7a98d8" : "#d8e8ff", (on ? 0.32 : 0.26) * (k / l + 0.3)); }
   if (v.weather === "temporale" && (t % 9000 < 90 || (t % 9000 > 160 && t % 9000 < 230))) { marks.push({ tag: "lampo", x: ((Math.floor(t / 9000) * 137) % W) - 14, y: 0, w: 28, h: 70 }); const bx = (Math.floor(t / 9000) * 137) % W; let x = bx; for (let y = 0; y < 70; y += 1) { x += (grain(y, bx) - 0.5) * 3.4; const X = Math.round(x); if (X >= 0 && X < W && s.e[y * W + X] === SKY) s.g(X, y, 2, 1, "#ffffff"); } s.fog((x, y) => (s.e[y * W + x] === SKY ? 0.34 : 0.17), "#c0d0ff"); }
-  if (v.weather === "neve") for (let i = 0; i < W * 0.5; i += 1) { const z = hash(`n${i}`); const y = ((z % 300) + t / (38 + (z % 30))) % (STREET_H + 4); const x = (((z >>> 8) % W) + Math.sin(t / 900 + i) * 5 + W) % W; s.g(x, y, z % 7 === 0 ? 2 : 1, z % 7 === 0 ? 2 : 1, z % 3 ? "#ffffff" : "#c8d8f0"); }
-  if (v.weather === "nebbia") { const f = fogOf(); const d = Math.floor(t / 130); s.fog((x, y) => (y < 20 ? 0 : f[(y >> 1) * 256 + (((x + d) >> 1) & 255)]! * 0.62 * Math.min(1, (y - 20) / 60) * (y > 130 ? 0.6 : 1)), on ? "#4a5270" : "#c4ccd8"); }
+  if (v.weather === "neve") for (let i = 0; i < W * 0.5; i += 1) { const z = hash(`n${i}`); const y = ((z % 300) + t / (38 + (z % 30))) % (s.h + 4); const x = (((z >>> 8) % W) + Math.sin(t / 900 + i) * 5 + W) % W; s.g(x, y, z % 7 === 0 ? 2 : 1, z % 7 === 0 ? 2 : 1, z % 3 ? "#ffffff" : "#c8d8f0"); }
+  if (v.weather === "nebbia") { const f = fogOf(); const d = Math.floor(t / 130); s.fog((x, y) => (y < 20 ? 0 : f[(Math.min(y, STREET_H - 1) >> 1) * 256 + (((x + d) >> 1) & 255)]! * 0.62 * Math.min(1, (y - 20) / 60) * (y > 130 ? 0.6 : 1)), on ? "#4a5270" : "#c4ccd8"); }
   if (v.weather === "vento") for (let i = 0; i < W / 40; i += 1) { const z = hash(`v${i}`); const x = ((z % W) + t / (9 + (z % 5))) % (W + 20) - 10; const y = 70 + ((z >>> 6) % 74) + Math.sin(t / 170 + i) * 5; s.p(x, y, 2, 1, i % 2 ? "#c8903c" : "#a85c34"), s.dot(x + (Math.sin(t / 90 + i) > 0 ? 1 : 0), y + 1, "#7a4a2c"); }
-  if (v.weather === "afa") for (let y = BASE + 8; y < STREET_H; y += 1) { const d = Math.round(Math.sin(y * 0.9 + t / 160) * 0.8); if (d) { const o = y * W; if (d > 0) s.out.copyWithin(o + 1, o, o + W - 1); else s.out.copyWithin(o, o + 1, o + W); } }
+  if (v.weather === "afa") for (let y = BASE + 8; y < s.h; y += 1) { const d = Math.round(Math.sin(y * 0.9 + t / 160) * 0.8); if (d) { const o = y * W; if (d > 0) s.out.copyWithin(o + 1, o, o + W - 1); else s.out.copyWithin(o, o + 1, o + W); } }
 }
 const HOME = /casa|dorme|linea|scrive|disegna|compone|guarda la tele|legge|cucina|cura le|litiga|tavola|colazione|scarica|saldatore|onde corte|scacchi|telefono/;
 const ACT_BLUE = /linea|scarica|scrive|scacchi|ANSI|tele/;
@@ -1066,6 +1084,8 @@ export function drawStreet(g: Ctx, W: number, v: View, t: number, pickId: string
     hits.push({ id: x.id, x: px - 8, y: y - 30, w: 16, h: 32 });
   });
   crowd.push(...life);
+  // durante una veglia il furgone della rivista sta sull'altro marciapiede, dietro a chi passa
+  if (v.lone) { const X = Math.round(W * 0.56) + (hash(v.city) % 90); crowd.push({ y: BASE + 4, f: () => loneCar(s, X, BASE + 5, on, t) }); }
   crowd.sort((a, b) => a.y - b.y).forEach((q) => q.f());
   // l'acqua a terra riflette tutto quello che c'è sopra
   const wob = (y: number) => Math.round(Math.sin(y * 1.3 + t / 230) * 1.4);
@@ -1073,6 +1093,7 @@ export function drawStreet(g: Ctx, W: number, v: View, t: number, pickId: string
     s.mirror(CURB + 1, STREET_H, m.puddle, wob, 1.9);
     for (let i = 0; i < W / 7; i += 1) { const z = hash(`g${i}${Math.floor(t / 180 + i * 0.37)}`); const x = z % W; const y = BASE + 1 + ((z >>> 9) % (STREET_H - BASE - 2)); s.beam(x - 1, y, "#c8dcff", 0.4), s.beam(x + 1, y, "#c8dcff", 0.4), s.beam(x, y - 1, "#e8f4ff", 0.5); }
   }
+  if (!v.lone && v.people.some((x) => x.id === "l01" || x.id === "l02" || x.id === "l03")) loneCar(s, Math.round(W * 0.62) + (hash(v.city) % 60), 150, on, t);
   twoWheels(s, v, W, 149, t, on, Boolean(town.left));
   // i mezzi: un taxi, un'auto, un furgone, l'autobus o il tram
   const slot = Math.floor(t / 13000);

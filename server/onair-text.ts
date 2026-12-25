@@ -104,7 +104,8 @@ export const RAID_OPTS = {
   scappa: { label: "Dalla finestra, con il trasmettitore", note: "si va via senza niente, o senza un pezzo", ok: "Giù per la scala antincendio, con quattro chili di valvole sotto il braccio. In strada c'era solo un gatto.", ko: "Sulla scala antincendio qualcosa è caduto. Lo hanno raccolto loro." },
   paga: { label: "Apri, e paga la multa", note: "costa, e finisce lì", ok: "Firmi in tre punti. «Bella voce, comunque», dice chi compila il verbale." },
   ultimo: { label: "Un ultimo minuto in onda", note: "chi ascolta non lo dimentica più, l'antenna resta lì", ok: "«Se sentite bussare, siamo noi.» Poi il disco più bello che hai, fino alla porta che cede." },
-  amico: { label: "Chiama chi conosci nella Guardia", note: "costa fiducia", ok: "Una voce al telefono dice: «Civico sbagliato». Scendono, borbottando." },
+  furgone: { label: "Carica tutto sul furgone", note: "è sotto casa, con il motore caldo", ok: "Trasmettitore, dischi e tazze: in quattro minuti è tutto nel vano. Quando entrano, resta solo un chiodo." },
+    amico: { label: "Chiama chi conosci nella Guardia", note: "costa fiducia", ok: "Una voce al telefono dice: «Civico sbagliato». Scendono, borbottando." },
   tardi: "Nessuno ha aperto. Hanno aperto loro, e si sono portati via l'antenna e un po' di soldi.",
 };
 export const DECOY_SAY = "Un trasmettitore da due soldi, dall'altra parte della città, ripete la tua sigla. Il furgone gira da quella parte.";

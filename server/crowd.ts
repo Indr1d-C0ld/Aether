@@ -11,7 +11,7 @@ import {
   type CrowdNow, type GatherRow, type Hand, type How, type Moment, type NodeCrowd, type PersonView, type PlanRow, type Sign, type Slot, type StoryRow, type StreetRow, type StreetView,
 } from "../shared/crowd.ts";
 import type { Weather } from "../shared/crowd.ts";
-import { RESIDENTS, TIE, TOWNS, agendaOf, outingOf, atLocal, fits, gathersIn, hash, localDay, localTime, residentByHandle, residentById, roll, tiesOf, townByName, weatherOf, type Extra, type GatherAt, type Life, type Resident, type Tie, type Town } from "./crowd-gen.ts";
+import { LONERS, RESIDENTS, TIE, TOWNS, agendaOf, outingOf, atLocal, fits, gathersIn, hash, isLoner, localDay, lonerDay, localTime, residentByHandle, residentById, roll, tiesOf, townByName, weatherOf, type Extra, type GatherAt, type Life, type Resident, type Tie, type Town } from "./crowd-gen.ts";
 import { BACK, HAND_SAY, HELLO, JOB_JAIL, JOB_KO, JOB_OK, MOMENTS, MOTIVES_BLUE, MOTIVES_RED, TALK_BAD, TALK_GOOD, TALK_SO, TOPIC } from "./crowd-text.ts";
 import { TALES, taleById, type Fx, type Opt, type Tale } from "./crowd-stories.ts";
 import { WEATHER } from "../shared/crowd.ts";
@@ -107,8 +107,11 @@ export function installCrowd(game: Game, orgs: Orgs) {
     if (j) extras.push({ day, from: j.from, to: j.from + 1, act: "colpo", place: j.node.org, nodeId: j.node.id });
     return { city: t.city, trade: tradeOf(r), job: jobOf(r), extras };
   }
+  /** I tre della rivista quando il loro furgone è in strada. */
+  const wheels = new Map<string, string>();
   const agendas = new Map<string, { day: number; ver: number; slots: Slot[] }>();
   function agenda(r: Resident, day: number): Slot[] {
+    if (isLoner(r.id)) return wheels.has(r.id) ? [{ from: 0, to: 24, act: "viaggio", place: wheels.get(r.id)! }] : lonerDay(r, day);
     const v = ver.get(r.id) ?? 0;
     const key = `${r.id}:${((day % 2) + 2) % 2}`;
     const hit = agendas.get(key);
@@ -980,7 +983,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
     const h = hourAt(t.x);
     const here = RESIDENTS.filter((r) => townOf(r).city === city);
     // chi è partito non si vede; chi è arrivato da fuori sì
-    const rows = RESIDENTS.map((r) => ({ r, s: slotNow(r) })).filter(({ r, s }) => (s.act === "trasferta" ? s.place === city : s.act !== "viaggio" && townOf(r).city === city));
+    const rows = [...RESIDENTS, ...LONERS].map((r) => ({ r, s: slotNow(r) })).filter(({ r, s }) => (s.act === "trasferta" ? s.place === city : s.act !== "viaggio" && townOf(r).city === city));
     const signs: Sign[] = t.nodes.filter((n) => game.nodes.has(n.id) && a.knownNodes.includes(n.id)).slice(0, 8).map((n) => ({ nodeId: n.id, label: n.org, kind: SIGN[n.kind] ?? "uff" }));
     return {
       city, clock: clockLabel(t.x, now()), hour: h, weather: skyNow(t),
@@ -1031,7 +1034,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
     game.mail(agent, r.name, "Lavoro fatto bene", `Non pensavo che qualcuno l'avrebbe preso. ${pick(["Ti devo un favore.", "Se passi da queste parti, chiedi di me.", "Il mio numero ce l'hai, adesso."])}`);
   };
   /** Chi è in linea su ReticoloNet in questo momento (server/irc.ts li fa entrare nei canali). */
-  game.crowdOnline = () => RESIDENTS.filter((r) => slotNow(r).act === "irc" && !(game.clockForce && hash(r.id) % 3)).map((r) => ({ id: r.id, handle: r.handle, name: r.name, side: r.side, city: townOf(r).city, clock: clockLabel(townOf(r).x, now()), trade: tradeOf(r).id, temper: r.temper.id, hour: hourAt(townOf(r).x), weather: weatherOf(townOf(r), localDay(townOf(r).x, now()), hourAt(townOf(r).x)), hobbies: r.hobbies, job: game.nodes.get(jobOf(r) ?? "")?.org ?? null }));
+  game.crowdOnline = () => [...RESIDENTS, ...LONERS].filter((r) => slotNow(r).act === "irc" && !(game.clockForce && hash(r.id) % 3)).map((r) => ({ id: r.id, handle: r.handle, name: r.name, side: r.side, city: townOf(r).city, clock: clockLabel(townOf(r).x, now()), trade: tradeOf(r).id, temper: r.temper.id, hour: hourAt(townOf(r).x), weather: weatherOf(townOf(r), localDay(townOf(r).x, now()), hourAt(townOf(r).x)), hobbies: r.hobbies, job: game.nodes.get(jobOf(r) ?? "")?.org ?? null }));
   /** Scrivere a qualcuno in privato conta come farci due parole. */
   game.crowdPm = (a, handle) => {
     const r = residentByHandle.get(handle.toLowerCase());
@@ -1198,6 +1201,11 @@ export function installCrowd(game: Game, orgs: Orgs) {
         state.sky[city] = { w, until };
         dirty = true;
       },
+      /** I tre della rivista cambiano città, o partono. */
+      loners(city: string, road: string | null) {
+        for (const r of LONERS) { over(r.id).city = city; if (road) wheels.set(r.id, road); else wheels.delete(r.id); touch(r.id); }
+      },
+      gossip: () => game.crowdGossip?.() ?? null,
       patrol(city: string, until: number) {
         state.patrol[city] = until;
         dirty = true;

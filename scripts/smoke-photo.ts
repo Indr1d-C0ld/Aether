@@ -148,7 +148,8 @@ await A.dev({ reset: 1, credits: 50_000 });
   // l'album degli animali
   const zoo = rows.filter((r) => r.pic.pet && !r.liked);
   check("fra le foto ci sono animali", zoo.length > 3, String(zoo.length));
-  check("salutarne uno lo mette nell'album", (await A.ph("like", { id: zoo[0]!.id })).gains.some((g) => /album/.test(g)) && (await A.dev()).book.pets.length >= 1);
+  const had = new Set((await A.dev()).book.pets), novel = zoo.find((r) => !had.has(`${r.pic.pet!.sp}:${r.pic.pet!.coat}`)) ?? zoo[0]!;
+  check("salutarne uno lo mette nell'album", (await A.ph("like", { id: novel.id })).gains.some((g) => /album/.test(g)) && (await A.dev()).book.pets.length >= 1);
   check("l'animale di una persona è sempre lo stesso", RESIDENTS.every((r) => petOf(r.id).name === petOf(r.id).name && SPECIES[petOf(r.id).sp].coats[petOf(r.id).coat]));
   v = await A.see();
   check("i cuori hanno un limite al giorno", v.left.likes < LIKES_DAY && v.left.likes >= 0);

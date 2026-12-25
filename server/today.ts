@@ -9,6 +9,8 @@ import { TAB_XP } from "../shared/guide.ts";
 import { AIMS, AIMS_MAX, AIM_GAIN, AREAS, AREA_IDS, FULL_GAIN, MOOD_IDS, NOTE_MAX, PAGES_MAX, aimById, tally, type Aim, type AimRow, type AreaId, type Card, type Habits, type MoodId, type News, type Page, type Slot, type SpotId, type TodayView } from "../shared/today.ts";
 import type { AgencyView } from "../shared/agency.ts";
 import type { OnAirView } from "../shared/onair.ts";
+import { JOB_KIND, type FurgoReply } from "../shared/van.ts";
+import type { LoneReply } from "../shared/loners.ts";
 import { AIMS as ASKS, type CallsReply } from "../shared/calls.ts";
 import type { BenchView } from "../shared/bench.ts";
 import type { BlockView } from "../shared/block.ts";
@@ -346,6 +348,20 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
       if (j && cv.coins > 0 && !cv.tapped) add({ id: `cj:${j.id}`, area: "filo", tone: "invito", spot: "telefono", title: `Una telefonata per conto di ${j.client.name}`, text: `${ASKS[j.aim].label}: ${j.who.name}, ${j.who.city}.`, go: { view: "calls", tab: "incarichi" }, act: "Leggi l'incarico", who: face({ id: j.client.id, name: j.client.name, face: j.client.face }), score: 27 });
       if (cv.shifts > 0 && !cv.shiftWhy) add({ id: "cs", area: "filo", tone: "gusto", spot: "telefono", title: "Un posto libero alle spine", text: "Sessanta secondi, dodici destinazioni, una città che ha fretta di parlarsi.", go: { view: "calls", tab: "quadro" }, act: "Fai un turno", score: 14 });
     } else if (cv) add({ id: "co", area: "filo", tone: "gusto", spot: "telefono", title: "In fondo al corridoio squilla qualcosa", text: "Un vecchio centralino, ancora attaccato. Manca solo chi risponde.", go: { view: "calls" }, act: "Vai a vedere", score: 17 });
+    // il furgone, e quello degli altri tre
+    const fv = opened(a, "van") ? (read<FurgoReply>(a, "van")?.view ?? null) : null;
+    if (fv?.open) {
+      if (fv.stake) add({ id: "fs", area: "ruote", tone: "aperto", spot: "finestra", title: "Una veglia lasciata a metà", text: `Il furgone è ancora fermo a ${fv.stake.city}, con le luci spente.`, go: { view: "van" }, act: "Torna al finestrino", score: 70 });
+      if (fv.card) add({ id: `fc:${fv.card.id}`, area: "ruote", tone: "invito", spot: "finestra", title: "Lungo la strada è successo qualcosa", text: fv.card.text, go: { view: "van", tab: "cortile" }, act: "Decidi", score: 38 });
+      const j = fv.jobs.filter((x) => x.state === "presa").sort((x, y) => x.until - y.until)[0];
+      if (j) add({ id: `fj:${j.id}`, area: "ruote", tone: "aperto", spot: "finestra", title: `Una promessa di quattro ruote a ${j.client.name}`, text: j.text, go: { view: "van", tab: j.to === fv.city ? "veglie" : "strade" }, act: j.to === fv.city ? "Vai" : `Verso ${j.to}`, until: j.until, pay: j.cr, who: face({ id: j.client.id, name: j.client.name, face: j.client.face }), score: 44 });
+      const o = j ? undefined : fv.jobs.find((x) => x.state === "offerta" && !x.why);
+      if (o && fv.here) add({ id: `fo:${o.id}`, area: "ruote", tone: "invito", spot: "finestra", title: `${JOB_KIND[o.kind]}: serve un furgone`, text: o.text, go: { view: "van", tab: "cortile" }, act: "Leggi", pay: o.cr, who: face({ id: o.client.id, name: o.client.name, face: o.client.face }), score: 24 });
+      if (fv.veglie > 0 && !fv.stakeWhy) add({ id: "fv", area: "ruote", tone: "gusto", spot: "finestra", title: "Un posto libero sotto un lampione", text: `Il furgone è a ${fv.city}. Le finestre, a quest'ora, raccontano parecchio.`, go: { view: "van", tab: "veglie" }, act: "Fermati a guardare", score: 13 });
+      const lv = read<LoneReply>(a, "lone")?.view ?? null;
+      if (lv?.here) add({ id: "lg", area: "ruote", tone: "invito", spot: "finestra", title: lv.who[0]!.met ? "Il furgone della rivista è in città" : "Un vecchio furgone con tre antenne", text: lv.who[0]!.met ? "Le tende sono tirate e la macchina da stampa è accesa: qualcuno discute di virgole." : "È parcheggiato qui vicino. Da dentro, tre voci parlano tutte insieme.", go: { view: "van", tab: "rivista" }, act: lv.who[0]!.met ? "Passa a trovarli" : "Vai a bussare", score: 41 });
+      else if (lv?.issues.some((x) => x.have && !x.read)) add({ id: `ln:${lv.issues[0]!.n}`, area: "ruote", tone: "gusto", spot: "giornale", title: "È arrivata la rivista", text: "Dentro una busta senza mittente, piegata in quattro.", go: { view: "van", tab: "rivista" }, act: "Leggi", score: 21 });
+    } else if (fv) add({ id: "fa", area: "ruote", tone: "gusto", spot: "finestra", title: "In cortile c'è un furgone del pane", text: "È fermo da anni. Qualcuno ha lasciato un biglietto sotto il tergicristallo.", go: { view: "van" }, act: "Scendi a vedere", score: 18 });
 
     // il gateway: chi è passato mentre non guardavi
     const tapes = read<{ tapes?: { seen: boolean }[] }>(a, "den", { cmd: "view" })?.tapes?.filter((x) => !x.seen).length ?? 0;
@@ -552,7 +568,7 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
 
 const SPOT_IDS: SpotId[] = ["porta", "telefono", "terminale", "radio", "banco", "sughero", "valigia", "finestra", "letto", "borsone", "giornale", "diario"];
 /** Quale oggetto della stanza racconta ogni cosa, e perché vale la pena provarla. */
-const SPOT: Record<AreaId, SpotId> = { rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
+const SPOT: Record<AreaId, SpotId> = { rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
 const TRY: Record<AreaId, string> = {
   rete: "Un sistema, una strada per arrivarci, e un trace che comincia a correre.",
   caccia: "Un log bucato, un indirizzo, e una strada da risalire fino a una porta.",
@@ -566,6 +582,7 @@ const TRY: Record<AreaId, string> = {
   banco: "Un cacciavite, un apparecchio morto e qualcuno che ci tiene. I soldi sono pochi, ma puliti.",
   onda: "Un filo sul tetto, un disco sul piatto, e una città che forse ti sta a sentire.",
   filo: "Una cornetta calda, una voce che non è la tua, qualcuno che dice «pronto».",
+  ruote: "Un motore che si raffredda ticchettando, e una città che non sa di averti qui.",
   agenzia: "Una sedia, una lampada e qualcuno che racconta. Il resto si fa a piedi.",
   affari: "I colpi muovono i prezzi. Chi lo sa prima compra prima.",
   virus: "Una creatura di codice si monta come un motore, e poi si lascia andare.",
