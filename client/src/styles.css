@@ -9430,3 +9430,566 @@ button.ag-card:focus-visible,
 .weigh > :last-child {
   text-align: right;
 }
+
+/* ------------------------------------------------------------------ la radio pirata */
+.oa-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+}
+.oa-what {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.oa canvas {
+  image-rendering: pixelated;
+}
+.oa-open p,
+.oa-raid p {
+  max-width: 68ch;
+  margin: 0;
+}
+.oa-open > .btn {
+  justify-self: start;
+}
+.oa-sign {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 12px 20px;
+}
+.oa-sign label,
+.oa-sign > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.oa-sign input:not([type="range"]) {
+  flex: 1;
+  min-width: 0;
+}
+.oa-freq input {
+  flex: 1;
+  min-width: 100px;
+}
+.oa-freq b {
+  min-width: 5ch;
+  text-align: right;
+}
+.oa-raid {
+  padding: 12px;
+  border: 1px solid var(--red);
+}
+.oa-now > span:first-child {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+.oa-white {
+  margin: 0;
+}
+.oa-pick {
+  display: grid;
+  gap: 8px;
+}
+.oa-shows {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 4px;
+}
+.oa-shows button,
+.oa-genres button,
+.oa-grid button,
+.oa-ears button,
+.oa-news article > button {
+  border: 1px solid var(--line);
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.oa-shows button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 8px;
+}
+.oa-genres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.oa-genres button {
+  min-height: 34px;
+  padding: 2px 10px;
+}
+.oa-genres button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.oa-shows button:hover,
+.oa-genres button:hover:not(:disabled),
+.oa-ears button:hover:not(:disabled),
+.oa-news article > button:hover {
+  background: var(--panel-2);
+}
+.oa-shows button.on,
+.oa-genres button.on {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.oa-note {
+  margin: 0;
+}
+.oa-ears {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 6px;
+  max-height: 420px;
+  overflow-y: auto;
+}
+.oa-ears button {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  padding: 5px;
+}
+.oa-ears button:disabled {
+  cursor: default;
+}
+.oa-ears button:not(.now) {
+  opacity: 0.62;
+}
+.oa-ears button.now {
+  border-color: var(--line-hi);
+}
+.oa-ears .face {
+  width: 48px;
+  height: 48px;
+}
+.oa-ears span {
+  display: grid;
+  min-width: 0;
+}
+.oa-ears span > b,
+.oa-ears span > small {
+  overflow: hidden;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.oa-love,
+.oa-week {
+  display: block;
+  height: 4px;
+  margin-top: 3px;
+  background: var(--line);
+}
+.oa-love b,
+.oa-week b {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+}
+.oa-love b.fan {
+  background: var(--red);
+}
+.oa-kit,
+.oa-places,
+.oa-stall,
+.oa-guests {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 8px;
+}
+.oa-kit article,
+.oa-places article {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 10px;
+  border: 1px solid var(--line);
+}
+.oa-kit .btn,
+.oa-places .btn {
+  align-self: end;
+  justify-self: start;
+  margin-top: 4px;
+}
+.oa-places article.on {
+  border-color: var(--amber);
+}
+.oa .trip-body p {
+  max-width: 76ch;
+  margin: 0;
+}
+.oa input[type="range"] {
+  accent-color: var(--amber);
+}
+.oa-sub {
+  display: grid;
+  gap: 6px;
+  margin-top: 10px;
+}
+.ag.oa .trip-side .rf-meter,
+.oa-sub .rf-meter {
+  grid-template-columns: 172px minmax(40px, 1fr) minmax(32px, auto);
+}
+.oa .trip-body p.oa-cue {
+  max-width: none;
+}
+/* la diretta */
+.oa-crop {
+  max-height: 34vh;
+  overflow: hidden;
+}
+.oa-tape canvas {
+  touch-action: none;
+}
+.oa-keys {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+.oa .oa-keys .btn {
+  min-height: 58px;
+  border-bottom-width: 4px;
+  touch-action: manipulation;
+  user-select: none;
+}
+.oa-knob {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+.oa-knob input {
+  width: 100%;
+  height: 34px;
+  touch-action: none;
+}
+.oa-cue {
+  min-height: 1.5em;
+  margin: 0;
+  text-align: center;
+}
+.oa-start,
+.oa-end > div {
+  display: grid;
+  gap: 10px;
+}
+.oa-start p,
+.oa-start ul {
+  margin: 0;
+}
+.oa-end {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.oa-end .btn {
+  justify-self: start;
+}
+.oa-score {
+  display: grid;
+  justify-items: center;
+}
+.oa-score b {
+  font-family: var(--pixel);
+  font-size: 72px;
+  font-weight: 400;
+  line-height: 1;
+}
+/* il palinsesto */
+.oa-grid {
+  display: grid;
+  grid-template-rows: repeat(6, auto);
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+}
+.oa-grid button {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 3px 8px;
+  border-left-width: 4px;
+  touch-action: pan-y;
+  user-select: none;
+}
+.oa-grid button > span {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+.oa-grid button b,
+.oa-grid button span > small {
+  overflow: hidden;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.oa-grid button.full {
+  background: var(--panel-2);
+}
+.oa-grid button.best {
+  border-top-color: var(--green);
+  border-right-color: var(--green);
+  border-bottom-color: var(--green);
+}
+.oa-grid button.now > small:first-child {
+  color: var(--red);
+}
+.oa-grid em {
+  color: var(--cyan);
+  font-style: normal;
+}
+/* la redazione e la posta */
+.oa-edition,
+.oa-wishes {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.oa-edition li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+.oa-edition li > span:last-child {
+  display: grid;
+  max-width: 72ch;
+}
+.oa-edition li.aired {
+  opacity: 0.7;
+}
+.oa-wishes li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.oa-news,
+.oa-letters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: 8px;
+  align-items: start;
+}
+.oa-news article,
+.oa-letters article {
+  border: 1px solid var(--line);
+}
+.oa-news article.on {
+  grid-column: 1 / -1;
+  border-color: var(--amber);
+}
+.oa-news article > button {
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  padding: 10px;
+  border: 0;
+}
+.oa-news article > div {
+  display: grid;
+  gap: 8px;
+  padding: 0 10px 10px;
+}
+.oa-letters article {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+}
+.oa-letters article.done {
+  opacity: 0.75;
+}
+.oa-letters p {
+  max-width: 68ch;
+  margin: 0;
+}
+.oa-guests article {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 6px 10px;
+  align-items: center;
+  align-content: start;
+  padding: 8px;
+  border: 1px solid var(--line);
+}
+.oa-guests .face {
+  width: 48px;
+  height: 48px;
+}
+.oa-guests article > span,
+.oa-stall article > span {
+  display: grid;
+  min-width: 0;
+}
+.oa-guests .btn {
+  grid-column: 1 / -1;
+}
+/* i dischi */
+.oa-stall article {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  align-content: start;
+  padding: 10px;
+  border: 1px solid var(--line);
+}
+.oa-stall article.sold {
+  opacity: 0.6;
+}
+.oa-shelf {
+  display: grid;
+  gap: 5px;
+}
+.oa-shelf > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 8px;
+}
+.oa-shelf figure {
+  display: grid;
+  gap: 3px;
+  justify-items: center;
+  margin: 0;
+}
+.oa-shelf figcaption {
+  font-size: 13px;
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
+}
+.oa-shelf .miss canvas {
+  filter: brightness(0.16) saturate(0.3);
+}
+/* il segnale */
+.oa-signal {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.oa-powers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 6px;
+}
+.oa .oa-powers .btn {
+  align-content: start;
+}
+.oa-dial {
+  position: relative;
+  height: 46px;
+  margin: 0 12px;
+  border-bottom: 1px solid var(--line-hi);
+}
+.oa-dial small {
+  position: absolute;
+  bottom: 2px;
+  color: var(--dim);
+  transform: translateX(-50%);
+}
+.oa-dial i {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 24px;
+}
+.oa-dial i.mine {
+  top: -4px;
+  width: 5px;
+  height: 32px;
+  outline: 1px solid var(--ink);
+}
+.oa-stations {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  gap: 8px;
+}
+.oa-stations article {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+}
+.oa-stations article.mine {
+  background: var(--panel-2);
+}
+.oa-stations p {
+  margin: 0;
+}
+.oa-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 90px;
+  border-bottom: 1px solid var(--line-hi);
+}
+.oa-bars i {
+  flex: 1;
+  max-width: 24px;
+  background: var(--cyan);
+}
+.oa-bars i.live {
+  background: var(--red);
+}
+.oa-bars i.none {
+  background: var(--line);
+}
+.oa-bars.day {
+  height: 70px;
+}
+@media (max-width: 760px) {
+  .oa-grid {
+    grid-template-rows: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+  .oa-signal,
+  .oa-end {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .oa-shows {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .oa-crop {
+    max-height: 22vh;
+  }
+}
+@media (max-width: 560px) {
+  .oa-grid button {
+    gap: 5px;
+    padding: 3px 5px;
+  }
+  .oa-grid button b {
+    display: -webkit-box;
+    font-size: 13px;
+    line-height: 1.15;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .oa-stall {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .oa-play.on .oa-crop {
+    display: none;
+  }
+  .oa .oa-keys .btn {
+    padding-inline: 2px;
+    font-size: 12px;
+  }
+}

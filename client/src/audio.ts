@@ -344,6 +344,25 @@ export const sfx = {
     if (what === "trovato") for (const [i, n] of [76, 81, 85, 88].entries()) fm(s.bus, midi(n), s.t + i * 0.07, 0.2, 0.06, { ratio: 2, index: 1, decay: 0.14, sustain: 0.1 });
   },
   /** L'agenzia: passi sul marciapiede, chi si volta, l'otturatore, il filo che si tende, il timbro sul rapporto. */
+  onair: (what: "disco" | "voce" | "linea" | "sigla" | "pieno" | "manca" | "guaio" | "onda" | "spenta" | "tasto" | "monete" | "carta" | "puntina" | "furgone" | "fine") => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    if (what === "disco") noise(s.bus, s.t, 0.05, 0.08, { type: "bandpass", freq: 900, sweepTo: 2600 }), tone(s.bus, 220, s.t + 0.03, 0.12, 0.07, { type: "triangle", slideTo: 440 });
+    if (what === "voce") noise(s.bus, s.t, 0.02, 0.09, { type: "bandpass", freq: 1800 }), tone(s.bus, 330, s.t + 0.02, 0.09, 0.07, { type: "triangle" }), tone(s.bus, 392, s.t + 0.1, 0.1, 0.06, { type: "triangle" });
+    if (what === "linea") for (const i of [0, 1]) tone(s.bus, 880, s.t + i * 0.07, 0.05, 0.05, { type: "square", filter: 2200 }), tone(s.bus, 1108, s.t + i * 0.07, 0.05, 0.04, { type: "square", filter: 2200 });
+    if (what === "sigla") for (const [i, n] of [72, 76, 79].entries()) fm(s.bus, midi(n), s.t + i * 0.06, 0.14, 0.06, { ratio: 2, index: 1, decay: 0.1, sustain: 0.2 });
+    if (what === "pieno") tone(s.bus, 1568, s.t + 0.05, 0.12, 0.045, { type: "sine" });
+    if (what === "manca") tone(s.bus, 150, s.t, 0.12, 0.09, { type: "sawtooth", filter: 700 }), noise(s.bus, s.t, 0.08, 0.05, { type: "lowpass", freq: 500 });
+    if (what === "guaio") for (const i of [0, 1, 2]) tone(s.bus, i % 2 ? 740 : 988, s.t + i * 0.08, 0.06, 0.07, { type: "square", filter: 2400 });
+    if (what === "onda") noise(s.bus, s.t, 0.5, 0.05, { type: "bandpass", freq: 700, sweepTo: 3400 }), tone(s.bus, 110, s.t, 0.5, 0.07, { type: "triangle", slideTo: 220 }), tone(s.bus, 880, s.t + 0.46, 0.22, 0.05, { type: "sine" });
+    if (what === "spenta") tone(s.bus, 220, s.t, 0.45, 0.07, { type: "triangle", slideTo: 60 }), noise(s.bus, s.t + 0.1, 0.4, 0.04, { type: "bandpass", freq: 2600, sweepTo: 400 });
+    if (what === "tasto") noise(s.bus, s.t, 0.016, 0.1, { type: "bandpass", freq: 1500 }), tone(s.bus, 520, s.t, 0.02, 0.03, { type: "triangle" });
+    if (what === "monete") for (let i = 0; i < 6; i += 1) tone(s.bus, 1800 + Math.random() * 1400, s.t + i * 0.05, 0.06, 0.035, { type: "sine" }), noise(s.bus, s.t + i * 0.05, 0.02, 0.03, { type: "highpass", freq: 5200 });
+    if (what === "carta") noise(s.bus, s.t, 0.09, 0.06, { type: "bandpass", freq: 3000, sweepTo: 1500 }), noise(s.bus, s.t + 0.12, 0.06, 0.05, { type: "bandpass", freq: 2200 });
+    if (what === "puntina") noise(s.bus, s.t, 0.03, 0.1, { type: "lowpass", freq: 900 }), [0.1, 0.19, 0.31].forEach((d) => noise(s.bus, s.t + d, 0.008, 0.05, { type: "highpass", freq: 3200 }));
+    if (what === "furgone") tone(s.bus, 78, s.t, 0.7, 0.08, { type: "sawtooth", filter: 320, slideTo: 58 }), noise(s.bus, s.t + 0.6, 0.12, 0.07, { type: "bandpass", freq: 480 });
+    if (what === "fine") for (const [i, n] of [60, 64, 67, 72, 76].entries()) fm(s.bus, midi(n), s.t + i * 0.1, 0.4, 0.06, { ratio: 2, index: 1.2, decay: 0.2, sustain: 0.3, release: 0.2 });
+  },
   agency: (what: "passo" | "svelto" | "copri" | "nota" | "bada" | "volta" | "gesto" | "visto" | "perso" | "arrivo" | "scatto" | "trovato" | "vuoto" | "pila" | "filo" | "strappo" | "timbro" | "porta" | "caffe" | "tic" | "chiuso") => {
     const s = sfxBusOrNull();
     if (!s) return;

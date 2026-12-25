@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.48.0](https://img.shields.io/badge/version-0.48.0-39ff88)
+![Version 0.49.0](https://img.shields.io/badge/version-0.49.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -28,7 +28,7 @@ page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/relea
 The game is played in **Italian** or **English**, and players who picked either language share the same world at the
 same time. The server writes in Italian; each English client translates what it shows (interface, rules, achievements,
 and everything the world writes: mail, notifications, contracts, the Chronicle, residents, BBSes) with a catalog of
-about 15,600 phrases and 3,300 templates. Only IRC stays as people write it. How it works:
+about 16,900 phrases and 3,400 templates. Only IRC stays as people write it. How it works:
 [DESIGN.md, «Due lingue nello stesso mondo»](DESIGN.md) (in Italian).
 
 ## How it plays
@@ -72,10 +72,10 @@ The deck opens in your room: the **Today** tab. The window shows your actual cit
 - **What's waiting for you.** Up to nine cards, picked from how you play: a contract to finish, someone at the door, a message, a device on the bench, a story that needs your say. Things with a deadline come first, and one card a day suggests something you've never
   tried. Every card takes you straight to the right place. Nothing in there is made up: every line comes from what is going on in the game.
 - **The day on one line.** The light of the hours, the gatherings in your city, your train's arrival, the deadlines.
-- **Aims.** Seventy-four of them, from delivering a contract to a perfect solder joint. You get six a day and pick up to three. Meeting them pays, and meeting all three pays extra. If nothing comes of it, tomorrow you start over: there are no streaks to keep.
+- **Aims.** Eighty-one of them, from delivering a contract to a perfect solder joint. You get six a day and pick up to three. Meeting them pays, and meeting all three pays extra. If nothing comes of it, tomorrow you start over: there are no streaks to keep.
 - **The diary writes itself.** One page for every day you spent at the deck: a title, the things you really did, the faces you met, your achievements, a picture of the street with that weather and that light. You add how it went and a handwritten note.
 - **Habits.** Where your time goes, what hours and what days you sit down, what you've never opened. And a line about who you are, seen from outside.
-- **Your tabs.** The deck has twenty-two: keep only yours in view, the others stay one tap away. If one calls for you, it shows anyway. And you choose whether the deck opens on the room or on the map.
+- **Your tabs.** The deck has twenty-three: keep only yours in view, the others stay one tap away. If one calls for you, it shows anyway. And you choose whether the deck opens on the room or on the map.
 
 ![Eight rooms: different hours, weather, cities and furniture](docs/img/stanza-oggi.png)
 
@@ -242,6 +242,33 @@ shop. It's all made up, like the rest of the game: nothing written here is of an
 
 ![The receiver in Lisbon](docs/img/en-radio.jpg)
 
+### Pirate Radio
+
+In Airwaves you listen; here you broadcast. An attic, a transmitter warming up, a microphone made from a phone handset: pick a name, a motto, a jingle and a frequency, and your station is **On Air**. What people hear is up to you, hour by hour.
+It's all made up: nothing in there is any use outside the game.
+
+![The studio in the attic, with the station on the air](docs/img/en-onair.jpg)
+
+- **The schedule.** Twenty-four hours for weekdays and twenty-four for the weekend, filled in by tapping or dragging. Sixteen programs, from the wake-up show to night letters, and ten kinds of music. It runs by itself when you're away;
+  a program you do often gets better, the same one all day wears people out.
+- **The listeners are the real residents.** Each of the 365 has their own taste and their own day: whoever drives a taxi at night wants a voice, whoever is asleep hears nothing. If they like something they come back, and in time they become regulars.
+- **The live show.** Three a day, forty-eight seconds at the desk: when a box reaches the line you press its key, the needle has to stay in the green, and a call gone wrong gets cut right away. The server replays the same game and gives the score.
+- **The newsroom.** Up to three stories per edition: from the game's chronicle, the neighborhood, closed cases, stolen documents, or rumors that may be false. Tell them straight, carefully, inflated or with a covered source, and the consequences are real:
+  for the companies, for the people you name, for you.
+- **Mail and guests.** Listeners write in: they want a record, some advice, a greeting. What you promise on the air has to be kept. Anyone who trusts you enough can come to the studio, and brings along people from their trade.
+- **The records.** Seventy, each with its own cover, from stalls, letters and swaps. Ten are one of a kind.
+- **The Guard's circle.** The louder you broadcast from the same spot, the tighter the circle gets on the city map. Lower your voice, move, light up a decoy, put someone at the window, or let the station go quiet by itself. If they knock, you choose how to get out of it.
+- **Eight places.** Attic, basement, trailer, closed factory, boat, rooftop, bell tower, water tower: each with its own reach and its own risk. Four pieces of gear to improve, up to four relays, shortwave, and a studio to furnish.
+- **The other stations.** Eight of them, from Amsterdam to Tokyo, each with its own character. Greet them, needle them, swap records, twin up. The chart closes every week and includes other players' stations. Anyone looking for them will find them on the Airwaves receiver.
+- **You can really hear it.** The browser composes the music on your schedule, genre by genre, and it can keep you company while you do something else.
+- **The logbook.** Listeners hour by hour, programs, music, cities, live shows, news and every time someone knocked. And 224 achievements.
+
+![Eight places to broadcast from](docs/img/radio-studi.png)
+
+![The circle tightens: Rome, Tokyo, Paris, Istanbul](docs/img/cerchio.png)
+
+![The seventy record covers](docs/img/copertine.png)
+
 ### On Site
 
 There's a building behind every node, and now you can walk into it: **384 real buildings in 73 cities**, plus 66 computer halls underground. You see them from
@@ -334,12 +361,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 1768 achievements in 442 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 1992 achievements in 498 series.
 
-Every achievement and every feat has its own pixel art **icon**: 1786 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 2010 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 1786 achievement and feat icons](docs/img/traguardi.png)
+![The 2010 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 
@@ -385,7 +412,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (56 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (58 smoke tests,
 each on a fresh world) and `node scripts/collaudo.ts` (simulated weeks of play with every system running). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

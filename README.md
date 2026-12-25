@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.48.0](https://img.shields.io/badge/versione-0.48.0-39ff88)
+![Versione 0.49.0](https://img.shields.io/badge/versione-0.49.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -33,6 +33,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Il palazzo](#il-palazzo)
 - [In viaggio](#in-viaggio)
 - [Etere](#etere)
+- [Radio pirata](#radio-pirata)
 - [Sul posto](#sul-posto)
 - [Istantanee](#istantanee)
 - [Cose rotte](#cose-rotte)
@@ -100,10 +101,10 @@ Il deck si apre nella tua stanza: la voce **Oggi**. Dalla finestra si vede la tu
 - **Che cosa ti aspetta.** Al massimo nove carte, scelte in base a come giochi: un contratto da finire, chi bussa alla porta, un messaggio, un apparecchio sul banco, una storia in cui dire la tua. Le cose che scadono vengono prima, e una carta al giorno
   propone qualcosa che non hai mai provato. Ogni carta porta dritto nel posto giusto. Dentro non c'è niente di inventato: ogni riga viene da quello che sta succedendo nel gioco.
 - **La giornata su una riga.** La luce delle ore, i ritrovi della tua città, l'arrivo del treno, le scadenze.
-- **I propositi.** Settantaquattro, dal contratto da consegnare alla saldatura perfetta. Ogni giorno ne trovi sei e ne scegli fino a tre. Mantenerli paga, e chi li mantiene tutti e tre ha un premio in più. Se non se ne fa niente, il giorno dopo si ricomincia: non ci sono serie da non interrompere.
+- **I propositi.** Ottantuno, dal contratto da consegnare alla saldatura perfetta. Ogni giorno ne trovi sei e ne scegli fino a tre. Mantenerli paga, e chi li mantiene tutti e tre ha un premio in più. Se non se ne fa niente, il giorno dopo si ricomincia: non ci sono serie da non interrompere.
 - **Il diario si scrive da solo.** Una pagina per ogni giorno passato al deck: un titolo, le cose che hai fatto davvero, le facce incontrate, i traguardi, una fotografia della strada con quel tempo e quella luce. Tu aggiungi com'è andata e una nota a mano.
 - **Le abitudini.** Dove va il tuo tempo, a che ora ti siedi, in quali giorni, che cosa non hai mai aperto. E una riga che dice chi sei, a guardarti da fuori.
-- **Le tue schede.** Le voci del deck sono ventidue: puoi tenere in vista solo le tue, le altre restano a un tocco. Se una chiama, si vede comunque. E scegli tu se al ritorno si apre la stanza o la mappa.
+- **Le tue schede.** Le voci del deck sono ventitré: puoi tenere in vista solo le tue, le altre restano a un tocco. Se una chiama, si vede comunque. E scegli tu se al ritorno si apre la stanza o la mappa.
 
 ![Il diario: una pagina per ogni giorno, con la fotografia della strada](docs/img/diario-giornata.jpg)
 
@@ -532,6 +533,43 @@ di una città o dal negozio di elettronica. È tutto inventato, come il resto de
 
 <img src="docs/img/etere-telefono.jpg" width="640" alt="Dal telefono: il ricevitore e la piazza di Tokyo">
 
+## Radio pirata
+
+Nell'Etere si ascolta; qui si trasmette. Una soffitta, un trasmettitore che scalda, un microfono ricavato da una cornetta: si sceglie un nome, un motto, una sigla e una frequenza, e la stazione è **In onda**.
+Quello che si sente lo decidi tu, ora per ora. È tutto inventato: niente di quello che c'è scritto serve fuori di qui.
+
+![Lo studio in soffitta, con la stazione in onda](docs/img/radio-studio.jpg)
+
+- **Il palinsesto.** Ventiquattro ore per i giorni feriali e ventiquattro per il fine settimana, da riempire toccando o trascinando. Sedici programmi, dalla sveglia alle lettere di notte, e dieci musiche. Va in onda da solo anche quando non ci sei;
+  un programma fatto spesso viene meglio, lo stesso ripetuto tutto il giorno stanca.
+- **Chi ascolta sono gli abitanti veri.** Ognuno dei 365 ha i suoi gusti e la sua giornata: chi guida il taxi di notte cerca una voce, chi dorme non sente niente. Se una cosa gli piace torna, e col tempo diventa un affezionato.
+- **La diretta.** Tre al giorno, quarantotto secondi al banco: quando una casella arriva sulla linea si preme il suo tasto, la lancetta va tenuta nel verde, e la telefonata finita male si toglie subito. Il server rifà la stessa partita e dà il voto.
+- **La redazione.** Fino a tre notizie per edizione: dalla cronaca del gioco, dal quartiere, dai casi chiusi, dai documenti rubati, oppure voci che possono essere false. Si raccontano com'è, con prudenza, gonfiate o a fonte coperta, e le conseguenze arrivano davvero:
+  alle aziende, alle persone nominate, a te.
+- **La posta e gli ospiti.** Chi ascolta scrive: chiede un disco, un consiglio, un saluto. Quello che prometti in diretta va mantenuto. Chi si fida abbastanza può venire in studio, e porta con sé quelli del suo mestiere.
+- **I dischi.** Settanta, ognuno con la sua copertina, fra bancarelle, lettere e scambi. Dieci sono introvabili.
+- **Il cerchio della Guardia.** Più trasmetti forte dallo stesso posto, più il cerchio si stringe sulla mappa della città. Si può abbassare la voce, traslocare, accendere un'esca, mettere qualcuno alla finestra, o lasciare che la stazione si fermi da sola. Se bussano, si sceglie come uscirne.
+- **Otto posti.** Soffitta, cantina, roulotte, fabbrica chiusa, barca, tetto, campanile, torre dell'acqua: ognuno con la sua portata e il suo rischio. Quattro attrezzi da migliorare, fino a quattro ripetitori, le onde corte, e uno studio da arredare.
+- **Le altre stazioni.** Otto, da Amsterdam a Tokyo, con il loro carattere. Si salutano, si punzecchiano, si fanno scambi e gemellaggi. La classifica si chiude ogni settimana, e ci stanno anche le stazioni degli altri giocatori. Chi le cerca le trova nel ricevitore dell'Etere.
+- **Si sente davvero.** La musica del tuo palinsesto la compone il browser, genere per genere, e può accompagnarti mentre fai altro.
+- **Il diario di bordo.** Ascolti ora per ora, programmi, musiche, città, dirette, notizie e tutte le volte che hanno bussato. E 224 traguardi.
+
+![La diretta: il nastro, la lancetta e i quattro tasti](docs/img/diretta.jpg)
+
+![Otto posti da cui trasmettere](docs/img/radio-studi.png)
+
+![Il palinsesto della settimana](docs/img/palinsesto.jpg)
+
+![Il cerchio si stringe: Roma, Tokyo, Parigi, Istanbul](docs/img/cerchio.png)
+
+![Le settanta copertine](docs/img/copertine.png)
+
+![Le stazioni e la classifica della settimana](docs/img/stazioni-radio.jpg)
+
+![Il diario di bordo](docs/img/bordo-radio.jpg)
+
+<img src="docs/img/radio-telefono.jpg" width="640" alt="Dal telefono: lo studio, il palinsesto e una diretta">
+
 ## Sul posto
 
 Dietro ogni nodo c'è un edificio, e adesso ci si può entrare di persona: **384 sedi vere in 73 città**, più 66 sale calcolo sotto terra. Si vedono dall'alto,
@@ -777,13 +815,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **1768 traguardi**: 442 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **1992 traguardi**: 498 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 1786 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 2010 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 1786 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 2010 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -818,6 +856,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.49.0 | 25 dicembre 2026 | Radio pirata: una stazione propria, con il palinsesto di sedici programmi e dieci musiche, le dirette al banco, la redazione, la posta, gli ospiti, settanta dischi, otto stazioni rivali e la Guardia che cerca da dove trasmetti; ad ascoltare sono i 365 abitanti, secondo la loro giornata; 224 traguardi nuovi |
 | 0.48.0 | 24 dicembre 2026 | La giornata: il deck si apre nella tua stanza, con la città vera alla finestra, le cose che ti aspettano scelte da come giochi, i propositi del giorno, un diario che si scrive da solo e le abitudini; le schede che non usi si possono mettere via; 36 traguardi nuovi. Il collaudo: settimane di gioco simulate con tutti i sistemi accesi, un registro dei difetti, e una pagina che si rompe non ferma più il resto |
 | 0.47.0 | 24 dicembre 2026 | Il filo rosso: un'agenzia investigativa. Casi lunghi di dodici generi sugli abitanti veri, da seguire per strada, alla finestra e al buio; il pannello di sughero con il filo, piste che passano dal resto del gioco, un finale da scegliere, tre pratiche al giorno, un caso freddo a settimana, l'ufficio da arredare e un registro; 228 traguardi nuovi |
 | 0.46.1 | 24 dicembre 2026 | Foto senza parole: una foto di un appuntamento poteva restare senza didascalia e bloccare Davanzale e parte del mondo; ora la frase c'è sempre, e un pezzo che si rompe non ferma gli altri |
@@ -913,7 +952,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 56 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 58 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/collaudo.ts 14 1 2 3    # il collaudo del mondo: due settimane simulate per tre semi, con tutte le pagine aperte a ogni ora, in due lingue
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
@@ -1021,6 +1060,9 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `client/src/agency-tail.ts`, `client/src/agency-stake.ts`, `client/src/agency-torch.ts`, `client/src/agency-office.ts`, `client/src/agency-icons.ts` | Il disegno dell'agenzia: la strada che scorre, la facciata con le dodici finestre, le stanze al buio, l'ufficio, le 112 figure degli indizi |
 | `server/today.ts`, `server/today-text.ts`, `shared/today.ts` | La giornata: che cosa ti aspetta e in che ordine, i propositi, il diario, le abitudini; le frasi; le regole |
 | `client/src/views/Today.tsx`, `client/src/home-art.ts`, `client/src/today-icons.ts`, `client/src/tabs.ts` | La pagina Oggi; il disegno della stanza con la città alla finestra; le icone delle attività e degli umori; le schede da tenere in vista |
+| `server/onair.ts`, `server/onair-text.ts`, `shared/onair.ts` | La radio pirata: palinsesto, ascolti, redazione, posta, rivali, il cerchio della Guardia; le frasi, i dischi e le stazioni; le regole e la diretta, uguale nel browser e sul server |
+| `client/src/views/OnAir.tsx`, `client/src/views/OnAirDesk.tsx`, `client/src/views/OnAirAir.tsx`, `client/src/views/OnAirLive.tsx`, `client/src/views/OnAirBits.tsx` | La pagina In onda: studio e apertura; palinsesto, redazione, posta e dischi; segnale, stazioni e diario di bordo; la diretta; i pezzi in comune |
+| `client/src/onair-art.ts` | Il disegno della radio: gli otto studi, il banco della diretta, la mappa con il cerchio, le settanta copertine, le figure dei programmi |
 | `server/world.ts` | Tutti i sistemi, montati nell'ordine giusto: lo usano il server e ogni simulazione, così nessuno resta fuori dalle prove |
 | `server/faults.ts`, `shared/faults.ts`, `client/src/views/Safe.tsx` | Il registro dei difetti; la rete sotto ogni pagina, che la isola se si rompe e lo dice al server |
 | `scripts/collaudo.ts`, `scripts/giro.ts` | Il collaudo del mondo, e l'elenco delle pagine che devono aprirsi sempre |
@@ -1076,7 +1118,7 @@ I 365 ritratti degli abitanti nascono da quei disegni: `scripts/faces/build.py` 
 dello schedario e li ricompone con altre tinte, altri busti e altri dettagli. Il risultato dipende solo dall'elenco degli abitanti.
 Lo stesso programma annota pettinatura, barba, occhiali e vestiti di ognuno, e con quelli `client/src/figure.ts` disegna la figurina.
 
-Le icone dei traguardi le disegna `scripts/badges/build.py`: ogni foglio sta in **256 colori**, e tutti insieme pesano circa 690 kB.
+Le icone dei traguardi le disegna `scripts/badges/build.py`: ogni foglio sta in **256 colori**, e tutti insieme pesano circa 1 MB.
 
 ```bash
 python3 scripts/badges/build.py
@@ -1121,6 +1163,7 @@ node scripts/scenes.ts site sedi.png 480 2 2 "casino,notte,14,tutto" "corsia,gio
 node scripts/scenes.ts photos foto.png 240 2 3 strada,9,neon tavolo:sushi,cucina bestia:gatto,2,0,letto
 node scripts/scenes.ts board schede.png 480 2 2 cubo,med=corto polimonda   # le schede del banco; anche gadgets, bench, piazza, queue, items
 node scripts/scenes.ts tail strade.png 480 2 2 Tokyo,21,pioggia,120 Parigi,17,sereno   # un pedinamento; anche stake, lens, torch, office, clues
+node scripts/scenes.ts studio studi.png 480 2 2 "soffitta,21,sereno,2,acceso" "barca,18,pioggia,3,bussano"   # gli studi della radio; anche live, ring, covers, shows
 node scripts/scenes.ts home stanze.png 480 2 2 "Tokyo,22,pioggia,3,12,terminale+telefono" "Roma,9,sereno,1,40,porta"   # la stanza della pagina Oggi; giorno per le icone
 ```
 
@@ -1141,7 +1184,7 @@ Musica ed effetti sono sintetizzati nel browser con il Web Audio API, alla manie
 (AdLib / Sound Blaster): nessun file audio. `client/src/audio.ts` contiene il motore (voci FM a due operatori,
 batteria sintetica, 13 effetti: modem, tastiera, allarmi, sirene, cassa…), `client/src/music.ts` il sequencer
 generativo con tre brani: titolo (La minore, 86 bpm), deck (Re minore, 100 bpm) e inseguimento (Mi minore,
-da 128 a 156 bpm secondo l'avanzamento del trace). Musica ed effetti si attivano separatamente dalla barra in alto;
+da 128 a 156 bpm secondo l'avanzamento del trace), più dieci generi per la radio pirata. Musica ed effetti si attivano separatamente dalla barra in alto;
 il browser sblocca l'audio al primo clic o tasto.
 
 ## PWA e Android

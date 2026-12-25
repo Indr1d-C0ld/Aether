@@ -125,6 +125,8 @@ export function installRadio(game: Game, crowd: ReturnType<typeof installCrowd>,
     return Object.fromEntries(BAND_IDS.map((b) => [b, airNoise(b, w.sky, nightAt(w.hour)) * roof])) as Record<Band, number>;
   }
   const label = (d: SigDef, org: NodeDoc | null) => d.label.replaceAll("{o}", org?.org ?? "un ufficio");
+  /** Chi trasmette senza permesso, e fin dove si sente: la riempie server/onair.ts. */
+  const air: { stations: (city: string) => { id: string; name: string; freq: number; p: number }[] } = { stations: () => [] };
   function signals(m: Me, w: Where): Heard[] {
     const c = ctxOf(m, w);
     const s = slot();
@@ -134,9 +136,16 @@ export function installRadio(game: Game, crowd: ReturnType<typeof installCrowd>,
       const all = SIGNALS.filter((d) => d.band === band && d.id !== "numeri" && (!d.fit || d.fit(c)) && (!d.org || orgs.length) && (!d.who || w.folk.some(d.who)));
       const chosen = drawn(all, COUNT[band] - (band === "corte" ? 1 : 0), `sig:${w.key}:${s}`);
       if (band === "corte") chosen.push(SIGNALS.find((d) => d.id === "numeri")!);
+      let dial = 0;
+      // le radio pirata: la più forte e, a turno, una delle altre
+      if (band === "vhf" && !w.kind) {
+        const l = air.stations(w.city);
+        const st = s % 2 && l.length > 1 ? l[1 + Math.floor(r01(`rp:${w.city}:${s}`) * (l.length - 1))]! : l[0];
+        if (st) chosen.push({ ...SIGNALS.find((d) => d.id === "stazione")!, label: st.name }), (dial = Math.max(0.03, (st.freq / 10 - BANDS.vhf.from) / (BANDS.vhf.to - BANDS.vhf.from)));
+      }
       const j = m.job;
       if (j && !w.kind && j.city === w.city) for (const k of ["codice", "cimice"] as const) if (JOB_SIGS[k].band === band && j.tasks.some((t) => t.kind === k && !t.done)) chosen.push(JOB_SIGS[k]);
-      const rows = chosen.map((d) => ({ d, f: 0.07 + r01(`f:${w.city}:${d.id}`) * 0.86 })).sort((p, q) => p.f - q.f);
+      const rows = chosen.map((d) => ({ d, f: d.id === "stazione" ? dial : 0.07 + r01(`f:${w.city}:${d.id}`) * 0.86 })).sort((p, q) => p.f - q.f);
       const gap = Math.min(0.15, 0.84 / Math.max(1, rows.length - 1));
       rows.forEach((x, i) => { if (i) x.f = Math.max(x.f, rows[i - 1]!.f + gap); });
       for (let i = rows.length - 1, top = 0.94; i >= 0; i -= 1, top -= gap) rows[i]!.f = Math.min(rows[i]!.f, top);
@@ -1261,7 +1270,7 @@ export function installRadio(game: Game, crowd: ReturnType<typeof installCrowd>,
       game.store.put("radio", "state", state);
     },
     /** Per le prove. */
-    state, view, signals, nets, nearby, clones: CLONES,
+    state, view, air, signals, nets, nearby, clones: CLONES,
     /** Un viaggio in treno già pagato (da chi, meglio non chiederlo). */
     pass(a: AgentDoc) {
       meOf(a).pass = true;

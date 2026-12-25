@@ -8,6 +8,7 @@ import { fmtCr, rankOf } from "../shared/rules.ts";
 import { TAB_XP } from "../shared/guide.ts";
 import { AIMS, AIMS_MAX, AIM_GAIN, AREAS, AREA_IDS, FULL_GAIN, MOOD_IDS, NOTE_MAX, PAGES_MAX, aimById, tally, type Aim, type AimRow, type AreaId, type Card, type Habits, type MoodId, type News, type Page, type Slot, type SpotId, type TodayView } from "../shared/today.ts";
 import type { AgencyView } from "../shared/agency.ts";
+import type { OnAirView } from "../shared/onair.ts";
 import type { BenchView } from "../shared/bench.ts";
 import type { BlockView } from "../shared/block.ts";
 import type { PhotoView } from "../shared/photo.ts";
@@ -325,6 +326,16 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
       if (ch) add({ id: `ac:${ch.id}`, area: "agenzia", tone: "gusto", spot: "sughero", title: "Un lavoretto da mezz'ora", text: ch.text, go: { view: "agency", tab: "pratiche" }, act: "Prendilo", pay: ch.pay, who: face(ch.client), score: 14 });
     }
 
+    // la radio pirata
+    const ov = opened(a, "onair") ? read<OnAirView>(a, "onair") : null;
+    if (ov?.open) {
+      if (ov.raid) add({ id: "bussa", area: "onda", tone: "urgente", spot: "radio", title: "La Guardia è alla porta della stazione", text: ov.raid.text, go: { view: "onair" }, act: "Decidi", until: ov.raid.until, score: 112 });
+      const l = ov.letters.filter((x) => !x.done);
+      if (l.length) add({ id: `ol:${l[0]!.id}`, area: "onda", tone: "invito", spot: "radio", title: l.length === 1 ? "Una lettera per la tua stazione" : `${l.length} lettere per la tua stazione`, text: l[0]!.text, go: { view: "onair", tab: "posta" }, act: "Leggi", who: face({ id: l[0]!.pid ?? "", name: l[0]!.from, face: l[0]!.who }), score: 30 });
+      for (const x of ov.wishes.slice(0, 1)) add({ id: `ow:${x.who}`, area: "onda", tone: "aperto", spot: "radio", title: `Una promessa in diretta a ${x.who}`, text: `Aspetta di sentire: ${x.what}`, go: { view: "onair", tab: "palinsesto" }, act: "Apri il palinsesto", until: x.until, score: 50 });
+      if (!ov.raid && ov.voice > 0 && !ov.liveWhy) add({ id: "ov", area: "onda", tone: "gusto", spot: "radio", title: ov.white ? "Notte bianca: tutti in ascolto" : "Il microfono è libero", text: ov.white ? "È sabato sera e nessuno dorme. Una diretta, adesso, la sentono in tanti." : "Una diretta di quarantotto secondi, e poi il disco giusto.", go: { view: "onair" }, act: "Vai in diretta", score: ov.white ? 40 : 15 });
+    } else if (ov) add({ id: "oa", area: "onda", tone: "gusto", spot: "radio", title: "Una soffitta con un trasmettitore", text: "Scalda già. Manca solo qualcuno che dica qualcosa.", go: { view: "onair" }, act: "Vai a vedere", score: 16 });
+
     // il gateway: chi è passato mentre non guardavi
     const tapes = read<{ tapes?: { seen: boolean }[] }>(a, "den", { cmd: "view" })?.tapes?.filter((x) => !x.seen).length ?? 0;
     if (tapes) add({ id: "nastri", area: "stanze", tone: "aperto", spot: "terminale", title: "Qualcuno è passato dalle tue stanze", text: "C'è un nastro della visita. Guarda dove si è fermato.", go: { view: "gateway" }, act: "Guarda il nastro", score: 52 });
@@ -530,7 +541,7 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
 
 const SPOT_IDS: SpotId[] = ["porta", "telefono", "terminale", "radio", "banco", "sughero", "valigia", "finestra", "letto", "borsone", "giornale", "diario"];
 /** Quale oggetto della stanza racconta ogni cosa, e perché vale la pena provarla. */
-const SPOT: Record<AreaId, SpotId> = { rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
+const SPOT: Record<AreaId, SpotId> = { rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
 const TRY: Record<AreaId, string> = {
   rete: "Un sistema, una strada per arrivarci, e un trace che comincia a correre.",
   caccia: "Un log bucato, un indirizzo, e una strada da risalire fino a una porta.",
@@ -542,6 +553,7 @@ const TRY: Record<AreaId, string> = {
   sedi: "Le sedi hanno porte vere, guardie vere, e ore giuste per entrare. Il tempo passa solo quando ti muovi.",
   foto: "La gente appende le foto della sua giornata senza guardare che cosa c'è sul tavolo. Tu guarda.",
   banco: "Un cacciavite, un apparecchio morto e qualcuno che ci tiene. I soldi sono pochi, ma puliti.",
+  onda: "Un filo sul tetto, un disco sul piatto, e una città che forse ti sta a sentire.",
   agenzia: "Una sedia, una lampada e qualcuno che racconta. Il resto si fa a piedi.",
   affari: "I colpi muovono i prezzi. Chi lo sa prima compra prima.",
   virus: "Una creatura di codice si monta come un motore, e poi si lascia andare.",

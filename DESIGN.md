@@ -358,6 +358,22 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Radio pirata (0.49.0)
+
+**Perché.** Nell'Etere si ascolta soltanto. Trasmettere rovescia la cosa: è chi gioca a mettere qualcosa nel mondo, e a scoprire chi lo sente. Serviva un'attività che andasse avanti da sola fra una visita e l'altra e che toccasse quasi tutto il resto: gli abitanti, la cronaca, i casi, i documenti rubati, la Guardia.
+
+- **Gli ascolti si calcolano sugli abitanti.** `server/onair.ts` chiede a `crowd` che cosa fa ognuno a quell'ora. Contano l'orecchio libero, il gusto (passioni, mestiere, età, con un seme fisso), l'ora buona del programma e l'affetto già guadagnato. Ogni abitante porta con sé il suo pianerottolo, così i numeri sono credibili senza inventare folle.
+- **Va avanti a ore.** Un'ora chiusa è una riga: programma, musica, chi c'era, quanto è entrato nel barattolo. Il barattolo ha un tetto, quindi vale la pena tornare ma non serve farlo ogni ora.
+- **La diretta è rigiocata dal server.** `liveSpec`, `needle` e `judgeLive` in `shared/onair.ts` girano uguali nel browser e sul server: il browser manda solo tasti e giri di manopola.
+- **Le notizie sono righe vere.** Vengono dalla Cronaca, dalle storie degli abitanti, dai casi chiusi e dai documenti nel proprio archivio; uno scoop consuma il documento. Solo le voci sono inventate, possono essere false e si possono controllare.
+- **La Guardia è una distanza, non un dado.** Il cerchio cresce con la potenza e con il posto, cala quando si tace. Tutto quello che lo muove è scritto in pagina, con i punti all'ora. Con la prudenza accesa la stazione si ferma da sola e una bussata è rara: chi vuole rischiare la spegne.
+- **Fra giocatori.** Le stazioni di tutti stanno sulla stessa manopola, nella stessa classifica e nel ricevitore dell'Etere. Da soli restano le otto rivali, che trasmettono davvero secondo i loro programmi.
+- **Solo effetti di gioco.** Nessun testo spiega come si costruisce o si nasconde un trasmettitore vero.
+
+**Misura** (`scripts/onair-sim.ts`, quattordici giorni). Da 46 CR al giorno per una soffitta lasciata com'è a 312 per chi trasmette a tutta forza con tre dirette ben fatte. Con la prudenza accesa, nessuna bussata.
+
+**I disegni.** Otto studi da 480×190 punti con quattro livelli di attrezzi, diciannove arredi, l'ora e il tempo alla finestra; il banco della diretta 480×150; la mappa 240×130 con il cerchio; settanta copertine 36×36 e sedici figure 24×24. `smoke-onair-art` controlla che siano tutti diversi e sotto i 256 colori.
+
 ## La giornata e il collaudo (0.48.0)
 
 **Perché la giornata.** Il deck era arrivato a ventuno schede. Chi torna dopo due giorni non sa da dove cominciare, e chi arriva si perde. Serviva una prima pagina che risponda a due domande: che cosa succede oggi, e che cosa posso fare adesso.
@@ -613,7 +629,7 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 1768 traguardi (1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+**Le icone dei traguardi (0.39.0).** 1992 traguardi (1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
 in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..8.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
@@ -1058,7 +1074,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 24 dicembre 2026 (0.48.0).
+Aggiornato al 25 dicembre 2026 (0.49.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

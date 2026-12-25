@@ -11,6 +11,7 @@ import { net } from "../net.ts";
 import { ALWAYS, TAB_NAMES, usePins } from "../tabs.ts";
 import { drawDayIcon, TI } from "../today-icons.ts";
 import { openAgency } from "./Agency.tsx";
+import { openOnAir } from "./OnAir.tsx";
 import { openBench } from "./Bench.tsx";
 import { Left, Live } from "./BenchBits.tsx";
 import { FaceImg, goBlock, openPeople, openPerson, openPhoto, openRadio, openSite, openStreet, openTravel } from "./Crowd.tsx";
@@ -38,6 +39,7 @@ function visit(ctx: DeckCtx, go: Card["go"], home: string) {
   if (view === "site") return tab ? openSite(ctx, tab) : ctx.go("site");
   if (view === "photo") return tab ? openPhoto(ctx, tab) : ctx.go("photo");
   if (view === "agency") return openAgency(ctx, tab ?? "");
+  if (view === "onair") return openOnAir(ctx, tab ?? "");
   if (view === "bench") return openBench(ctx, tab ?? "");
   ctx.go(view as ViewId);
 }

@@ -7,6 +7,39 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.49.0",
+    date: "2026-12-25",
+    title: "Radio pirata",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "Una stazione tutta tua, nella nuova scheda «In onda». Scegli nome, motto, sigla e frequenza, e trasmetti da una soffitta. Poi ci sono altri sette posti, dalla barca al campanile.",
+      "Il palinsesto lo fai tu, ora per ora: sedici programmi e dieci musiche, per i giorni feriali e per il fine settimana. Va in onda da solo anche quando non ci sei.",
+      "Ad ascoltare sono gli abitanti veri, secondo i loro gusti e la loro giornata. Chi guida di notte cerca una voce, chi dorme non sente niente. Se una cosa piace, tornano.",
+      "Tre dirette al giorno: quarantotto secondi al banco, quattro tasti e una lancetta da tenere nel verde.",
+      "In redazione decidi che cosa raccontare e come: la cronaca, il quartiere, i tuoi casi, i documenti rubati. Ci sono anche le voci, e qualcuna è falsa. Le conseguenze arrivano.",
+      "Chi ascolta scrive. Rispondi alle lettere, mantieni le promesse fatte in diretta, invita in studio chi si fida di te.",
+      "Settanta dischi da trovare, ognuno con la sua copertina, e otto stazioni rivali con cui scambiarli, salutarsi o punzecchiarsi. La classifica si chiude ogni settimana.",
+      "La Guardia cerca da dove trasmetti, e il cerchio sulla mappa si stringe. Puoi abbassare la voce, traslocare, accendere un'esca o fermarti in tempo. Se bussano, scegli tu come uscirne.",
+      "La musica del palinsesto si sente davvero, e ti accompagna mentre fai altro. Le stazioni degli altri giocatori si trovano nel ricevitore dell'Etere.",
+      "I traguardi nuovi sono 224, ognuno con la sua icona: in tutto sono 1992.",
+    ],
+    en: {
+      title: "Pirate Radio",
+      items: [
+        "A station of your own, in the new On Air tab. Pick a name, a motto, a jingle and a frequency, and broadcast from an attic. Seven more places come later, from the boat to the bell tower.",
+        "You make the schedule, hour by hour: sixteen programs and ten kinds of music, for weekdays and for the weekend. It runs by itself when you're away.",
+        "The listeners are the real residents, following their own taste and their own day. Whoever drives at night wants a voice, whoever is asleep hears nothing. If they like something, they come back.",
+        "Three live shows a day: forty-eight seconds at the desk, four keys and a needle to keep in the green.",
+        "In the newsroom you decide what to tell and how: the chronicle, the neighborhood, your cases, stolen documents. There are rumors too, and some are false. The consequences are real.",
+        "Listeners write in. Answer the letters, keep the promises you make on the air, and invite people who trust you to the studio.",
+        "Seventy records to find, each with its own cover, and eight rival stations to swap them with, greet or needle. The chart closes every week.",
+        "The Guard is looking for where you broadcast from, and the circle on the map tightens. You can lower your voice, move, light up a decoy or stop in time. If they knock, you choose how to get out of it.",
+        "You can really hear the music on your schedule, and it keeps you company while you do something else. Other players' stations show up on the Airwaves receiver.",
+        "There are 224 new achievements, each with its own icon: 1992 in all.",
+      ],
+    },
+  },
+  {
     v: "0.48.0",
     date: "2026-12-24",
     title: "La giornata",

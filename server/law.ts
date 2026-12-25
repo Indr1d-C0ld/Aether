@@ -218,6 +218,8 @@ export function installLaw(game: Game, orgs: Orgs) {
   };
 
   return {
+    /** La fiducia nella Guardia si sposta anche per quello che si sente alla radio (server/onair.ts). */
+    move,
     save() {
       if (!dirty) return;
       dirty = false;

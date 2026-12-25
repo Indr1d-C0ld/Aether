@@ -36,6 +36,7 @@ const { KEY_IDS, SIGHTS } = await import("../shared/travel.ts");
 const { HEAD, SCENES, STOPS } = await import("../server/travel-text.ts");
 const { DRESS_IDS, TOOL_IDS } = await import("../shared/site.ts");
 const AG = await import("../shared/agency.ts");
+const OA = await import("../shared/onair.ts");
 const { tailBot, stakePlan } = await import("../shared/agency-play.ts");
 const { FAULT_IDS, FIXES, GEAR_IDS, MODELS, NAMES, PART_IDS, SETUP, SET_KEYS, SHELL_IDS, STICKER_IDS, LED_IDS, TOOL_IDS: BENCH_TOOLS, modelById } = await import("../shared/bench.ts");
 const { CASE_IDS, FEEDS, FILM_IDS, LEAK_IDS, LIES, TAG_IDS } = await import("../shared/photo.ts");
@@ -52,7 +53,7 @@ const { autoPlan } = await import("../shared/rooms.ts");
 const dir = mkdtempSync(join(tmpdir(), "aether-fuzz-"));
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
 const world = installWorld(game, () => {});
-const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, away } = world;
+const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, away } = world;
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts", "world.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -62,7 +63,7 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "today"];
+const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "today"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -75,6 +76,7 @@ const siteIn = ["act", "act", "act", "act", "act", "move", "move", "move", "wait
 const siteOut = ["view", "scout", "enter", "enter", "enter", "job", "job", "buy", "wear", "fate", "judge", "report", "close", "drop", "dev"];
 // il banco: soprattutto mani negli apparecchi, poi il resto della bottega
 const agencyCmds = ["view", "file", "take", "take", "take", "cold", "coffee", "gear", "setup", "sign", "study", "name", "fate", "fate", "chore", "chore", "choreEnd", "choreEnd", "drop", "cross", "link", "link", "link", "link", "link", "link", "report", "scena", "scena", "spot", "spot", "spot", "leave", "lead", "step", "step", "step", "step", "step", "tailEnd", "tailEnd", "stakeEnd", "stakeEnd", "dev", "dev"];
+const onairCmds = ["view", "discs", "open", "open", "sign", "raid", "raid", "cell", "cell", "fill", "fill", "copy", "power", "power", "prudence", "move", "decoy", "lookout", "kit", "short", "relay", "setup", "box", "check", "check", "prepare", "prepare", "prepare", "letter", "letter", "letter", "guest", "guest", "disc", "disc", "rival", "rival", "live", "live", "liveEnd", "liveEnd", "liveQuit"];
 const benchCmds = ["view", "take", "take", "take", "drop", "week", "buy", "buy", "haggle", "dump", "sell", "sell", "give", "scrap", "use", "tool", "gear", "part", "part", "setup", "sign", "paint", "mod", "thing", "power", "power", "drain", "heat", "look", "look", "probe", "probe", "probe", "fix", "fix", "fix", "fix", "close", "close", "close"];
 const phoneCmds = ["view", "feed", "feed", "who", "post", "like", "like", "say", "say", "follow", "look", "look", "accuse", "decide", "decide", "cam", "shoot", "shoot", "shoot", "caps", "hang", "hang", "unhang", "drop", "give", "enter", "solve", "solve", "help", "answer", "answer", "answer", "read", "load", "buy", "dev"];
 const towns = [...new Set(RESIDENTS.map((r) => r.city))];
@@ -430,6 +432,29 @@ for (let i = 0; i < steps; i += 1) {
     p.id = rnd() < 0.05 ? pick(nasty) : p.cmd === "mood" ? pick(["sole", "luna", "teschio", "boh"]) : m && rnd() < 0.9 ? pick([...m.day.offer, ...m.day.aims, "caso"]) : pick(nasty);
     p.text = rnd() < 0.3 ? pick(nasty) : NOTE;
     if (rnd() < 0.3) p.d = rnd() < 0.5 ? m?.pages[0]?.d : pick(nasty); else delete p.d;
+  }
+  // la radio: ore vere, notizie vere, dirette condotte bene e male, e ogni tanto passa del tempo o arriva la Guardia
+  if (act === "onair" && rnd() < 0.94) {
+    const odd = () => rnd() < 0.05;
+    const v = onair.view(a);
+    const me = onair.state.me[a.id]!;
+    p.cmd = pick(onairCmds);
+    delete p.dev;
+    p.s = odd() ? pick(nasty) : rnd() < 0.1 ? null : pick(OA.SHOW_IDS), p.g = odd() ? pick(nasty) : pick(OA.GENRE_IDS);
+    p.day = pick(["feriale", "festivo"]), p.from = pick(["feriale", "festivo"]), p.h = odd() ? pick(nasty) : Math.floor(rnd() * 24), p.hours = odd() ? pick(nasty) : Array.from({ length: 1 + Math.floor(rnd() * 8) }, () => Math.floor(rnd() * 24));
+    p.n = odd() ? pick(nasty) : p.cmd === "prudence" ? pick([0, 45, 65, 85]) : Math.floor(rnd() * 4);
+    p.key = odd() ? pick(nasty) : v.news.length ? pick(v.news).key : "x", p.angle = odd() ? pick(nasty) : pick(OA.ANGLE_IDS);
+    const l = v.letters.filter((x) => !x.done)[0];
+    p.k = p.cmd === "setup" ? pick(OA.SET_KEYS) : pick(Object.keys(OA.RIVAL_ACTS));
+    p.id = odd() ? pick(nasty) : p.cmd === "raid" ? pick(["scappa", "paga", "ultimo", "amico"]) : p.cmd === "move" ? pick(OA.PLACE_IDS) : p.cmd === "kit" ? pick(OA.KIT_KEYS) : p.cmd === "setup" ? pick(Object.keys(OA.SETUP[p.k as "luce"].opts)) : p.cmd === "letter" ? l?.id : p.cmd === "disc" ? v.stall[0]?.id : pick(v.stations).id;
+    p.opt = l ? pick(l.opts).id : "x", p.pid = odd() ? pick(nasty) : (v.guests[0]?.id ?? v.listeners[0]?.id);
+    if (p.cmd === "relay" && rnd() < 0.3) p.drop = v.relays[0] ?? "x"; else delete p.drop;
+    if (p.cmd === "sign") { for (const k of ["name", "motto", "freq", "sigla"]) delete p[k]; Object.assign(p, pick([{ name: odd() ? pick(nasty) : pick(OA.NAMES) }, { motto: pick(OA.MOTTOS) }, { freq: odd() ? pick(nasty) : 880 + Math.floor(rnd() * 200) }, { sigla: odd() ? pick(nasty) : { g: pick(OA.GENRE_IDS), seed: 7 } }])); }
+    p.input = odd() ? pick(nasty) : v.live && rnd() < 0.8 ? OA.liveBot(v.live.spec, rnd(), i) : { hits: [[rnd() * 50, "disco"]], knob: [[1, 0.2]] };
+    if (rnd() < 0.06) me.day.d -= 1;
+    if (rnd() < 0.05) me.ring = Math.floor(rnd() * 105);
+    if (rnd() < 0.05) onair.hourEnds(Date.now());
+    if (rnd() < 0.05) me.lived = null;
   }
   if (act === "agency" && rnd() < 0.94) {
     const odd = () => rnd() < 0.05;

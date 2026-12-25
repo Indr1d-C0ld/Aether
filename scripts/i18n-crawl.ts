@@ -194,6 +194,26 @@ async function agency(p: typeof red) {
   for (const t of ["Office", "Cases", "Odd jobs", "Card index", "Tools", "Records"]) if (await press(t, "main .trip-tabs", 700)) { await js(`document.querySelector("main .ag-cards button, main .ag-offers button")?.click(); true`); await sleep(400); await look(`scheda-${t.split(" ")[0]}`); }
 }
 
+/** La radio: la soffitta vuota, poi una stazione avviata, con la Guardia alla porta, le sue pagine e una diretta. */
+async function onair(p: typeof red) {
+  const oa = async (cmd: string, q: Record<string, unknown> = {}) => (await sleep(60), p.act("onair", { cmd, ...q }));
+  const dev = (q: Record<string, unknown>) => oa("view", { dev: true, ...q });
+  const down = async (name: string) => { for (let k = 0; k < 9; k += 1) { await shot(`onda-${name}-${k}`), await collect(); const more = await js(`(() => { const m = document.querySelector(".main"); const y = m.scrollTop; m.scrollBy(0, ${H - 190}); return m.scrollTop > y + 20; })()`); await sleep(300); if (!more) break; } await js(`document.querySelector(".main").scrollTo(0, 0); true`); };
+  await nav("On Air"), await sleep(1200), await down("vuota");
+  await press("Go on the air", ".oa", 900);
+  const cell = (s: string, g: string) => Array.from({ length: 24 }, () => ({ s, g }));
+  await dev({ credits: 90_000, set: JSON.stringify({ power: 3, prudence: 0, grid: { feriale: cell("telefonate", "disco"), festivo: cell("telefonate", "disco") } }), hours: 40 });
+  await dev({ set: JSON.stringify({ ring: 100, raid: null, quiet: false }), guard: true });
+  await nav("Mail"), await sleep(300), await nav("On Air"), await sleep(900), await down("bussano");
+  await oa("raid", { id: "paga" });
+  await dev({ set: JSON.stringify({ ring: 40, wishes: [], lived: null }), fresh: true });
+  await nav("Mail"), await sleep(300), await nav("On Air"), await sleep(900);
+  for (const t of ["Studio", "Schedule", "Newsroom", "Mail", "Records", "Signal", "Stations", "Logbook"]) if (await press(t, ".oa .rf-tabs", 800)) { if (t === "Newsroom") await js(`document.querySelector(".oa-news button")?.click(); true`), await sleep(300); await down(t); }
+  await press("Studio", ".oa .rf-tabs"), await press("Go live", ".oa", 900), await down("scaletta");
+  await press("Turn on the mic", ".oa", 9000), await shot("onda-diretta"), await collect();
+  await press("Put on a long record", ".oa", 700), await collect();
+}
+
 /** La giornata: qualche giorno alle spalle, propositi a metà, e tutta la pagina da cima a fondo. */
 async function day(p: typeof red) {
   const td = async (cmd: string, q: Record<string, unknown> = {}) => (await sleep(60), p.act("today", { cmd, ...q }));
@@ -234,6 +254,7 @@ for (const [who, p] of [["red", red], ["blue", blue]] as const) {
   await sleep(3500);
   if (who === "red" && (!only || only.includes("Today"))) log("la giornata"), await day(p);
   if (who === "red" && (!only || only.includes("Agency"))) log("l'agenzia"), await agency(p);
+  if (who === "red" && (!only || only.includes("On"))) log("la radio"), await onair(p);
   await tour(who);
   if (only) break;
   // ogni lettera della posta

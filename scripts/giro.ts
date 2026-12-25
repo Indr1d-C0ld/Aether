@@ -32,6 +32,7 @@ export const PAGES: Page[] = [
   { name: "Telefono: muro", act: "photo", p: { cmd: "feed" } },
   { name: "Riparazioni", act: "bench", p: { cmd: "view" } },
   { name: "Agenzia", act: "agency", p: { cmd: "view" } },
+  { name: "In onda", act: "onair", p: { cmd: "view" } },
 ];
 
 /** Apre tutto, botteghe della città comprese, e dice che cosa non si è aperto. */

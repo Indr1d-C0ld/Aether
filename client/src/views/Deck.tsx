@@ -5,6 +5,7 @@ import { net, type Snapshot } from "../net.ts";
 import { useFrame } from "../hooks.ts";
 import { sfx } from "../audio.ts";
 import { music } from "../music.ts";
+import { tuned, tuneTo } from "../tuner.ts";
 import { AudioToggles } from "./AudioToggles.tsx";
 import { LangToggle } from "./LangToggle.tsx";
 import { CinemaLayer, Rolling } from "../cinema.tsx";
@@ -33,6 +34,7 @@ import { TripStrip } from "./Travel.tsx";
 import { RadioPanel, RadioStrip } from "./Radio.tsx";
 import { SitePanel, SiteStrip } from "./Site.tsx";
 import { AgencyPanel } from "./Agency.tsx";
+import { OnAirPanel } from "./OnAir.tsx";
 import { BenchPanel } from "./Bench.tsx";
 import { PhonePanel } from "./Phone.tsx";
 import { ShopHost } from "./Storefront.tsx";
@@ -42,7 +44,7 @@ import { TodayPanel } from "./Today.tsx";
 import { oops, Safe } from "./Safe.tsx";
 import { ALWAYS, readPins, TAB_NAMES, usePins } from "../tabs.ts";
 
-export type ViewId = "today" | "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "photo" | "agency" | "bench" | "radio" | "site";
+export type ViewId = "today" | "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "photo" | "agency" | "bench" | "radio" | "onair" | "site";
 
 export type DeckCtx = {
   state: GameState;
@@ -100,6 +102,9 @@ export function Deck({ snap }: { snap: Snapshot }) {
   useEffect(() => {
     music.setMood(traced ? "trace" : "deck");
   }, [traced]);
+  // chi ascolta la propria stazione sente cambiare la musica con il palinsesto, anche da un'altra pagina
+  const air = state.me.onair;
+  useEffect(() => { if (tuned()?.id === state.me.id) tuneTo(tuned(), air?.on ? air.g : null); }, [air?.on, air?.g, state.me.id]);
   useEffect(() => {
     music.setIntensity(trace ? trace.frac : op?.trace.active ? 0.5 : 0);
   }, [trace, op?.trace.active]);
@@ -167,6 +172,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
     { id: "site", badge: me.site?.run ? "!" : me.site ? me.site.loose + Number(Boolean(me.site.job)) || undefined : undefined, alert: Boolean(me.site?.run) },
     { id: "photo", badge: (me.photo?.msgs ?? 0) + (me.photo?.cases ?? 0) || undefined },
     { id: "bench", badge: me.bench?.jobs || undefined },
+    { id: "onair", badge: me.onair?.raid ? "!" : me.onair?.mail || undefined, alert: Boolean(me.onair?.raid) },
     { id: "agency", badge: me.agency?.end ? "!" : me.agency?.cases || undefined, alert: Boolean(me.agency?.end) },
     { id: "stocks" },
     { id: "crew", badge: state.duels.length + state.trades.filter((x) => x.incoming).length || undefined, alert: state.duels.some((d) => d.incoming || d.state === "live") },
@@ -286,6 +292,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
               {view === "site" && <SitePanel ctx={ctx} />}
               {view === "photo" && <PhonePanel ctx={ctx} />}
               {view === "bench" && <BenchPanel ctx={ctx} />}
+              {view === "onair" && <OnAirPanel ctx={ctx} />}
               {view === "agency" && <AgencyPanel ctx={ctx} />}
               {view === "stocks" && <StocksPanel ctx={ctx} />}
               {view === "crew" && <SocialView ctx={ctx} />}

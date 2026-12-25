@@ -58,7 +58,7 @@ async function bot(h: string, faction: "red" | "blue") {
 const opts: [string, ROpt[]][] = [...CLONES, ...DEVICES, ...POCKETS, ...FOXES, ...VANS].map((d) => [d.id, d.opts]);
 const effs: REff[] = opts.flatMap(([, l]) => l.flatMap((o) => [o.eff, o.bad ?? {}]));
 const texts = [...SIGNALS.flatMap((d) => [d.label, d.hint, ...d.says]), ...opts.flatMap(([, l]) => l.flatMap((o) => [o.label, o.says, o.badly ?? "x"])), ...QSO];
-check("ogni segnale ha una banda, una forma e qualcosa da dire", SIGNALS.every((d) => d.band in BANDS && d.demod in DEMODS && FILTERS[d.bw] && d.says.length && d.w > 0) && new Set(SIGNALS.map((d) => d.id)).size === SIGNALS.length);
+check("ogni segnale ha una banda, una forma e qualcosa da dire", SIGNALS.every((d) => d.band in BANDS && d.demod in DEMODS && FILTERS[d.bw] && d.says.length && (d.w > 0 || d.id === "stazione")) && new Set(SIGNALS.map((d) => d.id)).size === SIGNALS.length);
 check("i codici si copiano, gli altri no", SIGNALS.every((d) => (d.kind === "codice") === Boolean(d.clone)) && SIGNALS.every((d) => !d.clone || cloneById.has(d.clone)) && CLONES.every((c) => SIGNALS.some((d) => d.clone === c.id)));
 check("le scelte hanno un rischio solo se possono andare male", opts.every(([, l]) => l.length > 0 && l.every((o) => Boolean(o.risk) === Boolean(o.bad) && Boolean(o.bad) === Boolean(o.badly)) && new Set(l.map((o) => o.id)).size === l.length));
 check("i regali in palio esistono", effs.every((e) => (e.gift ?? []).every((g) => giftById.has(g))));
@@ -78,7 +78,9 @@ check("le figure sono 24 × 20", PIC_IDS.length === 16 && PIC_IDS.every((p) => P
     if (l.length < 2) thin.push(`${c.city}${c.aboard ?? ""}:${b}`);
   }
   check(`c'è da ascoltare dappertutto${thin.length ? `: ${thin.slice(0, 4).join(" ")}` : ""}`, thin.length === 0);
-  check(`ogni segnale compare da qualche parte (${reach.size}/${SIGNALS.length})`, reach.size === SIGNALS.length);
+  // le stazioni senza licenza ci sono solo quando qualcuno trasmette: le mette server/onair.ts
+  const wild = SIGNALS.filter((d) => d.id !== "stazione");
+  check(`ogni segnale compare da qualche parte (${reach.size}/${wild.length})`, wild.every((d) => reach.has(d.id)));
 }
 // ---- la registrazione
 const perfect = (s: Live, start: number) => ({ knobs: { band: s.band, f: s.f, filter: s.bw, demod: s.demod, gain: bestGain(s.p) } satisfies Knobs, track: Array.from({ length: REC_N }, (_, i) => sigAt(s, start + (i * REC_MS) / REC_N).f) });
