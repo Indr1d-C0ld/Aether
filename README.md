@@ -573,7 +573,7 @@ Quello che si sente lo decidi tu, ora per ora. È tutto inventato: niente di que
 
 ## Il centralino
 
-Sotto una scala c'è un vecchio quadro telefonico: trentadue spie, sessanta spine, un odore di polvere calda. Chi lo riaccende può chiamare gli abitanti e **parlarci dal vivo**. Si sceglie chi fingere di essere, che cosa si vuole sapere, e quando riagganciare.
+In fondo a un corridoio c'è un vecchio quadro telefonico: trentadue spie, sessanta spine, un odore di polvere calda. Chi lo riaccende può chiamare gli abitanti e **parlarci dal vivo**. Si sceglie chi fingere di essere, che cosa si vuole sapere, e quando riagganciare.
 Si gioca tutto a pulsanti. È tutto inventato: niente di quello che c'è scritto serve fuori di qui.
 
 ![Il quadro: le spie accese, gli incarichi, il numero difficile](docs/img/centralino.jpg)

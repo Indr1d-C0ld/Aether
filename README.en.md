@@ -271,7 +271,7 @@ It's all made up: nothing in there is any use outside the game.
 
 ### The Switchboard
 
-Under a staircase sits an old telephone board: thirty-two lamps, sixty plugs, a smell of warm dust. Switch it back on and you can call the residents and **talk to them live**. You choose who to pretend to be, what you want to find out, and when to hang up. It's all buttons, and it's all invented: nothing written there is of any use outside the game.
+At the end of a hallway sits an old telephone board: thirty-two lamps, sixty plugs, a smell of warm dust. Switch it back on and you can call the residents and **talk to them live**. You choose who to pretend to be, what you want to find out, and when to hang up. It's all buttons, and it's all invented: nothing written there is of any use outside the game.
 
 - **Whoever is around picks up.** The 365 residents keep their own hours, and you see where they are while they talk. If they can't answer, you get the machine.
 - **Sixteen voices, nine reasons.** The wrong number, the parcel, the survey, the horoscope, the choir looking for a bass, or just your own voice. Six come for free; people of the right trade who trust you teach you the others.
