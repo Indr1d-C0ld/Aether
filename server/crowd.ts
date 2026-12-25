@@ -1206,6 +1206,11 @@ export function installCrowd(game: Game, orgs: Orgs) {
         state.line[a.id] = Math.max(state.line[a.id] ?? 0, now() + ms);
         dirty = true;
       },
+      /** un badge da operatore, per qualche ora */
+      badge: (a: AgentDoc, n: NodeDoc, hours: number) => ((dirty = true), badge(a, n, hours)),
+      /** hai capito che carattere ha */
+      learned(a: AgentDoc, pid: string) { const k = state.know[a.id]?.[pid]; if (!k || k.ok) return false; k.ok = true; return (dirty = true); },
+      tempered: (a: AgentDoc, pid: string) => Boolean(state.know[a.id]?.[pid]?.ok),
       jail: (r: Resident, hours: number, why: string) => ((dirty = true), arrest(r, hours, why)),
       hired: (r: Resident) => Boolean(state.over[r.id] && "job" in state.over[r.id]! && state.over[r.id]!.job && state.over[r.id]!.job !== r.job),
     },

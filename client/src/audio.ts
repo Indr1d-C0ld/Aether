@@ -344,6 +344,42 @@ export const sfx = {
     if (what === "trovato") for (const [i, n] of [76, 81, 85, 88].entries()) fm(s.bus, midi(n), s.t + i * 0.07, 0.2, 0.06, { ratio: 2, index: 1, decay: 0.14, sustain: 0.1 });
   },
   /** L'agenzia: passi sul marciapiede, chi si volta, l'otturatore, il filo che si tende, il timbro sul rapporto. */
+  /** Il centralino: spine, spie, rulli del nastro, una linea che cade. */
+  calls: (what: "tasto" | "spina" | "sbagliata" | "spia" | "urgente" | "compone" | "vuoto" | "nastro" | "cade" | "giu" | "scoperto" | "bene" | "accende" | "fine") => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    if (what === "tasto") noise(s.bus, s.t, 0.014, 0.09, { type: "bandpass", freq: 1900 });
+    if (what === "spina") noise(s.bus, s.t, 0.02, 0.12, { type: "bandpass", freq: 1100 }), noise(s.bus, s.t + 0.05, 0.012, 0.1, { type: "highpass", freq: 3000 }), tone(s.bus, 660, s.t + 0.06, 0.08, 0.05, { type: "sine" }), tone(s.bus, 880, s.t + 0.13, 0.1, 0.045, { type: "sine" });
+    if (what === "sbagliata") noise(s.bus, s.t, 0.02, 0.12, { type: "bandpass", freq: 900 }), tone(s.bus, 196, s.t + 0.05, 0.2, 0.07, { type: "square", filter: 800 }), tone(s.bus, 185, s.t + 0.05, 0.2, 0.06, { type: "square", filter: 800 });
+    if (what === "spia") for (let i = 0; i < 4; i += 1) tone(s.bus, i % 2 ? 1320 : 1100, s.t + i * 0.045, 0.04, 0.028, { type: "sine" });
+    if (what === "urgente") for (let i = 0; i < 8; i += 1) tone(s.bus, i % 2 ? 1760 : 1397, s.t + i * 0.04, 0.036, 0.038, { type: "triangle" });
+    if (what === "compone") for (let k = 0; k < 4; k += 1) for (let i = 0; i < 3 + k; i += 1) noise(s.bus, s.t + k * 0.28 + i * 0.045, 0.012, 0.07, { type: "bandpass", freq: 2300 }); if (what === "compone") tone(s.bus, 425, s.t + 1.3, 0.5, 0.05, { type: "sine" });
+    if (what === "vuoto") for (const i of [0, 1, 2]) tone(s.bus, 425, s.t + i * 0.42, 0.22, 0.05, { type: "sine" });
+    if (what === "nastro") noise(s.bus, s.t, 0.4, 0.06, { type: "bandpass", freq: 900, sweepTo: 4200 }), tone(s.bus, 300, s.t, 0.4, 0.05, { type: "sawtooth", filter: 1800, slideTo: 1500 });
+    if (what === "cade") tone(s.bus, 425, s.t, 0.12, 0.05, { type: "sine" }), tone(s.bus, 425, s.t + 0.2, 0.12, 0.045, { type: "sine" });
+    if (what === "giu") noise(s.bus, s.t, 0.05, 0.13, { type: "lowpass", freq: 900 }), tone(s.bus, 1480, s.t + 0.03, 0.16, 0.025, { type: "sine" });
+    if (what === "scoperto") tone(s.bus, 330, s.t, 0.16, 0.07, { type: "sawtooth", filter: 1100 }), tone(s.bus, 311, s.t + 0.17, 0.16, 0.07, { type: "sawtooth", filter: 1000 }), tone(s.bus, 233, s.t + 0.34, 0.5, 0.08, { type: "sawtooth", filter: 800, slideTo: 196 });
+    if (what === "bene") for (const [i, n] of [67, 71, 74, 79].entries()) fm(s.bus, midi(n), s.t + i * 0.07, 0.2, 0.05, { ratio: 2, index: 0.9, decay: 0.12, sustain: 0.2 });
+    if (what === "accende") tone(s.bus, 60, s.t, 0.8, 0.08, { type: "triangle", slideTo: 120 }), [0.1, 0.22, 0.3, 0.42, 0.47, 0.56].forEach((d) => noise(s.bus, s.t + d, 0.012, 0.09, { type: "bandpass", freq: 1500 + d * 2000 }));
+    if (what === "fine") tone(s.bus, 988, s.t, 0.5, 0.06, { type: "sine" }), tone(s.bus, 1319, s.t + 0.02, 0.6, 0.045, { type: "sine" }), tone(s.bus, 988, s.t + 0.35, 0.6, 0.05, { type: "sine" });
+  },
+  /** Chi risponde ha una voce sua: sillabe sintetiche dentro la banda stretta di un telefono, alte o basse, svelte o lente. */
+  voice: (seed: number, mood: "sereno" | "curioso" | "teso" | "brusco", len: number) => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    const r = (k: number) => { const x = Math.sin(seed * 0.0137 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+    const base = 105 + r(1) * 150;
+    const step = (0.085 + r(2) * 0.05) * (mood === "teso" ? 0.86 : mood === "brusco" ? 0.76 : 1);
+    const wave = (["triangle", "sawtooth", "square"] as const)[Math.floor(r(3) * 3)]!;
+    const n = Math.min(22, 3 + Math.round(len / 7));
+    for (let i = 0; i < n; i += 1) {
+      if (r(i + 50 + len) < 0.17) continue; // un respiro
+      const lift = mood === "curioso" ? (i / n) * 0.28 : mood === "brusco" ? -(i / n) * 0.2 : 0;
+      const f = base * (1 + (r(i + 9 + len) - 0.5) * 0.34 + lift);
+      tone(s.bus, f * 2, s.t + i * step, step * 0.72, mood === "brusco" ? 0.05 : 0.036, { type: wave, filter: 900 + r(i + 20 + len) * 1500, slideTo: f * (1.9 + r(i + 33) * 0.3) });
+    }
+    noise(s.bus, s.t, Math.min(2.4, n * step), 0.006, { type: "bandpass", freq: 1500 });
+  },
   onair: (what: "disco" | "voce" | "linea" | "sigla" | "pieno" | "manca" | "guaio" | "onda" | "spenta" | "tasto" | "monete" | "carta" | "puntina" | "furgone" | "fine") => {
     const s = sfxBusOrNull();
     if (!s) return;

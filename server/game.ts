@@ -2982,6 +2982,7 @@ export class Game {
       bench: this.benchPulse?.(a) ?? null,
       agency: this.agencyPulse?.(a) ?? null,
       onair: this.onairPulse?.(a) ?? null,
+      calls: this.callsPulse?.(a) ?? null,
       radio: this.radioPulse?.(a) ?? null,
       cooldowns: a.cooldowns ?? {},
       buffs: a.buffs ?? {},
@@ -3577,6 +3578,7 @@ export class Game {
   photoPulse: ((agent: Agent) => import("../shared/photo.ts").PhotoPulse) | null = null;
   benchPulse: ((agent: Agent) => import("../shared/bench.ts").BenchPulse) | null = null;
   onairPulse: ((agent: Agent) => import("../shared/onair.ts").OnAirPulse) | null = null;
+  callsPulse: ((agent: Agent) => import("../shared/calls.ts").CallsPulse) | null = null;
   agencyPulse: ((agent: Agent) => import("../shared/agency.ts").AgencyPulse | null) | null = null;
   radioPulse: ((agent: Agent) => import("../shared/radio.ts").RadioPulse) | null = null;
   crowdOnline: (() => CrowdUser[]) | null = null;

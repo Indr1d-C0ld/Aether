@@ -7,6 +7,43 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.50.0",
+    date: "2026-12-25",
+    title: "Il centralino",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "C'è un vecchio quadro telefonico da riaccendere, nella nuova scheda «Centralino». Da lì chiami gli abitanti e ci parli dal vivo, una battuta alla volta.",
+      "Scegli chi fingere di essere fra sedici voci: il pacco, il sondaggio, l'oroscopo, il coro che cerca un basso, il numero sbagliato, o tu. Sei le sai già fare, le altre s'imparano.",
+      "Scegli che cosa ti serve: orari, amicizie, voci, segreti, una mano. Oppure chiama solo per fare due parole, per avvisare qualcuno, per chiedere scusa.",
+      "Risponde chi c'è davvero, da dove si trova in quel momento. Capisci che umore c'è sotto una frase, rispondi a tono, e riaggancia prima che il sospetto si riempia.",
+      "Se ti scoprono, quella voce resta bruciata in quella città per tre giorni. Chi ci è rimasto male se lo ricorda finché non ti scusi.",
+      "Le spie si accendono da sole: ventitré storie, da una suocera al binario sbagliato a chi vuole solo compagnia.",
+      "Due volte al giorno puoi fare un turno alle spine: un minuto, sei spie, dodici destinazioni.",
+      "Ci sono incarichi ogni giorno e un numero difficile ogni settimana. E se fai troppo rumore, la Guardia si mette in ascolto.",
+      "Quello che scopri arriva alla scheda delle persone, ai casi dell'agenzia, alle sedi e alla radio. La stanza si arreda, e il registro tiene ogni telefonata, riga per riga.",
+      "Hai poco tempo per leggere? Con «senza fretta» il conto alla rovescia sparisce, e non cambia nient'altro.",
+      "Nelle BBS, ogni giorno almeno uno dei pacchetti è alla portata di chi è appena validato.",
+      "I traguardi nuovi sono 212, ognuno con la sua icona: in tutto sono 2204.",
+    ],
+    en: {
+      title: "The Switchboard",
+      items: [
+        "There's an old telephone board to switch back on, in the new Switchboard tab. From there you call the residents and talk to them live, one line at a time.",
+        "Choose who to pretend to be from sixteen voices: the parcel, the survey, the horoscope, the choir looking for a bass, the wrong number, or yourself. You already know six; the others can be learned.",
+        "Choose what you need: hours, friendships, rumors, secrets, a hand. Or just call for a chat, to warn someone, to say you're sorry.",
+        "Whoever is really there picks up, from wherever they are at that moment. Work out the mood behind a line, answer in kind, and hang up before suspicion fills up.",
+        "If they catch you, that voice stays burned in that city for three days. Whoever was hurt remembers until you apologize.",
+        "The lamps light up on their own: twenty-three stories, from a mother-in-law on the wrong platform to someone who just wants company.",
+        "Twice a day you can work a shift at the plugs: one minute, six lamps, twelve destinations.",
+        "There are jobs every day and one tough number every week. And if you make too much noise, the Guard starts listening.",
+        "What you find out reaches people's files, agency cases, sites and the radio. You can furnish the room, and the records keep every call, line by line.",
+        "Need more time to read? With “no rush” the countdown disappears, and nothing else changes.",
+        "On the BBSs, at least one of the daily packages is now within reach of newly validated callers.",
+        "There are 212 new achievements, each with its own icon: 2204 in all.",
+      ],
+    },
+  },
+  {
     v: "0.49.0",
     date: "2026-12-25",
     title: "Radio pirata",

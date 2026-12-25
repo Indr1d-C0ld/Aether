@@ -1094,5 +1094,18 @@ export function installAgency(game: Game, crowd: ReturnType<typeof installCrowd>
       game.store.put("agency", "state", state);
     },
     state, view,
+    /** Una cosa sentita per telefono: un indizio, se quella persona c'entra con un caso aperto; se no, un segno per lo schedario. */
+    hear(a: AgentDoc, pid: string, src: string): string | null {
+      const m = state.me[a.id];
+      if (!m) return null;
+      for (const c of m.cases) {
+        if (c.week !== null || !c.p.cast.includes(pid)) continue;
+        for (const who of mix([...c.p.cast])) for (const d of mix([...need(c)])) if (traits(res(who))[d] !== "?" && !m.file[who]?.[d]) { const q = give(a, m, c, `f:${who}:${d}`, src); if (q) return (dirty = true), `un indizio per «${titleOf(c.p)}»`; }
+      }
+      const d = mix(FILE_DIMS.filter((x) => traits(res(pid))[x] !== "?" && !m.file[pid]?.[x]))[0];
+      if (!d || !learn(a, m, pid, d)) return null;
+      dirty = true;
+      return `nello schedario: ${factText(d, m.file[pid]![d]!)}`;
+    },
   };
 }

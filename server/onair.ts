@@ -29,7 +29,7 @@ type Me = {
   open: boolean; name: string; motto: string; freq: number; place: PlaceId; power: number; powerAt: number; prudence: number; quiet: boolean; ring: number; seed: number; kit: Kit; short: boolean; relays: string[]; setup: Record<SetKey, string>; owned: string[]; sigla: { g: Genre; seed: number };
   grid: Record<DayKind, Cell[]>; love: Record<string, number>; hours: HourRow[]; box: number; skill: Partial<Record<ShowId, number>>; live: { spec: LiveSpec; at: number } | null; lived: { hour: number; score: number; s: ShowId; g: Genre } | null;
   day: { d: number; voice: number; guest: boolean; lookout: boolean; letters: LetterS[]; stall: { city: string; sold: string[] }; rel: string[] }; edition: Ed[]; used: string[]; checked: Record<string, boolean>; recent: string[]; wishes: Wish[]; guest: { pid: string } | null; discs: string[]; decoyAt: number; decoyUntil: number;
-  raid: { until: number } | null; rel: Record<string, number>; twins: string[]; last: { place: number; cr: number } | null; book: Book;
+  /** storie arrivate per telefono */ heard?: { key: string; text: string; who: string; pid: string; at: number }[]; raid: { until: number } | null; rel: Record<string, number>; twins: string[]; last: { place: number; cr: number } | null; book: Book;
 };
 type State = { me: Record<string, Me>; week: { n: number; score: Record<string, number> }; prev: Record<string, number>; hour: number };
 
@@ -359,6 +359,8 @@ export function installOnAir(game: Game, w: { crowd: ReturnType<typeof installCr
   function desk(a: AgentDoc, m: Me): Item[] {
     const out: Item[] = [];
     const add = (x: Omit<Item, "checked">) => { if (!m.used.includes(x.key)) out.push({ ...x, checked: x.kind === "voce" ? (m.checked[x.key] ?? null) : true }); };
+    // quello che si è sentito al telefono (server/calls.ts)
+    for (const x of (m.heard ?? []).filter((q) => now() - q.at < 60 * H)) add({ key: x.key, kind: "gente", text: x.text, about: x.who, org: null, pid: x.pid, truth: true });
     for (const s of a.storage) if (s.content && game.nodes.get(s.content.nodeId)) add({ key: `f:${s.key}`, kind: "scoop", text: s.content.kind === "scandal" ? `I documenti di ${s.content.org}: la prova di uno scandalo.` : `I documenti di ${s.content.org}: un progetto che nessuno doveva vedere.`, about: s.content.org, org: s.content.nodeId, pid: null, truth: true, storage: s.key });
     for (const c of (w.agency.state.me[a.id]?.past ?? []).filter((x) => x.ok).slice(0, 2)) add({ key: `c:${c.id}`, kind: "caso", text: `${c.title}: come è finita davvero.`, about: c.city, org: null, pid: null, truth: true });
     const big = [...game.nodes.values()].filter((n) => w.orgs.isOrg(n) && !n.hidden);
@@ -769,5 +771,12 @@ export function installOnAir(game: Game, w: { crowd: ReturnType<typeof installCr
       game.store.put("onair", "state", state);
     },
     state, view, audience, hourEnds,
+    /** Una storia sentita al telefono finisce sul tavolo della redazione. */
+    hear(a: AgentDoc, text: string, who: string, pid: string) {
+      const m = meOf(a);
+      m.heard = [{ key: `t:${pid}:${now()}`, text, who, pid, at: now() }, ...(m.heard ?? [])].slice(0, 4);
+      dirty = true;
+      return m.open;
+    },
   };
 }

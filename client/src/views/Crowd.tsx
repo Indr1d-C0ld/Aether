@@ -34,6 +34,10 @@ export const siteWanted = () => { const b = door; door = null; return b; };
 let pocket: { tab: string; who?: string } | null = null;
 export const openPhoto = (ctx: DeckCtx, tab: string, who?: string) => ((pocket = { tab, who }), window.dispatchEvent(new CustomEvent("aether:photo")), ctx.go("photo"));
 export const photoWanted = () => { const b = pocket; pocket = null; return b; };
+/** Il centralino, con un numero già scelto. */
+let dialed: string | null = null;
+export const callThem = (ctx: DeckCtx, pid: string) => ((dialed = pid), window.dispatchEvent(new CustomEvent("aether:calls")), ctx.go("calls"));
+export const phoneWanted = () => { const b = dialed; dialed = null; return b; };
 export const wantStreet = (city: string) => (wanted = city);
 /** Chi guarda una strada può entrare nel palazzo della stessa città. */
 const BV = "aether:block";
@@ -616,6 +620,7 @@ export function PersonHost({ ctx }: { ctx: DeckCtx }) {
                   refresh();
                 }}
               />
+              {ctx.state.me.calls ? <ActBtn label="Telefona" note="dal centralino" why={null} onClick={() => (sfx.click(), setId(null), callThem(ctx, p.id))} /> : null}
               <ActBtn label={HAND[p.hand.kind].label} note={HAND[p.hand.kind].what} why={p.hand.why} onClick={() => void act("hand")} />
             </div>
           ) : (

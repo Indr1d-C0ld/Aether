@@ -5,7 +5,7 @@ import type { ViewId } from "./views/Deck.tsx";
 
 export const TAB_NAMES: Record<ViewId, string> = {
   today: "Oggi", map: "Mappa", conn: "Console", board: "Bacheca", mail: "Posta", shop: "Mercato", gateway: "Gateway", ranks: "Classifiche", irc: "IRC", bbs: "BBS", lab: "Laboratorio", world: "Cronaca", people: "Persone", radio: "Etere", site: "Sul posto",
-  photo: "Telefono", bench: "Riparazioni", agency: "Agenzia", onair: "In onda", stocks: "Affari", crew: "Crew", career: "Carriera", feed: "Feed", admin: "Admin",
+  photo: "Telefono", bench: "Riparazioni", agency: "Agenzia", onair: "In onda", calls: "Centralino", stocks: "Affari", crew: "Crew", career: "Carriera", feed: "Feed", admin: "Admin",
 };
 /** Queste ci sono sempre: senza, non si parte e non si torna. */
 export const ALWAYS: ViewId[] = ["today", "map", "admin"];

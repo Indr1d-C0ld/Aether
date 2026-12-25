@@ -21,7 +21,7 @@ export type StudioSpot = keyof typeof STUDIO_SPOTS;
 const WIN = { x: 272, y: 18, w: 78, h: 54 };
 export const LAMP: Record<string, C> = { rossa: "#ff3a4a", verde: "#4affa0", azzurra: "#4ad8ff", ambra: "#ffb42a", viola: "#c07aff" };
 /** La città fuori: palazzi, finestre, e il traliccio della concorrenza che lampeggia. */
-function town(s: Pix, x: number, y: number, w: number, h: number, sky: Sky, seed: number, floor = 1) {
+export function town(s: Pix, x: number, y: number, w: number, h: number, sky: Sky, seed: number, floor = 1) {
   s.self = 235;
   s.fade(x, y, w, h, sky.top, sky.low, 7);
   const r = rnd(seed);

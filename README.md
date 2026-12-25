@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.49.0](https://img.shields.io/badge/versione-0.49.0-39ff88)
+![Versione 0.50.0](https://img.shields.io/badge/versione-0.50.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -34,6 +34,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [In viaggio](#in-viaggio)
 - [Etere](#etere)
 - [Radio pirata](#radio-pirata)
+- [Il centralino](#il-centralino)
 - [Sul posto](#sul-posto)
 - [Istantanee](#istantanee)
 - [Cose rotte](#cose-rotte)
@@ -570,6 +571,39 @@ Quello che si sente lo decidi tu, ora per ora. È tutto inventato: niente di que
 
 <img src="docs/img/radio-telefono.jpg" width="640" alt="Dal telefono: lo studio, il palinsesto e una diretta">
 
+## Il centralino
+
+Sotto una scala c'è un vecchio quadro telefonico: trentadue spie, sessanta spine, un odore di polvere calda. Chi lo riaccende può chiamare gli abitanti e **parlarci dal vivo**. Si sceglie chi fingere di essere, che cosa si vuole sapere, e quando riagganciare.
+Si gioca tutto a pulsanti. È tutto inventato: niente di quello che c'è scritto serve fuori di qui.
+
+![Il quadro: le spie accese, gli incarichi, il numero difficile](docs/img/centralino.jpg)
+
+- **Risponde chi c'è.** I 365 abitanti hanno i loro orari: a quell'ora qualcuno dorme, qualcuno guida, qualcuno sta dietro un bancone. Si vede dove si trovano mentre parlano, con la loro ora e il loro tempo. Se non possono rispondere, c'è la segreteria.
+- **Sedici voci.** La propria e altre quindici: il numero sbagliato, il pacco, il sondaggio, gli oggetti smarriti, l'oroscopo, il coro che cerca un basso. Sei si sanno fare dall'inizio; le altre si imparano pagando, o gratis da chi fa quel mestiere e si fida di te.
+- **Nove motivi.** Gli orari, le amicizie, una voce che gira, il lavoro, un segreto, una mano. Oppure due parole e basta, un avviso, delle scuse. Ognuno ha tre gradini: più la persona si scioglie, più dice.
+- **Che cosa c'è sotto una frase.** Chi parla si sfoga, dubita, si vanta, ha fretta, tace. Si risponde in cinque modi, contano il momento e il carattere. Ogni tanto arriva una domanda a trabocchetto, e chi conosce davvero quella persona sa rispondere.
+- **La fiducia e il sospetto.** Le due barre salgono insieme. A sospetto pieno la voce è bruciata: in quella città se ne ricordano per tre giorni, e quella persona di più. Il nastro toglie una risposta sbagliata; con «senza fretta» sparisce il conto alla rovescia.
+- **Chi chiama te.** Ventitré storie arrivano da sole sulle spie: una suocera al binario sbagliato, un taxi che cerca un indirizzo, qualcuno che vuole solo parlare. Si sceglie come andare avanti.
+- **Gli incarichi e il numero difficile.** Ogni giorno qualche abitante chiede una telefonata fatta in un certo modo. Ogni settimana c'è un numero a cui non risponde quasi nessuno.
+- **Il turno alle spine.** Un minuto alla volta, due volte al giorno: chi chiama dice che cosa cerca, e va collegato alla destinazione giusta fra dodici. Il server rifà lo stesso turno e dà il voto.
+- **Se qualcuno ascolta.** Le telefonate finite male fanno rumore, e la Guardia può mettersi sulla linea. Si cambiano le spine, si tace per qualche ora, si recita una conversazione noiosissima, o si chiede a chi lavora lì dentro.
+- **Serve al resto del gioco.** Quello che si ottiene finisce nella scheda della persona, nel giro di conoscenze, nei casi dell'agenzia, nelle sedi, fra le notizie della radio.
+- **Una stanza da arredare e un registro.** Quattro attrezzi da migliorare, telefoni, luci, pareti e compagnia. Il registro tiene voci, motivi, caratteri, ore, città, le telefonate riga per riga e un quaderno con 116 frasi da raccogliere. E 212 traguardi.
+
+![Una telefonata: dove si trova, che cosa dice, le due barre](docs/img/telefonata.jpg)
+
+![Nove posti in cui squilla un telefono](docs/img/telefoni.png)
+
+![Il turno alle spine](docs/img/turno-spine.jpg)
+
+![Le sedici voci](docs/img/voci.jpg)
+
+![La stanza del centralino, dal primo giorno all'ultima miglioria](docs/img/stanze-centralino.png)
+
+![Il registro delle telefonate](docs/img/registro-centralino.jpg)
+
+<img src="docs/img/centralino-telefono.jpg" width="640" alt="Dal telefono: il quadro, una telefonata e un turno">
+
 ## Sul posto
 
 Dietro ogni nodo c'è un edificio, e adesso ci si può entrare di persona: **384 sedi vere in 73 città**, più 66 sale calcolo sotto terra. Si vedono dall'alto,
@@ -815,13 +849,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **1992 traguardi**: 498 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **2204 traguardi**: 551 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 2010 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 2222 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 2010 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 2222 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -856,6 +890,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.50.0 | 25 dicembre 2026 | Il centralino: telefonate dal vivo con i 365 abitanti, scegliendo chi fingere di essere, che cosa chiedere e quando riagganciare; sedici voci, nove motivi, ventitré storie sulle spie, incarichi, un numero difficile a settimana, il turno alle spine, la Guardia che ascolta, una stanza da arredare e un registro; 212 traguardi nuovi. Nelle BBS, ogni giorno almeno un pacchetto è alla portata di chi è appena validato |
 | 0.49.0 | 25 dicembre 2026 | Radio pirata: una stazione propria, con il palinsesto di sedici programmi e dieci musiche, le dirette al banco, la redazione, la posta, gli ospiti, settanta dischi, otto stazioni rivali e la Guardia che cerca da dove trasmetti; ad ascoltare sono i 365 abitanti, secondo la loro giornata; 224 traguardi nuovi |
 | 0.48.0 | 24 dicembre 2026 | La giornata: il deck si apre nella tua stanza, con la città vera alla finestra, le cose che ti aspettano scelte da come giochi, i propositi del giorno, un diario che si scrive da solo e le abitudini; le schede che non usi si possono mettere via; 36 traguardi nuovi. Il collaudo: settimane di gioco simulate con tutti i sistemi accesi, un registro dei difetti, e una pagina che si rompe non ferma più il resto |
 | 0.47.0 | 24 dicembre 2026 | Il filo rosso: un'agenzia investigativa. Casi lunghi di dodici generi sugli abitanti veri, da seguire per strada, alla finestra e al buio; il pannello di sughero con il filo, piste che passano dal resto del gioco, un finale da scegliere, tre pratiche al giorno, un caso freddo a settimana, l'ufficio da arredare e un registro; 228 traguardi nuovi |
@@ -952,7 +987,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 58 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 60 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/collaudo.ts 14 1 2 3    # il collaudo del mondo: due settimane simulate per tre semi, con tutte le pagine aperte a ogni ora, in due lingue
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
@@ -1063,6 +1098,9 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/onair.ts`, `server/onair-text.ts`, `shared/onair.ts` | La radio pirata: palinsesto, ascolti, redazione, posta, rivali, il cerchio della Guardia; le frasi, i dischi e le stazioni; le regole e la diretta, uguale nel browser e sul server |
 | `client/src/views/OnAir.tsx`, `client/src/views/OnAirDesk.tsx`, `client/src/views/OnAirAir.tsx`, `client/src/views/OnAirLive.tsx`, `client/src/views/OnAirBits.tsx` | La pagina In onda: studio e apertura; palinsesto, redazione, posta e dischi; segnale, stazioni e diario di bordo; la diretta; i pezzi in comune |
 | `client/src/onair-art.ts` | Il disegno della radio: gli otto studi, il banco della diretta, la mappa con il cerchio, le settanta copertine, le figure dei programmi |
+| `server/calls.ts`, `server/calls-text.ts`, `shared/calls.ts` | Il centralino: chi risponde e come, la telefonata battuta per battuta, le spie, gli incarichi, chi ascolta; tutte le frasi; le regole e il turno, uguale nel browser e sul server |
+| `client/src/views/Calls.tsx`, `client/src/views/CallsDesk.tsx`, `client/src/views/CallsLive.tsx`, `client/src/views/CallsShift.tsx`, `client/src/views/CallsBits.tsx` | La pagina Centralino: il quadro; numeri, incarichi, voci, stanza e registro; la telefonata; il turno; i pezzi in comune |
+| `client/src/calls-art.ts` | Il disegno del centralino: la stanza, i nove posti dove squilla un telefono, il quadro del turno, le figurine di voci, motivi e destinazioni |
 | `server/world.ts` | Tutti i sistemi, montati nell'ordine giusto: lo usano il server e ogni simulazione, così nessuno resta fuori dalle prove |
 | `server/faults.ts`, `shared/faults.ts`, `client/src/views/Safe.tsx` | Il registro dei difetti; la rete sotto ogni pagina, che la isola se si rompe e lo dice al server |
 | `scripts/collaudo.ts`, `scripts/giro.ts` | Il collaudo del mondo, e l'elenco delle pagine che devono aprirsi sempre |

@@ -35,6 +35,7 @@ import { RadioPanel, RadioStrip } from "./Radio.tsx";
 import { SitePanel, SiteStrip } from "./Site.tsx";
 import { AgencyPanel } from "./Agency.tsx";
 import { OnAirPanel } from "./OnAir.tsx";
+import { CallsPanel } from "./Calls.tsx";
 import { BenchPanel } from "./Bench.tsx";
 import { PhonePanel } from "./Phone.tsx";
 import { ShopHost } from "./Storefront.tsx";
@@ -44,7 +45,7 @@ import { TodayPanel } from "./Today.tsx";
 import { oops, Safe } from "./Safe.tsx";
 import { ALWAYS, readPins, TAB_NAMES, usePins } from "../tabs.ts";
 
-export type ViewId = "today" | "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "photo" | "agency" | "bench" | "radio" | "onair" | "site";
+export type ViewId = "today" | "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "photo" | "agency" | "bench" | "radio" | "onair" | "calls" | "site";
 
 export type DeckCtx = {
   state: GameState;
@@ -173,6 +174,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
     { id: "photo", badge: (me.photo?.msgs ?? 0) + (me.photo?.cases ?? 0) || undefined },
     { id: "bench", badge: me.bench?.jobs || undefined },
     { id: "onair", badge: me.onair?.raid ? "!" : me.onair?.mail || undefined, alert: Boolean(me.onair?.raid) },
+    { id: "calls", badge: me.calls?.tapped ? "!" : me.calls?.rings || undefined, alert: Boolean(me.calls?.tapped) },
     { id: "agency", badge: me.agency?.end ? "!" : me.agency?.cases || undefined, alert: Boolean(me.agency?.end) },
     { id: "stocks" },
     { id: "crew", badge: state.duels.length + state.trades.filter((x) => x.incoming).length || undefined, alert: state.duels.some((d) => d.incoming || d.state === "live") },
@@ -293,6 +295,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
               {view === "photo" && <PhonePanel ctx={ctx} />}
               {view === "bench" && <BenchPanel ctx={ctx} />}
               {view === "onair" && <OnAirPanel ctx={ctx} />}
+              {view === "calls" && <CallsPanel ctx={ctx} />}
               {view === "agency" && <AgencyPanel ctx={ctx} />}
               {view === "stocks" && <StocksPanel ctx={ctx} />}
               {view === "crew" && <SocialView ctx={ctx} />}

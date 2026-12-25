@@ -214,6 +214,28 @@ async function onair(p: typeof red) {
   await press("Put on a long record", ".oa", 700), await collect();
 }
 
+/** Il centralino: il quadro, chi chiamare, le voci, la stanza, i registri, una telefonata con la prova, chi ascolta, un turno. */
+async function calls(p: typeof red) {
+  const ce = async (cmd: string, q: Record<string, unknown> = {}) => (await sleep(60), p.act("calls", { cmd, ...q })) as Promise<{ data?: { awake?: string[]; view?: { call: unknown } } }>;
+  const dev = (q: Record<string, unknown>) => ce("view", { dev: true, ...q });
+  const down = async (name: string) => { for (let k = 0; k < 9; k += 1) { await shot(`filo-${name}-${k}`), await collect(); const more = await js(`(() => { const m = document.querySelector(".main"); const y = m.scrollTop; m.scrollTop += m.clientHeight * 0.85; return m.scrollTop > y + 4; })()`); await sleep(250); if (!more) break; } await js(`document.querySelector(".main").scrollTop = 0`); };
+  const again = async () => { await nav("Mail"), await sleep(300), await nav("Switchboard"), await sleep(900); };
+  await nav("Switchboard"), await sleep(1200), await down("vuoto");
+  await ce("open");
+  await dev({ credits: 90_000, ripe: true }), await again();
+  for (const t of ["Board", "Call", "Jobs", "Voices", "Room", "Records"]) if (await press(t, ".ce .rf-tabs", 800)) await down(t.toLowerCase());
+  const awake = (await dev({})).data?.awake ?? [];
+  for (const id of awake.slice(4, 12)) if ((await ce("dial", { pid: id, mask: "sondaggio", aim: "voce" })).data?.view?.call) break;
+  await again(), await down("telefonata");
+  await dev({ quiz: true }), await again(), await down("prova");
+  await dev({ call: JSON.stringify({ bel: 97, sus: 70 }) }), await ce("ask"), await again(), await down("ottenuto");
+  await dev({ beat: "congedo" }), await ce("bye");
+  await dev({ tap: 105 }), await again(), await down("ascolto");
+  await ce("tap", { id: "cambia" });
+  await ce("shift"), await again(), await sleep(4000), await down("turno");
+  await ce("shiftQuit"), await again();
+}
+
 /** La giornata: qualche giorno alle spalle, propositi a metà, e tutta la pagina da cima a fondo. */
 async function day(p: typeof red) {
   const td = async (cmd: string, q: Record<string, unknown> = {}) => (await sleep(60), p.act("today", { cmd, ...q }));
@@ -255,6 +277,7 @@ for (const [who, p] of [["red", red], ["blue", blue]] as const) {
   if (who === "red" && (!only || only.includes("Today"))) log("la giornata"), await day(p);
   if (who === "red" && (!only || only.includes("Agency"))) log("l'agenzia"), await agency(p);
   if (who === "red" && (!only || only.includes("On"))) log("la radio"), await onair(p);
+  if (who === "red" && (!only || only.includes("Sw"))) log("il centralino"), await calls(p);
   await tour(who);
   if (only) break;
   // ogni lettera della posta

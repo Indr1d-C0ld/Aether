@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.49.0](https://img.shields.io/badge/version-0.49.0-39ff88)
+![Version 0.50.0](https://img.shields.io/badge/version-0.50.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -269,6 +269,21 @@ It's all made up: nothing in there is any use outside the game.
 
 ![The seventy record covers](docs/img/copertine.png)
 
+### The Switchboard
+
+Under a staircase sits an old telephone board: thirty-two lamps, sixty plugs, a smell of warm dust. Switch it back on and you can call the residents and **talk to them live**. You choose who to pretend to be, what you want to find out, and when to hang up. It's all buttons, and it's all invented: nothing written there is of any use outside the game.
+
+- **Whoever is around picks up.** The 365 residents keep their own hours, and you see where they are while they talk. If they can't answer, you get the machine.
+- **Sixteen voices, nine reasons.** The wrong number, the parcel, the survey, the horoscope, the choir looking for a bass, or just your own voice. Six come for free; people of the right trade who trust you teach you the others.
+- **Read what's underneath.** People vent, doubt, brag, hurry or go quiet. You answer in five ways, and both the moment and their temperament matter. Trust and suspicion rise together: at full suspicion that voice is burned in that city for three days.
+- **Lamps, jobs, shifts.** Twenty-three stories call in on their own. Residents ask for calls made a certain way, one tough number changes every week, and twice a day you can work a one-minute shift at the plugs, sending callers to twelve destinations.
+- **Someone may be listening.** Calls that go wrong make noise, and the Guard can get on the line. Move the plugs, go quiet, or put on a deadly boring performance.
+- **It feeds everything else.** What you learn ends up in people's files, agency cases, sites and radio news. There's a room to furnish, a full record of every call, 116 lines to collect and 212 achievements.
+
+![A live call: where they are, what they say, the two bars](docs/img/en-call.jpg)
+
+![The board, with lamps, jobs and the tough number](docs/img/en-switchboard.jpg)
+
 ### On Site
 
 There's a building behind every node, and now you can walk into it: **384 real buildings in 73 cities**, plus 66 computer halls underground. You see them from
@@ -361,12 +376,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 1992 achievements in 498 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 2204 achievements in 551 series.
 
-Every achievement and every feat has its own pixel art **icon**: 2010 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 2222 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 2010 achievement and feat icons](docs/img/traguardi.png)
+![The 2222 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 

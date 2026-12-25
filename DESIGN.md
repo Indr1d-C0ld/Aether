@@ -358,6 +358,23 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Il centralino (0.50.0)
+
+**Perché.** Con gli abitanti si parlava per strada, scegliendo un tono e ricevendo una risposta. Mancava una conversazione con un andamento: qualcuno che si scioglie, si insospettisce, cambia argomento, e chi gioca che decide fin dove spingersi.
+
+- **Chi risponde è chi c'è davvero.** `pickup` chiede a `crowd` che cosa fa la persona a quell'ora. Da lì vengono il posto disegnato, il saluto, la segreteria. Un numero a vuoto restituisce il gettone.
+- **Due barre e tre gradini.** La confidenza apre i gradini (40, 64, 86), ogni richiesta fa salire il sospetto (6, 13, 22). Fermarsi è una scelta: chi vuole tutto si fa scoprire una volta su tre.
+- **Sotto ogni frase c'è uno stato d'animo**, dieci in tutto. `judge` incrocia lo stato, la risposta e il carattere. Con le cuffie di serie si indovina dal testo; con quelle buone lo si legge. Le prove si superano con cose vere sulla persona, che nel gioco si possono sapere.
+- **Le conseguenze restano.** Una voce bruciata vale per città e dura tre giorni; il rancore sta con la persona finché non arrivano le scuse; chi ha già sentito la stessa voce con un altro nome se ne accorge.
+- **La Guardia è una distanza.** Le telefonate andate male alzano l'ascolto, le ore lo abbassano. Quando arriva sulla linea resta la propria voce, e ci sono quattro modi di uscirne.
+- **Il turno è rigiocato dal server.** `shiftSpec` e `judgeShift` stanno in `shared/calls.ts`: il browser manda solo quale spia e quale presa.
+- **Senza fretta.** Il conto alla rovescia si può spegnere, perché leggere con calma non deve costare.
+- **Solo effetti di gioco.** Voci bizzarre, frasi inventate, nessuna tecnica che serva fuori di qui. La propria voce, le scuse e l'avviso pagano quanto il resto.
+
+**Misura** (`scripts/calls-sim.ts`, dodici giorni). Una mano esperta ottiene in media 2,5 gradini su 3 e chiude bene l'80% delle telefonate; chi comincia 1,2; chi risponde a caso 0,7; con la sola propria voce 1,9. Fra −42 e 129 CR al giorno, attrezzi esclusi.
+
+**I disegni.** La stanza 480×190, con quattro livelli di attrezzi e venti arredi; nove posti 480×150 in cui squilla un telefono; il quadro del turno 480×132; 47 figurine 24×24. `smoke-calls-art` controlla che siano tutti diversi e sotto i 256 colori.
+
 ## Radio pirata (0.49.0)
 
 **Perché.** Nell'Etere si ascolta soltanto. Trasmettere rovescia la cosa: è chi gioca a mettere qualcosa nel mondo, e a scoprire chi lo sente. Serviva un'attività che andasse avanti da sola fra una visita e l'altra e che toccasse quasi tutto il resto: gli abitanti, la cronaca, i casi, i documenti rubati, la Guardia.
@@ -629,8 +646,8 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 1992 traguardi (1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
-in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..8.py` sono gli oggetti, `engine.py` luce,
+**Le icone dei traguardi (0.39.0).** 2204 traguardi (1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..12.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
 - Le scritte dentro le icone non si traducono: solo numeri, sigle e nomi propri.
@@ -1074,7 +1091,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 25 dicembre 2026 (0.49.0).
+Aggiornato al 25 dicembre 2026 (0.50.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

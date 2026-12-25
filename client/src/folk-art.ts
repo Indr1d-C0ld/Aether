@@ -98,6 +98,31 @@ export function person(s: Pix, x: number, y: number, who: Who, o: { pose?: Pose;
     return crop(paint(d, pose, f, kit), SW, SH, MID, FOOT);
   }), x, y, dir < 0, dim, o.depth);
 }
+/** Una persona da vicino, alta il doppio: gli spigoli si arrotondano (Scale2x) e la luce le scivola sulla spalla. */
+export function closeUp(s: Pix, x: number, y: number, who: Who, o: { pose?: Pose; frame?: number; dir?: number; seed?: number; kit?: Kit } = {}) {
+  const { pose = "stand", frame = 0, dir = 1, seed = 0, kit = {} } = o;
+  const f = pose === "talk" ? frame & 3 : 0;
+  blit(s, keep(`2|${who ? who.face.id : `?${seed}`}|${pose}|${f}|${kit.coat ?? ""}|${kit.phones ? 1 : 0}`, () => {
+    const a = paint(dressOf(who, seed), pose, f, kit);
+    const at = (i: number, j: number) => (i < 0 || j < 0 || i >= SW || j >= SH ? EMPTY : a[j * SW + i]!);
+    const W = SW * 2, H = SH * 2;
+    const q = new Uint32Array(W * H).fill(EMPTY);
+    for (let j = 0; j < SH; j += 1) for (let i = 0; i < SW; i += 1) {
+      const p = at(i, j), n = at(i, j - 1), e = at(i + 1, j), z = at(i, j + 1), w = at(i - 1, j);
+      const k = j * 2 * W + i * 2;
+      (q[k] = w === n && w !== z && n !== e ? w : p), (q[k + 1] = n === e && n !== w && e !== z ? e : p), (q[k + W] = z === w && z !== e && w !== n ? w : p), (q[k + W + 1] = e === z && e !== n && z !== w ? e : p);
+    }
+    const c = q.slice();
+    const no = (i: number, j: number) => i < 0 || j < 0 || i >= W || j >= H || c[j * W + i] === EMPTY;
+    for (let j = 0; j < H; j += 1) for (let i = 0; i < W; i += 1) {
+      const v = c[j * W + i]!;
+      if (v === EMPTY) continue;
+      const k = no(i, j - 1) || no(i + 1, j) ? 0.16 : no(i - 1, j) || no(i, j + 1) ? -0.22 : c[(j - 1) * W + i] !== v && lum(c[(j - 1) * W + i]!) > lum(v) + 14 ? -0.1 : 0;
+      if (k) q[j * W + i] = tone(v, k);
+    }
+    return crop(q, W, H, MID * 2, FOOT * 2 + 1);
+  }), x, y, dir < 0);
+}
 export const lum = (n: number) => (n >> 16) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11;
 
 /** Ombra sotto i piedi, a retino. */

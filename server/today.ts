@@ -9,6 +9,7 @@ import { TAB_XP } from "../shared/guide.ts";
 import { AIMS, AIMS_MAX, AIM_GAIN, AREAS, AREA_IDS, FULL_GAIN, MOOD_IDS, NOTE_MAX, PAGES_MAX, aimById, tally, type Aim, type AimRow, type AreaId, type Card, type Habits, type MoodId, type News, type Page, type Slot, type SpotId, type TodayView } from "../shared/today.ts";
 import type { AgencyView } from "../shared/agency.ts";
 import type { OnAirView } from "../shared/onair.ts";
+import { AIMS as ASKS, type CallsReply } from "../shared/calls.ts";
 import type { BenchView } from "../shared/bench.ts";
 import type { BlockView } from "../shared/block.ts";
 import type { PhotoView } from "../shared/photo.ts";
@@ -335,6 +336,16 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
       for (const x of ov.wishes.slice(0, 1)) add({ id: `ow:${x.who}`, area: "onda", tone: "aperto", spot: "radio", title: `Una promessa in diretta a ${x.who}`, text: `Aspetta di sentire: ${x.what}`, go: { view: "onair", tab: "palinsesto" }, act: "Apri il palinsesto", until: x.until, score: 50 });
       if (!ov.raid && ov.voice > 0 && !ov.liveWhy) add({ id: "ov", area: "onda", tone: "gusto", spot: "radio", title: ov.white ? "Notte bianca: tutti in ascolto" : "Il microfono è libero", text: ov.white ? "È sabato sera e nessuno dorme. Una diretta, adesso, la sentono in tanti." : "Una diretta di quarantotto secondi, e poi il disco giusto.", go: { view: "onair" }, act: "Vai in diretta", score: ov.white ? 40 : 15 });
     } else if (ov) add({ id: "oa", area: "onda", tone: "gusto", spot: "radio", title: "Una soffitta con un trasmettitore", text: "Scalda già. Manca solo qualcuno che dica qualcosa.", go: { view: "onair" }, act: "Vai a vedere", score: 16 });
+    // il centralino
+    const cv = opened(a, "calls") ? (read<CallsReply>(a, "calls")?.view ?? null) : null;
+    if (cv?.open) {
+      if (cv.tapped) add({ id: "ascolta", area: "filo", tone: "urgente", spot: "telefono", title: "C'è chi ascolta sulla linea", text: cv.tapped.text, go: { view: "calls", tab: "quadro" }, act: "Decidi", until: cv.tapped.until, score: 104 });
+      const x = cv.rings[0];
+      if (x) add({ id: `cr:${x.id}`, area: "filo", tone: "invito", spot: "telefono", title: cv.rings.length === 1 ? "Una spia accesa al centralino" : `${cv.rings.length} spie accese al centralino`, text: x.text, go: { view: "calls", tab: "quadro" }, act: "Rispondi", ...(x.pid && x.face ? { who: face({ id: x.pid, name: x.from, face: x.face }) } : {}), score: 34 });
+      const j = cv.jobs.find((q) => !q.done);
+      if (j && cv.coins > 0 && !cv.tapped) add({ id: `cj:${j.id}`, area: "filo", tone: "invito", spot: "telefono", title: `Una telefonata per conto di ${j.client.name}`, text: `${ASKS[j.aim].label}: ${j.who.name}, ${j.who.city}.`, go: { view: "calls", tab: "incarichi" }, act: "Leggi l'incarico", who: face({ id: j.client.id, name: j.client.name, face: j.client.face }), score: 27 });
+      if (cv.shifts > 0 && !cv.shiftWhy) add({ id: "cs", area: "filo", tone: "gusto", spot: "telefono", title: "Un posto libero alle spine", text: "Sessanta secondi, dodici destinazioni, una città che ha fretta di parlarsi.", go: { view: "calls", tab: "quadro" }, act: "Fai un turno", score: 14 });
+    } else if (cv) add({ id: "co", area: "filo", tone: "gusto", spot: "telefono", title: "In fondo al corridoio squilla qualcosa", text: "Un vecchio centralino, ancora attaccato. Manca solo chi risponde.", go: { view: "calls" }, act: "Vai a vedere", score: 17 });
 
     // il gateway: chi è passato mentre non guardavi
     const tapes = read<{ tapes?: { seen: boolean }[] }>(a, "den", { cmd: "view" })?.tapes?.filter((x) => !x.seen).length ?? 0;
@@ -541,7 +552,7 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
 
 const SPOT_IDS: SpotId[] = ["porta", "telefono", "terminale", "radio", "banco", "sughero", "valigia", "finestra", "letto", "borsone", "giornale", "diario"];
 /** Quale oggetto della stanza racconta ogni cosa, e perché vale la pena provarla. */
-const SPOT: Record<AreaId, SpotId> = { rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
+const SPOT: Record<AreaId, SpotId> = { rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
 const TRY: Record<AreaId, string> = {
   rete: "Un sistema, una strada per arrivarci, e un trace che comincia a correre.",
   caccia: "Un log bucato, un indirizzo, e una strada da risalire fino a una porta.",
@@ -554,6 +565,7 @@ const TRY: Record<AreaId, string> = {
   foto: "La gente appende le foto della sua giornata senza guardare che cosa c'è sul tavolo. Tu guarda.",
   banco: "Un cacciavite, un apparecchio morto e qualcuno che ci tiene. I soldi sono pochi, ma puliti.",
   onda: "Un filo sul tetto, un disco sul piatto, e una città che forse ti sta a sentire.",
+  filo: "Una cornetta calda, una voce che non è la tua, qualcuno che dice «pronto».",
   agenzia: "Una sedia, una lampada e qualcuno che racconta. Il resto si fa a piedi.",
   affari: "I colpi muovono i prezzi. Chi lo sa prima compra prima.",
   virus: "Una creatura di codice si monta come un motore, e poi si lascia andare.",

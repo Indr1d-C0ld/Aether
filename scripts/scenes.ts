@@ -42,6 +42,8 @@ import { viaggio } from "./travel-scene.ts";
 import { drawRx } from "../client/src/radio-art.ts";
 import { COVER, LIVE_H, MAP_H as RING_H, OI, STU_H, drawCover, drawLive, drawRing, drawShow, drawStudio } from "../client/src/onair-art.ts";
 import { copertina, diretta, studio } from "./onair-scene.ts";
+import { CALL_H, ICONS, ROOM_H, SHIFT_H, drawCall, drawCallIcon, drawRoom, drawShift } from "../client/src/calls-art.ts";
+import { centralino, telefonata, turno } from "./calls-scene.ts";
 import { MAP_H, NEAR_H, NET_H, QSL_H, drawFox, drawNear, drawNets, drawQsl } from "../client/src/radio-air.ts";
 import { IC, drawRIcon } from "../client/src/radio-icons.ts";
 import { ricevitore, reti, vicini, volpe } from "./radio-scene.ts";
@@ -117,13 +119,13 @@ function foto([k = "strada", n = "0", film = "", z = "", h = "13", q = "0"]: str
 }
 
 const [what, file, w, k, cols, ...voci] = process.argv.slice(2);
-const list = what === "clues" && voci[0] === "tutti" ? Object.keys(CLUE_ART) : what === "props" && voci[0]?.startsWith("tutti") ? Object.keys(OBJ).slice(+(voci[0].split(",")[1] ?? 0), +(voci[0].split(",")[1] ?? 0) + +(voci[0].split(",")[2] ?? 100)) : what === "sicons" && voci[0] === "tutti" ? Object.keys(SITE_ICON) : voci;
+const list = what === "cicons" && voci[0] === "tutti" ? ICONS : what === "clues" && voci[0] === "tutti" ? Object.keys(CLUE_ART) : what === "props" && voci[0]?.startsWith("tutti") ? Object.keys(OBJ).slice(+(voci[0].split(",")[1] ?? 0), +(voci[0].split(",")[1] ?? 0) + +(voci[0].split(",")[2] ?? 100)) : what === "sicons" && voci[0] === "tutti" ? Object.keys(SITE_ICON) : voci;
 const sedi = what === "site" || what === "blue" ? (await import("./site-scene.ts")).sede : null;
 if (!file || !list.length) throw new Error("uso: node scripts/scenes.ts rooms|street|shops|cabs|folk <file.png> <larghezza> <scala> <colonne> \"…\" …");
 const W = +w!;
 const tt = list.map((d, i) => {
   const a = d.split(",");
-  const t = new Tela(W, what === "clues" ? CH + 2 : what === "studio" ? STU_H : what === "live" ? LIVE_H : what === "ring" ? RING_H : what === "covers" ? COVER : what === "shows" ? OI : what === "tail" ? TAIL_H : what === "office" ? OFF_H : what === "home" ? HOME_H : what === "giorno" ? TI : what === "torch" ? TORCH_H : what === "stake" ? STAKE_H : what === "lens" ? WIN_H : what === "photos" ? 160 : what === "cam" ? CAM_H : what === "films" ? FILM_H : what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "travel" || what === "rx" ? TH : what === "nets" ? (a[3] ? TH : NET_H) : what === "near" ? NEAR_H : what === "fox" ? MAP_H : what === "qsl" ? QSL_H : what === "ricons" ? IC : what === "site" ? SITE_H : what === "blue" ? BLUE_H : what === "props" ? 48 : what === "minis" ? 34 : what === "sicons" ? 24 : what === "shelf" ? SHELF_H : what === "cards" ? 82 : what === "models" ? 112 : what === "keys" ? 24 : what === "blocks" ? BLOCK_H : what === "board" ? BH : what === "gadgets" ? DH + 6 : what === "bench" ? HUB_H : what === "piazza" ? PIAZZA_H : what === "queue" ? QUEUE_H : what === "items" ? ICON_H : STREET_H);
+  const t = new Tela(W, what === "clues" ? CH + 2 : what === "studio" ? STU_H : what === "board" ? ROOM_H : what === "call" ? CALL_H : what === "plugs" ? SHIFT_H : what === "cicons" ? 24 : what === "live" ? LIVE_H : what === "ring" ? RING_H : what === "covers" ? COVER : what === "shows" ? OI : what === "tail" ? TAIL_H : what === "office" ? OFF_H : what === "home" ? HOME_H : what === "giorno" ? TI : what === "torch" ? TORCH_H : what === "stake" ? STAKE_H : what === "lens" ? WIN_H : what === "photos" ? 160 : what === "cam" ? CAM_H : what === "films" ? FILM_H : what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "travel" || what === "rx" ? TH : what === "nets" ? (a[3] ? TH : NET_H) : what === "near" ? NEAR_H : what === "fox" ? MAP_H : what === "qsl" ? QSL_H : what === "ricons" ? IC : what === "site" ? SITE_H : what === "blue" ? BLUE_H : what === "props" ? 48 : what === "minis" ? 34 : what === "sicons" ? 24 : what === "shelf" ? SHELF_H : what === "cards" ? 82 : what === "models" ? 112 : what === "keys" ? 24 : what === "blocks" ? BLOCK_H : what === "board" ? BH : what === "gadgets" ? DH + 6 : what === "bench" ? HUB_H : what === "piazza" ? PIAZZA_H : what === "queue" ? QUEUE_H : what === "items" ? ICON_H : STREET_H);
   const g = t as unknown as CanvasRenderingContext2D;
   let draw: (ms: number) => void;
   if (what === "rooms") {
@@ -173,6 +175,10 @@ const tt = list.map((d, i) => {
   else if (what === "lens") { const q = atti(+a[0]!); draw = (ms) => drawLens(g, q.v, 0, 5, ms, -1e9); }
   else if (what === "torch") { const z = buio(a); draw = (ms) => drawTorch(g, z.v, z.q, ms); }
   else if (what === "office") { const v = ufficio(a); draw = (ms) => drawOffice(g, v, ms); }
+  else if (what === "board") { const v = centralino(a); draw = (ms) => drawRoom(g, v, ms); }
+  else if (what === "call") { const v = telefonata(a); draw = (ms) => drawCall(g, v, ms); }
+  else if (what === "plugs") { const v = turno(a); draw = (ms) => drawShift(g, v.spec, v.t, v.marks, v.sel, v.fx, ms); }
+  else if (what === "cicons") draw = () => drawCallIcon(g, d);
   else if (what === "studio") { const v = studio(a); draw = (ms) => drawStudio(g, v, ms); }
   else if (what === "live") { const v = diretta(a); draw = () => drawLive(g, v.spec, v.t, v.knob, v.marks, v.fx, "#ff3a4a"); }
   else if (what === "ring") draw = (ms) => drawRing(g, a[0]!, { x: +(a[2] ?? 5), y: +(a[3] ?? 3) }, +(a[1] ?? 30), true, 2, ms);
@@ -228,7 +234,7 @@ const tt = list.map((d, i) => {
     const v = { ...strada(a[0]!, +(a[1] ?? 12), a[2] || "sereno", i + 1, 6, +(a[3] ?? 2)), day: +(a[5] ?? 0) };
     draw = (ms) => drawStreet(g, W, v, ms, null, a[6] ? `shop:${a[6]}` : null);
   }
-  const end = ["travel", "rx", "nets", "near", "fox", "site", "blue", "board", "gadgets", "bench", "piazza", "queue", "items", "tail", "stake", "lens", "torch", "office", "studio", "live", "ring", "covers", "shows"].includes(what!) ? 7300 : +(a[4] ?? 7300);
+  const end = ["travel", "rx", "nets", "near", "fox", "site", "blue", "board", "gadgets", "bench", "piazza", "queue", "items", "tail", "stake", "lens", "torch", "office", "studio", "live", "ring", "covers", "shows", "call", "plugs", "cicons"].includes(what!) ? 7300 : +(a[4] ?? 7300);
   const t0 = performance.now();
   draw(end - 800);
   const t1 = performance.now();

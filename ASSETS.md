@@ -33,7 +33,7 @@ Palette di riferimento (da `client/src/styles.css`):
 | `npc/nyx.png`, `npc/kite.png`, `npc/moth.png`, `npc/razor.png`, `npc/warden-sable.png`, `npc/iris.png`, `npc/hound.png` | 64×64 (mostrate a 24) | create_image_pixflux | Ritratti a mezzo busto: hacker rossi con occhiali a specchio, cappuccio, impianti; analisti blu con cuffie e visori |
 | `people/p001.png` … `people/p100.png` | 64×64 | create_image_pixflux | Foto tessera dei cento cittadini dello schedario (prompt da `scripts/people-jobs.ts`) |
 | `crowd/c001.png` … `crowd/c365.png` | 64×64 | `scripts/faces/build.py` | Ritratti degli abitanti, ricavati dalle foto tessera: nessuna generazione PixelLab in più |
-| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 1992 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
+| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 2204 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
 
 ## I ritratti degli abitanti
 
@@ -79,6 +79,8 @@ Le scene sono larghe 480 punti, raddoppiate; tutto sta in 256 colori. Comandi: `
 `scripts/smoke-agency-art.ts` le controlla in ogni città, ora e tempo. `node scripts/agency-looks.ts` rilegge i ritratti e riscrive `shared/agency-looks.ts`.
 
 La radio pirata (0.49.0) è disegnata dal codice: `client/src/onair-art.ts` per gli otto studi, il banco della diretta, la mappa con il cerchio, le settanta copertine e le sedici figure dei programmi; le icone dei suoi 224 traguardi stanno in `scripts/badges/things11.py`.
+
+Il centralino (0.50.0) è disegnato dal codice: `client/src/calls-art.ts` per la stanza, i nove posti delle telefonate, il quadro del turno e le 47 figurine; le icone dei suoi 212 traguardi stanno in `scripts/badges/things12.py`.
 
 La stanza della pagina Oggi (0.48.0) è disegnata dal codice: `client/src/home-art.ts` per la stanza e i trentatré arredi, `client/src/today-icons.ts` per le ventiquattro icone di attività e umori. Comandi: `node scripts/scenes.ts home …` e `giorno …`.
 

@@ -235,7 +235,8 @@ export function installBbs(game: Game) {
     const pool = EXPLOITS.filter((e) => e.rarity <= 2);
     const out: typeof pool = [];
     while (out.length < 3 && out.length < pool.length) {
-      const e = pool[Math.floor(r() * pool.length)]!;
+      const from = out.length ? pool : pool.filter((e) => e.rarity < 2); // il primo è sempre alla portata di chi è appena validato
+      const e = from[Math.floor(r() * from.length)]!;
       if (!out.includes(e)) out.push(e);
     }
     return out.map((e, i) => ({ n: i + 1, e, cost: e.rarity >= 2 ? 160 : 80, need: e.rarity >= 2 ? 2 : 1 }));
