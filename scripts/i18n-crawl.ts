@@ -236,6 +236,36 @@ async function calls(p: typeof red) {
   await ce("shiftQuit"), await again();
 }
 
+/** Il tribunale: il corridoio, la bacheca, la giuria, il registro, una causa propria, un'udienza con chi mente, l'arringa, la sentenza. */
+async function court(p: typeof red) {
+  type H = { stand: { n: number; done: unknown } | null; closing: unknown };
+  const tb = async (cmd: string, q: Record<string, unknown> = {}) => (await sleep(60), p.act("court", { cmd, ...q })) as Promise<{ data?: { trial?: { stands: { claims: { doc: string | null; vague: string | null }[] }[] }; view?: { own: { id: string } | null; docket: { id: string }[]; hearing: H | null } } }>;
+  const down = async (name: string) => { for (let k = 0; k < 9; k += 1) { await shot(`aula-${name}-${k}`), await collect(); const more = await js(`(() => { const m = document.querySelector(".main"); const y = m.scrollTop; m.scrollTop += m.clientHeight * 0.85; return m.scrollTop > y + 4; })()`); await sleep(250); if (!more) break; } await js(`document.querySelector(".main").scrollTop = 0`); };
+  const again = async () => { await nav("Mail"), await sleep(300), await nav("Court"), await sleep(900); };
+  await tb("view", { dev: true, credits: 90_000, won: 12 });
+  await nav("Court"), await sleep(1200);
+  for (const t of ["Hallway", "Board", "Jury", "Records"]) if (await press(t, ".tb .rf-tabs", 800)) await down(t.toLowerCase());
+  await tb("duty", { yes: true }), await again(), await press("Jury", ".tb .rf-tabs", 700), await down("votato");
+  await tb("view", { dev: true, arrest: true }), await again(), await press("Hallway", ".tb .rf-tabs", 700), await down("arresto");
+  await press("Prepare your case", ".tb", 900), await down("causa");
+  const own = (await tb("view")).data?.view?.own;
+  for (const d of ["elenco", "giurati", "perito"]) await tb("prep", { id: own?.id, do: d });
+  await again(), await press("Hallway", ".tb .rf-tabs", 700), await press("Prepare your case", ".tb", 900), await down("preparata");
+  await tb("start", { id: own?.id, lawyer: "a02" }), await again(), await down("aula");
+  for (let i = 0; i < 20; i += 1) {
+    const h = (await tb("view")).data?.view?.hearing;
+    if (!h) break;
+    if (h.closing) { await again(), await down("arringa"), await tb("closing", { tone: "cuore" }), await tb("closing", { tone: "regole" }), await tb("closing", { tone: "logica" }); continue; }
+    if (h.stand!.done) { await tb("next"); continue; }
+    const s = (await tb("view", { dev: true })).data!.trial!.stands[h.stand!.n - 1]!, k = s.claims.findIndex((c) => c.doc);
+    if (i === 0) await tb("power"), await tb("appeal", { tone: "ironia" });
+    if (k < 0) await tb("pass");
+    else { if (s.claims[k]!.vague) await tb("press", { i: k }); await tb("object", { i: k, doc: s.claims[k]!.doc }); }
+    await again(), await down(`teste${i}`);
+  }
+  await again(), await down("sentenza"), await tb("close"), await again();
+}
+
 /** Il furgone e la rivista: tutte le schede, una guida, una veglia, i tre nel loro piazzale. */
 async function van(p: typeof red) {
   const fu = async (cmd: string, q: Record<string, unknown> = {}) => (await sleep(60), p.act("van", { cmd, ...q })) as Promise<{ data?: { view?: { roads: { id: string; ferry: boolean; why: string | null }[]; spots: { id: string }[]; jobs: { id: string }[]; stake: { things: { id: string; k: string }[]; knock: { opts: { id: string }[] } | null } | null; card: { opts: { id: string }[] } | null } } }>;
@@ -314,6 +344,7 @@ for (const [who, p] of [["red", red], ["blue", blue]] as const) {
   if (who === "red" && (!only || only.includes("Agency"))) log("l'agenzia"), await agency(p);
   if (who === "red" && (!only || only.includes("On"))) log("la radio"), await onair(p);
   if (who === "red" && (!only || only.includes("Sw"))) log("il centralino"), await calls(p);
+  if (who === "red" && (!only || only.includes("Court"))) log("il tribunale"), await court(p);
   if (who === "red" && (!only || only.includes("Van"))) log("il furgone"), await van(p);
   await tour(who);
   if (only) break;

@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.51.0](https://img.shields.io/badge/versione-0.51.0-39ff88)
+![Versione 0.52.0](https://img.shields.io/badge/versione-0.52.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -36,6 +36,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Radio pirata](#radio-pirata)
 - [Il centralino](#il-centralino)
 - [Il furgone](#il-furgone)
+- [Il processo](#il-processo)
 - [Sul posto](#sul-posto)
 - [Istantanee](#istantanee)
 - [Cose rotte](#cose-rotte)
@@ -129,7 +130,7 @@ Intorno ai contratti c'è tutto il resto:
 
 - **27 tipi di contratto** in cinque gradi di difficoltà, fra cui 32 operazioni a tappe ispirate ai classici del cinema hacker.
 - **ReticoloNet**: una rete IRC anni '90 dentro il gioco, con canali, bot, DCC per scambiarsi oggetti, crew e duelli.
-- **Giustizia**: calore, capi d'accusa, mandati, arresto con sequestro e carcere, cauzione, fedina da ripulire nel casellario.
+- **Giustizia**: calore, capi d'accusa, mandati, arresto con sequestro e carcere, cauzione, un processo per riavere quello che è stato portato via, fedina da ripulire nel casellario.
 - **Bottino e rarità**: exploit monouso, gadget che si ricaricano, chip da montare sul deck e dodici pezzi leggendari nascosti in nodi che non sono su nessuna mappa.
 - **Mercato**: software e hardware su due canali (uno per cellula), mercato nero fra giocatori, ricettatore, taglie con deposito.
 - **Gateway attaccabili**: il terminale di ogni giocatore è un nodo. Si può entrare, prosciugare, sovraccaricare, e subire la rivalsa.
@@ -646,6 +647,35 @@ Nel mondo ce n'è un secondo, con la faccia tonda, tre antenne e le tende tirate
 
 ![Otto copertine](docs/img/copertine-rivista.png)
 
+## Il processo
+
+Prima l'arresto era una multa e un conto alla rovescia. Adesso apre una causa: quello che la Guardia ha portato via è sotto sequestro provvisorio, e ci sono sette giorni per presentarsi in aula e riprenderselo. Chi non ha guai con la legge trova comunque da fare: cause degli abitanti, un posto in giuria, una causa celebre alla settimana.
+La procedura è inventata e si gioca a pulsanti: niente di quello che c'è scritto è un consiglio legale.
+
+![Il corridoio del tribunale, con la propria causa in attesa](docs/img/tribunale.jpg)
+
+- **Leggere, e trovare quello che non torna.** Chi testimonia dice quattro frasi. Una può essere falsa, e nel fascicolo c'è un solo atto che la smentisce: il bollettino del tempo, la ricevuta del veterinario, il foglio delle presenze. Si contesta la frase giusta con l'atto giusto. Se qualcuno resta sul vago bisogna insistere, e se dice la verità la mossa migliore è non fare domande.
+- **La giuria.** Sette abitanti veri della città, con il loro carattere. Alla giuria si parla con quattro toni (ragionare, commuovere, sdrammatizzare, citare la legge), e nessuno piace a tutti. Per vincere servono quattro voti.
+- **Chi ti affianca.** Nove persone con la toga, dalla difesa d'ufficio, gratuita, a chi ha passato vent'anni dalla parte dell'accusa. Ognuna ha una mossa da usare una volta per udienza, e le più ricercate accettano solo chi ha già vinto qualche causa.
+- **Chi giudica.** Otto giudici con le loro manie. Ogni contestazione sbagliata consuma la loro pazienza.
+- **Prepararsi.** Elenco dei testimoni, perizie, domande in giro sulla giuria, un'amicizia che parla per te, una sedia da ricusare. C'è anche una strada scorretta, che può finire peggio. E ci si veste: otto abiti, ognuno con i suoi estimatori.
+- **Accordi, condanne, ricorsi.** Prima dell'udienza si può trattare e firmare. Dopo una condanna si sceglie fra la multa, tre lavori utili che restituiscono una parte del sequestro, e un ricorso con un'altra aula. Chi non si presenta perde quello che era già sotto sequestro, e niente di più.
+- **Le cause degli altri.** Tre al giorno, dalla difesa o dall'accusa: ventotto storie, dal distributore generoso alla torta dell'anno. Alla fine si scopre com'era andata davvero.
+- **In giuria.** Una volta al giorno si legge un fascicolo e si vota.
+- **La causa celebre.** Una alla settimana, uguale per tutti, con la classifica.
+- **Rossi e blu.** Chi gioca blu può depositare una memoria contro chi è sotto processo: in aula arriva un testimone in più, o una giuria meno paziente.
+- **Il registro.** Udienze, voti, contraddizioni trovate, giudici incontrati, ultime sentenze. E 220 traguardi.
+
+![Il momento della contestazione](docs/img/colpo-di-scena.jpg)
+
+![Quattro aule, a ore diverse e con il tempo che fa](docs/img/aule.png)
+
+![Preparare la propria causa](docs/img/causa.jpg)
+
+![La sentenza](docs/img/sentenza.jpg)
+
+<img src="docs/img/tribunale-telefono.jpg" width="640" alt="Dal telefono: il corridoio, l'udienza, la sentenza">
+
 ## Sul posto
 
 Dietro ogni nodo c'è un edificio, e adesso ci si può entrare di persona: **384 sedi vere in 73 città**, più 66 sale calcolo sotto terra. Si vedono dall'alto,
@@ -891,13 +921,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **2540 traguardi**: 635 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **2760 traguardi**: 690 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 2558 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 2778 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 2558 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 2778 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -932,6 +962,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.52.0 | 25 dicembre 2026 | Il processo: l'arresto diventa una causa da giocare, con testimoni da smentire, sette giurati presi fra gli abitanti, nove toghe, otto giudici, otto abiti, accordi, ricorsi e lavori utili; cause degli abitanti, giuria popolare, causa celebre della settimana, memorie dei blu; 220 traguardi nuovi |
 | 0.51.0 | 25 dicembre 2026 | Il furgone: otto modelli, trentotto pezzi per gli interni, vernici e insegne, novantacinque strade da guidare fra le 73 città, veglie dal finestrino, lavori e incontri; e il furgone di una rivista, con tre persone da conoscere, un numero nuovo ogni due giorni, bozze, articoli, consegne e un sotterraneo; 336 traguardi nuovi |
 | 0.50.0 | 25 dicembre 2026 | Il centralino: telefonate dal vivo con i 365 abitanti, scegliendo chi fingere di essere, che cosa chiedere e quando riagganciare; sedici voci, nove motivi, ventitré storie sulle spie, incarichi, un numero difficile a settimana, il turno alle spine, la Guardia che ascolta, una stanza da arredare e un registro; 212 traguardi nuovi. Nelle BBS, ogni giorno almeno un pacchetto è alla portata di chi è appena validato |
 | 0.49.0 | 25 dicembre 2026 | Radio pirata: una stazione propria, con il palinsesto di sedici programmi e dieci musiche, le dirette al banco, la redazione, la posta, gli ospiti, settanta dischi, otto stazioni rivali e la Guardia che cerca da dove trasmetti; ad ascoltare sono i 365 abitanti, secondo la loro giornata; 224 traguardi nuovi |
@@ -1030,7 +1061,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 62 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 64 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/collaudo.ts 14 1 2 3    # il collaudo del mondo: due settimane simulate per tre semi, con tutte le pagine aperte a ogni ora, in due lingue
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
@@ -1141,6 +1172,8 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/onair.ts`, `server/onair-text.ts`, `shared/onair.ts` | La radio pirata: palinsesto, ascolti, redazione, posta, rivali, il cerchio della Guardia; le frasi, i dischi e le stazioni; le regole e la diretta, uguale nel browser e sul server |
 | `client/src/views/OnAir.tsx`, `client/src/views/OnAirDesk.tsx`, `client/src/views/OnAirAir.tsx`, `client/src/views/OnAirLive.tsx`, `client/src/views/OnAirBits.tsx` | La pagina In onda: studio e apertura; palinsesto, redazione, posta e dischi; segnale, stazioni e diario di bordo; la diretta; i pezzi in comune |
 | `client/src/onair-art.ts` | Il disegno della radio: gli otto studi, il banco della diretta, la mappa con il cerchio, le settanta copertine, le figure dei programmi |
+| `server/court.ts`, `server/court-gen.ts`, `server/court-text.ts`, `shared/court.ts` | Il tribunale: cause, udienze, sentenze; come nascono deposizioni e atti; tutte le frasi; le regole |
+| `client/src/views/Court*.tsx`, `client/src/court-art.ts` | La scheda Tribunale: corridoio, preparazione, udienza, sentenza, registro; i disegni di aule, corridoio e figurine |
 | `server/van.ts`, `server/van-text.ts`, `shared/van.ts` | Il furgone: officina, strade, veglie, lavori, incontri, registro; tutte le frasi; le regole e la guida, uguale nel browser e sul server |
 | `server/loners.ts`, `server/loners-text.ts`, `shared/loners.ts` | La rivista e i tre che la fanno: dove sono, i numeri, le bozze, gli articoli, i lavori, il sotterraneo |
 | `client/src/views/Van*.tsx` | La pagina Furgone: cortile e strade, officina, guida, veglia, registro, rivista |

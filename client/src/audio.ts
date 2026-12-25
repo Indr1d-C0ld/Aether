@@ -344,6 +344,26 @@ export const sfx = {
     if (what === "trovato") for (const [i, n] of [76, 81, 85, 88].entries()) fm(s.bus, midi(n), s.t + i * 0.07, 0.2, 0.06, { ratio: 2, index: 1, decay: 0.14, sustain: 0.1 });
   },
   /** L'agenzia: passi sul marciapiede, chi si volta, l'otturatore, il filo che si tende, il timbro sul rapporto. */
+  /** Il tribunale: carte, martelletto, il brusio dell'aula, la giuria che rientra. */
+  court: (what: "carta" | "martello" | "brusio" | "colpo" | "sbaglio" | "voce" | "passi" | "timbro" | "porta" | "vinta" | "persa" | "firma" | "tasto") => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    const knock = (t: number, k = 1) => (noise(s.bus, t, 0.03, 0.26 * k, { type: "bandpass", freq: 900 }), tone(s.bus, 210, t, 0.12, 0.2 * k, { type: "triangle", slideTo: 120 }), tone(s.bus, 520, t, 0.05, 0.07 * k, { type: "sine", slideTo: 380 }));
+    const hum = (t: number, d: number, k: number) => { for (let i = 0; i < 9; i += 1) noise(s.bus, t + (i * d) / 9, d / 5, 0.03 * k, { type: "bandpass", freq: 320 + ((i * 137) % 5) * 90, sweepTo: 260 + ((i * 71) % 4) * 110 }); };
+    if (what === "tasto") noise(s.bus, s.t, 0.014, 0.08, { type: "bandpass", freq: 1700 });
+    if (what === "carta") noise(s.bus, s.t, 0.09, 0.07, { type: "highpass", freq: 2600, sweepTo: 5200 }), noise(s.bus, s.t + 0.08, 0.05, 0.05, { type: "bandpass", freq: 3400 });
+    if (what === "martello") knock(s.t);
+    if (what === "sbaglio") for (const i of [0, 0.36, 0.72]) knock(s.t + i, 0.8);
+    if (what === "brusio") hum(s.t, 1.1, 1);
+    if (what === "colpo") noise(s.bus, s.t, 0.05, 0.16, { type: "highpass", freq: 2400 }), tone(s.bus, 330, s.t, 0.4, 0.09, { type: "sawtooth", filter: 1400 }), tone(s.bus, 392, s.t + 0.02, 0.4, 0.08, { type: "sawtooth", filter: 1400 }), tone(s.bus, 494, s.t + 0.04, 0.5, 0.08, { type: "sawtooth", filter: 1700 }), hum(s.t + 0.3, 1.4, 1.7);
+    if (what === "voce") for (let i = 0; i < 7; i += 1) tone(s.bus, 170 + ((i * 53) % 4) * 22, s.t + i * 0.085, 0.07, 0.05, { type: "sawtooth", filter: 760 });
+    if (what === "passi") for (const i of [0, 1, 2, 3]) noise(s.bus, s.t + i * 0.24, 0.03, 0.08, { type: "bandpass", freq: 520 + (i % 2) * 120 });
+    if (what === "timbro") noise(s.bus, s.t, 0.05, 0.2, { type: "lowpass", freq: 700 }), tone(s.bus, 110, s.t, 0.1, 0.14, { type: "square", filter: 420 });
+    if (what === "porta") noise(s.bus, s.t, 0.34, 0.07, { type: "bandpass", freq: 420, sweepTo: 240 }), noise(s.bus, s.t + 0.4, 0.07, 0.2, { type: "lowpass", freq: 500 });
+    if (what === "firma") for (let i = 0; i < 6; i += 1) noise(s.bus, s.t + i * 0.055, 0.04, 0.05, { type: "bandpass", freq: 2900 + (i % 3) * 500 });
+    if (what === "vinta") { knock(s.t); for (const [i, n] of [60, 64, 67, 72, 76].entries()) fm(s.bus, midi(n), s.t + 0.3 + i * 0.09, 0.5, 0.075, { ratio: 2, index: 1.1, decay: 0.3, sustain: 0.2 }); hum(s.t + 0.5, 1.6, 1.6); }
+    if (what === "persa") { knock(s.t), knock(s.t + 0.4, 0.8); for (const [i, n] of [55, 51, 48].entries()) tone(s.bus, midi(n), s.t + 0.6 + i * 0.26, 0.5, 0.075, { type: "triangle" }); }
+  },
   /** Il centralino: spine, spie, rulli del nastro, una linea che cade. */
   calls: (what: "tasto" | "spina" | "sbagliata" | "spia" | "urgente" | "compone" | "vuoto" | "nastro" | "cade" | "giu" | "scoperto" | "bene" | "accende" | "fine") => {
     const s = sfxBusOrNull();

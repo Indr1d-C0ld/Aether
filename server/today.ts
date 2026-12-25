@@ -12,6 +12,7 @@ import type { OnAirView } from "../shared/onair.ts";
 import { JOB_KIND, type FurgoReply } from "../shared/van.ts";
 import type { LoneReply } from "../shared/loners.ts";
 import { AIMS as ASKS, type CallsReply } from "../shared/calls.ts";
+import type { CourtReply } from "../shared/court.ts";
 import type { BenchView } from "../shared/bench.ts";
 import type { BlockView } from "../shared/block.ts";
 import type { PhotoView } from "../shared/photo.ts";
@@ -349,6 +350,16 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
       if (cv.shifts > 0 && !cv.shiftWhy) add({ id: "cs", area: "filo", tone: "gusto", spot: "telefono", title: "Un posto libero alle spine", text: "Sessanta secondi, dodici destinazioni, una città che ha fretta di parlarsi.", go: { view: "calls", tab: "quadro" }, act: "Fai un turno", score: 14 });
     } else if (cv) add({ id: "co", area: "filo", tone: "gusto", spot: "telefono", title: "In fondo al corridoio squilla qualcosa", text: "Un vecchio centralino, ancora attaccato. Manca solo chi risponde.", go: { view: "calls" }, act: "Vai a vedere", score: 17 });
     // il furgone, e quello degli altri tre
+    const tv = opened(a, "court") || game.courtPulse?.(a)?.own ? (read<CourtReply>(a, "court")?.view ?? null) : null;
+    if (tv) {
+      if (tv.verdict?.pick) add({ id: "tbp", area: "toga", tone: "urgente", spot: "giornale", title: "Una sentenza aspetta la tua risposta", text: "Multa, lavori utili o ricorso: decidi tu.", go: { view: "court" }, act: "Decidi", score: 96 });
+      else if (tv.hearing) add({ id: "tbh", area: "toga", tone: "aperto", spot: "giornale", title: "Un'udienza lasciata a metà", text: `${tv.hearing.title}. Il giudice guarda l'orologio.`, go: { view: "court" }, act: "Torna in aula", score: 88 });
+      if (tv.own && tv.hearing?.id !== tv.own.id && !tv.verdict) add({ id: `tbo:${tv.own.id}`, area: "toga", tone: "urgente", spot: "giornale", title: "La Corte ti aspetta", text: tv.own.text, go: { view: "court", tab: "causa" }, act: "Prepara la causa", until: tv.own.until, score: 92 });
+      if (tv.service) { const x = tv.service.items.find((q) => q.have < q.n); if (x) add({ id: "tbs", area: "toga", tone: "aperto", spot: "giornale", title: "Lavori utili", text: `Manca ancora questo: ${x.label}.`, go: { view: "court" }, act: "Vedi", until: tv.service.until, score: 46 }); }
+      const c = tv.docket.find((q) => !q.done);
+      if (c) add({ id: `tbc:${c.id}`, area: "toga", tone: "invito", spot: "giornale", title: c.title, text: c.text, go: { view: "court", tab: "bacheca" }, act: c.side ? "Prepara l'udienza" : "Leggi il fascicolo", pay: c.pay, until: c.until, who: c.accused.id ? face({ id: c.accused.id, name: c.accused.name, face: c.accused.face }) : null, score: c.side ? 33 : 23 });
+      if (!tv.duty.done) add({ id: `tbg:${tv.duty.id}`, area: "toga", tone: "gusto", spot: "giornale", title: "C'è un posto in giuria", text: tv.duty.text, go: { view: "court", tab: "giuria" }, act: "Vota", score: 15 });
+    }
     const fv = opened(a, "van") ? (read<FurgoReply>(a, "van")?.view ?? null) : null;
     if (fv?.open) {
       if (fv.stake) add({ id: "fs", area: "ruote", tone: "aperto", spot: "finestra", title: "Una veglia lasciata a metà", text: `Il furgone è ancora fermo a ${fv.stake.city}, con le luci spente.`, go: { view: "van" }, act: "Torna al finestrino", score: 70 });
@@ -568,8 +579,9 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
 
 const SPOT_IDS: SpotId[] = ["porta", "telefono", "terminale", "radio", "banco", "sughero", "valigia", "finestra", "letto", "borsone", "giornale", "diario"];
 /** Quale oggetto della stanza racconta ogni cosa, e perché vale la pena provarla. */
-const SPOT: Record<AreaId, SpotId> = { rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
+const SPOT: Record<AreaId, SpotId> = { rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
 const TRY: Record<AreaId, string> = {
+  toga: "Quattro frasi, un fascicolo, e una che non torna. Il giudice ha poca pazienza e la giuria ha già una sua idea.",
   rete: "Un sistema, una strada per arrivarci, e un trace che comincia a correre.",
   caccia: "Un log bucato, un indirizzo, e una strada da risalire fino a una porta.",
   gente: "Trecento persone con un mestiere, degli orari e qualcosa che non dicono. Si comincia con due parole.",

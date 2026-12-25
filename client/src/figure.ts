@@ -9,7 +9,10 @@ export const SH = 44;
 export const FOOT = 42;
 export const MID = 13;
 export type Pose = "walk" | "stand" | "phone" | "read" | "cup" | "sit" | "type" | "run" | "camera" | "chair" | "talk" | "carry" | "guitar" | "push" | "ride" | "sweep" | "brush";
-export type Kit = { hat?: "cap" | "helmet" | "cook" | "guard" | "wool" | "moto" | "feltro" | null; coat?: "camice" | "gilet" | "divisa" | "tuta" | "toga" | "grembiule" | "giacca" | "trench" | null; umbrella?: C | null; bag?: C | null; phones?: boolean };
+/** Gli abiti di chi si difende in tribunale. */
+export type Suit = "grigio" | "felpa" | "papillon" | "maglione" | "spilla" | "gessato";
+const SUIT_K: Record<Suit, [string, C]> = { grigio: ["G", "#6c7488"], felpa: ["H", "#3f6fb0"], papillon: ["G", "#2c5c58"], maglione: ["N", "#b8503c"], spilla: ["G", "#7a5a34"], gessato: ["G", "#262c4c"] };
+export type Kit = { hat?: "cap" | "helmet" | "cook" | "guard" | "wool" | "moto" | "feltro" | null; coat?: "camice" | "gilet" | "divisa" | "tuta" | "toga" | "grembiule" | "giacca" | "trench" | Suit | null; umbrella?: C | null; bag?: C | null; phones?: boolean };
 /** Le lettere sono quelle di scripts/faces/hints.py. */
 export type Dress = { skin: [C, C, C]; hair: [C, C]; cloth: [C, C]; seed: number; girl: boolean; cut: string; wear: string; chin: string; eyes: string; top: string; mark: string; age: string };
 
@@ -34,9 +37,10 @@ export function paint(d: Dress, pose: Pose, frame: number, kit: Kit): Uint32Arra
   const { girl } = d;
 
   // --- che cosa indossa
-  const wear = kit.coat ? { camice: "L", gilet: "S", divisa: "U", tuta: "J", toga: "R", grembiule: "S", giacca: "G", trench: "C" }[kit.coat] : d.wear;
+  const suit = kit.coat && Object.hasOwn(SUIT_K, kit.coat) ? (kit.coat as Suit) : null;
+  const wear = suit ? SUIT_K[suit][0] : kit.coat ? { camice: "L", gilet: "S", divisa: "U", tuta: "J", toga: "R", grembiule: "S", giacca: "G", trench: "C" }[kit.coat as "toga"] : d.wear;
   const white = wear === "L";
-  const k0: C = kit.coat === "divisa" ? "#2c4470" : kit.coat === "tuta" ? "#c8641e" : kit.coat === "toga" ? "#22202c" : kit.coat === "giacca" ? "#5a1c30" : kit.coat === "trench" ? "#a89a7c" : white ? "#dfe6f0" : d.cloth[0];
+  const k0: C = suit ? SUIT_K[suit][1] : kit.coat === "divisa" ? "#2c4470" : kit.coat === "tuta" ? "#c8641e" : kit.coat === "toga" ? "#22202c" : kit.coat === "giacca" ? "#5a1c30" : kit.coat === "trench" ? "#a89a7c" : white ? "#dfe6f0" : d.cloth[0];
   const k1: C = kit.coat || white ? tone(k0, -0.24) : d.cloth[1];
   const kd = white ? mix("#8c98b8", k0, 0.25) : mix(tone(k0, -0.36), k1, 0.25);
   const km = tone(k0, white ? -0.1 : -0.14);
@@ -195,6 +199,12 @@ export function paint(d: Dress, pose: Pose, frame: number, kit: Kit): Uint32Arra
   if (kit.coat === "toga") p(L + 5, bt - 1, 3, 3, "#e8ecf4"), p(L + 5, bt + 2, 2, 2, "#e8ecf4"), dot(L + 6, bt, "#a8b0c8"), p(L + 1, bt, 1, 5, "#8c2c38"), p(L + 4, bt + 4, 1, long ? 9 : 4, "#0f0d16");
   if (kit.coat === "gilet") p(L, bt + 1, 9, 8, "#ffa01e"), p(L + 1, bt, 6, 1, "#ffa01e"), p(L, bt + 3, 9, 1, "#e8f4a0"), p(L, bt + 6, 9, 1, "#e8f4a0"), p(L, bt + 1, 1, 8, "#b85c10"), p(L + 6, bt + 1, 1, 8, "#b85c10"), p(L + 2, bt, 1, 9, "#f4f8c8");
   if (kit.coat === "grembiule") p(L + 3, bt + 2, 6, sit ? 7 : 12, "#e8ecf4"), p(L + 3, bt + 2, 1, sit ? 7 : 12, "#a8b0c8"), p(L + 6, bt, 1, 2, "#e8ecf4"), sit || (p(L + 4, bt + 7, 4, 1, "#a8b0c8"), p(L + 4, bt + 8, 4, 2, "#d0d6e4")), p(L, bt + 6, 3, 1, "#e8ecf4");
+  if (suit === "grigio") p(L + 6, bt, 1, 5, "#3c5c94"), dot(L + 6, bt, "#6a8cc8"), p(L + 1, bt + 3, 2, 1, "#e8ecf4");
+  if (suit === "felpa") p(L + 1, bt + 3, 6, 1, "#e8ecf4"), p(L + 1, bt + 4, 6, 1, "#ffd23d");
+  if (suit === "papillon") p(L + 5, bt + 1, 3, 5, "#e8ecf4"), p(L + 4, bt, 4, 2, "#e0405c"), dot(L + 6, bt, "#ffffff"), dot(L + 4, bt + 1, "#ffffff"), dot(L + 6, bt + 1, "#8c1c34"), dot(L + 6, bt + 3, "#8c98b8"), dot(L + 6, bt + 5, "#8c98b8");
+  if (suit === "maglione") { p(L, bt + 2, 9, 1, "#f0e0c0"), p(L, bt + 5, 9, 1, "#f0e0c0"); for (let i = 0; i < 9; i += 1) dot(L + i, bt + 3 + (i % 2), "#f0e0c0"), i % 3 === 1 && dot(L + i, bt + 6, "#ffd23d"); }
+  if (suit === "spilla") p(L + 6, bt, 1, 5, "#dfe4ee"), p(L + 2, bt + 1, 2, 2, "#ff4a5c"), dot(L + 2, bt + 1, "#ffd0d4"), p(L + 1, bt + 7, 2, 2, "#4c3820");
+  if (suit === "gessato") { for (const i of [0, 2, 4, 8]) p(L + i, bt + 1, 1, 8, "#7c86b4"); p(L + 6, bt, 1, 5, "#c83048"), dot(L + 6, bt, "#ff8090"), dot(L + 1, bt + 2, "#ffffff"); }
   if (skirt) {
     const g0: C = wear === "G" ? k0 : z % 2 ? k1 : tone(leg, 0.1);
     for (let i = 0; i < (sit ? 1 : 6); i += 1) { const a = -(i >> 2); p(L + a, bt + 8 + i, 9 - a * 2, 1, i === 5 ? tone(g0, -0.3) : g0), dot(L + a, bt + 8 + i, tone(g0, -0.34)), dot(L + 3 + ((i + frame) % 2), bt + 8 + i, tone(g0, -0.2)), i > 0 && dot(L + 7, bt + 8 + i, tone(g0, 0.2)); }

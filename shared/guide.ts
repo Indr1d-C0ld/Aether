@@ -248,6 +248,7 @@ export const TAB_XP: Record<string, number> = {
   onair: 500,
   calls: 480,
   van: 550,
+  court: 600,
   photo: 500,
   crew: 600,
   people: 600,
@@ -275,6 +276,7 @@ export const TAB_HINT: Record<string, string> = {
   calls: "Un vecchio quadro telefonico, acceso. Scegli un numero, scegli chi sei stavolta, e parla: chi risponde ha la sua giornata, il suo carattere e una buona memoria. Ogni tanto la spia che si accende è la tua.",
   van: "Un vecchio furgone del pane, e le chiavi nel forno. Si allestisce, si vernicia e si guida da una città all'altra; quando si ferma, dal finestrino si vede come vive la gente. In giro c'è anche il furgone di una rivista: quello, se lo incontri, bussa.",
   onair: "Una stazione tua, senza licenza. Prepari il palinsesto, scegli dischi e notizie, e la gente si sintonizza quando la sua giornata glielo permette. La Guardia, intanto, cerca da dove viene.",
+  court: "Il tribunale. Chi testimonia dice quattro cose, e nel fascicolo c'è un atto che ne smentisce una: basta trovarlo. Ogni giorno ci sono tre cause da prendere, e un posto in giuria. Se la Guardia ti arresta, è qui che ti riprendi quello che ha portato via.",
   photo: "Il telefono in tasca. Davanzale è dove la gente appende le foto della sua giornata, senza guardare che cosa c'è sul tavolo. E c'è una macchina fotografica anche per te.",
   radio: "Tutto quello che non ha un filo parla nell'aria: radio, telecomandi, reti, auricolari. Si ascolta gratis.",
   site: "Le sedi vere, con le porte e le guardie. Di giorno si entra con una scusa, di notte in silenzio. Il tempo passa solo quando ti muovi.",
@@ -282,5 +284,5 @@ export const TAB_HINT: Record<string, string> = {
 };
 /** Le schede ancora chiuse per questo giocatore. Chi non ha avuto la guida le vede tutte. */
 export function closedTabs(s: Pick<GameState, "me">): string[] {
-  return s.me.guide ? Object.keys(TAB_XP).filter((t) => s.me.xp < TAB_XP[t]!) : [];
+  return s.me.guide ? Object.keys(TAB_XP).filter((t) => s.me.xp < TAB_XP[t]! && !(t === "court" && s.me.court?.own)) : [];
 }

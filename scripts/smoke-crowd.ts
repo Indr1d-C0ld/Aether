@@ -8,6 +8,7 @@ import { LOOKS } from "../client/src/faces-data.ts";
 import type { GameState, ServerMsg } from "../shared/types.ts";
 import type { IrcEvent } from "../shared/irc.ts";
 import { HOW, TRUST, type CrowdNow, type NodeCrowd, type PersonView, type StreetView } from "../shared/crowd.ts";
+import { JUDGE_IDS, LAWYER_IDS } from "../shared/court.ts";
 import { LONERS, agendaOf, HOBBIES, RESIDENTS, tiesOf } from "../server/crowd-gen.ts";
 import { WORLD } from "../server/worldgen.ts";
 
@@ -76,12 +77,13 @@ let v = await R.now();
   check(`2555 giornate senza buchi (${holes}) e senza motivi inventati (${wrong})`, !holes && !wrong && !HOBBIES.some((h) => odd.includes(h)));
 }
 {
+  const ROBES = [...LAWYER_IDS, ...JUDGE_IDS];
   // i volti: uno a testa, tutti diversi. Se cambiano gli abitanti si rifanno con scripts/faces/build.py
   const dir = new URL("../client/public/art/crowd/", import.meta.url);
   const lost = RESIDENTS.filter((r) => !existsSync(new URL(`${r.id}.png`, dir)) || !/^[0-9a-f]{21}[bzscmlwtdukr][TNGLDCHS][-fgmxs][-on][-cw][-iet][avg]$/.test(LOOKS[r.id] ?? "")).map((r) => r.id);
   const files = readdirSync(dir);
   const kinds = new Set(files.map((f) => createHash("md5").update(readFileSync(new URL(f, dir))).digest("hex")));
-  check(`un ritratto a testa, tutti diversi (mancano ${lost.length})`, !lost.length && files.length === RESIDENTS.length + LONERS.length && LONERS.every((r) => files.includes(`${r.id}.png`)) && kinds.size === files.length);
+  check(`un ritratto a testa, tutti diversi (mancano ${lost.length})`, !lost.length && files.length === RESIDENTS.length + LONERS.length + ROBES.length && ROBES.every((k) => files.includes(`${k}.png`)) && LONERS.every((r) => files.includes(`${r.id}.png`)) && kinds.size === files.length);
 }
 check("365 persone, quasi tutte sveglie la sera", v.all === 365 && RESIDENTS.length === 365 && v.up > 250 && v.on > 20 && v.out > 20);
 check("il mondo racconta quello che fanno, una riga dopo l'altra", v.moments.length > 15 && new Set(v.moments.map((m) => m.text)).size > v.moments.length * 0.7);

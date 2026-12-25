@@ -1,0 +1,20 @@
+// Scritto da scripts/faces/court.py: chi lavora in tribunale.
+export const COURT_LOOKS: Record<string, string> = {
+  a01: "fcac76fcb422642222334mG----a",
+  a02: "d87954eb9642777222334sGmo--a",
+  a03: "fdbd87fdb410831222334wG----a",
+  a04: "ea8955ea8555aa9222334bGfo--a",
+  a05: "fbbd98fdc211432222334uG-o--a",
+  a06: "e97943fcb621831222334cGm---a",
+  a07: "fdaf97fda000123222334mG-n--a",
+  a08: "da8953db9532753222334sG----g",
+  a09: "faab75fc9544776222334cG----a",
+  g01: "b75843ea7333776222334mGm---v",
+  g02: "d87a54ea8aabddd222334tG----v",
+  g03: "b74854ea788accd222334cGm---v",
+  g04: "eb9953fcb001234222334tG----v",
+  g05: "d97955fba321321222334bGm---v",
+  g06: "854532854123123222334uG----v",
+  g07: "731422955889bbc222334cGf---v",
+  g08: "fcac86fdb88accd222334mG----v",
+};

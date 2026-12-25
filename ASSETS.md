@@ -33,7 +33,7 @@ Palette di riferimento (da `client/src/styles.css`):
 | `npc/nyx.png`, `npc/kite.png`, `npc/moth.png`, `npc/razor.png`, `npc/warden-sable.png`, `npc/iris.png`, `npc/hound.png` | 64×64 (mostrate a 24) | create_image_pixflux | Ritratti a mezzo busto: hacker rossi con occhiali a specchio, cappuccio, impianti; analisti blu con cuffie e visori |
 | `people/p001.png` … `people/p100.png` | 64×64 | create_image_pixflux | Foto tessera dei cento cittadini dello schedario (prompt da `scripts/people-jobs.ts`) |
 | `crowd/c001.png` … `crowd/c365.png` | 64×64 | `scripts/faces/build.py` | Ritratti degli abitanti, ricavati dalle foto tessera: nessuna generazione PixelLab in più |
-| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 2540 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
+| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 2760 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
 
 ## I ritratti degli abitanti
 
@@ -83,6 +83,8 @@ La radio pirata (0.49.0) è disegnata dal codice: `client/src/onair-art.ts` per 
 Il centralino (0.50.0) è disegnato dal codice: `client/src/calls-art.ts` per la stanza, i nove posti delle telefonate, il quadro del turno e le 47 figurine; le icone dei suoi 212 traguardi stanno in `scripts/badges/things12.py`.
 
 Il furgone (0.51.0) è disegnato dal codice: `client/src/van-art.ts` (modelli, vernici, insegne, cortile), `van-room.ts` (interni e 38 pezzi), `van-road.ts` (la strada), `van-stake.ts` (la via dal finestrino), `van-press.ts` (il furgone della rivista e le copertine). I volti dei tre della rivista, `client/public/art/crowd/l01.png`–`l03.png`, sono varianti dei ritratti PixelLab fatte con `scripts/faces/trio.py`; le icone dei 336 traguardi stanno in `scripts/badges/things13.py`.
+
+Il tribunale (0.52.0) è disegnato dal codice: `client/src/court-art.ts` (aule, corridoio, figurine) e gli abiti in `client/src/figure.ts`. I volti di toghe e giudici, `client/public/art/crowd/a01.png`–`a09.png` e `g01.png`–`g08.png`, sono varianti dei ritratti PixelLab fatte con `scripts/faces/court.py`; le icone dei 220 traguardi stanno in `scripts/badges/things14.py`. Comandi: `node scripts/scenes.ts aula 480 …`, `hall 480 …`, `gicons 24 …`.
 
 La stanza della pagina Oggi (0.48.0) è disegnata dal codice: `client/src/home-art.ts` per la stanza e i trentatré arredi, `client/src/today-icons.ts` per le ventiquattro icone di attività e umori. Comandi: `node scripts/scenes.ts home …` e `giorno …`.
 

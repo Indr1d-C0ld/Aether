@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.51.0](https://img.shields.io/badge/version-0.51.0-39ff88)
+![Version 0.52.0](https://img.shields.io/badge/version-0.52.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -302,6 +302,25 @@ There's an old bread van in a yard, and the keys are in the oven. It becomes wha
 
 ![Eight covers](docs/img/copertine-rivista.png)
 
+### The Trial
+
+An arrest used to be a fine and a countdown. Now it opens a case: whatever the Guard took is seized provisionally, and you have seven days to walk into court and win it back. If you've stayed out of trouble there's still plenty to do. The procedure is invented and it's all buttons: nothing written there is legal advice.
+
+- **Read, and find what doesn't add up.** Each witness says four things. One may be false, and a single exhibit in the file disproves it: a weather bulletin, a vet's receipt, an attendance sheet. Match the right line to the right exhibit. Press anyone who stays vague, and ask honest witnesses nothing at all.
+- **The jury.** Seven real residents of the city, each with their own temper. You can reason, move them, lighten the mood or quote the law, and no tone pleases everyone. Four votes win.
+- **Nine lawyers, eight judges, eight outfits.** From a free court-appointed defender to a former prosecutor, each lawyer has one move per hearing. Judges have their quirks and a limited supply of patience.
+- **Before and after.** Prepare with witness lists, expert reports and character witnesses, or negotiate a deal. After a conviction, choose between the fine, community service and an appeal. If you never show up you lose what was already seized, and nothing more.
+- **Other people's cases.** Three a day, for the defense or the prosecution, with twenty-eight stories and the truth revealed at the end. There's also daily jury duty, and a weekly famous case with a leaderboard.
+- **Red and blue.** Blue players can file a brief against anyone standing trial.
+
+Records and 220 achievements included.
+
+![A hearing](docs/img/en-hearing.jpg)
+
+![The courthouse hallway](docs/img/en-court.jpg)
+
+![Four courtrooms](docs/img/aule.png)
+
 ### On Site
 
 There's a building behind every node, and now you can walk into it: **384 real buildings in 73 cities**, plus 66 computer halls underground. You see them from
@@ -394,12 +413,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 2540 achievements in 635 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 2760 achievements in 690 series.
 
-Every achievement and every feat has its own pixel art **icon**: 2558 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 2778 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 2558 achievement and feat icons](docs/img/traguardi.png)
+![The 2778 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 

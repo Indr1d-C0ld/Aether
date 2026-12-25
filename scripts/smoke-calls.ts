@@ -247,9 +247,9 @@ const bye = async (w: Bot) => { await w.dev({ beat: "congedo" }); return w.on("b
   let done = false, why = "";
   for (let t = 0; t < 8 && !done; t += 1) {
     const d = await a.dev({ fresh: true });
-    const j = d.m.day.jobs.find((x) => d.awake.includes(x.pid));
+    const up = d.m.day.jobs.filter((x) => d.awake.includes(x.pid)), j = up[t % (up.length || 1)];
     if (!j) { why = "nessuno sveglio"; continue; }
-    const mask = j.mask ?? (AIMS[j.aim].open && j.rule === "voce" ? "te" : MASK_IDS.find((k) => k !== "te" && MASKS[k].good.includes(j.aim))!);
+    const mask = j.mask ?? (AIMS[j.aim].open && j.rule === "voce" ? "te" : MASK_IDS.find((k) => k !== "te" && MASKS[k].good.includes(j.aim)) ?? "te");
     const q = await a.on("dial", { pid: j.pid, mask, aim: j.aim });
     if (!q.view?.call) { why = q.error ?? "muto"; continue; }
     await climb(a, j.step);

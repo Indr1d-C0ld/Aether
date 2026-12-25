@@ -131,7 +131,7 @@ Il calore resta l'attenzione a breve termine; i **capi d'accusa** sono il fascic
 - **Mandato**: Attenzionato (3 punti, trace +10%), Ricercato (6, trace +20%, indagini due volte più rapide),
   Mandato federale (9, trace +30%): al capo d'accusa successivo scatta l'**arresto**.
 - **Arresto** (anche a calore 100): custodia da 1 a 6 minuti o cauzione, multa del 20-40%, archivio sequestrato, un chip
-  montato perso una volta su due, CPU e modem −1, −5% XP, nuovo indirizzo; il fascicolo si chiude.
+  montato perso una volta su due, CPU e modem −1, −5% XP, nuovo indirizzo; il fascicolo si chiude. Dalla 0.52.0 il sequestro è provvisorio: vedi «Il processo».
 - **Indagini visibili**: nella scheda Gateway c'è il conto alla rovescia di ogni indagine aperta (6 minuti, 3 per banche,
   polizia e militari). È il tempo per tornare a cancellare i log sui relay.
 - **Bonifici verso il proprio conto**: massimo 25% del saldo, due per sessione; il denaro resta in transito e arriva solo
@@ -357,6 +357,23 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 **Misura** (`scripts/world-sim.ts`, sette giorni). 74 fatti al giorno su circa 600 nodi, il 29% dei sistemi ha una giornata particolare. Fare 29 stanze in un giorno, tutte da admin, rende circa 290 CR a stanza per il quadro, 50 per i documenti e, ai blu, 330 per le leve; ai rossi le leve costano. Il costo per il server è del 5% circa in più sul passare del tempo.
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
+
+## Il processo (0.52.0)
+
+**Perché.** L'arresto era il punto in cui il gioco smetteva: una mail, una multa, un'attesa. Era anche la perdita più pesante, e non c'era niente da fare. Ora è l'inizio di qualcosa: la pena resta quella di prima, ma il sequestro è provvisorio e si può vincere indietro.
+
+- **Mai peggio di prima.** Chi ignora la causa, o la perde, si ritrova esattamente con la perdita che avrebbe avuto senza tribunale. La multa dopo la condanna è piccola (il 6%, da 80 a 900 CR).
+- **Si vince leggendo.** `server/court-gen.ts` genera l'udienza da un seme: quattro frasi per testimone, al massimo una falsa, e un solo atto che la smentisce. Quale sia non esce mai dal server.
+- **Il silenzio è una mossa.** Chi dice la verità non va contestato: attaccarlo costa voti, lasciarlo andare ne porta.
+- **Niente di anonimo.** Giurati e testimoni sono abitanti di `crowd`, con il loro carattere: `TASTE` in `shared/court.ts` dice quali toni gradiscono.
+- **Funziona anche da soli.** Le memorie dei blu arrivano solo da altri giocatori e pesano poco; cause, giuria e causa celebre non hanno bisogno di nessuno.
+- **Tutto inventato.** Nessuna procedura reale, nessun consiglio legale. Far sparire un testimone è una mossa sporca del gioco, descritta solo per i suoi effetti.
+
+**Misura** (`scripts/court-sim.ts`). Chi legge tutto e si prepara vince dal 92 al 100% delle udienze, chi legge a metà dal 33 al 64%, chi parla e basta non più dell'1%, chi tira a caso fino all'8%.
+
+**I disegni.** Aula 480×212 in quattro stili, corridoio 480×176, trentuno figurine 24×24; ogni abito, giudice e toga si riconosce in aula. `smoke-court-art` lo controlla, sotto i 256 colori.
+
+**Lingue.** Una frase nota messa fra virgolette, o detta da qualcuno in coda a un'altra, ora si traduce da sola (`speech` in `client/src/i18n.ts`).
 
 ## Il furgone (0.51.0)
 
@@ -662,8 +679,8 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 2540 traguardi (2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
-in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..13.py` sono gli oggetti, `engine.py` luce,
+**Le icone dei traguardi (0.39.0).** 2760 traguardi (2540 nella 0.51.0, 2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..14.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
 - Le scritte dentro le icone non si traducono: solo numeri, sigle e nomi propri.
@@ -1107,7 +1124,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 25 dicembre 2026 (0.51.0).
+Aggiornato al 25 dicembre 2026 (0.52.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

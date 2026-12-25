@@ -7,6 +7,39 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.52.0",
+    date: "2026-12-25",
+    title: "Il processo",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "L'arresto non è più la fine della storia. Quello che ti portano via è sotto sequestro provvisorio, e hai sette giorni per farti processare nella nuova scheda «Tribunale». Con l'assoluzione torna tutto.",
+      "In aula chi testimonia dice quattro cose, e a volte una è falsa. Nel fascicolo c'è un atto che la smentisce: basta leggere bene e contestare al momento giusto. Chi dice la verità, invece, va lasciato in pace.",
+      "In giuria siedono sette abitanti della città, ognuno con il suo carattere: con qualcuno funzionano i fatti, con qualcuno una battuta. Ne servono quattro dalla tua parte.",
+      "Nove persone con la toga possono affiancarti, ognuna con una mossa sua. Otto giudici, ognuno con le sue manie. E otto abiti, perché in aula ti guardano anche quelli.",
+      "Prima dell'udienza ci si prepara: l'elenco di chi testimonia, una perizia, due domande in giro sulla giuria, una persona amica che parla bene di te.",
+      "Se non ti va di rischiare puoi firmare un accordo. Se va male restano la multa, i lavori utili o il ricorso.",
+      "Ogni giorno ci sono tre cause degli abitanti, da difendere o da accusare, e un posto in giuria. Ogni settimana c'è una causa celebre uguale per tutti, con la sua classifica.",
+      "Chi gioca blu può depositare una memoria contro chi è sotto processo. Se la Corte gli dà ragione, incassa.",
+      "I traguardi nuovi sono 220, ognuno con la sua icona: in tutto sono 2760.",
+      "In inglese le frasi dette a voce, fra virgolette, ora sono tradotte sempre per intero.",
+    ],
+    en: {
+      title: "The Trial",
+      items: [
+        "An arrest is no longer the end of the story. Whatever they take from you is seized provisionally, and you have seven days to stand trial in the new Court tab. With an acquittal, everything comes back.",
+        "Each witness says four things, and sometimes one of them is false. The file holds an exhibit that disproves it: read carefully and object at the right moment. Honest witnesses are best left alone.",
+        "The jury is seven residents of the city, each with their own temper: facts work on some, a joke works on others. You need four of them on your side.",
+        "Nine lawyers can stand beside you, each with a move of their own. There are eight judges, each with their quirks. And eight outfits, because the jury looks at those too.",
+        "You prepare before the hearing: the witness list, an expert report, a few questions around town about the jury, a friend to speak well of you.",
+        "If you'd rather not risk it, you can sign a deal. If it goes badly, you can pay the fine, do community service or appeal.",
+        "Every day brings three residents' cases, to defend or to prosecute, and a seat on a jury. Every week there's a famous case, the same for everyone, with its own leaderboard.",
+        "Blue players can file a brief against anyone standing trial. If the Court agrees with them, they get paid.",
+        "There are 220 new achievements, each with its own icon: 2760 in all.",
+        "In English, lines spoken aloud in quotation marks are now always translated in full.",
+      ],
+    },
+  },
+  {
     v: "0.51.0",
     date: "2026-12-25",
     title: "Il furgone",

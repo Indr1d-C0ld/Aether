@@ -38,6 +38,7 @@ const { DRESS_IDS, TOOL_IDS } = await import("../shared/site.ts");
 const AG = await import("../shared/agency.ts");
 const OA = await import("../shared/onair.ts");
 const CE = await import("../shared/calls.ts");
+const TB = await import("../shared/court.ts");
 const FG = await import("../shared/van.ts");
 const LG = await import("../shared/loners.ts");
 const { tailBot, stakePlan } = await import("../shared/agency-play.ts");
@@ -56,7 +57,7 @@ const { autoPlan } = await import("../shared/rooms.ts");
 const dir = mkdtempSync(join(tmpdir(), "aether-fuzz-"));
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
 const world = installWorld(game, () => {});
-const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, away } = world;
+const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, away } = world;
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts", "world.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -66,7 +67,7 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
+const mods = ["court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -82,6 +83,7 @@ const agencyCmds = ["view", "file", "take", "take", "take", "cold", "coffee", "g
 const onairCmds = ["view", "discs", "open", "open", "sign", "raid", "raid", "cell", "cell", "fill", "fill", "copy", "power", "power", "prudence", "move", "decoy", "lookout", "kit", "short", "relay", "setup", "box", "check", "check", "prepare", "prepare", "prepare", "letter", "letter", "letter", "guest", "guest", "disc", "disc", "rival", "rival", "live", "live", "liveEnd", "liveEnd", "liveQuit"];
 const vanCmds = ["view", "open", "drive", "drive", "drive", "driveEnd", "driveEnd", "driveQuit", "easy", "easy", "easy", "card", "card", "tow", "job", "job", "job", "fuel", "fuel", "fix", "wash", "paint", "sign", "name", "buyMod", "buyMod", "place", "place", "pull", "buyVan", "switch", "stake", "stake", "stake"];
 const loneCmds = ["view", "buy", "sub", "read", "lead", "air", "ana", "ad", "ad", "knock", "knock", "topic", "topic", "sell", "sell", "job", "sheet", "proof", "hint", "dun", "dun", "dun", "trick"];
+const courtCmds = ["view", "suit", "duty", "memo", "memo", "take", "take", "take", "prep", "prep", "prep", "prep", "start", "start", "start", "start", "pick", "plea", "plea", "appealCase", "close", "close", "quit", "next", "pass", "power", "boh"];
 const callsCmds = ["view", "open", "easy", "dial", "dial", "dial", "say", "say", "say", "say", "say", "say", "fact", "fact", "ask", "ask", "ask", "hint", "bye", "ring", "ring", "ring", "tap", "tap", "learn", "kit", "setup", "shift", "shift", "shiftEnd", "shiftEnd", "shiftQuit"];
 const benchCmds = ["view", "take", "take", "take", "drop", "week", "buy", "buy", "haggle", "dump", "sell", "sell", "give", "scrap", "use", "tool", "gear", "part", "part", "setup", "sign", "paint", "mod", "thing", "power", "power", "drain", "heat", "look", "look", "probe", "probe", "probe", "fix", "fix", "fix", "fix", "close", "close", "close"];
 const phoneCmds = ["view", "feed", "feed", "who", "post", "like", "like", "say", "say", "follow", "look", "look", "accuse", "decide", "decide", "cam", "shoot", "shoot", "shoot", "caps", "hang", "hang", "unhang", "drop", "give", "enter", "solve", "solve", "help", "answer", "answer", "answer", "read", "load", "buy", "dev"];
@@ -492,6 +494,25 @@ for (let i = 0; i < steps; i += 1) {
     p.n = odd() || !v.issues.length ? pick(nasty) : pick(v.issues).n, p.i = odd() ? pick(nasty) : Math.floor(rnd() * 4), p.way = odd() ? pick(nasty) : pick([...LG.WAY_IDS, "out"]), p.sense = odd() ? pick(nasty) : pick(FG.SENSE_IDS), p.how = odd() ? pick(nasty) : pick(Object.keys(LG.ANGLES));
     const w = pick(v.who);
     p.who = odd() ? pick(nasty) : w.id, p.id = odd() ? pick(nasty) : p.cmd === "topic" ? pick(w.topics).id : p.cmd === "sell" ? (v.tales.length ? pick(v.tales).id : "x") : v.jobs.length ? pick(v.jobs).id : "x";
+  }
+  if (act === "court" && rnd() < 0.94) {
+    const odd = () => rnd() < 0.05;
+    const v = court.view(a), me = court.state.me[a.id]!;
+    p.cmd = pick(courtCmds);
+    delete p.dev;
+    if (v.verdict && rnd() < 0.6) p.cmd = v.verdict.pick ? pick(["pick", "pick", "appealCase"]) : "close";
+    if (v.hearing && rnd() < 0.95) p.cmd = v.hearing.closing ? "closing" : v.hearing.stand?.done ? "next" : pick(["press", "object", "object", "object", "pass", "appeal", "power"]);
+    const all = [...(v.own ? [v.own] : []), ...v.docket, v.week.c], c = pick(all);
+    p.id = odd() ? pick(nasty) : p.cmd === "suit" ? pick(TB.SUIT_IDS) : p.cmd === "memo" ? (v.rivals.length ? pick(v.rivals).id : "x") : p.cmd === "pick" ? pick(["multa", "servizio"]) : c.id;
+    p.side = odd() ? pick(nasty) : pick(["difesa", "accusa"]), p.do = odd() ? pick(nasty) : p.cmd === "plea" ? pick(["alza", "firma"]) : pick(TB.PREP_IDS);
+    p.pid = odd() || !c.friends.length ? pick(nasty) : pick(c.friends).id, p.lawyer = odd() ? pick(nasty) : pick(TB.LAWYER_IDS), p.tone = odd() ? pick(nasty) : pick(TB.TONE_IDS);
+    p.yes = odd() ? pick(nasty) : rnd() < 0.5, p.i = odd() ? pick(nasty) : Math.floor(rnd() * (p.cmd === "prep" ? 7 : 4)), p.doc = odd() || !v.hearing ? pick(nasty) : pick(v.hearing.docs).id;
+    if (rnd() < 0.05) me.day.d -= 1;
+    if (rnd() < 0.05) me.week.n -= 1;
+    if (rnd() < 0.05) me.book.won += 3;
+    if (rnd() < 0.08 && !me.own) game.charge(a, "accesso abusivo", 2, "fuzz", rnd() < 0.5), game.arrest(a, "fuzz"), (a.jailUntil = 0);
+    if (rnd() < 0.02 && me.own) me.own.until = 0;
+    if (rnd() < 0.03 && me.service) me.service.until = 0;
   }
   if (act === "calls" && rnd() < 0.94) {
     const odd = () => rnd() < 0.05;

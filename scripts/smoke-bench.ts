@@ -124,7 +124,7 @@ const b = await bot("Vite", "blue");
   v = await a.see();
   check("la fila si vede dalla scheda, senza aprirla", await a.soon((m) => m.bench?.offers === JOBS_DAY), JSON.stringify(a.state().me.bench));
   check("ogni cliente ha un volto, un mestiere, una città e qualcosa da dire", v.offers.every((o) => o.who.face.id && o.who.trade && o.who.city && o.text.length > 20 && o.symptom && o.pay > 0), JSON.stringify(v.offers[0]));
-  check("i primi lavori hanno un guasto solo", (await Promise.all(v.offers.slice(0, 1).map(async (o) => { await a.bn("take", { id: o.id }); return Object.keys((await a.dev()).truth[0]!.st).length; }))).every((n) => n === 1));
+  check("i primi lavori hanno un guasto solo, o un corto con il suo fusibile", (await Promise.all(v.offers.slice(0, 1).map(async (o) => { await a.bn("take", { id: o.id }); const st = Object.values((await a.dev()).truth[0]!.st); return st.length === 1 || (st.length === 2 && st.includes("corto") && st.includes("aperto")); }))).every(Boolean));
   const w = await a.see();
   check("il lavoro passa dalla fila al banco", w.jobs.length === 1 && w.offers.length === JOBS_DAY - 1 && w.takenToday === 1 && (await a.count("take")));
   check("il lavoro si può restituire com'era", (await a.bn("drop", { id: w.jobs[0]!.id })).ok && !(await a.see()).jobs.length);

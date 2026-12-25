@@ -169,6 +169,30 @@ function row(s: string): string | null {
 }
 
 const memo = new Map<string, string | null>();
+/** Tutta fra virgolette, dalla prima all'ultima lettera: «…», anche con altre virgolette dentro. */
+const quoted = (s: string) => {
+  if (s[0] !== "«" || !s.endsWith("»")) return false;
+  let deep = 0;
+  for (let i = 0; i < s.length; i += 1) {
+    if (s[i] === "«") deep += 1;
+    else if (s[i] === "»" && (deep -= 1) === 0) return i === s.length - 1;
+  }
+  return false;
+};
+/** Una frase nota detta a voce («…»), o in coda a un'altra («… Gemma Sospiri: «…»»): si traduce quello che sta fra le virgolette. */
+function speech(s: string): string | null {
+  if (!s.endsWith("»") || exact.has(s)) return null;
+  if (quoted(s)) {
+    for (const { p } of patternsFor(s)) if (/^[“"].*[”"]$/s.test(p.to) && p.to.replace(/\{\d+\}|[^a-z]/gi, "").length > 11) return null; // c'è un modello fatto apposta
+    const inner = translate(s.slice(1, -1).trim());
+    return inner === null ? null : `“${inner.replace(/“([^“”]*)”/g, "‘$1’")}”`;
+  }
+  const m = /^(.+[.!?…»]) (\p{Lu}[\p{L}']+(?: \p{Lu}[\p{L}']+)+): («.+»)$/su.exec(s);
+  if (!m || !quoted(m[3]!)) return null;
+  const a = translate(m[1]!), b = translate(m[3]!);
+  return a === null || b === null ? null : `${a} ${m[2]}: ${b}`;
+}
+
 /**
  * Traduce una frase intera; se non c'è, un testo lungo si traduce a righe e poi a periodi (la posta e le notizie
  * del server sono fatte di pezzi messi insieme). null se non si traduce niente.
@@ -176,7 +200,7 @@ const memo = new Map<string, string | null>();
 function translate(s: string): string | null {
   const hit = memo.get(s);
   if (hit !== undefined) return hit;
-  let out = list(s) ?? row(s) ?? lookup(s);
+  let out = speech(s) ?? list(s) ?? row(s) ?? lookup(s);
   // una riga d'elenco: «3. Prima di staccare…», «- …», «· …»
   const item = out === null ? /^(\d+[.)]|[-•·*])(\s+)(.+)$/s.exec(s) : null;
   if (item) {

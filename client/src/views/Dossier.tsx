@@ -246,7 +246,7 @@ export function JailScreen({ ctx }: { ctx: DeckCtx }) {
             sequestrato, l'archivio pure, e te ne hanno assegnato uno nuovo.
           </p>
           <p className="dim" style={{ margin: 0 }}>
-            I dettagli sono nella posta. Puoi aspettare, oppure pagare la cauzione.
+            I dettagli sono nella posta. Puoi aspettare, oppure pagare la cauzione. Il sequestro è provvisorio: quando esci hai sette giorni per farti processare, nella scheda Tribunale.
           </p>
           <button className="btn primary" disabled={me.credits < me.bail} onClick={() => void net.do("payBail")}>
             Paga la cauzione · {fmtCr(me.bail)}

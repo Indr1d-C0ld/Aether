@@ -1368,10 +1368,13 @@ export class Game {
 
   // ------------------------------------------------------------ giustizia
 
-  charge(agent: Agent, text: string, severity: number, where: string) {
+  /** framed: la colpa è di qualcun altro. Lo sa solo il tribunale (server/court.ts), e solo dopo il verdetto. */
+  charge(agent: Agent, text: string, severity: number, where: string, framed = false) {
     if (agent.npc) return;
     const before = warrantLevel(agent.charges);
-    agent.charges = [...agent.charges, { id: uid("ch"), text, severity, at: now(), where }].slice(-12);
+    const id = uid("ch");
+    agent.charges = [...agent.charges, { id, text, severity, at: now(), where }].slice(-12);
+    if (framed) this.onFramed?.(agent, id);
     this.touch("agent", agent.id);
     this.dirty.add(agent.id);
     if (before >= 3) {
@@ -1410,7 +1413,10 @@ export class Game {
     const secs = Math.round(jailSeconds(agent.charges, agent.arrests) * this.num("jailMult"));
     agent.counters.bail = Math.round(bailCost(agent.charges, agent.arrests) * this.num("bailMult"));
     agent.credits -= fine;
-    const seized = agent.storage.length;
+    const files = agent.storage;
+    const seized = files.length;
+    const was = { cpu: agent.hw.cpu, modem: agent.hw.modem };
+    const accused = agent.charges;
     agent.storage = [];
     let lost: Item | null = null;
     if (agent.chips.length && Math.random() < 0.5) lost = agent.chips.splice(Math.floor(Math.random() * agent.chips.length), 1)[0]!;
@@ -1433,8 +1439,9 @@ export class Game {
       agent,
       "TRIBUNALE DI MERIDIA",
       "Sei in arresto",
-      `Motivo dell'arresto: ${reason}.\n${list ? `\nCapi d'accusa contestati:\n${list}\n` : ""}\nCustodia: ${secs} secondi, salvo cauzione.\nMulta: ${fmtCr(fine)}. Gateway ${old} sequestrato, con ${seized} file${lost ? ` e il chip «${lost.name}»` : ""}. CPU e modem degradati.\n\nNuovo indirizzo assegnato: ${agent.gatewayIp}. Il fascicolo è chiuso: riparti pulito, ma ti ricorderemo.`,
+      `Motivo dell'arresto: ${reason}.\n${list ? `\nCapi d'accusa contestati:\n${list}\n` : ""}\nCustodia: ${secs} secondi, salvo cauzione.\nMulta: ${fmtCr(fine)}. Gateway ${old} sequestrato, con ${seized} file${lost ? ` e il chip «${lost.name}»` : ""}. CPU e modem degradati.\n\nNuovo indirizzo assegnato: ${agent.gatewayIp}. Il fascicolo è chiuso: riparti pulito, ma ti ricorderemo.\n\nIl sequestro è provvisorio: hai sette giorni per farti processare nella scheda Tribunale. Con un'assoluzione torna tutto.`,
     );
+    this.onArrest?.(agent, { reason, charges: accused, credits: fine, files, chip: lost, cpu: was.cpu - agent.hw.cpu, modem: was.modem - agent.hw.modem });
     this.out.toast(agent.id, "ARRESTATO.", "bad");
     this.feed(`LUMEN NEWS · Arrestato l'hacker noto come «${agent.handle}»: ${reason}.`, agent.faction === "red" ? "blue" : "red");
     this.addFame(agent, 6);
@@ -2802,7 +2809,7 @@ export class Game {
     const suspect = this.agentByIp(ip);
     if (!suspect) return;
     this.addHeat(suspect, 20, `la Guardia del Reticolo ti attribuisce l'intrusione a ${node.org}`);
-    if (suspect.jailUntil <= now()) this.charge(suspect, inc.grave ? "frode bancaria" : "accesso abusivo a sistema informatico", inc.grave ? 3 : 1, node.kind === "gateway" ? "gateway privato" : node.org);
+    if (suspect.jailUntil <= now()) this.charge(suspect, inc.grave ? "frode bancaria" : "accesso abusivo a sistema informatico", inc.grave ? 3 : 1, node.kind === "gateway" ? "gateway privato" : node.org, suspect.id !== inc.actorId);
     if (!suspect.npc) {
       this.mail(
         suspect,
@@ -2984,6 +2991,7 @@ export class Game {
       onair: this.onairPulse?.(a) ?? null,
       calls: this.callsPulse?.(a) ?? null,
       van: this.vanPulse?.(a) ?? null,
+      court: this.courtPulse?.(a) ?? null,
       lone: this.lonePulse?.(a) ?? null,
       radio: this.radioPulse?.(a) ?? null,
       cooldowns: a.cooldowns ?? {},
@@ -3581,6 +3589,9 @@ export class Game {
   benchPulse: ((agent: Agent) => import("../shared/bench.ts").BenchPulse) | null = null;
   onairPulse: ((agent: Agent) => import("../shared/onair.ts").OnAirPulse) | null = null;
   lonePulse: ((agent: Agent) => import("../shared/loners.ts").LonePulse) | null = null;
+  courtPulse: ((agent: Agent) => import("../shared/court.ts").CourtPulse) | null = null;
+  onArrest: ((agent: Agent, x: { reason: string; charges: Charge[]; credits: number; files: StoredFile[]; chip: Item | null; cpu: number; modem: number }) => void) | null = null;
+  onFramed: ((agent: Agent, chargeId: string) => void) | null = null;
   vanPulse: ((agent: Agent) => import("../shared/van.ts").VanPulse) | null = null;
   callsPulse: ((agent: Agent) => import("../shared/calls.ts").CallsPulse) | null = null;
   agencyPulse: ((agent: Agent) => import("../shared/agency.ts").AgencyPulse | null) | null = null;
@@ -4742,7 +4753,7 @@ export class Game {
         if (!ok) fail = !forged ? "nel log non c'è un accesso falsificato dal suo gateway" : "nel log ci sono ancora righe che portano a te";
         if (ok && victim) {
           this.addHeat(victim, 22, `prove a tuo carico in ${node.org}`);
-          if (victim.jailUntil <= now()) this.charge(victim, "accesso abusivo a sistema informatico", 2, node.org);
+          if (victim.jailUntil <= now()) this.charge(victim, "accesso abusivo a sistema informatico", 2, node.org, true);
           agent.ethics = clamp(agent.ethics - 8, -100, 100);
           if (!victim.npc) this.mail(victim, "GUARDIA DEL RETICOLO", `Indagato · ${node.org}`, `Il log di ${node.org} mostra un accesso dal tuo gateway ${victim.gatewayIp}. Calore +22.`);
           agent.stats.sabotage += 2;
