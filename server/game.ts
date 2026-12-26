@@ -2996,6 +2996,7 @@ export class Game {
       alias: this.aliasPulse?.(a) ?? null,
       ledger: this.ledgerPulse?.(a) ?? null,
       sky: this.skyPulse?.(a) ?? null,
+      orbit: this.orbPulse?.(a) ?? null!,
       lone: this.lonePulse?.(a) ?? null,
       radio: this.radioPulse?.(a) ?? null,
       cooldowns: a.cooldowns ?? {},
@@ -3628,6 +3629,7 @@ export class Game {
     op: (op: Op, agent: Agent) => void;
     end: (op: Op, agent: Agent, how: "clean" | "caught" | "burned") => void;
   } | null = null;
+  orbPulse: ((agent: Agent) => import("../shared/orbit.ts").OrbPulse) | null = null;
   skyPulse: ((agent: Agent) => import("../shared/sky.ts").SkyPulse) | null = null;
   ledgerPulse: ((agent: Agent) => import("../shared/ledger.ts").LedgerPulse) | null = null;
   onPulse: (() => void)[] = [];

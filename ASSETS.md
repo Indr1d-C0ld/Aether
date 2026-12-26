@@ -33,7 +33,7 @@ Palette di riferimento (da `client/src/styles.css`):
 | `npc/nyx.png`, `npc/kite.png`, `npc/moth.png`, `npc/razor.png`, `npc/warden-sable.png`, `npc/iris.png`, `npc/hound.png` | 64×64 (mostrate a 24) | create_image_pixflux | Ritratti a mezzo busto: hacker rossi con occhiali a specchio, cappuccio, impianti; analisti blu con cuffie e visori |
 | `people/p001.png` … `people/p100.png` | 64×64 | create_image_pixflux | Foto tessera dei cento cittadini dello schedario (prompt da `scripts/people-jobs.ts`) |
 | `crowd/c001.png` … `crowd/c365.png` | 64×64 | `scripts/faces/build.py` | Ritratti degli abitanti, ricavati dalle foto tessera: nessuna generazione PixelLab in più |
-| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 3324 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
+| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 3484 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
 
 ## I ritratti degli abitanti
 
@@ -91,6 +91,8 @@ Le identità (0.53.0) sono disegnate dal codice: `client/src/alias-art.ts` (came
 Il registro (0.54.0) è disegnato dal codice: `client/src/ledger-art.ts` (sala, quattordici strumenti, nastro, taratura) e `client/src/land-mask.ts` (le terre emerse); le icone dei 140 traguardi stanno in `scripts/badges/things16.py`. Comandi: `node scripts/scenes.ts sala 480 …`, `gauge 84 …`, `tape 480 …`, `fork 320 …`.
 
 Il meteo (0.55.0) è disegnato dal codice: `client/src/sky-dome.ts` (il cielo, le nuvole e i fenomeni), `client/src/sky-art.ts` (terrazza, strumenti, carta, campi, figurine) e `client/src/sky-map.ts` (il tempo sulla mappa); le icone dei 188 traguardi stanno in `scripts/badges/things17.py`. Comandi: `node scripts/sky-shots.ts <file> nuvole 1 10`, `fenomeni 1 10`, `cielo …`.
+
+Le orbite (0.56.0) sono disegnate dal codice: `client/src/orbit-dome.ts` (tetto, cupola, attrezzi, stazioni, tavolo dei numeri), `client/src/orbit-pic.ts` (nuvole, posti dall'alto, carta del mondo) e `client/src/orbit-art.ts` (satelliti, cartoline, Belvedere); le icone dei 160 traguardi stanno in `scripts/badges/things18.py`. Quadri di prova: `node scripts/orbit-shots.ts <file> …`, con le scene di `scripts/orbit-scene.ts`.
 
 La stanza della pagina Oggi (0.48.0) è disegnata dal codice: `client/src/home-art.ts` per la stanza e i trentatré arredi, `client/src/today-icons.ts` per le ventiquattro icone di attività e umori. Comandi: `node scripts/scenes.ts home …` e `giorno …`.
 

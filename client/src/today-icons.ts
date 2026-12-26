@@ -8,6 +8,8 @@ export const TI = 26;
 const EMPTY = 0xff000001;
 type D = (s: Pix) => void;
 const AREA: Record<AreaId, D> = {
+  // un satellite sopra il bordo della Terra
+  orbite: (s) => { s.disc(13, 34, 17, 14, "#4a9aff"), s.disc(13, 35, 16, 14, "#1e5a9a"), s.disc(8, 24, 4, 2, "#4a9450"), s.disc(18, 23, 3, 1, "#4a9450"); s.p(2, 7, 8, 7, "#c8ccd8"), s.p(3, 8, 6, 5, "#2a5ac0"), s.p(16, 7, 8, 7, "#c8ccd8"), s.p(17, 8, 6, 5, "#2a5ac0"), s.p(5, 8, 1, 5, "#8ab0ff"), s.p(20, 8, 1, 5, "#8ab0ff"), s.p(9, 10, 8, 1, "#a8b0c0"), s.p(11, 5, 5, 10, "#d89a34"), s.p(11, 5, 2, 10, "#ffd890"), s.p(12, 3, 3, 2, "#e8ecf4"), s.p(13, 15, 1, 3, "#e8ecf4"), s.p(11, 18, 5, 1, "#8affd0"); },
   // il sole dietro la nuvola, e due gocce
   cielo: (s) => { for (let i = 0; i < 8; i += 1) { const a = i * 0.785; s.line(9 + Math.cos(a) * 6, 9 + Math.sin(a) * 6, 9 + Math.cos(a) * 8, 9 + Math.sin(a) * 8, "#ffb42a"); } s.disc(9, 9, 5, 5, "#ffd23d"), s.disc(8, 8, 2, 2, "#fff4b8"); sculpt(s, [{ x: 11, y: 16, rx: 5, ry: 4, c: "#dfe8f4" }, { x: 17, y: 14, rx: 5.4, ry: 5.4, z: 2, c: "#f4f8ff" }, { x: 21, y: 17, rx: 3.4, ry: 3, c: "#c8d4e8" }], { line: 0.3 }), s.p(8, 18, 16, 2, "#a8b8d0"); for (const [x, y] of [[11, 21], [16, 22], [21, 21]] as const) s.p(x, y, 1, 3, "#5ac0ff"), s.dot(x, y, "#c8f0ff"); },
   // un server con una porta socchiusa e la luce che esce

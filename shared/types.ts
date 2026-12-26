@@ -93,6 +93,7 @@ export type AgentView = {
   van: import("./van.ts").VanPulse; // il furgone: lavori in mano, se è in viaggio, se qualcosa aspetta
   court: import("./court.ts").CourtPulse; // il tribunale: una causa tua che aspetta, un'udienza a metà
   alias: import("./alias.ts").AliasPulse; // le identità: chi sei fuori di casa, e se un nome sta bruciando
+  orbit: import("./orbit.ts").OrbPulse; // il cielo sopra: chi passa adesso, che cosa aspetta una risposta, quale stazione parla
   sky: import("./sky.ts").SkyPulse; // il meteo: allerte in corso, previsioni richieste, strumenti guasti, il tempo dove si è
   ledger: import("./ledger.ts").LedgerPulse; // il registro: un bollettino da leggere, una scommessa vinta, strumenti da tarare
   calls: import("./calls.ts").CallsPulse; // il centralino: quante spie accese, e se qualcuno ascolta

@@ -626,6 +626,48 @@ me:greedy = umb 0 -2 *.9; tag 7 9 *.5 | umb:red -4 -2 *.8; coins 7 7 *.55 | mask
 me:saying = frogl 0 0 *.95 | moon -6 -5 *.6; sun:red 6 5 *.65 | scroll 0 2 *.95; sun 0 0 *.4 | owl 0 1 *.9; bub 9 -10 *.45
 me:sayok = frogl -4 3 *.8; check 8 -8 *.5 | scales 0 1 *.95; frogl 0 -9 *.4 | chart 0 2 *.95; frogl 6 -7 *.45 | frogl 0 3 *.9; crown 0 -12 *.5
 # fine meteo
+# le orbite
+ob:open = satl 0 0 *.95 | house 0 6 *.8; satl 5 -8 *.6 | house:slate -4 6 *.7; quad 6 -5 *.65 | laurel; satl:gold 0 -1 *.7
+ob:gear = quad 0 0 *.95 | spir 0 0 *.95 | toolbox 0 5 *.8; quad 0 -8 *.6 | dish 0 0 *.95; crown 0 -13 *.45
+ob:book = reel 0 0 *.95 | cal 0 0 *.95; satl 0 3 *.5 | reelt 0 3 *.9; satl 0 -10 *.45 | deskb 0 4 *.85; reel 8 -8 *.5
+ob:auto = reel 0 2 *.85; zzz 9 -9 *.5 | moon -6 -5 *.65; reel 5 5 *.65 | reelt 0 1 *.95; star 9 -9 *.45 | owl -3 1 *.85; reel 8 8 *.45
+ob:catch = pdom 0 0 *.95 | hand:skin/grab 0 5 *.8; quad 0 -6 *.7 | wfal 0 0 *.95 | pdom:gold 0 0 *.85; star 9 9 *.5
+ob:clean = wfal 0 0 *.85; check 9 9 *.5 | wfal:cyan 0 0 *.95 | ear 0 0 *.9; wfal 8 7 *.45 | wfal:gold 0 0 *.85; crown 0 -14 *.45
+ob:best = gauge 0 2 *.95 | gauge 0 3 *.85; satl 0 -9 *.5 | thermt -5 0 *.85; wfal 6 3 *.6 | rosette 0 0 *.95; satl 0 -3 *.45
+ob:zenith = person 0 6 *.8; satl 0 -9 *.55 | bandaid 0 8 *.7; satl 0 -6 *.65 | tower 0 6 *.7; satl 0 -10 *.5 | umb 0 6 *.8; satl:red 0 -9 *.55
+ob:dark = moon -5 -4 *.75; satl 6 6 *.55 | lamp 0 3 *.85; satl 5 -8 *.5 | star -7 -7 *.5; star 8 -4 *.4; quad 0 5 *.7 | owl 0 1 *.9; satl 8 -9 *.45
+ob:snow = tv 0 1 *.9; snow 0 1 *.5 | snow 0 0 *.9; ear 0 0 *.5 | wfal:grey 0 0 *.95 | crystal 0 2 *.95; snow 0 -2 *.45
+ob:sat:* = qsls 0 0 *.95 | album 0 1 *.95; satl 0 0 *.5 | qsls -4 -5 *.7; qsls:gold 4 5 *.7 | qsls:gold 0 2 *.9; laurel 0 0
+ob:kind:* = satl -6 -5 *.6; satl:red 6 6 *.6 | satl -8 6 *.5; satl:green 0 -8 *.5; satl:pink 8 6 *.5 | belvd 0 0 *.8; ask 10 -10 *.45 | orbit 0 0 *.95; satl 0 0 *.4
+ob:city:* = suitc 0 5 *.8; quad 0 -7 *.6 | city 0 6 *.8; satl 0 -9 *.55 | map 0 2 *.95; satl 0 -4 *.5 | globe 0 1 *.9; satl:gold 9 -9 *.5
+ob:eye = eye 0 3 *.85; star 7 -9 *.5 | binoc 0 3 *.9; star 0 -10 *.45 | deskb -3 5 *.8; satl 7 -8 *.5 | eye:gold 0 2 *.95; satl 0 -10 *.45
+ob:office = photo 0 1 *.95; cloud 0 0 *.5 | frame 0 0 *.95; cloud 0 0 *.55 | cart 0 5 *.85; cloud 0 -8 *.6 | cam 0 5 *.85; cloud 0 -9 *.6
+ob:storm = cyclo 0 0 *.85; satl 9 -9 *.45 | frame 0 0 *.95; cyclo 0 0 *.5 | tag -5 7 *.6; cyclo:ice 4 -4 *.7 | cyclo:gold 0 0 *.95
+ob:build = strp 0 0 *.95 | strp:ok 0 0 *.95 | strp -4 -3 *.75; hourg 8 6 *.55 | coffee -5 6 *.6; strp:ok 4 -4 *.75
+ob:exact = lens 0 0 *.95 | strp:ok 0 0 *.8; lens 7 7 *.55 | abacus 0 0 *.95 | eye:gold 0 0 *.85; check 9 9 *.5
+ob:scene:* = map 0 0 *.95; pin 4 -6 *.55 | album 0 1 *.95; strp:ok 0 0 *.5 | bird 0 -4 *.75; strp:ok 0 8 *.55 | globe 0 0 *.95; lens 6 6 *.6
+ob:sold = strp:ok -3 -3 *.8; coin 8 8 *.55 | bills 0 7 *.75; strp:ok 0 -5 *.6 | paper 0 2 *.9; strp:ok 0 3 *.4 | sack 0 5 *.8; satl 0 -9 *.5
+ob:sell:avvisa = phone 0 4 *.85; eye 0 -9 *.5 | house 0 5 *.8; bub:! 6 -8 *.5 | shield 0 0 *.95; house 0 0 *.5 | house -6 6 *.6; heart 6 -5 *.65
+ob:sell:tieni = album 0 1 *.95; heart 0 0 *.45 | frame 0 0 *.95; strp:ok 0 0 *.5 | album 0 2 *.9; star 9 -9 *.45 | safe 0 1 *.9; strp:ok 0 -10 *.4
+ob:reply = mic 0 0 *.95 | headset 0 0 *.95; bub 0 0 *.45 | twop -5 5 *.6; satl 5 -7 *.6 | heart 0 2 *.9; satl:gold 0 -8 *.55
+ob:pal:* = crowdp:gold/red/cyan 0 6 *.8; satl 0 -9 *.5 | rolodex 0 2 *.9; satl 8 -9 *.45 | ringm 0 3 *.9; satl 0 -8 *.45 | globe 0 2 *.9; bub 8 -9 *.5
+ob:hear = bubx 0 0 *.95 | rhand 0 2 *.9; satl 7 -9 *.45 | ear -5 2 *.8; bubx 7 -5 *.5 | twop 0 3 *.9; satl 0 -10 *.45
+ob:hear:restituisci = mail 0 4 *.9; phone 0 -8 *.45 | twop 0 0 *.95 | curlc 0 2 *.95; heart 0 -9 *.45 | ribc 0 0 *.95; heart 0 0 *.4
+ob:talk = belvd 0 0 *.95 | belvd 0 -3 *.8; bub 8 8 *.5 | potplant -3 1 *.85; belvd 8 -8 *.45 | coffee 0 4 *.8; belvd 0 -9 *.5
+ob:crew = belvd:cyan 0 -3 *.8; ear 8 8 *.5 | key -3 3 *.8; belvd 7 -7 *.5 | belvd 0 4 *.75; zzz 7 -9 *.5 | badge 0 2 *.95; belvd 0 0 *.45
+ob:command = satl:dead 0 0 *.95 | kbd 0 7 *.8; satl:dead 0 -7 *.6 | letter 0 5 *.8; satl:dead 0 -8 *.55 | openbook 0 6 *.85; satl:dead 0 -7 *.55
+ob:worked = wrench -4 2 *.8; satl 6 -6 *.6 | bolt 0 0 *.8; satl:dead 7 -7 *.5 | aid 0 4 *.8; satl:dead 0 -9 *.55 | heart 0 2 *.95; satl 8 -9 *.45
+ob:wrongcmd = satl:dead -3 -2 *.8; xmark 8 8 *.5 | openbook 0 4 *.9; ask 0 -9 *.5 | clock 0 0 *.9; fire 0 -11 *.45 | orbit 0 0 *.95; xmark 0 0 *.5
+ob:woke:* = satl:gold 0 0 *.85; sparks 9 -9 *.5 | satl -6 -5 *.65; satl:green 6 6 *.65 | ghost 0 3 *.85; satl 0 -8 *.55 | sun 0 6 *.85; satl 0 -6 *.65
+ob:listen = swrad 0 0 *.95 | cari 0 0 *.95 | swrad:red 0 4 *.8; ask 0 -11 *.5 | moon -6 -7 *.6; swrad 3 5 *.75
+ob:st:* = cari -5 3 *.65; metr 7 0 *.6 | dialst 0 0 *.95 | metr 0 0 *.95 | swrad 0 4 *.8; note 0 -10 *.55
+ob:copy = padn 0 0 *.95 | pencil -5 -3 *.7; padn 5 3 *.7 | book 0 1 *.95; padn 0 0 *.4 | padn:gold 0 1 *.85; laurel 0 3
+ob:perfect = padn 0 0 *.85; check 9 9 *.5 | hand:skin -4 3 *.8; padn 7 -5 *.5 | quill -4 0 *.85; padn 7 6 *.5 | target 0 0 *.95; padn 0 0 *.4
+ob:page = doc 0 0 *.95; key 5 6 *.55 | lens -3 -3 *.8; doc 7 6 *.5 | openbook 0 3 *.9; key 0 -9 *.55 | book 0 1 *.95; key 0 0 *.5
+ob:read = cipher 0 0 *.95 | padn -5 -2 *.75; bub 7 6 *.55 | letter 0 4 *.9; eye 0 -9 *.55 | cipher 0 0 *.85; crown 0 -14 *.45
+ob:shift = swal 0 -3 *.8; hand:skin 0 11 *.5 | swal 0 2 *.8; arrow 0 -11 *.5 | moon -7 -7 *.55; swal 3 3 *.8 | cal:30 0 2 *.9; swal 6 -8 *.55
+ob:memory = tape 0 0 *.95 | reel 0 3 *.85; swal 0 -9 *.5 | tape:blue 0 5 *.75; heart 0 -8 *.6 | tape:gold 0 3 *.85; swal 0 -9 *.55
+# fine orbite
 
 # le identità
 id:new = namet | bizc | idc -5 -4 *.7; idc:red 5 5 *.7 | crowdp:gold/red/cyan 0 1 *.95
@@ -905,5 +947,7 @@ legend = cased:gold; sparks
 jail = cellb; kbd 0 7 *.75
 hound = dog 0 3 *.95; sherl 0 -9 *.75
 wall = wall; shield:blue 0 1 *.8
+swallow = swal 0 0 *.95
+ninth = scroll 0 2 *.95; swal 0 -4 *.55
 archivist = books -1 -1; floppy 7 7 *.6
 """

@@ -42,7 +42,7 @@ const SITE: Record<ToolId, [x: number, y: number, h: number]> = {
 export const tettoSpot = (k: ToolId): Spot => { const [x, y, h] = SITE[k]; return { x: x - 17, y: y - h, w: 34, h: h + 4 }; };
 export type TettoTool = { id: ToolId; bad: TroubleId | null };
 export type TettoView = { city: string; hour: number; sun: number; moon: number; air: Air; seed: number; tools: TettoTool[]; probe: boolean; kp: number };
-const CLOUDY: Record<Weather, CloudId> = { sereno: "limpido", nuvole: "cumuli", pioggia: "nembostrati", temporale: "rotore", neve: "nembostrati", nebbia: "strati", vento: "lenticolari", afa: "cirri" };
+export const CLOUDY: Record<Weather, CloudId> = { sereno: "limpido", nuvole: "cumuli", pioggia: "nembostrati", temporale: "rotore", neve: "nembostrati", nebbia: "strati", vento: "lenticolari", afa: "cirri" };
 
 function deck(d: Dome, v: TettoView) {
   const { s, W, H, sky } = d, on = sky.night > 0.3, wood = "#a8805a", wet = v.air.w === "pioggia" || v.air.w === "temporale";

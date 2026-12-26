@@ -553,6 +553,8 @@ export function installSky(game: Game, w: { crowd: ReturnType<typeof installCrow
       if (worldDirty) (worldDirty = false), game.store.put("sky", "world", world);
     },
     meOf, view, world, scan,
+    /** Fotografie dall'alto: per qualche ora le previsioni di chi le ha prese migliorano (server/orbit.ts). */
+    refresh(a: AgentDoc, h: number) { const m = meOf(a); m.fresh = Math.min(Math.max(m.fresh, now()) + h * H, now() + 48 * H), dirty.add(a.id); },
     /** Le allerte che contano per la pagina di oggi. */
     alertsNow: () => world.alerts,
     eyes,

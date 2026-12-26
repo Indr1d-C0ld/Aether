@@ -329,6 +329,8 @@ export const FEATS: FeatDef[] = [
   { id: "jail", name: "Sette anni senza tastiera", desc: "Fatti arrestare. Succede ai migliori.", fame: 15 },
   { id: "hound", name: "Segugio", desc: "Cinque attribuzioni riuscite.", fame: 35, faction: "blue" },
   { id: "wall", name: "Il muro", desc: "Tre intrusi presi con il contro-trace.", fame: 40, faction: "blue" },
+  { id: "swallow", name: "Non risulta", desc: "Scoperto di chi parlano i numeri.", fame: 25 },
+  { id: "ninth", name: "Un nome in fondo all'elenco", desc: "Letti tutti i foglietti, e fatto il proprio turno.", fame: 35 },
   { id: "archivist", name: "Archivista", desc: "Cinque fra ripristini, recuperi e storni.", fame: 30, faction: "blue" },
 ];
 

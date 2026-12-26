@@ -41,6 +41,7 @@ const CE = await import("../shared/calls.ts");
 const TB = await import("../shared/court.ts");
 const ID = await import("../shared/alias.ts");
 const SK = await import("../shared/sky.ts");
+const OB = await import("../shared/orbit.ts");
 const RG = await import("../shared/ledger.ts");
 const FG = await import("../shared/van.ts");
 const LG = await import("../shared/loners.ts");
@@ -60,7 +61,7 @@ const { autoPlan } = await import("../shared/rooms.ts");
 const dir = mkdtempSync(join(tmpdir(), "aether-fuzz-"));
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
 const world = installWorld(game, () => {});
-const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, ledger, sky, away } = world;
+const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, ledger, sky, orbit, away } = world;
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts", "world.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -70,7 +71,7 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["sky", "sky", "sky", "sky", "ledger", "ledger", "ledger", "alias", "alias", "alias", "alias", "court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
+const mods = ["orbit", "orbit", "orbit", "orbit", "orbit", "sky", "sky", "sky", "sky", "ledger", "ledger", "ledger", "alias", "alias", "alias", "alias", "court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -498,6 +499,20 @@ for (let i = 0; i < steps; i += 1) {
     p.n = odd() || !v.issues.length ? pick(nasty) : pick(v.issues).n, p.i = odd() ? pick(nasty) : Math.floor(rnd() * 4), p.way = odd() ? pick(nasty) : pick([...LG.WAY_IDS, "out"]), p.sense = odd() ? pick(nasty) : pick(FG.SENSE_IDS), p.how = odd() ? pick(nasty) : pick(Object.keys(LG.ANGLES));
     const w = pick(v.who);
     p.who = odd() ? pick(nasty) : w.id, p.id = odd() ? pick(nasty) : p.cmd === "topic" ? pick(w.topics).id : p.cmd === "sell" ? (v.tales.length ? pick(v.tales).id : "x") : v.jobs.length ? pick(v.jobs).id : "x";
+  }
+  if (act === "orbit" && rnd() < 0.94) {
+    const odd = () => rnd() < 0.05;
+    const v = orbit.view(a), me = orbit.meOf(a);
+    p.cmd = pick(["view", "buy", "book", "book", "catch", "catch", "eye", "eye", "office", "build", "build", "count", "sell", "reply", "hear", "talk", "command", "command", "name", "listen", "copy", "copy", "read", "read", "shift", rnd() < 0.2 ? "drop" : "view"]);
+    delete p.dev;
+    if (rnd() < 0.5) game.act(a.id, "orbit", { cmd: "view", dev: true, get: pick(OB.SAT_IDS), q: rnd() });
+    if (rnd() < 0.05) game.act(a.id, "orbit", { cmd: "view", dev: true, due: true, pages: rnd() < 0.3, gear: rnd() < 0.3 });
+    if (rnd() < 0.06) game.act(a.id, "orbit", { cmd: "view", dev: true, sheet: `${pick(OB.STATION_IDS)}:${Math.floor(rnd() * 3)}`, read: rnd() < 0.7 });
+    const need: Record<string, string> = { office: "meteo", build: "occhi", count: "occhi", sell: "occhi", reply: "radio", hear: "ponte", talk: "casa", command: "spento" }, l = me.got.filter((g) => !need[p.cmd as string] || g.kind === need[p.cmd as string]), g = l.length ? pick(l) : null, sh = v.sheets.length ? pick(v.sheets) : null, live = v.passes.filter((x) => x.aos < v.now), st = v.stations.find((x) => x.on);
+    p.got = odd() || !g ? pick(nasty) : g.id, p.i = odd() ? pick(nasty) : Math.floor(rnd() * 3), p.n = odd() || !g?.opts ? pick(nasty) : pick(g.opts), p.to = odd() ? pick(nasty) : pick(Object.keys(OB.SELL)), p.how = odd() ? pick(nasty) : pick(Object.keys(OB.HEAR)), p.c = odd() ? pick(nasty) : pick(OB.CMD_IDS), p.order = odd() ? pick(nasty) : [0, 1, 2, 3, 4, 5, 6, 7];
+    p.id = odd() ? pick(nasty) : p.cmd === "buy" ? pick(OB.GEAR_IDS) : p.cmd === "listen" || p.cmd === "copy" ? (st?.id ?? "marea") : p.cmd === "read" ? sh?.id : (p.cmd === "catch" || p.cmd === "eye") && live.length ? pick(live).id : v.passes.length ? pick(v.passes).id : "x";
+    p.s = odd() ? pick(nasty) : Array.from({ length: odd() ? 7 : OB.LINES }, () => [rnd() * 2 - 1, rnd() * 2 - 1, rnd() * 2 - 1]), p.pick = odd() ? pick(nasty) : Math.floor(rnd() * 3), p.sat = odd() ? pick(nasty) : pick(OB.SAT_IDS), p.name = odd() ? pick(nasty) : `Prova ${Math.floor(rnd() * 99)}`;
+    p.groups = odd() ? pick(nasty) : ["12345", "", "00000", "9", odd() ? pick(nasty) : "44444"], p.page = odd() ? pick(nasty) : (sh?.station ?? "marea"), p.v = odd() ? pick(nasty) : String(Math.floor(rnd() * 99999)).padStart(5, "0");
   }
   if (act === "sky" && rnd() < 0.94) {
     const odd = () => rnd() < 0.05;

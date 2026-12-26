@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.55.0](https://img.shields.io/badge/versione-0.55.0-39ff88)
+![Versione 0.56.0](https://img.shields.io/badge/versione-0.56.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -40,6 +40,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Doppia vita](#doppia-vita)
 - [Il registro](#il-registro)
 - [Il tempo che fa](#il-tempo-che-fa)
+- [Il cielo sopra](#il-cielo-sopra)
 - [Sul posto](#sul-posto)
 - [Istantanee](#istantanee)
 - [Cose rotte](#cose-rotte)
@@ -778,6 +779,39 @@ E 188 traguardi.
 
 <img src="docs/img/meteo-telefono.jpg" width="640" alt="Dal telefono: la terrazza, la carta del tempo, un temporale">
 
+## Il cielo sopra
+
+Sopra le città del Reticolo girano ventuno satelliti, con orbite e orari veri: chi sta più in basso corre di più, e ognuno passa sopra casa tua quando tocca a lui. Basta un tetto, un'antenna fatta con due bacchette, e un po' di pazienza.
+
+![Il tetto di notte, con le antenne](docs/img/orbite-tetto.jpg)
+
+- **L'orario dei passaggi.** Ogni città ha il suo: chi arriva, a che ora, quanto alto, e se si vede anche a occhio nudo. In viaggio le antenne restano in valigia; arrivati altrove si sentono altri satelliti.
+- **Si riceve a mano.** Mezzo minuto da un orizzonte all'altro: l'antenna segue il puntino, la manopola segue la voce che scivola. Quello che si raccoglie, riga per riga, è quello che si vede. Oppure si prenota una registrazione, e ci pensa il nastro.
+- **Dieci attrezzi**, dal dipolo a V alla padella di una pizzeria. Ognuno apre una banda, toglie un po' di fruscio o aiuta la mira. Temporali e sole agitato si sentono anche nell'antenna.
+- **Nuvole**, da portare all'Ufficio del tempo: migliorano anche le tue previsioni.
+- **Fotografie a strisce**, da ricomporre. Poi si conta quello che c'è in uno di dodici posti e si decide che farne: venderle, mandarle ai giornali, avvisare chi ci abita, tenerle. Il mondo se ne accorge.
+- **Voci.** Radioamatori dall'altra parte del pianeta, telefonate cadute a metà, e il Belvedere: tre persone, sei oblò e una lattuga. A furia di parlarsi ci si riconosce.
+- **Gli spenti.** Cinque satelliti che nessuno ascolta più. Si legge la telemetria, si cerca il guasto in quel che resta del manuale, si manda un comando per passaggio. Chi ne sveglia uno gli dà il nome, e lo vedono tutti.
+- **I numeri.** Sulle onde corte, a turno, otto voci leggono cifre. Si copiano a matita, anche senza audio. Per leggerli servono le pagine di un cifrario finite nei posti più strani, e quello che c'è scritto si scopre un foglietto alla volta.
+
+E 160 traguardi, più due imprese.
+
+![L'antenna segue il satellite sulla cupola del cielo](docs/img/orbite-antenna.jpg)
+
+![Quello che è arrivato](docs/img/orbite-ricevuti.jpg)
+
+![Chi sta girando, adesso](docs/img/orbite-mondo.jpg)
+
+![Le cartoline di ventuno satelliti](docs/img/cartoline-satelliti.png)
+
+![Dodici posti visti dall'alto](docs/img/posti-dall-alto.png)
+
+![Il tavolo dei numeri](docs/img/orbite-numeri.jpg)
+
+![Gli spenti](docs/img/orbite-spenti.jpg)
+
+<img src="docs/img/orbite-telefono.jpg" width="640" alt="Dal telefono: il tetto, l'antenna, i numeri">
+
 ## Sul posto
 
 Dietro ogni nodo c'è un edificio, e adesso ci si può entrare di persona: **384 sedi vere in 73 città**, più 66 sale calcolo sotto terra. Si vedono dall'alto,
@@ -1023,13 +1057,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **3324 traguardi**: 831 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **3484 traguardi**: 871 serie in quattro gradi (bronzo, argento, oro, platino), più 20 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 3342 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 3504 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 3342 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 3504 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -1064,6 +1098,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.56.0 | 26 dicembre 2026 | Il cielo sopra: ventuno satelliti con orbite e orari veri, diversi per ogni città; antenna da puntare a mano o registrazioni prenotate, dieci attrezzi, nuvole per l'Ufficio, fotografie a strisce da ricomporre, voci, il Belvedere, satelliti spenti da riparare e ribattezzare, otto stazioni che leggono numeri; 160 traguardi e due imprese nuovi |
 | 0.55.0 | 26 dicembre 2026 | Il tempo che fa: alte e basse pressioni, fronti e tempeste con un nome che girano sul mondo e pesano su viaggi, furgone, radio, gente e sistemi; terrazza con dodici strumenti e palloni sonda, carta del tempo da ieri a fra tre giorni, previsioni in vendita, sedici nuvole e trentaquattro fenomeni, caccia ai temporali, allerte da affrontare con gli abitanti, proverbi, meteo sulla mappa; 188 traguardi nuovi |
 | 0.54.0 | 26 dicembre 2026 | Il registro: sala strumenti con quattordici apparecchi da comprare, appendere e tarare a orecchio; scatole nere delle connessioni da rivedere sul mondo; andamento fino a un anno, conti divisi per voce, tabelle e CSV; sedici primati, stile in otto direzioni, scommesse contro di sé, domande a occhio, bollettino del lunedì, storia del Reticolo e confronto con gli altri; 140 traguardi nuovi |
 | 0.53.0 | 25 dicembre 2026 | Doppia vita: identità da inventare e tenere in piedi a memoria, con abitanti che ricordano e confrontano; dodici mestieri, otto trucchi, dieci vestiti, novantasei ritratti, otto posti, ventiquattro inviti, abitudini, documenti, fili rossi, nomi che bruciano, una doppia vita al giorno da smascherare; effetti nelle sedi, al centralino e alle frontiere; 236 traguardi nuovi |
@@ -1166,7 +1201,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 70 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 72 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/collaudo.ts 14 1 2 3    # il collaudo del mondo: due settimane simulate per tre semi, con tutte le pagine aperte a ogni ora, in due lingue
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
@@ -1277,6 +1312,8 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/onair.ts`, `server/onair-text.ts`, `shared/onair.ts` | La radio pirata: palinsesto, ascolti, redazione, posta, rivali, il cerchio della Guardia; le frasi, i dischi e le stazioni; le regole e la diretta, uguale nel browser e sul server |
 | `client/src/views/OnAir.tsx`, `client/src/views/OnAirDesk.tsx`, `client/src/views/OnAirAir.tsx`, `client/src/views/OnAirLive.tsx`, `client/src/views/OnAirBits.tsx` | La pagina In onda: studio e apertura; palinsesto, redazione, posta e dischi; segnale, stazioni e diario di bordo; la diretta; i pezzi in comune |
 | `client/src/onair-art.ts` | Il disegno della radio: gli otto studi, il banco della diretta, la mappa con il cerchio, le settanta copertine, le figure dei programmi |
+| `shared/orbit.ts`, `server/orbit.ts`, `server/orbit-text.ts` | Le orbite: passaggi, mira e qualità, attrezzi, telemetria, stazioni; azioni e peso sul mondo; tutte le frasi |
+| `client/src/views/Orbit*.tsx`, `client/src/orbit-dome.ts`, `client/src/orbit-pic.ts`, `client/src/orbit-art.ts` | La scheda Orbite: tetto, antenna, ricevuti, numeri, spenti, album; i disegni del tetto e della cupola, le fotografie dall'alto e la carta, i satelliti e le cartoline |
 | `shared/air.ts`, `server/air-gen.ts` | L'atmosfera: centri di pressione, fronti, aria di ogni città, pericoli e rallentamenti; come nascono e si spostano le perturbazioni |
 | `server/sky.ts`, `server/sky-text.ts`, `shared/sky.ts` | Il meteo: terrazza, previsioni, clienti, caccia, allerte, primati; tutte le frasi; nuvole, fenomeni, strumenti e regole |
 | `client/src/views/Sky*.tsx`, `client/src/sky-dome.ts`, `client/src/sky-art.ts`, `client/src/sky-map.ts` | La scheda Meteo: terrazza, carta, previsioni, temporali, allerte, almanacco; i disegni del cielo, della terrazza, della carta e dei campi; il tempo sulla mappa del Reticolo |

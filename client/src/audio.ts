@@ -399,6 +399,34 @@ export const sfx = {
     if (what === "scatto") noise(s.bus, s.t, 0.018, 0.13, { type: "highpass", freq: 2600 }), noise(s.bus, s.t + 0.07, 0.024, 0.1, { type: "bandpass", freq: 1500 });
     if (what === "sonda") noise(s.bus, s.t, 0.06, 0.12, { type: "lowpass", freq: 420 }), tone(s.bus, 1180, s.t + 0.16, 0.07, 0.04, { type: "sine" }), tone(s.bus, 1180, s.t + 0.32, 0.07, 0.04, { type: "sine" });
   },
+  /** Le orbite: manopole, il satellite che sorge, il fruscio, e le voci che leggono numeri (ogni cifra ha la sua nota). */
+  orbit: (what: "tasto" | "vite" | "bene" | "male" | "sorge" | "preso" | "neve" | "bip" | "striscia" | "sveglio" | "matita" | "turno" | "sigla" | "cifra", n = 0) => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    if (what === "tasto") noise(s.bus, s.t, 0.016, 0.08, { type: "bandpass", freq: 1500 });
+    if (what === "vite") for (const i of [0, 1, 2]) noise(s.bus, s.t + i * 0.1, 0.05, 0.08, { type: "bandpass", freq: 1200 + i * 280 });
+    if (what === "bene") for (const [i, m] of [64, 71, 76].entries()) fm(s.bus, midi(m), s.t + i * 0.09, 0.5, 0.055, { ratio: 3, index: 0.7, decay: 0.3, sustain: 0.15 });
+    if (what === "male") for (const [i, m] of [55, 52].entries()) tone(s.bus, midi(m), s.t + i * 0.18, 0.28, 0.065, { type: "triangle" });
+    if (what === "sorge") tone(s.bus, 1300, s.t, 1.1, 0.045, { type: "sine", slideTo: 1180 }), noise(s.bus, s.t, 1.1, 0.035, { type: "bandpass", freq: 1700 });
+    if (what === "preso") for (const [i, m] of [69, 73, 76, 81, 85].entries()) fm(s.bus, midi(m), s.t + i * 0.1, 0.9, 0.05, { ratio: 2, index: 1.2, decay: 0.6, sustain: 0.2 });
+    if (what === "neve") noise(s.bus, s.t, 0.9, 0.07, { type: "highpass", freq: 1800 });
+    if (what === "bip") tone(s.bus, 700 + n * 900, s.t, 0.045, 0.022 + n * 0.02, { type: "sine" });
+    if (what === "striscia") noise(s.bus, s.t, 0.09, 0.07, { type: "highpass", freq: 2600, sweepTo: 4200 });
+    if (what === "sveglio") { for (const i of [0, 1, 2]) tone(s.bus, 220, s.t + i * 0.34, 0.12, 0.05, { type: "square", filter: 900 }); for (const [i, m] of [60, 67, 72, 76, 79].entries()) fm(s.bus, midi(m), s.t + 1.1 + i * 0.12, 0.9, 0.055, { ratio: 2, index: 1, decay: 0.6, sustain: 0.2 }); }
+    if (what === "matita") for (let i = 0; i < 4; i += 1) noise(s.bus, s.t + i * 0.05, 0.035, 0.05, { type: "bandpass", freq: 3200 + (i % 2) * 500 });
+    if (what === "turno") for (const [i, m] of [57, 64, 69, 72, 76].entries()) fm(s.bus, midi(m), s.t + i * 0.42, 1.5, 0.045, { ratio: 1, index: 0.8, decay: 1, sustain: 0.2 });
+    if (what === "sigla") {
+      if (n === 0) for (const [i, m] of [76, 79, 81, 79, 76, 72, 74, 73].entries()) fm(s.bus, midi(m + 12), s.t + i * 0.22, 0.6, 0.045, { ratio: 4, index: 0.5, decay: 0.4, sustain: 0 });
+      if (n === 1) fm(s.bus, midi(88), s.t, 0.9, 0.07, { ratio: 3.4, index: 1.4, decay: 0.7, sustain: 0 }), fm(s.bus, midi(88), s.t + 0.5, 0.9, 0.05, { ratio: 3.4, index: 1.4, decay: 0.7, sustain: 0 });
+      if (n === 2) for (const i of [0, 1, 2, 3]) noise(s.bus, s.t + i * 0.5, 0.03, 0.16, { type: "bandpass", freq: i % 2 ? 1500 : 2100 });
+      if (n === 3) for (const i of [0, 1, 2]) fm(s.bus, midi(60 - i * 2), s.t + i * 0.62, 1.9, 0.075 - i * 0.02, { ratio: 2.76, index: 2.2, decay: 1.5, sustain: 0 });
+      if (n === 4) tone(s.bus, 233, s.t, 1.6, 0.04, { type: "sawtooth", slideTo: 262, filter: 900 }), tone(s.bus, 236, s.t, 1.6, 0.035, { type: "sawtooth", slideTo: 251, filter: 800 });
+      if (n === 5) noise(s.bus, s.t, 1.1, 0.08, { type: "lowpass", freq: 340, sweepTo: 1100 }), noise(s.bus, s.t + 0.9, 1, 0.07, { type: "lowpass", freq: 1000, sweepTo: 260 });
+      if (n === 6) for (let i = 0; i < 7; i += 1) noise(s.bus, s.t + i * 0.25, 0.012, 0.12, { type: "bandpass", freq: 3400 }), noise(s.bus, s.t + i * 0.27 + 0.1, 0.012, 0.08, { type: "bandpass", freq: 2500 });
+      if (n === 7) noise(s.bus, s.t + 0.6, 0.02, 0.14, { type: "bandpass", freq: 1500 }), tone(s.bus, midi(57), s.t + 0.75, 1.1, 0.025, { type: "sine" });
+    }
+    if (what === "cifra") tone(s.bus, 300 + n * 38, s.t, 0.16, 0.028, { type: "sawtooth", filter: 1300 });
+  },
   /** Il registro: viti, pennini, nastro che si riavvolge, la stampante del lunedì. */
   ledger: (what: "tasto" | "vite" | "palette" | "nastro" | "stampa" | "allarme" | "fine" | "bene" | "male" | "vinta") => {
     const s = sfxBusOrNull();

@@ -7,6 +7,37 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.56.0",
+    date: "2026-12-26",
+    title: "Il cielo sopra",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "Ventuno satelliti girano intorno al mondo, a orari veri: ogni città ha i suoi passaggi, e la nuova scheda «Orbite» dice chi sta per arrivare, quando, e quanto alto.",
+      "Si riceve a mano: si tiene l'antenna puntata mentre il satellite attraversa il cielo, e la manopola sulla sua voce che scivola. Se dormi, ci pensa una registrazione prenotata.",
+      "Si comincia con due bacchette e un tappo. Poi arrivano altri nove attrezzi, fra cui la padella di una pizzeria, e il tetto si riempie. Pioggia, vento e fulmini si sentono anche nell'antenna.",
+      "Ogni mestiere ha qualcosa da dire: nuvole da portare all'Ufficio, fotografie a strisce da ricomporre e da vendere, denunciare o tenere, voci dall'altra parte del mondo, telefonate cadute a metà.",
+      "Sul Belvedere abitano in tre, più una lattuga. Se passa sopra di te si può parlare, e a furia di sentirti ti riconoscono.",
+      "Cinque satelliti sono dati per spenti da anni. Con la telemetria e quel che resta del manuale, qualcuno si può svegliare: il nome nuovo lo sceglie chi ci riesce, e lo vedono tutti.",
+      "Sulle onde corte, a turno, otto voci leggono numeri. Si copiano a matita. A chi parlino, e di che cosa, si scopre un foglietto alla volta.",
+      "Qualche satellite si vede anche a occhio nudo, se è sereno: è quello che non trema e non lampeggia.",
+      "I traguardi nuovi sono 160, più due imprese, ognuno con la sua icona: in tutto sono 3484.",
+    ],
+    en: {
+      title: "The sky above",
+      items: [
+        "Twenty-one satellites travel around the world on real schedules: every city has its own passes, and the new Orbits tab tells you who's coming, when, and how high.",
+        "You receive them by hand: keep the antenna aimed while the satellite crosses the sky, and the knob on its sliding voice. If you're asleep, a booked recording takes care of it.",
+        "You start with two rods and a cork. Then come nine more pieces of gear, one of them a pizzeria's old dish, and the roof fills up. Rain, wind and lightning reach the antenna too.",
+        "Every trade has something to say: clouds for the Weather Office, photographs in strips to put back together and then sell, expose or keep, voices from the other side of the world, phone calls that dropped halfway.",
+        "Three people live on the Belvedere, plus a lettuce. When it passes over you, you can talk, and after a while they know your voice.",
+        "Five satellites were given up for dead years ago. With the telemetry and what's left of the manual, some can be woken: whoever does it picks the new name, and everybody sees it.",
+        "On shortwave, eight voices take turns reading numbers. You copy them in pencil. Who they're talking to, and about what, comes out one sheet at a time.",
+        "Some satellites can be seen with the naked eye, if the sky is clear: look for the one that doesn't twinkle or blink.",
+        "There are 160 new achievements, plus two feats, each with its own icon: 3484 in all.",
+      ],
+    },
+  },
+  {
     v: "0.55.0",
     date: "2026-12-26",
     title: "Il tempo che fa",

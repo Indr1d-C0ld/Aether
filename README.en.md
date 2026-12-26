@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.55.0](https://img.shields.io/badge/version-0.55.0-39ff88)
+![Version 0.56.0](https://img.shields.io/badge/version-0.56.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -28,7 +28,7 @@ page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/relea
 The game is played in **Italian** or **English**, and players who picked either language share the same world at the
 same time. The server writes in Italian; each English client translates what it shows (interface, rules, achievements,
 and everything the world writes: mail, notifications, contracts, the Chronicle, residents, BBSes) with a catalog of
-about 23,900 phrases and 4,600 templates. Only IRC stays as people write it. How it works:
+about 24,800 phrases and 4,700 templates. Only IRC stays as people write it. How it works:
 [DESIGN.md, «Due lingue nello stesso mondo»](DESIGN.md) (in Italian).
 
 ## How it plays
@@ -385,6 +385,27 @@ The Lattice has an atmosphere. Highs and lows travel around the world with their
 
 ![Sixteen clouds and thirty-four sights](docs/img/figurine-cielo.png)
 
+### The sky above
+
+Twenty-one satellites travel over the cities of the Lattice, with real orbits and real schedules: the lower they fly the faster they go, and each one passes over your house when its time comes. All you need is a roof, an antenna made of two rods, and some patience.
+
+- **The pass timetable.** Every city has its own: who's coming, when, how high, and whether you can see it with the naked eye. Travel, and you'll hear others.
+- **Receive by hand.** Half a minute, horizon to horizon: the antenna follows the dot, the knob follows the sliding voice. What you catch, line by line, is what you see. Or book a recording and let the tape do it.
+- **Ten pieces of gear**, from a V dipole to a pizzeria's old dish. Storms and a restless sun reach the antenna too.
+- **Clouds** for the Weather Office, which also sharpen your own forecasts.
+- **Photographs in strips** to put back together. Then you count what's there, in one of twelve places, and decide what to do: sell them, send them to the papers, warn whoever lives there, keep them.
+- **Voices.** Radio amateurs on the other side of the planet, phone calls that dropped halfway, and the Belvedere: three people, six portholes and a lettuce.
+- **The silent ones.** Five satellites nobody listens to any more. Read the telemetry, find the fault in what's left of the manual, send one command per pass. Whoever wakes one names it, for everybody.
+- **The numbers.** On shortwave, eight voices take turns reading digits. You copy them in pencil, with or without sound. The codebook pages have ended up in the strangest places, and what the sheets say comes out one at a time.
+
+160 achievements and two feats included.
+
+![The roof at night](docs/img/en-orbits.jpg)
+
+![Following a satellite across the dome of the sky](docs/img/en-orbits-antenna.jpg)
+
+![The postcards of twenty-one satellites](docs/img/cartoline-satelliti.png)
+
 ### On Site
 
 There's a building behind every node, and now you can walk into it: **384 real buildings in 73 cities**, plus 66 computer halls underground. You see them from
@@ -477,12 +498,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 3324 achievements in 831 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 3484 achievements in 871 series.
 
-Every achievement and every feat has its own pixel art **icon**: 3342 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 3504 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 3342 achievement and feat icons](docs/img/traguardi.png)
+![The 3504 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 
@@ -528,7 +549,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (70 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (72 smoke tests,
 each on a fresh world) and `node scripts/collaudo.ts` (simulated weeks of play with every system running). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

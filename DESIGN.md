@@ -358,6 +358,20 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Il cielo sopra (0.56.0)
+
+**Perché.** Il tempo aveva dato un cielo alle città. Mancava qualcosa che ci passasse, a un'ora precisa, che ci si sia o no.
+
+- **Orbite vere, conto unico.** `shared/orbit.ts` calcola posizione, passaggi e traccia nel cielo da quota e inclinazione: niente orari scritti a mano, niente stato. Server e browser ottengono gli stessi passaggi, e il server rifà il conto di ogni ricezione dai campioni di mira e sintonia.
+- **La qualità è una fotografia.** Quarantotto righe, una per istante: dove la mano ha perso il satellite, lì c'è la neve. Un punteggio che si guarda invece di leggerlo.
+- **L'automatico non batte la mano.** Una prenotazione con un dipolo raccoglie qualcosa, con il rotore parecchio; chi segue bene fa sempre meglio. Chi non può esserci non resta fuori.
+- **Un guasto, un comando, un passaggio.** Gli spenti si riparano leggendo numeri e un manuale incompleto. Chi arriva dopo che qualcun altro li ha svegliati può ancora fare la sua parte.
+- **Il segreto si ricompone.** Otto stazioni, tre foglietti ciascuna, otto pagine di cifrario che si trovano facendo altro. Nessun testo dice che cosa cercare; a metà dei foglietti lo si capisce. Non raccontarlo in README, diario o schermate.
+- **Senza audio si gioca lo stesso.** Le cifre si vedono una alla volta mentre si sentono, e si possono riascoltare.
+- **Anche da soli.** Le voci, il Belvedere, l'Ufficio e i compratori sono abitanti del mondo; gli altri giocatori aggiungono i nomi ai satelliti.
+
+**I disegni.** Tetto e cupola 480×270, tavolo dei numeri, carta del mondo, dodici posti dall'alto con quello che si conta davvero, ventidue cartoline: tutto dal codice, entro 256 colori (`smoke-orbit-art`).
+
 ## Il tempo che fa (0.55.0)
 
 **Perché.** Ogni città aveva già un tempo, ma tirato a sorte e quasi solo da guardare. Adesso ha una causa, si può prevedere, e conta.
@@ -730,8 +744,8 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 3324 traguardi (3136 nella 0.54.0, 2996 nella 0.53.0, 2760 nella 0.52.0, 2540 nella 0.51.0, 2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
-in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..17.py` sono gli oggetti, `engine.py` luce,
+**Le icone dei traguardi (0.39.0).** 3484 traguardi (3324 nella 0.55.0, 3136 nella 0.54.0, 2996 nella 0.53.0, 2760 nella 0.52.0, 2540 nella 0.51.0, 2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..18.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
 - Le scritte dentro le icone non si traducono: solo numeri, sigle e nomi propri.
@@ -1175,7 +1189,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 26 dicembre 2026 (0.55.0).
+Aggiornato al 26 dicembre 2026 (0.56.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.
