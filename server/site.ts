@@ -210,6 +210,8 @@ export function installSite(game: Game, orgs: ReturnType<typeof installOrgs>, cr
       },
       { guards, staff: staffOf(n.city!, n.id).slice(0, 8).map((r) => r.id), thief: thief?.id ?? null },
     );
+    if (day && mode === "colpo") run.cover = game.alias?.cover(a, n.kind) ?? null;
+    if (run.cover) tell(run, `All'ingresso dici un altro nome: ${run.cover.name}.`, "info");
     const l = levelOf(run);
     if (!hasPad(l)) run.codeKnown = true; // niente tastierini: nessuno perde tempo a cercare il codice
     if (row.tips.includes("turni") && mode !== "ronda") { const i = run.foes.findLastIndex((f) => f.k === "guardia"); if (run.foes.filter((f) => f.k === "guardia").length > 1) run.foes.splice(i, 1), run.foes.forEach((f, k) => (f.i = k)); }
@@ -518,13 +520,16 @@ export function installSite(game: Game, orgs: ReturnType<typeof installOrgs>, cr
         if (r.loot.some((x) => x.k === "trofeo")) news("furto"); else if (r.alarm !== null) news("allarme");
         warn(r.node, (rich ? 14 : 2) + (r.alarm !== null ? 30 : r.seen ? 10 : 0));
       } else if (how === "preso") {
-        heat(HEAT.preso + r.tier * 3);
+        const blame = r.cover ? (game.alias?.left(a, r.cover.name, "preso") ?? false) : false; // la colpa resta al nome finto
+        heat(blame ? Math.round((HEAT.preso + r.tier * 3) / 2) : HEAT.preso + r.tier * 3);
+        if (blame) gains.push(`nel verbale c'è scritto ${r.cover!.name}`);
         const fine = Math.min(Math.round(a.credits * 0.08), 200 + r.tier * 150);
         cr(-fine);
-        if (n) game.charge(a, r.loot.length ? "furto in una sede" : "intrusione in una sede", r.loot.length ? 2 : 1, r.org);
+        if (n && !blame) game.charge(a, r.loot.length ? "furto in una sede" : "intrusione in una sede", r.loot.length ? 2 : 1, r.org);
         warn(r.node, 20);
         news("preso");
-      } else if (how === "scortato") heat(3), warn(r.node, 6);
+      } else if (how === "scortato") heat(3), warn(r.node, 6), r.cover && game.alias?.left(a, r.cover.name, "scortato");
+      if (how === "fuori" && r.cover) game.alias?.left(a, r.cover.name, "fuori");
     } else if (r.mode === "collaudo") {
       const seen = r.flaws.filter((f) => f.seen);
       const j = m.job;
@@ -793,7 +798,7 @@ export function installSite(game: Game, orgs: ReturnType<typeof installOrgs>, cr
       cams: l.cams.filter((k) => see(at(k.x, k.y))).map((k, i) => ({ x: k.x, y: k.y, a: camAngle(k, r.t), off: r.camOff > r.t || r.power > r.t || r.blind.includes(i) })),
       beams: l.beams.filter((b) => see(at(b.x0, b.y))).map((b) => ({ x0: b.x0, x1: b.x1, y: b.y, on: beamOn(b, r.t) && r.power <= r.t && r.camOff <= r.t })),
       foes: (r.end ? [] : seenFoes(l, r)).map((q) => { const w = r.foes[q.i]!.who; const p = w ? residentById.get(w)! : null; return { ...q, who: p && !q.vague ? { id: p.id, sex: p.sex } : null, name: q.vague ? null : name(r.foes[q.i]!) }; }),
-      marks: r.marks, alert: Math.round(r.alert), alarm: r.alarm === null ? null : Math.max(0, r.alarm - r.t), here: here?.label ?? "la soglia", safe: Math.round((1 - Math.min(1, pass(l, r, null))) * 100),
+      marks: r.marks, alert: Math.round(r.alert), alarm: r.alarm === null ? null : Math.max(0, r.alarm - r.t), here: here?.label ?? "la soglia", cover: r.cover?.name ?? null, safe: Math.round((1 - Math.min(1, pass(l, r, null))) * 100),
       caught: f ? { title: f.k === "cane" ? "Il cane ti ha preso per la manica" : f.k === "agente" ? "«Ferma lì. Mani in vista.»" : name(f) ? `${name(f)} ti tiene per un braccio` : "Qualcuno ti tiene per un braccio", text: f.k === "cane" ? "Non morde. Ma non molla." : r.day ? "Intorno, tutti hanno smesso di parlare." : "La torcia dritta negli occhi. Per un momento non parla nessuno.", opts: grabOpts(a, m, l, r) } : null,
       log: r.log, loot: r.loot, goals: goalsOf(r), notes: r.notes, keys: r.keys, badge: r.badge, codeKnown: r.codeKnown, eyes: r.eyes, exit: exits(l).includes(at(r.x, r.y)) ? "qui" : null, flaws: r.flaws.filter((q) => q.seen).map((q) => ({ id: q.id, label: flawById.get(q.id)!.label })),
       end: r.end, path: r.path.slice(-400), spots: r.spots, plan: r.plan, par: parOf(r.tier), quest: r.quest?.what ?? null, questAt: showQuest, wet: r.wet,

@@ -102,7 +102,7 @@ export function person(s: Pix, x: number, y: number, who: Who, o: { pose?: Pose;
 export function closeUp(s: Pix, x: number, y: number, who: Who, o: { pose?: Pose; frame?: number; dir?: number; seed?: number; kit?: Kit } = {}) {
   const { pose = "stand", frame = 0, dir = 1, seed = 0, kit = {} } = o;
   const f = pose === "talk" ? frame & 3 : 0;
-  blit(s, keep(`2|${who ? who.face.id : `?${seed}`}|${pose}|${f}|${kit.coat ?? ""}|${kit.phones ? 1 : 0}`, () => {
+  blit(s, keep(`2|${who ? who.face.id : `?${seed}`}|${pose}|${f}|${kit.hat ?? ""}|${kit.coat ?? ""}|${kit.umbrella ?? ""}|${kit.bag ?? ""}|${kit.phones ? 1 : 0}`, () => {
     const a = paint(dressOf(who, seed), pose, f, kit);
     const at = (i: number, j: number) => (i < 0 || j < 0 || i >= SW || j >= SH ? EMPTY : a[j * SW + i]!);
     const W = SW * 2, H = SH * 2;

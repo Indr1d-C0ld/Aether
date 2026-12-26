@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.52.0](https://img.shields.io/badge/version-0.52.0-39ff88)
+![Version 0.53.0](https://img.shields.io/badge/version-0.53.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -321,6 +321,27 @@ Records and 220 achievements included.
 
 ![Four courtrooms](docs/img/aule.png)
 
+### Double Life
+
+An identity is a name, a trade, a face and a dozen things to tell the same way every time. You invent one in the Identities tab, take it out into the world, and hold it together from memory: residents remember what they heard, and people who know each other talk.
+
+- **Being born.** Pick a name, one of twelve trades, a face, an outfit, four facts and a habit. The other eight answers come into being when someone asks, and from then on they're true. The first identity is free, and you can keep three.
+- **Going out.** Five outings a day, in eight places. Real residents ask about you or your trade, or wait to see how you behave. The file stays home while you're out; at most, there's a crib note up your sleeve.
+- **Red threads.** If two people who know each other heard different stories, a countdown starts. Get to the one with the wrong version first. Matching stories make an identity more solid.
+- **Getting recognized, getting burned.** Deny it, invent a cousin or tell the truth. At a hundred suspicion you have a day to vanish, confess or swear you're twins.
+- **Invitations.** Twenty-four evenings, three a day, better paid and harder. Half of them expect a specific trade.
+- **Wardrobe, habits, papers.** Twelve faces and eight disguises make ninety-six portraits, with ten outfits, a daily ritual and increasingly convincing documents.
+- **Elsewhere.** The right trade makes you less noticeable at sites, more credible on the switchboard and safer at borders. If a visit goes wrong, the blame can stay with that name.
+- **Two Faces.** Once a day, several people describe someone and two of the memories can't both be true. Find them, then warn that person or report them.
+
+Records and 236 achievements included.
+
+![The dressing room](docs/img/en-dressing-room.jpg)
+
+![An evening at the corner bar](docs/img/en-outing.jpg)
+
+![Eight places to be somebody else](docs/img/posti.png)
+
 ### On Site
 
 There's a building behind every node, and now you can walk into it: **384 real buildings in 73 cities**, plus 66 computer halls underground. You see them from
@@ -413,12 +434,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 2760 achievements in 690 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 2996 achievements in 749 series.
 
-Every achievement and every feat has its own pixel art **icon**: 2778 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 3014 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 2778 achievement and feat icons](docs/img/traguardi.png)
+![The 3014 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 

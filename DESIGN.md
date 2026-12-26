@@ -358,6 +358,30 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Doppia vita (0.53.0)
+
+**Perché.** I 365 abitanti avevano già orari, amicizie e memoria, ma chi gioca restava sempre la stessa persona. Un'identità usa tutto questo: vive soltanto nei ricordi degli altri, e regge finché i ricordi vanno d'accordo.
+
+- **La memoria è di chi gioca.** Mentre si è fuori, il server non manda i fatti del fascicolo e non dice quale risposta è giusta. Le lettere delle opzioni sono mescolate.
+- **Le contraddizioni sono vere.** `scan` in `server/alias.ts` guarda le amicizie di `crowd`: un filo rosso nasce solo se due persone che si conoscono hanno sentito versioni diverse, e scade dopo 7–28 ore. Nessun evento a caso.
+- **C'è sempre un rimedio.** Ogni filo dice chi, su che cosa e quanto manca. Costa un'uscita, non crediti.
+- **Improvvisare è giusto.** Otto fatti su dodici sono vuoti: la prima risposta vale sempre, e diventa la storia.
+- **La somiglianza si controlla.** Faccia, trucco e vestito danno un numero (`alike`); da 0,6 in su chi descrive una persona descrive anche l'altra. Basta cambiare trucco.
+- **Serve anche fuori dalla scheda.** `game.alias` è l'unico punto di contatto con sedi, centralino e frontiere.
+- **Solo gioco.** Documenti e travestimenti sono descritti per l'effetto che fanno, mai per come si fanno.
+
+**Misura** (`scripts/alias-sim.ts`, 60 giorni, un giro solo: i valori cambiano un poco da un giro all'altro).
+
+| Chi gioca | Uscite | Perfette | Nomi bruciati | CR al giorno | XP al giorno |
+| --- | --- | --- | --- | --- | --- |
+| memoria di ferro | 295 | 74% | 0 | 831 | 189 |
+| con attenzione | 292 | 47% | 5 | 714 | 165 |
+| tre vite di corsa | 272 | 27% | 57 | 521 | 120 |
+| distratta | 240 | 23% | 9 | 482 | 108 |
+| a caso | 168 | 7% | 20 | 138 | 45 |
+
+**I disegni.** Camerino 480×196, con il riflesso, l'armadio che si riempie e una finestrella sulla strada; otto luoghi 480×180; cinquantaquattro figurine 24×24. I novantasei volti sono varianti dei ritratti PixelLab fatte con `scripts/faces/volti.py`. `smoke-alias-art` controlla che tutto sia diverso e sotto i 256 colori.
+
 ## Il processo (0.52.0)
 
 **Perché.** L'arresto era il punto in cui il gioco smetteva: una mail, una multa, un'attesa. Era anche la perdita più pesante, e non c'era niente da fare. Ora è l'inizio di qualcosa: la pena resta quella di prima, ma il sequestro è provvisorio e si può vincere indietro.
@@ -679,8 +703,8 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 2760 traguardi (2540 nella 0.51.0, 2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
-in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..14.py` sono gli oggetti, `engine.py` luce,
+**Le icone dei traguardi (0.39.0).** 2996 traguardi (2760 nella 0.52.0, 2540 nella 0.51.0, 2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..15.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
 - Le scritte dentro le icone non si traducono: solo numeri, sigle e nomi propri.
@@ -1124,7 +1148,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 25 dicembre 2026 (0.52.0).
+Aggiornato al 25 dicembre 2026 (0.53.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

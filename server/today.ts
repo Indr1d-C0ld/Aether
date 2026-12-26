@@ -12,6 +12,8 @@ import type { OnAirView } from "../shared/onair.ts";
 import { JOB_KIND, type FurgoReply } from "../shared/van.ts";
 import type { LoneReply } from "../shared/loners.ts";
 import { AIMS as ASKS, type CallsReply } from "../shared/calls.ts";
+import type { AliasReply } from "../shared/alias.ts";
+import { PLACES } from "../shared/alias.ts";
 import type { CourtReply } from "../shared/court.ts";
 import type { BenchView } from "../shared/bench.ts";
 import type { BlockView } from "../shared/block.ts";
@@ -349,6 +351,19 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
       if (j && cv.coins > 0 && !cv.tapped) add({ id: `cj:${j.id}`, area: "filo", tone: "invito", spot: "telefono", title: `Una telefonata per conto di ${j.client.name}`, text: `${ASKS[j.aim].label}: ${j.who.name}, ${j.who.city}.`, go: { view: "calls", tab: "incarichi" }, act: "Leggi l'incarico", who: face({ id: j.client.id, name: j.client.name, face: j.client.face }), score: 27 });
       if (cv.shifts > 0 && !cv.shiftWhy) add({ id: "cs", area: "filo", tone: "gusto", spot: "telefono", title: "Un posto libero alle spine", text: "Sessanta secondi, dodici destinazioni, una città che ha fretta di parlarsi.", go: { view: "calls", tab: "quadro" }, act: "Fai un turno", score: 14 });
     } else if (cv) add({ id: "co", area: "filo", tone: "gusto", spot: "telefono", title: "In fondo al corridoio squilla qualcosa", text: "Un vecchio centralino, ancora attaccato. Manca solo chi risponde.", go: { view: "calls" }, act: "Vai a vedere", score: 17 });
+    // le identità
+    const iv = opened(a, "alias") ? (read<AliasReply>(a, "alias")?.view ?? null) : null;
+    if (iv) {
+      const hot = iv.list.find((q) => q.burning), risky = iv.list.find((q) => q.risks.length), lazy = iv.list.find((q) => !q.habitDone && !q.burning), out = iv.list.find((q) => !q.burning);
+      if (hot) add({ id: `idb:${hot.id}`, area: "nomi", tone: "urgente", spot: "valigia", title: `${hot.name} sta per bruciare`, text: hot.burning!.text, go: { view: "alias", tab: "fascicolo" }, act: "Decidi", who: face({ id: hot.burning!.who.id, name: hot.burning!.who.name, face: hot.burning!.who.face }), score: 99 });
+      if (iv.scene) add({ id: "ids", area: "nomi", tone: "aperto", spot: "valigia", title: "Qualcuno aspetta una risposta", text: `${iv.scene.title}. Per loro sei ${iv.scene.name}.`, go: { view: "alias" }, act: "Torna lì", score: 86 });
+      else if (risky && iv.steps > 0) { const k = risky.risks[0]!; add({ id: `idr:${k.id}`, area: "nomi", tone: "aperto", spot: "valigia", title: `Due versioni di ${risky.name}`, text: `${k.a.name} e ${k.b.name} si conoscono, e hanno sentito storie diverse.`, go: { view: "alias", tab: "fascicolo" }, act: "Vai a sistemare", until: k.due, score: 52 }); }
+      const inv = iv.invites.find((q) => q.done === null && (!q.job || iv.list.some((x) => x.job === q.job && !x.burning)));
+      if (out && inv && iv.steps > 0 && !iv.scene) add({ id: `idi:${inv.id}`, area: "nomi", tone: "invito", spot: "valigia", title: inv.title, text: `${inv.text} ${PLACES[inv.place].label}.`, go: { view: "alias", tab: "uscite" }, act: "Scegli chi essere", pay: inv.pay, score: 29 });
+      if (lazy && !iv.scene) add({ id: `idh:${lazy.id}`, area: "nomi", tone: "gusto", spot: "valigia", title: lazy.habitText, text: `Lo fa ogni giorno ${lazy.name}. Quindi anche tu.`, go: { view: "alias", tab: "fascicolo" }, act: "Rispetta l'abitudine", score: 18 });
+      if (!iv.list.length) add({ id: "idn", area: "nomi", tone: "gusto", spot: "valigia", title: "Un biglietto da visita in bianco", text: "Manca il nome, il mestiere e tutto il resto. La prima identità è gratis.", go: { view: "alias" }, act: "Inventa una persona", score: 19 });
+      if (!iv.double.done) add({ id: `idd:${iv.double.id}`, area: "nomi", tone: "gusto", spot: "valigia", title: `Chi è ${iv.double.name}?`, text: "Ognuno ricorda qualcosa. Due ricordi non possono essere veri insieme.", go: { view: "alias", tab: "facce" }, act: "Confronta i ricordi", score: 13 });
+    }
     // il furgone, e quello degli altri tre
     const tv = opened(a, "court") || game.courtPulse?.(a)?.own ? (read<CourtReply>(a, "court")?.view ?? null) : null;
     if (tv) {
@@ -579,8 +594,9 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
 
 const SPOT_IDS: SpotId[] = ["porta", "telefono", "terminale", "radio", "banco", "sughero", "valigia", "finestra", "letto", "borsone", "giornale", "diario"];
 /** Quale oggetto della stanza racconta ogni cosa, e perché vale la pena provarla. */
-const SPOT: Record<AreaId, SpotId> = { rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
+const SPOT: Record<AreaId, SpotId> = { rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", nomi: "valigia", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
 const TRY: Record<AreaId, string> = {
+  nomi: "Un nome sul biglietto, uno sul citofono e uno vero, da qualche parte. L'importante è rispondere quando chiamano quello giusto.",
   toga: "Quattro frasi, un fascicolo, e una che non torna. Il giudice ha poca pazienza e la giuria ha già una sua idea.",
   rete: "Un sistema, una strada per arrivarci, e un trace che comincia a correre.",
   caccia: "Un log bucato, un indirizzo, e una strada da risalire fino a una porta.",

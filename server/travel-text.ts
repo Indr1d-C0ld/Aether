@@ -367,6 +367,7 @@ export const CHECKS = {
 };
 export const CHECK_SAYS: Record<string, { ok: string[]; ko: string[] }> = {
   documenti: { ok: ["Ha guardato la foto, te, la foto. «Buon viaggio.»", "Un timbro. Il rumore più bello del mondo."], ko: ["Ha guardato la foto, te, l'elenco. L'elenco ha vinto.", "«Un attimo solo.» Non è stato un attimo solo."] },
+  alias: { ok: ["Nome, data di nascita, mestiere: tutto di fila, senza respirare. È quasi una poesia.", "«Buon viaggio», e il nome finto ha un timbro vero in più."], ko: ["«La firma, prego.» E la mano ha scritto quella vera.", "Ti hanno chiesto il segno zodiacale. Non l'avevi mai deciso."] },
   falsi: { ok: ["Per dieci minuti ti chiami in un altro modo. Ti stava anche bene.", "Il timbro falso è venuto meglio di quello vero."], ko: ["Il nome sul passaporto era scritto in due modi diversi.", "La foto si è scollata sul più bello."] },
   bagagli: { ok: ["Fra una custodia di contrabbasso e una bicicletta c'era posto per te.", "Hanno aperto la valigia accanto."], ko: ["Hai starnutito. Polvere di vent'anni.", "La custodia del contrabbasso aveva un contrabbasso dentro."] },
   mancia: { ok: ["Il passaporto è tornato più leggero e nessuno ha contato.", "«Tutto in ordine», ha detto alla sua tasca."], ko: ["«E questa che cos'è?» L'unica persona onesta del turno.", "L'ha presa, l'ha contata, e poi ha chiamato gli altri."] },

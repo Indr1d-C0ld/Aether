@@ -195,8 +195,11 @@ await red.do("devGrant", { bio: true });
 await blue.do("devGrant", { fame: 1000 }); // i contratti di grado 4 chiedono 700 di fama
 const corp = gen("corp", (n) => n.id !== org.id);
 const sab = await red.do("devGrant", { mission: "sabotage" });
-const sabNode = WORLD.nodes.find((n) => n.id === (sab.data as { nodeId: string }).nodeId) ?? corp;
-const sabIp = sabNode.ip ?? red.state!.nodes.find((n) => n.id === (sab.data as { nodeId: string }).nodeId)!.ip;
+// il bersaglio può essere un sistema nato in gioco, che la mappa di partenza non ha: allora lo si cerca fra i nodi conosciuti
+const sabId = (sab.data as { nodeId: string }).nodeId;
+for (let i = 0; i < 40 && !red.state!.nodes.some((n) => n.id === sabId); i += 1) await sleep(100);
+const sabNode = WORLD.nodes.find((n) => n.id === sabId) ?? red.state!.nodes.find((n) => n.id === sabId)!;
+const sabIp = sabNode.ip;
 await dial(sabIp);
 await crack();
 const sd = await red.do("sys", { cmd: "shutdown" });

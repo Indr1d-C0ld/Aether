@@ -24,7 +24,7 @@ type R = { ok: boolean; error?: string; note?: string; data?: unknown };
 type Quiz = { topic: Topic; opts: { id: string; label: string }[]; right: string; known: boolean };
 type Live = {
   pid: string; mask: MaskId; aim: AimId; bel: number; sus: number; turn: number; step: number; at: number; turnAt: number; seed: number; beat: { kind: BeatKind; text: string; quiz: Quiz | null; exit: boolean };
-  lines: Line[]; hints: number; cut: How[]; used: string[]; slips: number; hard: boolean; burnt: boolean; scene: SceneId; lates: number; rights: number;
+  lines: Line[]; hints: number; cut: How[]; used: string[]; slips: number; hard: boolean; burnt: boolean; scene: SceneId; lates: number; rights: number; alias?: string | null;
 };
 type RingS = { id: string; at: number; pid: string | null; q: string | null; done: boolean };
 type JobS = { id: string; client: string; pid: string; aim: AimId; step: number; rule: JobRule | null; mask: MaskId | null; text: string; cr: number; done: boolean };
@@ -325,6 +325,8 @@ export function installCalls(game: Game, w: { crowd: ReturnType<typeof installCr
     let sus = d.sus + (burnt ? 24 : 0) + odd + (r.temper.id === "guardingo" ? 6 : 0) - mastery * 1.5 + (d.good.includes(aim) ? 0 : 6) + (hard ? 14 : 0);
     if (mask === "te") (bel += clamp(tr, -10, 80) * 0.35), (sus -= clamp(tr, 0, 60) * 0.1);
     else (bel += m.kit.rumori * 2.5), (sus -= m.kit.rumori * 2);
+    const name = mask === "te" ? null : (game.alias?.voice(a, mask) ?? null);
+    if (name) (bel += name.bel), (sus -= name.sus);
     if (up === "dorme") (bel -= 8), (sus += 10);
     else if (mask !== "te" && (h >= 22 || h < 7)) sus += 9;
     if (m.grudge[pid]) (bel -= 10), (sus += 12);
@@ -332,11 +334,12 @@ export function installCalls(game: Game, w: { crowd: ReturnType<typeof installCr
     m.day.dialed[pid] = (m.day.dialed[pid] ?? 0) + 1;
     if (hard) m.day.hard = true;
     const scene = sceneOf(s.act, trade);
-    const c: Live = { pid, mask, aim, bel: clamp(bel, 5, 62), sus: clamp(sus, 2, 60), turn: 0, step: 0, at: now(), turnAt: now(), seed: Math.floor(Math.random() * 1e9), beat: { kind: "domanda", text: "", quiz: null, exit: false }, lines: [], hints: m.kit.nastro, cut: [], used: [], slips: 0, hard, burnt, scene, lates: 0, rights: 0 };
+    const c: Live = { pid, mask, aim, bel: clamp(bel, 5, 62), sus: clamp(sus, 2, 60), turn: 0, step: 0, at: now(), turnAt: now(), seed: Math.floor(Math.random() * 1e9), beat: { kind: "domanda", text: "", quiz: null, exit: false }, lines: [], hints: m.kit.nastro, cut: [], used: [], slips: 0, hard, burnt, scene, lates: 0, rights: 0, alias: name?.name ?? null };
     m.call = c;
     c.lines.push({ who: "loro", text: pick(HELLO[scene]) }, { who: "tu", text: pick(OPEN[mask]) });
     if (odd) c.lines.push({ who: "nota", text: KNOWN[0]! });
     else if (f && f.mask === mask && f.calls > 0) c.lines.push({ who: "loro", text: KNOWN[1]! });
+    if (name) c.lines.push({ who: "nota", text: `Ti presenti come ${name.name}: un nome vero aiuta, anche quando è finto.` });
     nextBeat(a, m, c);
     return { ok: true, data: reply(a, "") };
   }
@@ -481,6 +484,7 @@ export function installCalls(game: Game, w: { crowd: ReturnType<typeof installCr
       f.n = clamp(f.n + (clean ? 8 + step * 5 : kind === "brusco" ? -4 : 2), 0, 100);
       if (!te) heatLine(a, m, 1.5 + (c.sus >= 70 ? TAP_HARD : 0));
     }
+    if (c.alias && (kind === "smascherato" || (clean && step))) game.alias?.called(a, r.id, clean);
     m.skill[c.mask] = (m.skill[c.mask] ?? 0) + (clean ? 1 + step * 0.5 : kind === "smascherato" ? 0.3 : 0.5);
     if (clean) {
       b.clean += 1; bt[1] += 1;

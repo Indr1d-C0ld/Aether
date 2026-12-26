@@ -187,7 +187,7 @@ export function drawAula(g: G, v: AulaView, t: number, fx: AulaFx = null) {
   if (fx?.k === "persa") for (let y = 0; y < AULA_H; y += 1) for (let x = 0; x < AULA_W; x += 1) if (Math.hypot((x - 194) / 1.5, y - 170) > 46 + bayer(x, y) * 26) s.veil(x, y, 1, 1, "#0a0a1c", 0.46);
   s.flush(g);
 }
-function weather(s: Pix, wins: readonly { x: number; y: number; w: number; h: number }[], sky: string, t: number) {
+export function weather(s: Pix, wins: readonly { x: number; y: number; w: number; h: number }[], sky: string, t: number) {
   for (const w of wins) {
     if (/pioggia|temporale/.test(sky)) for (let i = 0; i < 26; i += 1) { const x = w.x + grain(i, w.x) * w.w, y = w.y + ((grain(i, 22) * 90 + t / 6) % w.h); s.beam(x, y, "#a8c0f0", 0.42), s.beam(x, y + 1, "#a8c0f0", 0.28); }
     if (sky === "neve") for (let i = 0; i < 20; i += 1) s.g(w.x + 1 + ((grain(i, w.x) * w.w + Math.sin(t / 700 + i) * 4 + w.w) % (w.w - 2)), w.y + 6 + ((grain(i, 22) * 90 + t / 40) % (w.h - 8)), 1, 1, "#ffffff");

@@ -7,6 +7,39 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.53.0",
+    date: "2026-12-25",
+    title: "Doppia vita",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "Nella nuova scheda «Identità» inventi una persona: nome, mestiere, faccia, abitudini e una storia da raccontare. La prima è gratis, e puoi averne tre.",
+      "Fuori ti chiedono di te, e il fascicolo resta a casa: bisogna ricordare. Quello che non hai ancora deciso lo inventi sul momento, e da allora è vero.",
+      "Chi ti ascolta ricorda che cosa hai detto. Se due abitanti che si conoscono hanno sentito versioni diverse, prima o poi si parlano. I fili rossi ti dicono chi, e quanto tempo hai per rimediare.",
+      "A cento sospetti il nome brucia. Puoi sparire, dire la verità o giurare che siete gemelli.",
+      "Ci sono otto posti dove andare e ventiquattro inviti, dal matrimonio di due famiglie che non conosci all'ascensore bloccato fra il terzo e il quarto.",
+      "Dodici mestieri, otto trucchi, dieci vestiti. Il mestiere giusto apre le porte delle sedi, ti rende credibile al centralino e ti aiuta alle frontiere.",
+      "Un'abitudine al giorno, sempre la stessa, rende una vita più solida. Anche i piccioni della piazza fanno la loro parte.",
+      "Ogni giorno c'è una doppia vita da smascherare: due ricordi non possono essere veri insieme. Poi decidi se avvisare quella persona o segnalarla.",
+      "Novantasei ritratti nuovi, un camerino con lo specchio che ti riflette e otto luoghi disegnati, con l'ora e il tempo che fa.",
+      "I traguardi nuovi sono 236, ognuno con la sua icona: in tutto sono 2996.",
+    ],
+    en: {
+      title: "Double Life",
+      items: [
+        "In the new Identities tab you invent a person: a name, a trade, a face, habits and a story to tell. The first one is free, and you can have three.",
+        "Out there, people ask about you, and the file stays home: you have to remember. Anything you haven't decided yet you make up on the spot, and from then on it's true.",
+        "Listeners remember what you said. If two residents who know each other heard different versions, sooner or later they'll talk. Red threads tell you who, and how long you have to fix it.",
+        "At a hundred suspicion the name burns. You can vanish, tell the truth or swear you're twins.",
+        "There are eight places to go and twenty-four invitations, from the wedding of two families you've never met to the elevator stuck between the third floor and the fourth.",
+        "Twelve trades, eight disguises, ten outfits. The right trade opens doors at sites, makes you credible on the switchboard and helps you at the border.",
+        "One habit a day, always the same, makes a life more solid. The pigeons in the square do their part too.",
+        "Every day there's a double life to uncover: two memories can't both be true. Then you decide whether to warn that person or report them.",
+        "Ninety-six new portraits, a dressing room with a mirror that reflects you, and eight places drawn with the time of day and the weather.",
+        "There are 236 new achievements, each with its own icon: 2996 in all.",
+      ],
+    },
+  },
+  {
     v: "0.52.0",
     date: "2026-12-25",
     title: "Il processo",

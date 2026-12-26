@@ -364,6 +364,24 @@ export const sfx = {
     if (what === "vinta") { knock(s.t); for (const [i, n] of [60, 64, 67, 72, 76].entries()) fm(s.bus, midi(n), s.t + 0.3 + i * 0.09, 0.5, 0.075, { ratio: 2, index: 1.1, decay: 0.3, sustain: 0.2 }); hum(s.t + 0.5, 1.6, 1.6); }
     if (what === "persa") { knock(s.t), knock(s.t + 0.4, 0.8); for (const [i, n] of [55, 51, 48].entries()) tone(s.bus, midi(n), s.t + 0.6 + i * 0.26, 0.5, 0.075, { type: "triangle" }); }
   },
+  /** Le identità: stoffa, ante, carta, un cucchiaino, chi ti riconosce, un nome che brucia. */
+  alias: (what: "tasto" | "carta" | "stoffa" | "anta" | "timbro" | "rito" | "porta" | "voce" | "bene" | "male" | "riconosce" | "festa" | "brucia") => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    if (what === "tasto") noise(s.bus, s.t, 0.014, 0.08, { type: "bandpass", freq: 2100 });
+    if (what === "carta") noise(s.bus, s.t, 0.1, 0.06, { type: "highpass", freq: 3000, sweepTo: 5600 });
+    if (what === "stoffa") for (const i of [0, 1, 2]) noise(s.bus, s.t + i * 0.07, 0.09, 0.06, { type: "bandpass", freq: 1200 + i * 420, sweepTo: 800 });
+    if (what === "anta") noise(s.bus, s.t, 0.3, 0.05, { type: "bandpass", freq: 620, sweepTo: 980 }), noise(s.bus, s.t + 0.32, 0.04, 0.14, { type: "lowpass", freq: 600 });
+    if (what === "timbro") noise(s.bus, s.t, 0.05, 0.2, { type: "lowpass", freq: 760 }), tone(s.bus, 120, s.t, 0.1, 0.13, { type: "square", filter: 440 }), noise(s.bus, s.t + 0.2, 0.08, 0.05, { type: "highpass", freq: 3000 });
+    if (what === "rito") for (const [i, f] of [2300, 2650, 2300, 3000].entries()) tone(s.bus, f, s.t + i * 0.13, 0.12, 0.03, { type: "sine" });
+    if (what === "porta") noise(s.bus, s.t, 0.26, 0.06, { type: "bandpass", freq: 380, sweepTo: 240 }), noise(s.bus, s.t + 0.3, 0.06, 0.18, { type: "lowpass", freq: 520 }), tone(s.bus, 1480, s.t + 0.42, 0.3, 0.03, { type: "sine" });
+    if (what === "voce") for (let i = 0; i < 6; i += 1) tone(s.bus, 190 + ((i * 47) % 5) * 20, s.t + i * 0.08, 0.06, 0.045, { type: "sawtooth", filter: 820 });
+    if (what === "bene") for (const [i, n] of [67, 71, 74].entries()) fm(s.bus, midi(n), s.t + i * 0.07, 0.3, 0.06, { ratio: 2, index: 0.9, decay: 0.2, sustain: 0.1 });
+    if (what === "male") for (const [i, n] of [58, 57].entries()) tone(s.bus, midi(n), s.t + i * 0.16, 0.24, 0.07, { type: "triangle" });
+    if (what === "riconosce") tone(s.bus, 392, s.t, 0.5, 0.06, { type: "sawtooth", filter: 1300 }), tone(s.bus, 415, s.t, 0.5, 0.055, { type: "sawtooth", filter: 1300 }), noise(s.bus, s.t, 0.05, 0.1, { type: "highpass", freq: 2600 });
+    if (what === "festa") for (const [i, n] of [60, 64, 67, 71, 74, 79].entries()) fm(s.bus, midi(n), s.t + i * 0.075, 0.5, 0.06, { ratio: 2, index: 1.1, decay: 0.3, sustain: 0.2 });
+    if (what === "brucia") { for (let i = 0; i < 9; i += 1) noise(s.bus, s.t + i * 0.09 + (i % 3) * 0.02, 0.03, 0.1, { type: "highpass", freq: 1800 + (i % 4) * 700 }); for (const [i, n] of [55, 54, 50].entries()) tone(s.bus, midi(n), s.t + 0.1 + i * 0.24, 0.5, 0.065, { type: "triangle" }); }
+  },
   /** Il centralino: spine, spie, rulli del nastro, una linea che cade. */
   calls: (what: "tasto" | "spina" | "sbagliata" | "spia" | "urgente" | "compone" | "vuoto" | "nastro" | "cade" | "giu" | "scoperto" | "bene" | "accende" | "fine") => {
     const s = sfxBusOrNull();

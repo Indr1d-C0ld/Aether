@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.52.0](https://img.shields.io/badge/versione-0.52.0-39ff88)
+![Versione 0.53.0](https://img.shields.io/badge/versione-0.53.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -37,6 +37,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Il centralino](#il-centralino)
 - [Il furgone](#il-furgone)
 - [Il processo](#il-processo)
+- [Doppia vita](#doppia-vita)
 - [Sul posto](#sul-posto)
 - [Istantanee](#istantanee)
 - [Cose rotte](#cose-rotte)
@@ -676,6 +677,38 @@ La procedura è inventata e si gioca a pulsanti: niente di quello che c'è scrit
 
 <img src="docs/img/tribunale-telefono.jpg" width="640" alt="Dal telefono: il corridoio, l'udienza, la sentenza">
 
+## Doppia vita
+
+Un'identità è un nome, un mestiere, una faccia e dodici cose da raccontare sempre allo stesso modo. Si inventa nella scheda «Identità», si porta fuori, e si tiene in piedi a memoria: gli abitanti ricordano quello che hanno sentito, e chi si conosce ne parla.
+
+![Il camerino: l'armadio, le parrucche, lo specchio, il sughero](docs/img/camerino.jpg)
+
+- **Nascere.** Un nome, uno di dodici mestieri, una faccia, un vestito, quattro fatti e un'abitudine. Le altre otto risposte nascono quando qualcuno le chiede, e da quel momento sono vere. La prima identità è gratis; se ne tengono fino a tre.
+- **Uscire.** Cinque uscite al giorno in otto posti, ognuno con il suo regalo: una voce, qualche credito, un po' di calore in meno. Si parla con abitanti veri, che chiedono di te, del mestiere, o aspettano di vedere come ti comporti. Mentre sei fuori il fascicolo resta a casa; al massimo c'è un foglietto nella manica.
+- **I fili rossi.** Se due persone che si conoscono hanno sentito storie diverse, il fascicolo lo segnala con un conto alla rovescia: si può andare da chi ha la versione sbagliata e rimediare. Se invece le versioni combaciano, l'identità diventa più solida.
+- **Farsi riconoscere.** Chi ti ha già visto con un altro nome può accorgersene. Si nega, ci si inventa una parentela, o si dice la verità. Due identità con lo stesso trucco si somigliano, e chi ne descrive una descrive anche l'altra.
+- **Bruciare.** A cento sospetti qualcuno ha capito, e c'è un giorno per decidere: sparire, confessare, giurare di essere gemelli.
+- **Gli inviti.** Ventiquattro serate, tre al giorno, pagate meglio e più difficili. Metà cercano un mestiere preciso.
+- **Il guardaroba.** Dodici facce, otto trucchi, dieci vestiti: novantasei ritratti. Un vestito in tono con il mestiere attutisce ogni sospetto.
+- **Abitudini e documenti.** Un gesto al giorno, sempre uguale, e carte via via più credibili.
+- **Altrove.** Con addosso il mestiere giusto si dà meno nell'occhio nelle sedi, si parla meglio al centralino e si rischia meno alla frontiera. Se una visita finisce male, la colpa può restare a quel nome.
+- **Due facce.** Una al giorno: cinque o più persone raccontano qualcuno, e due ricordi non possono essere veri insieme. Poi si avvisa chi ha due vite, o lo si segnala.
+- **Il registro.** Uscite, risposte, posti, argomenti che ricordi meglio, vite precedenti. E 236 traguardi.
+
+![Otto posti dove essere qualcun altro](docs/img/posti.png)
+
+![Il fascicolo, con i fili rossi](docs/img/fascicolo-identita.jpg)
+
+![Una sera alla sala delle feste](docs/img/uscita.jpg)
+
+![Due facce: quali ricordi non stanno insieme?](docs/img/due-facce.jpg)
+
+![Un nome che brucia](docs/img/nome-che-brucia.jpg)
+
+![Novantasei ritratti: dodici facce, otto trucchi](docs/img/volti.png)
+
+<img src="docs/img/identita-telefono.jpg" width="640" alt="Dal telefono: il camerino, un incontro, il fascicolo">
+
 ## Sul posto
 
 Dietro ogni nodo c'è un edificio, e adesso ci si può entrare di persona: **384 sedi vere in 73 città**, più 66 sale calcolo sotto terra. Si vedono dall'alto,
@@ -921,13 +954,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **2760 traguardi**: 690 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **2996 traguardi**: 749 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 2778 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 3014 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 2778 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 3014 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -962,6 +995,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.53.0 | 25 dicembre 2026 | Doppia vita: identità da inventare e tenere in piedi a memoria, con abitanti che ricordano e confrontano; dodici mestieri, otto trucchi, dieci vestiti, novantasei ritratti, otto posti, ventiquattro inviti, abitudini, documenti, fili rossi, nomi che bruciano, una doppia vita al giorno da smascherare; effetti nelle sedi, al centralino e alle frontiere; 236 traguardi nuovi |
 | 0.52.0 | 25 dicembre 2026 | Il processo: l'arresto diventa una causa da giocare, con testimoni da smentire, sette giurati presi fra gli abitanti, nove toghe, otto giudici, otto abiti, accordi, ricorsi e lavori utili; cause degli abitanti, giuria popolare, causa celebre della settimana, memorie dei blu; 220 traguardi nuovi |
 | 0.51.0 | 25 dicembre 2026 | Il furgone: otto modelli, trentotto pezzi per gli interni, vernici e insegne, novantacinque strade da guidare fra le 73 città, veglie dal finestrino, lavori e incontri; e il furgone di una rivista, con tre persone da conoscere, un numero nuovo ogni due giorni, bozze, articoli, consegne e un sotterraneo; 336 traguardi nuovi |
 | 0.50.0 | 25 dicembre 2026 | Il centralino: telefonate dal vivo con i 365 abitanti, scegliendo chi fingere di essere, che cosa chiedere e quando riagganciare; sedici voci, nove motivi, ventitré storie sulle spie, incarichi, un numero difficile a settimana, il turno alle spine, la Guardia che ascolta, una stanza da arredare e un registro; 212 traguardi nuovi. Nelle BBS, ogni giorno almeno un pacchetto è alla portata di chi è appena validato |
@@ -1061,7 +1095,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 64 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 66 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/collaudo.ts 14 1 2 3    # il collaudo del mondo: due settimane simulate per tre semi, con tutte le pagine aperte a ogni ora, in due lingue
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
@@ -1172,6 +1206,8 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/onair.ts`, `server/onair-text.ts`, `shared/onair.ts` | La radio pirata: palinsesto, ascolti, redazione, posta, rivali, il cerchio della Guardia; le frasi, i dischi e le stazioni; le regole e la diretta, uguale nel browser e sul server |
 | `client/src/views/OnAir.tsx`, `client/src/views/OnAirDesk.tsx`, `client/src/views/OnAirAir.tsx`, `client/src/views/OnAirLive.tsx`, `client/src/views/OnAirBits.tsx` | La pagina In onda: studio e apertura; palinsesto, redazione, posta e dischi; segnale, stazioni e diario di bordo; la diretta; i pezzi in comune |
 | `client/src/onair-art.ts` | Il disegno della radio: gli otto studi, il banco della diretta, la mappa con il cerchio, le settanta copertine, le figure dei programmi |
+| `server/alias.ts`, `server/alias-text.ts`, `shared/alias.ts` | Le identità: chi ricorda che cosa, uscite, fili rossi, «Due facce»; tutte le frasi; le regole |
+| `client/src/views/Alias*.tsx`, `client/src/alias-art.ts` | La scheda Identità: camerino, fascicolo, uscite, due facce, registro; i disegni del camerino, degli otto posti e delle figurine |
 | `server/court.ts`, `server/court-gen.ts`, `server/court-text.ts`, `shared/court.ts` | Il tribunale: cause, udienze, sentenze; come nascono deposizioni e atti; tutte le frasi; le regole |
 | `client/src/views/Court*.tsx`, `client/src/court-art.ts` | La scheda Tribunale: corridoio, preparazione, udienza, sentenza, registro; i disegni di aule, corridoio e figurine |
 | `server/van.ts`, `server/van-text.ts`, `shared/van.ts` | Il furgone: officina, strade, veglie, lavori, incontri, registro; tutte le frasi; le regole e la guida, uguale nel browser e sul server |

@@ -2992,6 +2992,7 @@ export class Game {
       calls: this.callsPulse?.(a) ?? null,
       van: this.vanPulse?.(a) ?? null,
       court: this.courtPulse?.(a) ?? null,
+      alias: this.aliasPulse?.(a) ?? null,
       lone: this.lonePulse?.(a) ?? null,
       radio: this.radioPulse?.(a) ?? null,
       cooldowns: a.cooldowns ?? {},
@@ -3592,6 +3593,16 @@ export class Game {
   courtPulse: ((agent: Agent) => import("../shared/court.ts").CourtPulse) | null = null;
   onArrest: ((agent: Agent, x: { reason: string; charges: Charge[]; credits: number; files: StoredFile[]; chip: Item | null; cpu: number; modem: number }) => void) | null = null;
   onFramed: ((agent: Agent, chargeId: string) => void) | null = null;
+  aliasPulse: ((agent: Agent) => import("../shared/alias.ts").AliasPulse) | null = null;
+  /** Le identità di copertura (server/alias.ts), per chi le usa fuori dalla loro scheda. */
+  alias: {
+    cover: (agent: Agent, kind: string) => { name: string; mul: number } | null;
+    left: (agent: Agent, name: string, how: "fuori" | "scortato" | "preso") => boolean;
+    voice: (agent: Agent, mask: string) => { name: string; bel: number; sus: number } | null;
+    called: (agent: Agent, pid: string, ok: boolean) => void;
+    border: (agent: Agent) => { name: string; mul: number } | null;
+    crossed: (agent: Agent, ok: boolean) => void;
+  } | null = null;
   vanPulse: ((agent: Agent) => import("../shared/van.ts").VanPulse) | null = null;
   callsPulse: ((agent: Agent) => import("../shared/calls.ts").CallsPulse) | null = null;
   agencyPulse: ((agent: Agent) => import("../shared/agency.ts").AgencyPulse | null) | null = null;

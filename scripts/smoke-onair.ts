@@ -129,8 +129,11 @@ const full = (g = "sintetica"): Record<string, Cell[]> => { const l = Array.from
   check(`in trenta ore qualcuno ascolta (da ${Math.min(...n)} a ${Math.max(...n)} persone a ora)`, v.hours.length >= 24 && Math.max(...n) > 4 && v.hours.every((h) => h.crowd >= h.n) && v.book.cities.length > 0 && (await a.count("ears", 20)), J(n));
   check("chi ascolta ha un volto, una città, un da fare", v.listeners.length > 3 && v.listeners.every((l) => l.face.id && l.city && l.love >= 0 && l.love <= 100 && l.act));
   check("i registri tornano", v.book.hours > 10 && v.book.hours <= 31 && v.book.peak > 0 && Object.values(v.book.shows).reduce((x, y) => x + y!, 0) === v.book.hours && v.book.byHour.reduce((x, y) => x + y, 0) > 0, J([v.book.hours, v.book.peak]));
+  // di notte la corrente costa più delle monete: si va avanti finché qualcuno si sveglia
+  let box = v.box;
+  for (let i = 0; i < 24 && box < 1; i += 1) await a.dev({ set: J({ ring: 0, quiet: false, raid: null }), hours: 1 }), (box = (await a.see()).box);
   const cr = a.state().me.credits;
-  check("il barattolo si svuota una volta sola", v.box > 0 && v.box <= BOX_MAX && (await a.on("box")).ok && (await a.soon((m) => m.credits > cr)) && (await a.count("coins", 1)) && !(await a.on("box")).ok, String(v.box));
+  check("il barattolo si svuota una volta sola", box > 0 && box <= BOX_MAX && (await a.on("box")).ok && (await a.soon((m) => m.credits > cr)) && (await a.count("coins", 1)) && !(await a.on("box")).ok, String(box));
   // la potenza porta lontano, il silenzio no
   const reach: number[] = [];
   for (const k of [0, 1, 2, 3]) { await a.on("power", { n: k }); reach.push((await a.see()).reach); }

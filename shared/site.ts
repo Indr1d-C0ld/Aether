@@ -41,7 +41,7 @@ export type Run = {
   mode: Mode; node: string; name: string; dept: DeptId; tier: number; sec: number; way: Way; at: number; hour: number; day: boolean; open: boolean; wet: boolean;
   t: number; x: number; y: number; a: number; hide: number | null; dress: Dress | null; breath: number; tools: Partial<Record<ToolId, number>>;
   foes: Foe[]; free: number[]; ajar: Record<string, number>; camOff: number; blind: number[]; power: number; warm: Record<string, number>;
-  known: string[]; plan: boolean; eyes: boolean; badge: boolean; keys: boolean; code: string; codeKnown: boolean; safe: string; tries: Record<string, { v: string; r: string }[]>;
+  known: string[]; plan: boolean; eyes: boolean; /** il nome che dici all'ingresso, di giorno */ cover?: { name: string; mul: number } | null; badge: boolean; keys: boolean; code: string; codeKnown: boolean; safe: string; tries: Record<string, { v: string; r: string }[]>;
   alert: number; alarm: number | null; caught: number | null; seen: number; marks: Mark[]; path: number[]; spots: number[]; used: number[]; log: { t: number; text: string; tone: "ok" | "no" | "info" }[];
   loot: { k: "trofeo" | "carte" | "contanti" | "impianto" | "commissione"; label: string; val: number }[]; flaws: { id: string; o: number; seen: boolean }[]; notes: string[];
   mate: number | null; end: End | null; ticks: number; prog: Record<string, number>; quest: { o: number; what: string } | null; forced: number; wiped: boolean; flags: string[];
@@ -111,8 +111,9 @@ export function exposure(l: Level, r: Run, f: Foe, fast: boolean): number {
   if (f.st !== "insegue") e *= pass(l, r, f, d);
   return f.sus < 38 ? Math.min(e, 62) : e; // il primo sguardo insospettisce soltanto: c'è sempre un passo per sparire
 }
-/** Quanto regge quello che hai addosso, nella stanza in cui sei: 1 non serve a niente. */
-export function pass(l: Level, r: Run, f: Foe | null, d = 9): number {
+/** Quanto regge quello che hai addosso, nella stanza in cui sei: 1 non serve a niente. Un'identità credibile aiuta sempre. */
+export const pass = (l: Level, r: Run, f: Foe | null, d = 9): number => dressed(l, r, f, d) * (r.cover?.mul ?? 1);
+function dressed(l: Level, r: Run, f: Foe | null, d: number): number {
   const q = roomAt(l, at(r.x, r.y));
   if (r.open && q && (q.type === "atrio" || q.type === "sala" || q.type === "cortile")) return 0; // di giorno, dove entra il pubblico, sei il pubblico
   if (!r.dress || !q) return 1;
@@ -535,7 +536,7 @@ export type ActRow = { k: "obj" | "door" | "foe" | "cam" | "exit"; ref: number; 
 export type RunView = {
   mode: Mode; org: string; dept: DeptId; tier: number; hour: number; day: boolean; t: number; max: number; x: number; y: number; a: number; hide: boolean; dress: Dress | null; breath: number; tools: Partial<Record<ToolId, number>>;
   map: string; rooms: { id: string; type: RoomId; label: string; lit: boolean; floor: string; tint: string }[]; objs: (Obj & { used: boolean; flaw: boolean })[]; doors: { c: number; lock: Lock; free: boolean; k: string }[]; cams: { x: number; y: number; a: number; off: boolean }[]; beams: { x0: number; x1: number; y: number; on: boolean }[];
-  foes: (SeenFoe & { who: Face | null; name: string | null })[]; marks: Mark[]; alert: number; alarm: number | null; here: string; safe: number; // safe: quanto regge il travestimento, 0-100
+  foes: (SeenFoe & { who: Face | null; name: string | null })[]; marks: Mark[]; alert: number; alarm: number | null; here: string; cover: string | null; safe: number; // safe: quanto regge il travestimento, 0-100
   caught: { title: string; text: string; opts: SiteOpt[] } | null; log: Run["log"]; loot: Run["loot"]; goals: { id: string; label: string; done: boolean }[]; notes: string[]; keys: boolean; badge: boolean; codeKnown: boolean; eyes: boolean; exit: string | null; flaws: { id: string; label: string }[]; end: End | null; path: number[]; spots: number[]; plan: boolean; acts: ActRow[]; par: number; quest: string | null; questAt: number | null; outs: { c: number; k: Way }[]; wet: boolean;
 };
 /** Quello che si conosce: le stanze viste, più quelle che si vedono adesso. */

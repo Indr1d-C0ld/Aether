@@ -9,6 +9,7 @@ import type { GameState, ServerMsg } from "../shared/types.ts";
 import type { IrcEvent } from "../shared/irc.ts";
 import { HOW, TRUST, type CrowdNow, type NodeCrowd, type PersonView, type StreetView } from "../shared/crowd.ts";
 import { JUDGE_IDS, LAWYER_IDS } from "../shared/court.ts";
+import { TRICK_IDS, VOLTO_IDS, faceOf } from "../shared/alias.ts";
 import { LONERS, agendaOf, HOBBIES, RESIDENTS, tiesOf } from "../server/crowd-gen.ts";
 import { WORLD } from "../server/worldgen.ts";
 
@@ -77,7 +78,7 @@ let v = await R.now();
   check(`2555 giornate senza buchi (${holes}) e senza motivi inventati (${wrong})`, !holes && !wrong && !HOBBIES.some((h) => odd.includes(h)));
 }
 {
-  const ROBES = [...LAWYER_IDS, ...JUDGE_IDS];
+  const ROBES = [...LAWYER_IDS, ...JUDGE_IDS, ...VOLTO_IDS.flatMap((_, i) => TRICK_IDS.map((t) => faceOf(i, t).id))]; // chi sta in aula, e le facce sotto il trucco
   // i volti: uno a testa, tutti diversi. Se cambiano gli abitanti si rifanno con scripts/faces/build.py
   const dir = new URL("../client/public/art/crowd/", import.meta.url);
   const lost = RESIDENTS.filter((r) => !existsSync(new URL(`${r.id}.png`, dir)) || !/^[0-9a-f]{21}[bzscmlwtdukr][TNGLDCHS][-fgmxs][-on][-cw][-iet][avg]$/.test(LOOKS[r.id] ?? "")).map((r) => r.id);

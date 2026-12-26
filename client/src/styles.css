@@ -11581,3 +11581,393 @@ button.ag-card:focus-visible,
     display: none;
   }
 }
+
+/* ---- le identità ---- */
+.dv ul,
+.dv ol,
+.dv dl,
+.dv dd {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dv-cards,
+.dv-rack,
+.dv-jobs,
+.dv-places,
+.dv-says,
+.dv-graves,
+.dv-people {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+.dv-card,
+.dv-rack button,
+.dv-jobs button,
+.dv-places button,
+.dv-says button,
+.dv-pick button,
+.dv-volti button {
+  background: var(--panel-2, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--line);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 10px;
+}
+.dv-card {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.dv-card.worn {
+  border-color: var(--green);
+}
+.dv-card.burn {
+  border-color: var(--red);
+}
+.dv-card.blank {
+  border-style: dashed;
+  place-content: center;
+  text-align: center;
+  min-height: 130px;
+}
+.dv-card-top,
+.dv-end {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.dv-card-top > span,
+.dv-end > span,
+.dv-rack button > span,
+.dv-jobs button > span,
+.dv-places button > span,
+.dv-says button > span,
+.dv-graves article > span,
+.dv-docs li > span,
+.dv-head > span,
+.dv-risks li > span:nth-child(2) {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  align-content: start;
+}
+.dv small > canvas,
+.dv b > canvas,
+.dv dt > canvas {
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+.dv-meters {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.dv-meters > span {
+  display: grid;
+  gap: 3px;
+}
+.dv-bar {
+  display: block;
+  height: 6px;
+  min-width: 60px;
+  background: rgba(255, 255, 255, 0.09);
+}
+.dv-bar i {
+  display: block;
+  height: 100%;
+}
+.dv-look {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.dv-rack button,
+.dv-jobs button,
+.dv-places button,
+.dv-says button,
+.dv-graves article,
+.dv-docs li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.dv-rack canvas,
+.dv-jobs button > canvas,
+.dv-places button > canvas,
+.dv-docs li > canvas,
+.dv .face {
+  flex: none;
+}
+.dv-rack button.buy {
+  border-style: dashed;
+}
+.dv-card:hover,
+.dv-rack button:hover:not(:disabled),
+.dv-jobs button:hover,
+.dv-places button:hover:not(:disabled),
+.dv-says button:hover:not(:disabled),
+.dv-pick button:hover,
+.dv-volti button:hover {
+  border-color: var(--cyan);
+}
+.dv-rack button.on,
+.dv-jobs button.on,
+.dv-says button.on,
+.dv-pick button.on,
+.dv-volti button.on {
+  border-color: var(--amber);
+  background: rgba(255, 184, 74, 0.08);
+}
+.dv-rack button:disabled,
+.dv-places button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.dv-says button:disabled {
+  cursor: default;
+}
+.dv-says button.right {
+  border-color: var(--green);
+}
+.dv-says button.wrong {
+  border-color: var(--red);
+}
+.dv-pick,
+.dv-names,
+.dv-volti,
+.dv-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dv-pick button {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 12px 6px 6px;
+}
+.dv-volti button {
+  padding: 4px;
+  line-height: 0;
+}
+.dv-head {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.dv .dv-head .face {
+  width: 128px;
+  height: 128px;
+}
+.dv-file {
+  display: grid;
+  gap: 12px;
+}
+.dv-facts {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+}
+.dv-facts > div {
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+}
+.dv-facts dt {
+  color: var(--dim);
+  font-size: 0.85em;
+}
+.dv-facts dd {
+  margin-top: 4px;
+}
+.dv-facts .blank dd {
+  color: var(--faint);
+}
+.dv-what,
+.dv-risks,
+.dv-known,
+.dv-docs,
+.dv-lines,
+.dv-bad {
+  display: grid;
+  gap: 8px;
+}
+.dv-what li {
+  display: grid;
+  grid-template-columns: minmax(130px, 190px) 1fr;
+  gap: 10px;
+}
+.dv-risks li {
+  border: 1px solid var(--red);
+  padding: 10px;
+  display: grid;
+  gap: 10px;
+}
+.dv-pair {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.dv-pair i {
+  flex: 0 1 60px;
+  min-width: 20px;
+  height: 2px;
+  background: var(--red);
+}
+.dv-known li {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) 1fr;
+  gap: 12px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+.dv-known li > span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.dv-docs li {
+  opacity: 0.6;
+}
+.dv-docs li.on,
+.dv-docs li.on + li {
+  opacity: 1;
+}
+.dv-docs li.on b {
+  color: var(--green);
+}
+.dv-docs .btn {
+  justify-self: start;
+}
+.dv-choice {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0;
+}
+.dv-choice > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.dv .btn.on {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.dv-place {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.dv-steps {
+  display: inline-flex;
+  gap: 4px;
+}
+.dv-steps i {
+  width: 14px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.dv-steps i.past {
+  background: var(--cyan);
+}
+.dv-steps i.now {
+  background: var(--amber);
+}
+.dv-last {
+  border-left: 3px solid var(--line);
+  padding: 4px 0 4px 10px;
+}
+.dv-last.ok {
+  border-color: var(--green);
+}
+.dv-last.no {
+  border-color: var(--red);
+}
+.dv .dv-talk {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.dv-ask {
+  display: grid;
+  gap: 10px;
+}
+.dv-line {
+  font-size: 1.15em;
+}
+.dv-gesture {
+  color: var(--dim);
+  font-style: italic;
+}
+.dv-opts {
+  display: grid;
+  gap: 8px;
+}
+.dv-opts .btn {
+  text-align: left;
+  white-space: normal;
+  height: auto;
+  justify-content: flex-start;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.dv-opts .btn:disabled {
+  text-decoration: line-through;
+}
+.dv-log summary {
+  cursor: pointer;
+  color: var(--dim);
+}
+.dv-stats {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+}
+.dv-stats > div {
+  border: 1px solid var(--line);
+  padding: 8px 10px;
+}
+.dv-stats dt {
+  color: var(--dim);
+  font-size: 0.8em;
+}
+.dv-stats dd {
+  font-size: 1.2em;
+  color: var(--amber);
+}
+.dv-lines li {
+  display: grid;
+  grid-template-columns: 24px minmax(110px, 190px) 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+.dv-graves article {
+  border: 1px solid var(--line);
+  padding: 8px;
+}
+@media (max-width: 640px) {
+  .dv .dv-talk,
+  .dv-known li,
+  .dv-what li {
+    grid-template-columns: 1fr;
+  }
+  .dv .dv-head .face {
+    width: 64px;
+    height: 64px;
+  }
+  .dv-lines li {
+    grid-template-columns: 24px 1fr auto;
+  }
+  .dv-lines .dv-bar {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}

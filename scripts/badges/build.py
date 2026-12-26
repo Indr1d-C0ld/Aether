@@ -19,7 +19,7 @@ from scipy import ndimage as nd
 
 import plan
 from engine import DITH, MAT, N, XX, YY, Icon, Obj, mix, ramp, rgb
-from things14 import SILENT, O
+from things15 import SILENT, O
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 RADICE = os.path.dirname(os.path.dirname(QUI))

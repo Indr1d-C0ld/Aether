@@ -21,7 +21,7 @@ export function Gateway({ ctx }: { ctx: DeckCtx }) {
         <DenPanel ctx={ctx} />
         <div className="panel">
           <div className="panel-head">
-            <span className="label">Identità</span>
+            <span className="label">Chi sei in rete</span>
           </div>
           <div className="panel-body list" style={{ gap: 6 }}>
             <Row k="Handle" v={me.handle} />

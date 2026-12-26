@@ -287,6 +287,8 @@ export function installTravel(game: Game, crowd: ReturnType<typeof installCrowd>
     } else if (kind === "frontiera") {
       const base = r((8 + a.heat * 0.6 + (c.job?.hot ? 20 : 0) - (t.cls === "prima" ? 10 : 0)) * k);
       out.push({ id: "documenti", label: "Mostra i documenti", cost: 0, risk: base }, { id: "falsi", label: "Mostra documenti falsi", cost: 120, risk: r(base * 0.42) }, { id: "mancia", label: "Dimentica una banconota nel passaporto", cost: 60 + Math.round(a.heat) * 3, risk: 14 });
+      const al = game.alias?.border(a);
+      if (al) out.push({ id: "alias", label: `Mostra i documenti di ${al.name}`, cost: 0, risk: r(base * al.mul) });
       if (t.kind !== "aereo") out.push({ id: "bagagli", label: "Nasconditi fra i bagagli", cost: 0, risk: 30 });
       if (pal) out.push({ id: "amico", label: `Fatti coprire da ${pal.name}`, cost: 0, risk: r(base * 0.4) });
     } else {
@@ -397,6 +399,7 @@ export function installTravel(game: Game, crowd: ReturnType<typeof installCrowd>
     t.cost = (t.cost ?? 0) + w.cost;
     const bad = w.risk > 0 && roll() * 100 < w.risk;
     const book = bookOf(a);
+    if (id === "alias") game.alias?.crossed(a, !bad);
     if (bad) book.ko += 1;
     else if (id !== "paga") book.ok += 1;
     const cr = a.credits;

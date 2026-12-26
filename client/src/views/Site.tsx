@@ -354,6 +354,7 @@ function RunScreen({ v, run, act: raw, says }: { v: SiteView; run: RunView; act:
         <span className="trip-title">
           <b>{cur.org}</b>
           <span className="faint cap">{cur.here}</span>
+          {cur.cover ? <span className="chip green">{`qui sei ${cur.cover}`}</span> : null}
         </span>
         <span className="faint trip-when">
           <span className={cur.t > cur.max - 60 ? "t-red" : "t-amber"}>{`passo ${cur.t}`}</span> · <span>{ronda ? `mattina al ${cur.max}` : `svelto entro ${cur.par}`}</span>

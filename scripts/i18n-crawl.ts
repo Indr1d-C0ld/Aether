@@ -266,6 +266,35 @@ async function court(p: typeof red) {
   await again(), await down("sentenza"), await tb("close"), await again();
 }
 
+/** Le identità: il camerino vuoto, come nasce una persona, il fascicolo, le uscite, un incontro per tipo, i fili rossi, il nome che brucia. */
+async function identities(p: typeof red) {
+  type V = { list: { id: string }[]; draft: { names: string[]; facts: { topic: string }[]; habits: { id: string }[] }; scene: { beat: { opts: { id: string }[] } } | null; invites: { id: string; job: string | null }[] };
+  const id = async (cmd: string, q: Record<string, unknown> = {}) => (await sleep(60), p.act("alias", { cmd, ...q })) as Promise<{ data?: { view?: V; pair?: [number, number] } }>;
+  const down = async (name: string) => { for (let k = 0; k < 9; k += 1) { await shot(`nomi-${name}-${k}`), await collect(); const more = await js(`(() => { const m = document.querySelector(".main"); const y = m.scrollTop; m.scrollTop += m.clientHeight * 0.85; return m.scrollTop > y + 4; })()`); await sleep(250); if (!more) break; } await js(`document.querySelector(".main").scrollTop = 0`); };
+  const again = async () => { await nav("Mail"), await sleep(300), await nav("Identities"), await sleep(900); };
+  const tab = async (t: string) => (await press(t, ".dv .rf-tabs", 800)) && (await down(t.toLowerCase().replaceAll(" ", "")));
+  await nav("Identities"), await sleep(1200), await down("vuoto");
+  if (await press("Invent a person", ".dv", 900)) await down("nuova");
+  await id("view", { dev: true, credits: 90_000 });
+  for (const q of ["occhiali", "biondo", "baffi", "gessato", "trench", "camice"]) await id("buy", { id: q });
+  const make = async (job: string, trick: string, outfit: string) => { const f = (await id("view")).data!.view!.draft; await id("new", { name: f.names[0], job, trick, outfit, habit: f.habits[0]!.id, facts: Object.fromEntries(f.facts.map((q) => [q.topic, 2])) }); };
+  await make("stampa", "occhiali", "trench"), await make("farmacia", "biondo", "camice");
+  const x = (await id("view")).data!.view!.list[0]!.id;
+  for (const beat of ["fatto", "mestiere", "gesto", "doppio"]) {
+    await id("view", { dev: true, fresh: 1, set: '{"scene":null}' }), await id("out", { id: x, place: { fatto: "bar", mestiere: "museo", gesto: "sala", doppio: "stazione" }[beat] }), await id("view", { dev: true, beat });
+    await again(), await down(`uscita-${beat}`);
+    for (let i = 0; i < 9; i += 1) { const s = (await id("view")).data!.view!.scene; if (!s) break; await id("answer", { opt: s.beat.opts[i % s.beat.opts.length]!.id }); }
+    await again(), await down(`fine-${beat}`), await id("close");
+  }
+  await id("habit", { id: x }), await id("docs", { id: x });
+  const { pair } = (await id("view", { dev: true, fresh: 1 })).data!;
+  await again();
+  for (const t of ["Dressing Room", "File", "Outings", "Two Faces", "Records"]) await tab(t);
+  await id("double", { pick: pair }), await again(), await tab("Two Faces"), await id("tell", { how: "avvisa" });
+  await id("view", { dev: true, doubt: 900 }), await again(), await tab("File"), await tab("Dressing Room");
+  await id("burn", { id: x, how: "sparisci" }), await again(), await tab("Records");
+}
+
 /** Il furgone e la rivista: tutte le schede, una guida, una veglia, i tre nel loro piazzale. */
 async function van(p: typeof red) {
   const fu = async (cmd: string, q: Record<string, unknown> = {}) => (await sleep(60), p.act("van", { cmd, ...q })) as Promise<{ data?: { view?: { roads: { id: string; ferry: boolean; why: string | null }[]; spots: { id: string }[]; jobs: { id: string }[]; stake: { things: { id: string; k: string }[]; knock: { opts: { id: string }[] } | null } | null; card: { opts: { id: string }[] } | null } } }>;
@@ -345,6 +374,7 @@ for (const [who, p] of [["red", red], ["blue", blue]] as const) {
   if (who === "red" && (!only || only.includes("On"))) log("la radio"), await onair(p);
   if (who === "red" && (!only || only.includes("Sw"))) log("il centralino"), await calls(p);
   if (who === "red" && (!only || only.includes("Court"))) log("il tribunale"), await court(p);
+  if (who === "red" && (!only || only.includes("Identities"))) log("le identità"), await identities(p);
   if (who === "red" && (!only || only.includes("Van"))) log("il furgone"), await van(p);
   await tour(who);
   if (only) break;
