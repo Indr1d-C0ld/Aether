@@ -3,10 +3,10 @@
 //   AETHER_DEV=1 AETHER_FAST=1 AETHER_DB=/tmp/vetrina.db AETHER_PORT=7480 node server/main.ts &
 //   node scripts/showcase.ts 7480 [cartella]        (predefinita: docs/img)
 // Le immagini escono in JPEG a 2160×1350 (1440×900 a densità 1,5).
+import { owned, tempDir } from "./temp-dir.ts";
 import WebSocket from "ws";
 import { spawn } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { GameState, ServerMsg } from "../shared/types.ts";
 import type { BbsHome } from "../shared/bbs.ts";
@@ -143,10 +143,10 @@ const known = state!.nodes.filter((n) => ["corp", "bank"].includes(n.kind));
 if (known[0]) await slow("postJob", { goal: "copy", nodeId: known[0].id, conds: ["ghost", "notte"], reward: 4200, hours: 12 });
 
 // ---------------------------------------------------------------- Chromium senza finestra
-const prof = mkdtempSync(join(tmpdir(), "aether-vetrina-"));
+const prof = tempDir("aether-vetrina-");
 const W = 1440;
 const H = 900;
-const chrome = spawn("chromium", ["--headless=new", "--remote-debugging-port=9555", `--user-data-dir=${prof}`, `--window-size=${W},${H}`, "--hide-scrollbars", "--mute-audio", "--no-first-run", "about:blank"], { stdio: "ignore" });
+const chrome = owned(spawn("chromium", ["--headless=new", "--remote-debugging-port=9555", `--user-data-dir=${prof}`, `--window-size=${W},${H}`, "--hide-scrollbars", "--mute-audio", "--no-first-run", "about:blank"], { stdio: "ignore" }));
 let pageWs = "";
 for (let i = 0; i < 50 && !pageWs; i += 1) {
   await sleep(200);

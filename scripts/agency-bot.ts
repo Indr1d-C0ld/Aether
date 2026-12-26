@@ -2,8 +2,8 @@
 // gli indizi che ha davvero trovato, spende ore e crediti come chiunque e ogni tanto si sbaglia (attenzione sotto 1).
 // Serve a vedere se i casi si chiudono nei giorni dati, con quante stelle, e quanto rendono all'ora.
 // Uso: node scripts/agency-bot.ts [casi per livello] [nudo|pieno] [attenzione 0-1]
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { tempDir } from "./temp-dir.ts";
+import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { DIMS, KINDS, KIND_IDS, type AgencyReply, type AgencyView, type CaseView } from "../shared/agency.ts";
 import { stakePlan, tailBot } from "../shared/agency-play.ts";
@@ -25,7 +25,7 @@ type Plot = import("../server/agency-gen.ts").Plot;
 const N = Number(process.argv[2] ?? 24);
 const kit = process.argv[3] === "pieno";
 const eye = Number(process.argv[4] ?? 1);
-const dir = mkdtempSync(join(tmpdir(), "aether-agency-"));
+const dir = tempDir("aether-agency-");
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} } as never);
 game.clockForce = "giorno";
 const crowd = installCrowd(game, installOrgs(game));

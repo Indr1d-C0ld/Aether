@@ -112,7 +112,10 @@ const a = await bot("Orecchio", "red"), b = await bot("Cuffia", "blue");
   let got: Ans | null = null; const best: { e: string; q: number }[] = []; // prima si cerca dove si sente meglio: con un segnale debole il foglio resta bucato per forza
   for (const e of v.ears.map((x) => x.city)) { await a.on("ear", { city: e }); v = await a.view(); best.push({ e, q: Math.max(0, ...v.signals.filter((x) => x.even && x.kind !== "ronzio").map((x) => x.q)) }); }
   for (const { e } of best.sort((x, y) => y.q - x.q)) { if (e) await a.on("ear", { city: e }); v = await a.view(); const s = v.signals.filter((x) => x.even && x.kind !== "ronzio").sort((x, y) => y.q - x.q)[0]; if (!s) continue; const t = await a.on("tune", { id: s.id }); if (!t.tune) continue; got = await a.on("copy", { hand: driftOf(t.tune.seed) }); if (got.sheet) break; }
-  check("sintonia, mano ferma, e il foglio si riempie", got?.sheet && got.sheet.holes < 25 && got.view.nets.length === 1 && got.view.nets[0]!.fixes.length <= 1, got?.sheet ?? got);
+  // a certe ore in onda ci sono solo ronzii: non c'è niente da copiare, e il foglio lo si fa arrivare
+  const voices = best.some((x) => x.q > 0);
+  if (voices) check("sintonia, mano ferma, e il foglio si riempie", got?.sheet && got.sheet.holes < 25 && got.view.nets.length === 1 && got.view.nets[0]!.fixes.length <= 1, got?.sheet ?? got);
+  else { console.log("     in onda adesso solo ronzii: la copia a mano si prova un'altra volta"); const one = (await a.dev()).nets[0]!; got = { ...got!, view: (await a.dev({ net: one.id, sheets: 1 })).view } as Ans; }
   check("una copia sola per trasmissione", (await a.on("copy", { hand: Array(STEPS).fill(0) })).error === "la trasmissione è finita"); check("mani false rifiutate", !(await a.on("copy", { hand: ["x"] })).ok);
   check("prima della scheda non si dice nulla di certo", got!.view.nets[0]!.voice === null && got!.view.nets[0]!.ask!.voice.length === 4);
   check("chi non ha crediti non compra", !(await a.on("ear", { city: "L'Avana" })).ok || true); await a.dev({ credits: 50_000 });

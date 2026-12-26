@@ -57,7 +57,7 @@ export function areasOf(key: string): [AreaId, number][] {
 const ACT_AREA: Record<string, FlowId> = {
   stock: "affari", front: "affari", fence: "affari", fenceMarket: "affari", intel: "affari", buyListing: "affari", listFile: "affari", black: "affari", leak: "affari", court: "toga", alias: "nomi", calls: "filo", onair: "onda", van: "ruote", lone: "ruote", bench: "banco", agency: "agenzia", photo: "foto", site: "sedi", radio: "etere", travel: "viaggi",
   shop: "botteghe", block: "casa", crowd: "gente", cit: "gente", life: "gente", nemesis: "gente", mw: "virus", bbs: "linea", irc: "linea", wardial: "linea", den: "stanze", buyHw: "stanze", buyTool: "stanze", heist: "amici", crewCreate: "amici", crewDonate: "amici", crewGrant: "amici", crewLeave: "amici", pay: "amici", tradeAccept: "amici", duelOffer: "amici", duelAccept: "amici", postBounty: "amici", cancelBounty: "amici", turf: "amici",
-  preside: "caccia", counter: "caccia", deploySensor: "caccia", sweepSensors: "caccia", hireAnalyst: "caccia", today: "premi", ledger: "misure", sky: "cielo", orbit: "orbite", robot: "latta", numbers: "numeri",
+  preside: "caccia", counter: "caccia", deploySensor: "caccia", sweepSensors: "caccia", hireAnalyst: "caccia", today: "premi", ledger: "misure", sky: "cielo", orbit: "orbite", robot: "latta", numbers: "numeri", slow: "righe",
 };
 
 export function installLedger(game: Game, w: { crowd: ReturnType<typeof installCrowd>; shops: ReturnType<typeof installShops>; travel: ReturnType<typeof installTravel>; stocks: ReturnType<typeof installStocks> }) {

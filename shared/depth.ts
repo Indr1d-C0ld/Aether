@@ -330,6 +330,7 @@ export const FEATS: FeatDef[] = [
   { id: "hound", name: "Segugio", desc: "Cinque attribuzioni riuscite.", fame: 35, faction: "blue" },
   { id: "wall", name: "Il muro", desc: "Tre intrusi presi con il contro-trace.", fame: 40, faction: "blue" },
   { id: "swallow", name: "Non risulta", desc: "Scoperto di chi parlano i numeri.", fame: 25 },
+  { id: "gallery", name: "Una stanza piena di altrove", desc: "Dieci serie di immagini ricevute per radio, ognuna con il suo attestato.", fame: 30 },
   { id: "ninth", name: "Un nome in fondo all'elenco", desc: "Letti tutti i foglietti, e fatto il proprio turno.", fame: 35 },
   { id: "archivist", name: "Archivista", desc: "Cinque fra ripristini, recuperi e storni.", fame: 30, faction: "blue" },
   { id: "tredici", name: "Il direttore è tornato", desc: "Chiudi la storia che il tuo robot si portava dentro.", fame: 45 },

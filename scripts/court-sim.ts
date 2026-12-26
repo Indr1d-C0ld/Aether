@@ -1,6 +1,6 @@
 // Quanto è difficile un processo: cinque modi di stare in aula, udienze vere al motore. Uso: node scripts/court-sim.ts [giorni]
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { tempDir } from "./temp-dir.ts";
+import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { TONE_IDS, toneOn, type CaseView, type CourtReply, type HearingView, type LawyerId, type Tone } from "../shared/court.ts";
 
@@ -10,7 +10,7 @@ Date.now = () => fake;
 const { Store } = await import("../server/db.ts");
 const { Game } = await import("../server/game.ts");
 const { installWorld } = await import("../server/world.ts");
-const dir = mkdtempSync(join(tmpdir(), "aether-court-"));
+const dir = tempDir("aether-court-");
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
 const world = installWorld(game, () => {});
 const pick = <T,>(l: readonly T[]): T => l[Math.floor(Math.random() * l.length)]!;

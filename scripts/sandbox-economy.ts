@@ -1,7 +1,6 @@
 // Sandbox: quanto rendono le fonti di reddito nuove, messe a confronto con i contratti (scripts/economy.ts).
 // Uso: node scripts/sandbox-economy.ts   (motore in memoria, mondo fermo «di giorno»)
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { tempDir } from "./temp-dir.ts";
 import { join } from "node:path";
 import { Store } from "../server/db.ts";
 import { Game } from "../server/game.ts";
@@ -12,7 +11,7 @@ import { INSIDER_RISK, STOCK_FEE, STOCK_MAX_SHORT } from "../shared/stocks.ts";
 import { wormYield, WORM_CAP } from "../shared/rules.ts";
 import type { StocksView } from "../shared/stocks.ts";
 
-const dir = mkdtempSync(join(tmpdir(), "aether-sbx-"));
+const dir = tempDir("aether-sbx-");
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
 game.clockForce = "giorno";
 const orgs = installOrgs(game);

@@ -11,7 +11,7 @@ let busy = false;
 
 /** I ritratti si leggono dai file del gioco, una volta sola. */
 const portraits = new Map<string, Promise<Uint8ClampedArray | null>>();
-const portrait = (id: string) => {
+export const portrait = (id: string) => {
   let p = portraits.get(id);
   if (!p) {
     p = new Promise((ok) => {

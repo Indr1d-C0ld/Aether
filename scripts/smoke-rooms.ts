@@ -1,6 +1,7 @@
 // Le stanze del gateway: regole, pianta (limiti e salvataggio), rivali che ci provano (preso, derubato, ripreso), rivalsa
 // che regge anche ore dopo, assalto di un giocatore alle stanze di un altro senza che la pianta trapeli.
 // Uso: scripts/test-all.sh
+import { tempDir } from "./temp-dir.ts";
 import WebSocket from "ws";
 import type { GameState, ServerMsg } from "../shared/types.ts";
 import { ALARM_MAX, CELLS, CLEAR_MAX, COLS, MODULES, STEP_ALARM, at, autoPlan, clearest, emptyPlan, newRun, parsePlan, planBudget, planCost, residentRun, seeded, step, type Plan, type Tape } from "../shared/rooms.ts";
@@ -176,13 +177,12 @@ check("allarme a cento: preso, e chi abita lì lo sa", A.state().op === null && 
 
 // ---- il calendario dei tentativi, con un motore in memoria e l'orologio finto (nei test veloci è spento)
 delete process.env.AETHER_FAST;
-const { mkdtempSync, rmSync } = await import("node:fs");
-const { tmpdir } = await import("node:os");
+const { rmSync } = await import("node:fs");
 const { join } = await import("node:path");
 const { Store } = await import("../server/db.ts");
 const { Game } = await import("../server/game.ts");
 const { installRooms } = await import("../server/rooms.ts");
-const dir = mkdtempSync(join(tmpdir(), "aether-den-"));
+const dir = tempDir("aether-den-");
 const store = new Store(join(dir, "s.db"));
 const game = new Game(store, { toast() {} });
 const mod = installRooms(game);

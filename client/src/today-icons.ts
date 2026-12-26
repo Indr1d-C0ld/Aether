@@ -8,6 +8,8 @@ export const TI = 26;
 const EMPTY = 0xff000001;
 type D = (s: Pix) => void;
 const AREA: Record<AreaId, D> = {
+  // un piccolo monitor, con l'immagine arrivata a metà
+  righe: (s) => { s.box(2, 5, 22, 18, "#8a9a92", 0.3), s.p(4, 7, 15, 13, "#1a2426"), s.p(5, 8, 13, 5, "#3a78c0"), s.p(5, 11, 13, 2, "#e8a860"), s.disc(14, 10, 2, 2, "#fff0a0"), s.p(5, 13, 13, 1, "#2a5a4a"), s.p(5, 14, 13, 1, "#fffbe0"), s.p(6, 16, 3, 1, "#2c4a4a"), s.p(12, 18, 4, 1, "#2c4a4a"), s.disc(21, 9, 1, 1, "#22282a"), s.disc(21, 13, 1, 1, "#22282a"), s.p(21, 18, 2, 2, "#5affa0"), s.line(9, 5, 5, 0, "#c8d0dc", 1), s.line(14, 5, 19, 0, "#c8d0dc", 1), s.p(5, 23, 3, 1, "#4a5450"), s.p(18, 23, 3, 1, "#4a5450"); },
   // un foglietto di cifre, e le cuffie appoggiate sopra
   numeri: (s) => { s.p(5, 8, 16, 16, "#e8dcb8"), s.p(5, 8, 16, 1, "#fff8e0"), s.p(20, 9, 1, 15, "#b8a880"); for (const [y, l] of [[13, "11011"], [16, "10110"], [19, "11101"]] as const) [...l].forEach((c, i) => { if (c === "1") s.p(8 + i * 2, y, 1, 2, "#a83a34"); }); s.p(7, 22, 9, 1, "#a89870"), s.p(6, 3, 14, 2, "#5a6484"), s.p(5, 4, 2, 5, "#4a5474"), s.p(19, 4, 2, 5, "#3a4260"), s.p(7, 3, 11, 1, "#8a94b8"), s.disc(5, 11, 3, 4, "#2a3048"), s.disc(20, 11, 3, 4, "#20263c"), s.p(4, 9, 2, 3, "#ffb42a"), s.p(20, 9, 1, 3, "#c88a1a"); },
   // la testa di latta, con due bottoni spaiati

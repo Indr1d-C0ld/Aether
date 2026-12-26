@@ -67,7 +67,7 @@ function Listen(p: P) {
   const set = (x: typeof dial) => { dial = x, setD(x); };
   const live = v.signals.filter((s) => s.till > Date.now() + off), near = [...live].sort((a, b) => Math.abs(a.khz - d.at) - Math.abs(b.khz - d.at))[0], on = near && Math.abs(near.khz - d.at) <= Math.max(15, span / 70) ? near : null, step = span > 9000 ? 100 : span > 3000 ? 25 : 5;
   const turn = (k: number) => { const at = Math.max(3000, Math.min(18000, k)); sfx.numbers("manopola", (at - 3000) / 15000), set(at < d.lo || at > d.hi ? zoomed(at, span) : { ...d, at }); };
-  const seek = (dir: 1 | -1) => { const l = live.filter((s) => (dir > 0 ? s.khz > d.at + 2 : s.khz < d.at - 2)), s = dir > 0 ? l[0] : l[l.length - 1]; if (s) turn(s.khz); else sfx.numbers("male"); };
+  const seek = (dir: 1 | -1) => { const l = [...live].sort((a, b) => (a.khz - b.khz) * dir), s = l.find((x) => (x.khz - d.at) * dir > 2) ?? l.find((x) => Math.abs(x.khz - d.at) > 2); if (s) turn(s.khz); else sfx.numbers("male"); };
   const touch = (e: PointerEvent) => { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); const raw = d.lo + ((e.clientX - r.left) / r.width) * span, s = [...live].sort((a, b) => Math.abs(a.khz - raw) - Math.abs(b.khz - raw))[0]; turn(s && Math.abs(s.khz - raw) < span / 40 ? s.khz : Math.round(raw / 5) * 5); };
   const u = utcNow(off), pins = v.nets.filter((n) => n.lat !== null).map((n) => ({ x: (n.lon! + 180) / 360, y: (82 - n.lat!) / 140 }));
   const spot = (t: NuTab, label: string) => ({ id: t, ...roomSpots[t], label, onClick: () => (t === "ascolto" ? box.current?.scrollIntoView({ block: "center", behavior: "smooth" }) : go(t)) });

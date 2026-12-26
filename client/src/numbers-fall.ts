@@ -8,13 +8,16 @@ import { wordW, write } from "./towns-art.ts";
 export const WF_W = 480;
 export const WF_H = 190;
 const TOP = 26, BARS = 44, FALL = TOP + BARS;
-const HEAT: C[] = ["#070a1c", "#0c1434", "#142458", "#1c4080", "#2268a0", "#28a0a8", "#58d090", "#c8e860", "#ffd040", "#ffffff"];
+export const HEAT: C[] = ["#070a1c", "#0c1434", "#142458", "#1c4080", "#2268a0", "#28a0a8", "#58d090", "#c8e860", "#ffd040", "#ffffff"];
 const RAMP = HEAT.map((c) => mix(c, c, 0));
-export type FallView = { lo: number; hi: number; at: number; signals: Signal[]; band: [number, number]; noise: number };
+/** Una riga della cascata: le stazioni di numeri, e le immagini a scansione lenta. */
+type Ray = Pick<Signal, "khz" | "q" | "w" | "even" | "net" | "done"> & { kind: Signal["kind"] | "immagine" };
+export type FallView = { lo: number; hi: number; at: number; signals: Ray[]; band: [number, number]; noise: number };
 export const xOfK = (v: Pick<FallView, "lo" | "hi">, k: number) => ((k - v.lo) / (v.hi - v.lo)) * WF_W;
 /** Quanto brilla una stazione in un certo istante: chi legge numeri ha un passo regolare, gli altri no. */
-function beat(s: Signal, n: number): number {
+function beat(s: Ray, n: number): number {
   const z = s.khz * 7;
+  if (s.kind === "immagine") return n % 6 === 0 ? 0.25 : 0.72 + smooth(n * 3, z, 4, 7) * 0.5;
   if (s.kind === "ronzio") return s.even ? (n % 7 < 5 ? 1 : 0.12) : 0.8;
   if (s.kind === "musica") return 0.45 + smooth(n * 1.7, z, 5, 3) * 0.7; if (s.kind === "disturbo") return grain(n, z, 6) > 0.35 ? 1 : 0.4;
   if (s.kind === "dati") return s.even ? (n % 24 < 5 ? 0.35 : n % 24 < 7 ? 0 : 0.95) : grain(n >> 3, z, 2) > 0.3 ? 0.9 : 0;

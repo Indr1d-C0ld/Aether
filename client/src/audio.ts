@@ -417,6 +417,25 @@ export const sfx = {
     if (what === "trovato") for (const [i, m] of [50, 57, 62, 65, 69, 74].entries()) fm(s.bus, midi(m), s.t + i * 0.13, 1.3, 0.045, { ratio: 1, index: 1.1, decay: 0.9, sustain: 0.2 });
     if (what === "chiave") for (const [i, m] of [69, 68, 69, 76, 74, 81].entries()) fm(s.bus, midi(m), s.t + i * 0.16, 0.9, 0.045, { ratio: 3.5, index: 0.7, decay: 0.6, sustain: 0.1 });
   },
+  /** Le immagini a scansione lenta: manopola, tavolo di luce, puntine, forbici, la telecamera che si accende. Il canto delle righe è in slow-sound.ts. */
+  slow: (what: "tasto" | "manopola" | "luce" | "foglio" | "puntina" | "filtro" | "camera" | "onda" | "bene" | "male" | "dritta" | "serie" | "busta" | "timbro", n = 0) => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    if (what === "tasto") noise(s.bus, s.t, 0.012, 0.08, { type: "bandpass", freq: 2100 });
+    if (what === "manopola") tone(s.bus, 620 + n * 900, s.t, 0.06, 0.02, { type: "sine", slideTo: 560 + n * 900 }), noise(s.bus, s.t, 0.05, 0.025, { type: "bandpass", freq: 1200 + n * 1400 });
+    if (what === "luce") tone(s.bus, 100, s.t, 0.5, 0.03, { type: "triangle" }), noise(s.bus, s.t, 0.03, 0.09, { type: "highpass", freq: 3200 }), noise(s.bus, s.t + 0.14, 0.02, 0.06, { type: "highpass", freq: 3600 });
+    if (what === "foglio") noise(s.bus, s.t, 0.14, 0.05, { type: "highpass", freq: 2200, sweepTo: 4800 });
+    if (what === "puntina") noise(s.bus, s.t, 0.02, 0.12, { type: "lowpass", freq: 1100 }), fm(s.bus, 2300, s.t, 0.08, 0.03, { ratio: 2.7, index: 0.8, decay: 0.05, sustain: 0 });
+    if (what === "filtro") noise(s.bus, s.t, 0.18, 0.05, { type: "bandpass", freq: n ? 3000 : 800, sweepTo: n ? 800 : 3000 }), noise(s.bus, s.t, 0.014, 0.1, { type: "bandpass", freq: 1500 });
+    if (what === "camera") tone(s.bus, 180, s.t, 0.6, 0.03, { type: "sawtooth", slideTo: 620 }), noise(s.bus, s.t + 0.55, 0.03, 0.12, { type: "bandpass", freq: 1900 });
+    if (what === "onda") for (const [i, m] of [81, 76, 81].entries()) tone(s.bus, midi(m), s.t + i * 0.13, 0.11, 0.035, { type: "sine" });
+    if (what === "bene") for (const [i, m] of [64, 71, 76].entries()) fm(s.bus, midi(m), s.t + i * 0.1, 0.6, 0.05, { ratio: 2, index: 0.7, decay: 0.4, sustain: 0.15 });
+    if (what === "male") for (const [i, m] of [58, 52].entries()) tone(s.bus, midi(m), s.t + i * 0.18, 0.28, 0.05, { type: "triangle" });
+    if (what === "dritta") noise(s.bus, s.t, 0.05, 0.12, { type: "lowpass", freq: 700 }), [57, 64, 69, 73, 76].forEach((m, i) => fm(s.bus, midi(m), s.t + 0.06 + i * 0.09, 1, 0.042, { ratio: 1, index: 0.9, decay: 0.7, sustain: 0.2 }));
+    if (what === "serie") for (const [i, m] of [60, 64, 67, 72, 76, 79, 84].entries()) fm(s.bus, midi(m), s.t + i * 0.1, 1.1, 0.045, { ratio: 2, index: 0.9, decay: 0.8, sustain: 0.2 });
+    if (what === "busta") noise(s.bus, s.t, 0.1, 0.06, { type: "bandpass", freq: 2600 }), noise(s.bus, s.t + 0.14, 0.2, 0.05, { type: "highpass", freq: 3000, sweepTo: 1600 });
+    if (what === "timbro") noise(s.bus, s.t, 0.05, 0.2, { type: "lowpass", freq: 480 });
+  },
   /** Il robot: passi di latta, servi, inciampi, il ring e la sua voce (una frase di bip, diversa per ogni umore). */
   robot: (what: "tasto" | "vite" | "passo" | "gira" | "muro" | "preso" | "zap" | "acqua" | "visto" | "fischio" | "leva" | "salto" | "sveglio" | "via" | "gong" | "colpo" | "vuoto" | "vinto" | "perso" | "voce" | "olio" | "ricordo", n = 0) => {
     const s = sfxBusOrNull();

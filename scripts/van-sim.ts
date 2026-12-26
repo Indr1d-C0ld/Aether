@@ -1,7 +1,7 @@
 // Le veglie e la guida, giocate da mani diverse: quanto rende il furgone a chi sta attento, a chi rischia, a chi va a caso.
 // node scripts/van-sim.ts [veglie per mano]
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { tempDir } from "./temp-dir.ts";
+import { rmSync } from "node:fs";
 import { join } from "node:path";
 import * as V from "../shared/van.ts";
 process.env.AETHER_DEV = "1";
@@ -11,7 +11,7 @@ const { installWorld } = await import("../server/world.ts");
 type View = V.FurgoView;
 type Reply = V.FurgoReply;
 const N = Number(process.argv[2] ?? 120);
-const dir = mkdtempSync(join(tmpdir(), "aether-van-"));
+const dir = tempDir("aether-van-");
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
 installWorld(game, () => {});
 const kits: Record<string, string[]> = {

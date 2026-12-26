@@ -41,6 +41,7 @@ import { SkyPanel } from "./Sky.tsx";
 import { OrbitPanel } from "./Orbit.tsx";
 import { RobotPanel } from "./Robot.tsx";
 import { NumbersPanel } from "./Numbers.tsx";
+import { SlowPanel } from "./Slow.tsx";
 import { RecordPanel } from "./Record.tsx";
 import { CourtPanel } from "./Court.tsx";
 import { VanPanel } from "./Van.tsx";
@@ -53,7 +54,7 @@ import { TodayPanel } from "./Today.tsx";
 import { oops, Safe } from "./Safe.tsx";
 import { ALWAYS, readPins, TAB_NAMES, usePins } from "../tabs.ts";
 
-export type ViewId = "today" | "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "photo" | "agency" | "bench" | "radio" | "onair" | "calls" | "van" | "court" | "alias" | "record" | "sky" | "orbit" | "robot" | "numbers" | "site";
+export type ViewId = "today" | "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "photo" | "agency" | "bench" | "radio" | "onair" | "calls" | "van" | "court" | "alias" | "record" | "sky" | "orbit" | "robot" | "numbers" | "slow" | "site";
 
 export type DeckCtx = {
   state: GameState;
@@ -191,6 +192,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
     { id: "orbit", badge: me.orbit?.over ? "!" : me.orbit?.inbox || (me.orbit?.rondine ? "•" : undefined), alert: me.orbit?.over === "belvedere" || me.orbit?.over === "rondine" },
     { id: "robot", badge: me.robot?.back ? "!" : me.robot?.run || me.robot?.talk ? "•" : undefined, alert: Boolean(me.robot?.back) },
     { id: "numbers", badge: me.numbers?.book ? "!" : me.numbers?.lead ? "•" : undefined, alert: Boolean(me.numbers?.book) },
+    { id: "slow", badge: me.slow?.hot ? "!" : me.slow?.tape || me.slow?.echo ? "•" : undefined, alert: Boolean(me.slow?.hot) },
     { id: "record", badge: me.ledger?.won || (me.ledger?.news ? "•" : undefined) },
     { id: "stocks" },
     { id: "crew", badge: state.duels.length + state.trades.filter((x) => x.incoming).length || undefined, alert: state.duels.some((d) => d.incoming || d.state === "live") },
@@ -318,6 +320,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
               {view === "sky" && <SkyPanel ctx={ctx} />}
               {view === "robot" && <RobotPanel ctx={ctx} />}
               {view === "numbers" && <NumbersPanel ctx={ctx} />}
+              {view === "slow" && <SlowPanel ctx={ctx} />}
               {view === "orbit" && <OrbitPanel ctx={ctx} />}
               {view === "record" && <RecordPanel ctx={ctx} />}
               {view === "agency" && <AgencyPanel ctx={ctx} />}

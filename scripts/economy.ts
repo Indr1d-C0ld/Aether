@@ -1,7 +1,6 @@
 // Economia: campiona i contratti generati (ricompense, XP, grado, requisiti) e stima crediti/ora e tempi di crescita.
 // Uso: node scripts/economy.ts   (non serve un server: usa il motore di gioco in memoria)
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { tempDir } from "./temp-dir.ts";
 import { join } from "node:path";
 import { Store } from "../server/db.ts";
 import { Game } from "../server/game.ts";
@@ -9,7 +8,7 @@ import { FENCE_MEMORY, FENCE_REPEAT, HEIST_COOLDOWN, MISSION_LABEL, SHOP_CASH, T
 import { TIER_LOOT, ITEM_FENCE } from "../shared/depth.ts";
 import type { Faction, ToolId } from "../shared/types.ts";
 
-const dir = mkdtempSync(join(tmpdir(), "aether-eco-"));
+const dir = tempDir("aether-eco-");
 const game = new Game(new Store(join(dir, "eco.db")), { toast() {} });
 type M = NonNullable<ReturnType<Game["rollRed"]>>;
 

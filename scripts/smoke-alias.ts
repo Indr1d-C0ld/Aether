@@ -117,7 +117,7 @@ async function play(w: Bot, how: "bene" | "male"): Promise<Ans> {
     const { m } = await w.dev({ luck: 0 }), b = m.scene!.beat, o = r.view.scene.beat.opts;
     const temper = RESIDENTS.find((x) => x.id === b.pid)!.temper;
     const good = b.right ?? (b.kind === "gesto" ? (o.find((q) => (temper.best as string[]).includes(q.id)) ?? o.find((q) => q.id !== temper.bad))!.id : b.kind === "doppio" ? "sbaglio" : o[0]!.id);
-    const bad = b.kind === "gesto" ? (o.find((q) => q.id === temper.bad) ?? o[0]!).id : (o.find((q) => q.id !== b.right) ?? o[0]!).id;
+    const bad = b.kind === "gesto" ? (o.find((q) => q.id === temper.bad) ?? o.find((q) => !(temper.best as string[]).includes(q.id)) ?? o[0]!).id : (o.find((q) => q.id !== b.right) ?? o[0]!).id;
     r = await w.on("answer", { opt: how === "bene" ? good : bad });
   }
   return r;
@@ -162,8 +162,8 @@ async function play(w: Bot, how: "bene" | "male"): Promise<Ans> {
 }
 {
   const id = (await a.see()).list[0]!.id;
-  await a.on("out", { id, place: "bar" });
-  const e = await play(a, "male");
+  // una serata di soli gesti può andare bene lo stesso: allora se ne fa un'altra
+  let e!: Ans; for (let i = 0; i < 3 && (e?.view.end?.stars ?? 3) >= 3; i += 1) { if (i) await a.on("close"), await a.dev({ rested: true }); await a.on("out", { id, place: "bar" }); e = await play(a, "male"); }
   check("sbagliando tutto si alzano i sospetti, e si sa che cosa ripassare", e.view.list[0]!.doubt > 0 && e.view.end!.stars < 3, J(e.view.end));
   await a.on("out", { id, place: "stazione" });
   const before = (await a.see()).list[0]!.doubt;

@@ -1,7 +1,7 @@
 // Quanto è difficile una telefonata: quattro modi di giocare, migliaia di chiamate vere al motore, con l'orologio finto.
 // Uso: node scripts/calls-sim.ts [giorni]
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { tempDir } from "./temp-dir.ts";
+import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { AIM_IDS, BEATS, GATES, MASKS, type AimId, type CallsReply, type MaskId } from "../shared/calls.ts";
 import { HOW, type How } from "../shared/crowd.ts";
@@ -12,7 +12,7 @@ Date.now = () => fake;
 const { Store } = await import("../server/db.ts");
 const { Game } = await import("../server/game.ts");
 const { installWorld } = await import("../server/world.ts");
-const dir = mkdtempSync(join(tmpdir(), "aether-calls-"));
+const dir = tempDir("aether-calls-");
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
 const world = installWorld(game, () => {});
 const HOWS = Object.keys(HOW) as How[];

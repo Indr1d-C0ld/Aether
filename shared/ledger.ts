@@ -152,7 +152,7 @@ export const AXES: Record<AxisId, { label: string; areas: AreaId[]; /** il nome 
   strada: { label: "Strada", areas: ["viaggi", "ruote", "sedi"], noun: "Bussola", tail: "con la valigia pronta" },
   mani: { label: "Mani", areas: ["banco", "stanze", "virus", "latta"], noun: "Chiave inglese", tail: "dal cacciavite facile" },
   occhio: { label: "Occhio", areas: ["foto", "agenzia", "cielo"], noun: "Lente", tail: "che guarda due volte" },
-  etere: { label: "Etere", areas: ["etere", "onda", "orbite", "numeri"], noun: "Antenna", tail: "in ascolto" },
+  etere: { label: "Etere", areas: ["etere", "onda", "orbite", "numeri", "righe"], noun: "Antenna", tail: "in ascolto" },
   carte: { label: "Carte", areas: ["affari", "toga", "casa", "botteghe"], noun: "Penna", tail: "con le ricevute in ordine" },
 };
 export const AXIS_IDS = Object.keys(AXES) as AxisId[];

@@ -4,9 +4,9 @@
 // Uso: node scripts/fuzz.ts [seme] [azioni] [giorni]     (predefiniti: 1, 20000, 0; esce con 1 se trova qualcosa)
 // Con i giorni diventa il collaudo del mondo (scripts/collaudo.ts): fra un'azione e l'altra passa il tempo vero, a ogni ora
 // simulata si aprono tutte le pagine del gioco in italiano e in inglese, a ogni giorno si salva e si pesa lo stato di ogni sistema.
+import { tempDir } from "./temp-dir.ts";
 import type { FeedView } from "../shared/photo.ts";
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
 const seed = Number(process.argv[2] ?? 1);
@@ -44,6 +44,7 @@ const SK = await import("../shared/sky.ts");
 const OB = await import("../shared/orbit.ts");
 const RO = await import("../shared/robot.ts");
 const NU = await import("../shared/numbers.ts");
+const SL = await import("../shared/slow.ts");
 const RG = await import("../shared/ledger.ts");
 const FG = await import("../shared/van.ts");
 const LG = await import("../shared/loners.ts");
@@ -60,10 +61,10 @@ const { RESIDENTS } = await import("../server/crowd-gen.ts");
 const { HOW } = await import("../shared/crowd.ts");
 const { autoPlan } = await import("../shared/rooms.ts");
 
-const dir = mkdtempSync(join(tmpdir(), "aether-fuzz-"));
+const dir = tempDir("aether-fuzz-");
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
 const world = installWorld(game, () => {});
-const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, ledger, sky, orbit, robot, numbers, away } = world;
+const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, ledger, sky, orbit, robot, numbers, slow: scans, away } = world;
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts", "world.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -73,7 +74,7 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["numbers", "numbers", "numbers", "numbers", "numbers", "numbers", "robot", "robot", "robot", "robot", "robot", "robot", "orbit", "orbit", "orbit", "orbit", "orbit", "sky", "sky", "sky", "sky", "ledger", "ledger", "ledger", "alias", "alias", "alias", "alias", "court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
+const mods = ["slow", "slow", "slow", "slow", "slow", "slow", "numbers", "numbers", "numbers", "numbers", "numbers", "numbers", "robot", "robot", "robot", "robot", "robot", "robot", "orbit", "orbit", "orbit", "orbit", "orbit", "sky", "sky", "sky", "sky", "ledger", "ledger", "ledger", "alias", "alias", "alias", "alias", "court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -516,6 +517,16 @@ for (let i = 0; i < steps; i += 1) {
     p.pick = odd() || !n ? pick(nasty) : p.cmd === "rule" && n.ruleOpts.length ? pick(n.ruleOpts) : p.cmd === "hop" && n.hopOpts.length ? pick(n.hopOpts) : pick(NU.FATE_IDS), p.name = odd() ? pick(nasty) : `La voce ${Math.floor(rnd() * 99)}`;
     p.day = odd() ? pick(nasty) : u + Math.floor(rnd() * 8), p.turn = odd() ? pick(nasty) : Math.floor(rnd() * 72), p.khz = odd() ? pick(nasty) : 3000 + Math.floor(rnd() * 3000) * 5, p.way = odd() ? pick(nasty) : pick(NU.WAY_IDS);
     p.ans = odd() ? pick(nasty) : pick([Math.floor(rnd() * 10), "12345678901234567890", [2, 0, 1, 3, 4], "somma"]);
+  }
+  if (act === "slow" && rnd() < 0.95) {
+    const odd = () => rnd() < 0.05, dev = (q: Record<string, unknown>) => game.act(a.id, "slow", { cmd: "view", dev: true, ...q });
+    if (rnd() < 0.12) dev({ takes: 3, fixed: rnd() < 0.7, unsure: rnd() < 0.4, q: rnd(), calm: true, rested: true, credits: 5000 }); if (rnd() < 0.04) dev({ night: true, monday: rnd() < 0.5, keys: rnd() < 0.3, cases: rnd() < 0.2 });
+    const v = scans.view(a), t = v.takes.length ? pick(v.takes) : null, s = v.stations.length ? pick(v.stations) : null; if (t && rnd() < 0.06) dev({ hot: t.id });
+    p.cmd = pick(["view", "buy", "tune", "tune", "tune", "take", "take", "take", "fix", "fix", "fix", "ask", "keep", "bin", "read", "read", "read", "answer", "answer", "answer", "place", "place", "fate", "listen", "listen", "send", "send", "send", "leave", "claim", "show", "show"]); delete p.dev;
+    const ans = t && !odd() ? (dev({ id: t.id }).data as { ans: { mode: string; slant: number; shift: number; reads: Record<string, string> } } | undefined)?.ans ?? null : null, r = pick(SL.READ_IDS);
+    p.id = odd() ? pick(nasty) : p.cmd === "tune" ? (v.signals.length ? pick(v.signals).id : "x") : p.cmd === "buy" ? pick(SL.GEAR_IDS) : p.cmd === "claim" ? pick(SL.SETS).id : t?.id ?? "x", p.hand = odd() ? pick(nasty) : Array.from({ length: odd() ? 7 : SL.STEPS }, () => rnd() * 2 - 1), p.narrow = odd() ? pick(nasty) : Array.from({ length: SL.STEPS }, () => (rnd() < 0.3 ? 1 : 0));
+    p.mode = odd() ? pick(nasty) : p.cmd === "fix" && ans ? ans.mode : pick(SL.MODE_IDS), p.slant = odd() ? pick(nasty) : (ans?.slant ?? 0) + (rnd() - 0.5) * 0.12, p.shift = odd() ? pick(nasty) : (ans?.shift ?? 0) + Math.floor(rnd() * 14) - 7, p.read = odd() ? pick(nasty) : r, p.pick = p.cmd === "fate" ? pick(SL.FATE_IDS) : odd() || !ans ? pick(nasty) : ans.reads[r], p.x = odd() ? pick(nasty) : t?.shot.patch?.x ?? 0, p.y = odd() ? pick(nasty) : t?.shot.patch?.y ?? 0; if (r === "ritocco" && t?.shot.patch && !odd()) delete p.pick;
+    p.st = odd() || !s ? pick(nasty) : s.id, p.city = odd() || !s?.candList.length ? pick(nasty) : pick(s.candList), p.khz = odd() ? pick(nasty) : v.asked && rnd() < 0.7 ? v.asked.khz : 3000 + Math.floor(rnd() * 3000) * 5, p.src = odd() ? pick(nasty) : rnd() < 0.4 ? "cartello" : pick(v.srcs).id, p.sign = odd() ? pick(nasty) : { ground: odd() ? pick(nasty) : pick(SL.GROUND_IDS), figure: odd() ? pick(nasty) : pick(SL.FIGURE_IDS), line: odd() ? pick(nasty) : Math.floor(rnd() * SL.LINES.length), hue: odd() ? pick(nasty) : Math.floor(rnd() * 6) };
   }
   if (act === "robot" && rnd() < 0.95) {
     const odd = () => rnd() < 0.05, dev = (q: Record<string, unknown>) => game.act(a.id, "robot", { cmd: "view", dev: true, ...q });

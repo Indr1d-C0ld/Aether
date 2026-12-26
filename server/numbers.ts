@@ -356,6 +356,8 @@ export function installNumbers(game: Game, w: { crowd: ReturnType<typeof install
       if (worldDirty) { worldDirty = false; for (const o of [world.names, world.fate]) for (const id of Object.keys(o)) { const n = netById(id); if (!n || now() > n.dies + 60 * DAY) delete o[id]; } for (const id of Object.keys(world.nick)) { const n = netById(id); if (!n || now() > n.dies + 400 * DAY) delete world.nick[id]; } game.store.put("numbers", "world", world); }
     },
     meOf, view, world,
+    /** Una pagina di codice arrivata da un'altra parte: torna il nome della rete, se chi gioca la conosce già. */
+    gift(a: AgentDoc, id: string): string | null { const m = meOf(a), n = netById(id); if (!n || !m.nets[id] || m.pads.includes(id)) return null; m.pads.push(id), stat(a, "pad"), stat(a, "padfound"), touch(a); return nameOf(n); },
   };
 }
 export type Numbers = ReturnType<typeof installNumbers>;

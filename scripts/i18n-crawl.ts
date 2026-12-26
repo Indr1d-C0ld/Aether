@@ -4,10 +4,10 @@
 // Uso: npm run build, poi
 //   AETHER_DEV=1 AETHER_FAST=1 AETHER_DB=/tmp/giro.db AETHER_PORT=7490 node server/main.ts &
 //   node scripts/i18n-crawl.ts 7490 mancanti.json [cartella foto [solo queste schede, in inglese: Agency,Repairs]]
+import { owned, tempDir } from "./temp-dir.ts";
 import WebSocket from "ws";
 import { spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { GameState, ServerMsg } from "../shared/types.ts";
 import { WORLD } from "../server/worldgen.ts";
@@ -64,10 +64,10 @@ for (const [h, w] of [["Vex", "red"], ["Sentinel", "blue"], ["Ohm", "bbs"]] as c
 await red.act("bbs", { cmd: "call", bbs: "sottosuolo" });
 
 // ---------------------------------------------------------------- Chromium
-const prof = mkdtempSync(join(tmpdir(), "aether-giro-"));
+const prof = tempDir("aether-giro-");
 // GIRO=375x812 per guardare tutto come su un telefono
 const [W, H] = (process.env.GIRO ?? "1440x900").split("x").map(Number) as [number, number];
-const chrome = spawn("chromium", ["--headless=new", "--remote-debugging-port=9556", `--user-data-dir=${prof}`, `--window-size=${W},${H}`, "--hide-scrollbars", "--mute-audio", "--no-first-run", "about:blank"], { stdio: "ignore" });
+const chrome = owned(spawn("chromium", ["--headless=new", "--remote-debugging-port=9556", `--user-data-dir=${prof}`, `--window-size=${W},${H}`, "--hide-scrollbars", "--mute-audio", "--no-first-run", "about:blank"], { stdio: "ignore" }));
 let pageWs = "";
 for (let i = 0; i < 50 && !pageWs; i += 1) {
   await sleep(200);

@@ -1,6 +1,6 @@
 // Quanto dura una doppia vita: cinque modi di viverla, giorni veri al motore. Uso: node scripts/alias-sim.ts [giorni]
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { tempDir } from "./temp-dir.ts";
+import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { TRICK_IDS, JOB_IDS, PLACE_IDS, type AliasReply } from "../shared/alias.ts";
 
@@ -12,7 +12,7 @@ const { Game } = await import("../server/game.ts");
 const { installWorld } = await import("../server/world.ts");
 const { residentById } = await import("../server/crowd-gen.ts");
 const { doubleCase } = await import("../server/alias.ts");
-const dir = mkdtempSync(join(tmpdir(), "aether-alias-"));
+const dir = tempDir("aether-alias-");
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
 const world = installWorld(game, () => {});
 const pick = <T,>(l: readonly T[]): T => l[Math.floor(Math.random() * l.length)]!;

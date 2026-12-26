@@ -1,7 +1,7 @@
 // Misura della radio pirata: quanti si sintonizzano, quanto si incassa e quanto in fretta si stringe il cerchio, contro
 // palinsesti e modi di giocare diversi. Uso: node scripts/onair-sim.ts [giorni]
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { tempDir } from "./temp-dir.ts";
+import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { SHOWS, type Genre, type ShowId } from "../shared/onair.ts";
 
@@ -24,7 +24,7 @@ const ways: Way[] = [
   { name: "solo musica, una sola", power: 2, place: "soffitta", prudence: 65, kit: 1, lives: 0, score: 0, grid: () => ["musica", "punk"] },
 ];
 for (const w of ways) {
-  const dir = mkdtempSync(join(tmpdir(), "onair-"));
+  const dir = tempDir("onair-");
   const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
   const world = installWorld(game, () => {});
   const id = game.createAgent("PIRATA", "red", undefined, true).id;

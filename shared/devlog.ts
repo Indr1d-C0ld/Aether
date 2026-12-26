@@ -7,6 +7,41 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.59.0",
+    date: "2026-12-26",
+    title: "A scansione lenta",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "C'è chi trasmette fotografie con un fischio, una riga alla volta. Nella nuova scheda «Immagini» c'è uno studio con un monitor, un tavolo di luce, una telecamera e un filo per appendere le stampe.",
+      "Una quarantina di stazioni alla volta, sempre diverse: persone, fari, una base al polo, una nave, una scuola, un'agenzia di stampa, un osservatorio, chi colleziona gatti. Ognuna ha i suoi orari, il suo formato, la sua cornice e il suo difetto.",
+      "Si riceve tenendo la nota fra due staffe mentre l'immagine scende. Quello che manca resta neve, finché non si unisce un'altra ricezione. E si può lasciare acceso il monitor per la notte.",
+      "Sul tavolo di luce le immagini si raddrizzano e si leggono, in sette modi: la luce, il tempo, le strade, l'inclinazione, i passaggi di mano, il pezzo rifatto, la tinta che nasconde altro. Con un po' di pazienza si capisce da quale città arrivano.",
+      "Si trasmette anche: un cartello composto a mano, il cielo, la strada, la propria stanza, il robot, una foto del telefono. Chi è in ascolto risponde e manda la sua, e con il tempo diventa un corrispondente. Si ricevono anche quelle degli altri giocatori.",
+      "Trenta serie da completare, ognuna con l'attestato, e una mostra ogni settimana con un argomento diverso.",
+      "Qualche immagine la rivuole qualcuno: decidere tocca a chi ce l'ha.",
+      "Nei faldoni si raccolgono 20 casi realmente accaduti, dalle prime prove degli anni Cinquanta alle radio di un videogioco, ognuno con la sua fonte.",
+      "I traguardi nuovi sono 268, più un'impresa, ognuno con la sua icona: in tutto sono 4244.",
+      "In «Carriera», 77 statistiche mostravano una sigla al posto del nome: adesso hanno tutte il loro.",
+      "Alla radio, il pulsante «cerca» arrivato in fondo alla scala riparte dall'altro capo, anche fra le stazioni di numeri.",
+    ],
+    en: {
+      title: "Slow scan",
+      items: [
+        "Some people transmit photographs with a whistle, one line at a time. The new Pictures tab has a studio with a monitor, a light table, a camera and a line to hang the prints on.",
+        "Around forty stations at a time, always different: private people, lighthouses, a polar base, a ship, a school, a press agency, an observatory, a cat collector. Each has its own hours, its own format, its own frame and its own flaw.",
+        "You receive by keeping the tone between two brackets while the picture comes down. Whatever is missing stays snow, until you merge another reception. And you can leave the monitor on overnight.",
+        "On the light table pictures are straightened and read, in seven ways: the light, the weather, the streets, the slant, the hands it went through, the redone patch, the tint that hides something else. With a little patience you work out which city they come from.",
+        "You can transmit too: a card made by hand, the sky, the street, your own room, the robot, a photo from the phone. Whoever is listening answers and sends one back, and in time becomes a correspondent. You also receive the ones other players send.",
+        "Thirty sets to complete, each with its certificate, and an exhibition every week on a different subject.",
+        "Some pictures are wanted back: the decision belongs to whoever has them.",
+        "The folders collect 20 cases that really happened, from the first tests of the Fifties to the radios in a video game, each with its source.",
+        "There are 268 new achievements, plus one feat, each with its own icon: 4244 in all.",
+        "In Career, 77 statistics showed a code instead of a name: now they all have their own.",
+        "On the radio, when the seek button reaches the end of the scale it starts again from the other side, for the numbers stations too.",
+      ],
+    },
+  },
+  {
     v: "0.58.0",
     date: "2026-12-26",
     title: "Le stazioni di numeri",

@@ -358,6 +358,20 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Le immagini a scansione lenta (0.59.0)
+
+**Perché.** I numeri sono voci che non parlano a te. Qui qualcuno, lontano, sceglie una cosa da farti vedere, e per la prima volta alla radio si risponde con un'immagine propria.
+
+- **Un'immagine è una descrizione, non un file.** Soggetto, cornice, difetto, passaggi di mano: `shared/slow.ts` la definisce, il browser la disegna con i disegni che il gioco ha già (`client/src/slow-pic.ts`, `slow-themes-*.ts`). Il canto si ricava dalle sue righe.
+- **Un solo conto della ricezione.** Mano, evanescenze, filtro e attrezzi danno le righe buone, uguali per server e schermo; il punteggio lo decide il server.
+- **Che cosa sa il browser.** Per disegnare la scena deve riceverne la descrizione: chi ispeziona la rete può leggerla. I verdetti li dà soltanto il server, e nei testi non compaiono né le risposte giuste né le città non ancora trovate.
+- **Niente testo libero in onda.** Le scritte dei cartelli vengono da un elenco; di chi trasmette parte solo il nominativo.
+- **Sempre risolvibile.** Una stazione che manda soltanto disegni o stelle mostra ogni tanto la sua città: senza, non si troverebbe mai.
+- **Le parole dentro i disegni si traducono** (`client/src/slow-words.ts`): la stessa immagine è in italiano per chi gioca in italiano e in inglese per chi gioca in inglese.
+- **Il mistero resta.** Non raccontare le stazioni strane in README, diario o schermate.
+
+**I disegni.** Studio 480×260, 48 soggetti, 24 figure e 12 sfondi per i cartelli, 20 cornici, otto attrezzi, tutto dal codice, al massimo 140 colori per quadro (`smoke-slow-art`).
+
 ## Le stazioni di numeri (0.58.0)
 
 **Perché.** La radio di AETHER diceva sempre qualcosa a chi ascoltava. Mancava una voce che parlasse a qualcun altro.
@@ -774,8 +788,8 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 3976 traguardi (3712 nella 0.57.0, 3484 nella 0.56.0, 3324 nella 0.55.0, 3136 nella 0.54.0, 2996 nella 0.53.0, 2760 nella 0.52.0, 2540 nella 0.51.0, 2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
-in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..20.py` sono gli oggetti, `engine.py` luce,
+**Le icone dei traguardi (0.39.0).** 4244 traguardi (3976 nella 0.58.0, 3712 nella 0.57.0, 3484 nella 0.56.0, 3324 nella 0.55.0, 3136 nella 0.54.0, 2996 nella 0.53.0, 2760 nella 0.52.0, 2540 nella 0.51.0, 2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..21.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
 - Le scritte dentro le icone non si traducono: solo numeri, sigle e nomi propri.
@@ -1219,7 +1233,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 26 dicembre 2026 (0.58.0).
+Aggiornato al 26 dicembre 2026 (0.59.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

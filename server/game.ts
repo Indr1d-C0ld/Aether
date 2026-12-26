@@ -2999,6 +2999,7 @@ export class Game {
       orbit: this.orbPulse?.(a) ?? null!,
       robot: this.robPulse?.(a) ?? null,
       numbers: this.numPulse?.(a) ?? null,
+      slow: this.slowPulse?.(a) ?? null,
       lone: this.lonePulse?.(a) ?? null,
       radio: this.radioPulse?.(a) ?? null,
       cooldowns: a.cooldowns ?? {},
@@ -3632,6 +3633,8 @@ export class Game {
     end: (op: Op, agent: Agent, how: "clean" | "caught" | "burned") => void;
   } | null = null;
   /** Il robot (server/robot.ts): fa la guardia al gateway, viene alle veglie, trova pezzi ai ritrovi. */
+  /** Le immagini a scansione lenta (server/slow.ts). */
+  slowPulse: ((agent: Agent) => import("../shared/slow.ts").SlowPulse) | null = null;
   /** Le stazioni di numeri (server/numbers.ts). */
   numPulse: ((agent: Agent) => import("../shared/numbers.ts").NumPulse) | null = null;
   robPulse: ((agent: Agent) => import("../shared/robot.ts").RobPulse) | null = null;

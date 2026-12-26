@@ -18,6 +18,7 @@ import { openSky } from "./Sky.tsx";
 import { openOrbit } from "./Orbit.tsx";
 import { openRobot } from "./Robot.tsx";
 import { openNumbers } from "./Numbers.tsx";
+import { openSlow } from "./Slow.tsx";
 import { openRecord } from "./Record.tsx";
 import { openCourt } from "./Court.tsx";
 import { openVan } from "./Van.tsx";
@@ -55,6 +56,7 @@ function visit(ctx: DeckCtx, go: Card["go"], home: string) {
   if (view === "alias") return openAlias(ctx, tab ?? "");
   if (view === "robot") return openRobot(ctx, tab ?? "");
   if (view === "numbers") return openNumbers(ctx, tab ?? "");
+  if (view === "slow") return openSlow(ctx, tab ?? "");
   if (view === "orbit") return openOrbit(ctx, tab ?? "");
   if (view === "sky") return openSky(ctx, tab ?? "");
   if (view === "record") return openRecord(ctx, tab ?? "");

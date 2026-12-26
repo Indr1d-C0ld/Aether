@@ -140,7 +140,7 @@ const get = async (x: typeof a, k: SatId, q = 0.85) => (await x.dev({ get: k, q 
 }
 // ---- i numeri e il segreto
 {
-  const v = await a.view(), on = v.stations.find((s) => s.on)!;
+  const v = await a.view(), on = v.stations.find((s) => s.on && s.to - v.now > 30_000)!;
   if (on) {
     const r = await a.act("orbit", { cmd: "listen", id: on.id }), g = (r.data as { groups: string[] })?.groups;
     check(`${on.id} legge ${GROUPS} gruppi di cinque cifre`, r.ok && g.length === GROUPS && g.every((x) => /^\d{5}$/.test(x)));

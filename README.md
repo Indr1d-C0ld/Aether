@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.58.0](https://img.shields.io/badge/versione-0.58.0-39ff88)
+![Versione 0.59.0](https://img.shields.io/badge/versione-0.59.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -43,6 +43,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Il cielo sopra](#il-cielo-sopra)
 - [Il robot](#il-robot)
 - [Le stazioni di numeri](#le-stazioni-di-numeri)
+- [Le immagini a scansione lenta](#le-immagini-a-scansione-lenta)
 - [Sul posto](#sul-posto)
 - [Istantanee](#istantanee)
 - [Cose rotte](#cose-rotte)
@@ -879,6 +880,35 @@ E 264 traguardi, più un'impresa.
 
 <img src="docs/img/numeri-telefono.jpg" width="640" alt="Dal telefono: la stanza, la copia, la carta">
 
+## Le immagini a scansione lenta
+
+C'è chi trasmette fotografie con un fischio: una riga alla volta, un minuto a immagine. Succede davvero, dalla fine degli anni Cinquanta. Nella scheda **Immagini** c'è uno studio con un monitor, un tavolo di luce, una telecamera e un filo per appendere le stampe.
+
+![Lo studio](docs/img/immagini-studio.jpg)
+
+- **Una quarantina di stazioni alla volta, sempre diverse.** Sedici specie: persone, fari, una base al polo, una nave, una scuola, un'agenzia di stampa, un osservatorio, chi colleziona gatti. Ognuna ha i suoi orari, il suo formato fra dodici, la sua cornice e uno di 24 difetti.
+- **Ricevere è un gesto.** L'immagine scende e la nota scivola: va tenuta fra due staffe. Il filtro stretto toglie neve e colore. Quello che manca si recupera unendo un'altra ricezione, e il monitor può restare acceso di notte.
+- **Il tavolo di luce.** Si sceglie il formato, se l'intestazione non si è sentita; si raddrizza; si rimette il bordo al suo posto.
+- **Leggere, in sette modi.** La luce, il tempo, le strade, l'inclinazione, i passaggi di mano, il pezzo rifatto, la tinta che nasconde altro. Le risposte escludono le città una dopo l'altra, finché si può dire da dove trasmettono.
+- **Trasmettere.** Un cartello composto a mano, il cielo, la strada, la propria stanza, il robot, una foto del telefono. Prima si chiede se la frequenza è libera. Chi guarda risponde e manda la sua, e col tempo diventa un corrispondente, con i suoi gusti. Si ricevono anche le immagini degli altri giocatori.
+- **Quello che si vede è il mondo del gioco:** 73 città con la loro ora e il loro tempo, botteghe, persone, animali, più 48 soggetti disegnati apposta.
+- **Trenta serie** con l'attestato, una mostra a settimana, e qualche immagine che qualcuno rivorrebbe indietro.
+- **Venti casi veri** in uno schedario a parte, ognuno con la sua fonte.
+
+E 268 traguardi, più un'impresa.
+
+![Un'immagine che arriva, e la nota da tenere fra le staffe](docs/img/immagini-riceve.jpg)
+
+![La stessa immagine sul tavolo di luce, letta con il formato sbagliato](docs/img/immagini-tavolo.jpg)
+
+![Un cartello pronto a partire](docs/img/immagini-trasmetti.jpg)
+
+![I corrispondenti](docs/img/immagini-corrispondenti.jpg)
+
+![I quarantotto soggetti nuovi](docs/img/immagini-soggetti.png)
+
+<img src="docs/img/immagini-telefono.jpg" width="640" alt="Dal telefono: lo studio, la ricezione, i corrispondenti">
+
 ## Sul posto
 
 Dietro ogni nodo c'è un edificio, e adesso ci si può entrare di persona: **384 sedi vere in 73 città**, più 66 sale calcolo sotto terra. Si vedono dall'alto,
@@ -1124,13 +1154,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **3976 traguardi**: 994 serie in quattro gradi (bronzo, argento, oro, platino), più 22 imprese speciali.
+statistiche personali e **4244 traguardi**: 1061 serie in quattro gradi (bronzo, argento, oro, platino), più 23 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 3998 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 4267 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 3998 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 4267 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -1165,6 +1195,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.59.0 | 26 dicembre 2026 | Le immagini a scansione lenta: una quarantina di stazioni che trasmettono fotografie con un fischio, da ricevere, raddrizzare e leggere; si risponde con immagini proprie, corrispondenti, trenta serie, 20 casi veri con le fonti; 268 traguardi e un'impresa nuovi; in «Carriera» 77 statistiche hanno finalmente il loro nome |
 | 0.58.0 | 26 dicembre 2026 | Le stazioni di numeri: quaranta reti generate in onda sulle onde corte, da copiare, schedare, prevedere, localizzare e, qualche volta, capire; Circolo degli ascoltatori, 24 casi veri con le fonti; 264 traguardi e un'impresa nuovi |
 | 0.57.0 | 26 dicembre 2026 | Il robot: un compagno da montare al banco con 56 pezzi, 12 vernici e 12 difetti; carattere che nasce dalle risposte, sei incarichi, dieci posti da esplorare mettendo in fila i comandi, la Lega della latta contro abitanti e giocatori, cimeli, biglietti e ricordi; 228 traguardi e un'impresa nuovi |
 | 0.56.0 | 26 dicembre 2026 | Il cielo sopra: ventuno satelliti con orbite e orari veri, diversi per ogni città; antenna da puntare a mano o registrazioni prenotate, dieci attrezzi, nuvole per l'Ufficio, fotografie a strisce da ricomporre, voci, il Belvedere, satelliti spenti da riparare e ribattezzare, otto stazioni che leggono numeri; 160 traguardi e due imprese nuovi |
@@ -1270,7 +1301,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 76 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 78 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/collaudo.ts 14 1 2 3    # il collaudo del mondo: due settimane simulate per tre semi, con tutte le pagine aperte a ogni ora, in due lingue
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
@@ -1383,6 +1414,8 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `client/src/onair-art.ts` | Il disegno della radio: gli otto studi, il banco della diretta, la mappa con il cerchio, le settanta copertine, le figure dei programmi |
 | `shared/orbit.ts`, `server/orbit.ts`, `server/orbit-text.ts` | Le orbite: passaggi, mira e qualità, attrezzi, telemetria, stazioni; azioni e peso sul mondo; tutte le frasi |
 | `client/src/views/Orbit*.tsx`, `client/src/orbit-dome.ts`, `client/src/orbit-pic.ts`, `client/src/orbit-art.ts` | La scheda Orbite: tetto, antenna, ricevuti, numeri, spenti, album; i disegni del tetto e della cupola, le fotografie dall'alto e la carta, i satelliti e le cartoline |
+| `shared/slow.ts`, `server/slow.ts`, `server/slow-gen.ts`, `server/slow-text.ts` | Le immagini a scansione lenta: formati, difetti, cornici, serie e conto della ricezione; azioni, letture, risposte; le stazioni generate dal seme; tutte le frasi e i casi veri |
+| `client/src/views/Slow*.tsx`, `client/src/slow-*.ts` | La scheda Immagini: ritrovo, tavolo di luce, trasmissione, album, corrispondenti, archivio; studio, soggetti, cartelli, sviluppo delle immagini e suono |
 | `shared/hf.ts`, `shared/numbers.ts` | La propagazione in onde corte; voci, lingue, cerimonie, regole, codici e padroni delle stazioni di numeri |
 | `server/numbers.ts`, `server/numbers-gen.ts`, `server/numbers-code.ts`, `server/numbers-text.ts` | Le stazioni di numeri: azioni, Circolo e peso sul mondo; le reti generate dal seme; i codici e le sette strade; tutte le frasi e i casi veri |
 | `client/src/views/Numbers*.tsx`, `client/src/numbers-*.ts` | La scheda Numeri: ascolto, schede, calendario, cartina, tavolo, archivio; i disegni e le voci sintetiche |

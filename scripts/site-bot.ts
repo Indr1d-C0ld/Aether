@@ -1,8 +1,8 @@
 // Un automa che gioca «Sul posto» come una persona prudente: vede solo quello che vede chi gioca, aspetta che la guardia
 // passi, si nasconde, usa quello che trova. Serve a misurare se le sedi sono difficili il giusto, mestiere per mestiere.
 // Uso: node scripts/site-bot.ts [prove] [prudenza 0-1] [attrezzi: nudo|medio|pieno] [notte|giorno] [parte/parti]
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { tempDir } from "./temp-dir.ts";
+import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { GW, at, isDoor, xOf, yOf } from "../shared/site-plan.ts";
 import { RONDA_T, beside, canPass, levelOf, los, route, type RunView, type SiteView } from "../shared/site.ts";
@@ -23,7 +23,7 @@ export const KITS = {
   medio: { tools: { grimaldelli: 2, suole: 1, moneta: 5, spray: 2 }, wear: "pulizie", dress: ["pulizie"] },
   pieno: { tools: { grimaldelli: 3, suole: 2, moneta: 9, spray: 5, corda: 1, macchina: 1, disturbatore: 3, bocconcini: 3, termos: 2 }, wear: "tecnico", dress: ["tecnico", "guardia"] },
 };
-const dir = mkdtempSync(join(tmpdir(), "aether-bot-"));
+const dir = tempDir("aether-bot-");
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} } as never);
 const orgs = installOrgs(game);
 const crowd = installCrowd(game, orgs);

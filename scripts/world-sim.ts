@@ -2,8 +2,7 @@
 // città al buio, traslochi e aperture produce da solo in qualche giorno, e quanto rende vendere informazioni.
 // Serve a controllare che le soglie dei sistemi di mondo non scattino sempre (o mai) sul server in linea.
 // Uso: node scripts/world-sim.ts [giorni]   (motore in memoria, orologio finto: un battito ogni 45 s simulati)
-import { mkdtempSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { tempDir } from "./temp-dir.ts";
 import { join } from "node:path";
 
 const days = Number(process.argv[2] ?? 3);
@@ -25,7 +24,7 @@ const { rivalPay, pressPay, blackmailPay, BLACKMAIL_RISK } = await import("../sh
 const { MOLE_COST } = await import("../shared/longops.ts");
 
 const NEWS_RE: Record<string, RegExp> = { talpe: /passava informazioni a qualcuno di fuori/,  buio: /al buio dopo il sabotaggio/, traslochi: /dopo l'ennesimo colpo/, aperture: /^Apre /, domino: /^Effetto domino/, retate: /Retata della Guardia/, scandali: /^Scandalo alla Guardia/, conquiste: /passa a /, contese: /Guerra di territorio/, aiuti: /rinforzi alla Guardia|Soldi e attrezzi dall'estero/, nemesi: /prende un caso tutto suo/ };
-const dir = mkdtempSync(join(tmpdir(), "aether-sim-"));
+const dir = tempDir("aether-sim-");
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
 const { orgs, crowd, places } = installWorld(game, () => {}); // tutti i sistemi, come nel server
 // le notizie si contano mentre escono (la Cronaca ne mostra solo le ultime)

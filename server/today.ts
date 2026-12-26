@@ -1,5 +1,6 @@
 // La giornata (regole in shared/today.ts): mette in fila quello che gli altri sistemi sanno già, sceglie che cosa mostrarti
 // secondo come giochi, tiene i propositi e scrive il diario. Non aggiunge scadenze: le legge.
+import { SETS } from "../shared/slow.ts";
 import type { AgentDoc, Game } from "./game.ts";
 import { TRACKS } from "../shared/achievements.ts";
 import { KINDS, SATS, STATIONS } from "../shared/orbit.ts";
@@ -47,7 +48,7 @@ const EXACT = new Set(KEYS.filter((k) => !k.endsWith("*")));
 const PREFIX = KEYS.filter((k) => k.endsWith("*")).map((k) => k.slice(0, -1));
 const watched = (k: string) => EXACT.has(k) || PREFIX.some((p) => k.startsWith(p));
 
-export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "block" | "travel" | "orgs" | "sky" | "orbit" | "robot" | "numbers">) {
+export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "block" | "travel" | "orgs" | "sky" | "orbit" | "robot" | "numbers" | "slow">) {
   const people = w.crowd.api;
   const state: State = { me: {}, ...(game.store.get<Partial<State>>("today", "state") ?? {}) };
   let dirty = false;
@@ -379,6 +380,20 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
         if (bet) add({ id: `med:${bet.at}`, area: "cielo", tone: "gusto", spot: "finestra", title: `Che tempo farà domani a ${bet.city}?`, text: "L'Ufficio ha già detto la sua. Si può fare meglio.", go: { view: "sky", tab: "previsioni" }, act: "Fai la previsione", score: 14 });
       }
     }
+    // le immagini: qualcuno ne rivuole una, qualcuno ha risposto, e quelle prese di notte
+    {
+      const q = opened(a, "slow") ? w.slow.view(a) : null;
+      if (q && (q.takes.length || q.echoes.length)) {
+        const hot = q.takes.find((t) => t.hot && !t.hot.done), tape = q.takes.filter((t) => t.auto && !t.seen).length, bent = q.takes.find((t) => !t.fixed && !t.auto), near = q.stations.find((s) => !s.city && s.cands !== null && s.cands <= 6 && s.wait <= now()), full = SETS.find((s) => !q.claimed.includes(s.id) && s.need.every((k) => q.keys.includes(k))), echo = q.echoes.find((e) => e.player && now() - e.at < 86_400_000), on = q.signals.find((s) => s.kind === "immagine" && !s.done && s.q > 0.4 && s.till > now());
+        if (hot) add({ id: `ssh:${hot.id}`, area: "righe", tone: "urgente", spot: "radio", title: `${hot.hot!.name} rivuole un'immagine`, text: hot.hot!.why, go: { view: "slow", tab: `tavolo:${hot.id}` }, act: "Decidi", until: hot.hot!.until, score: 66 });
+        if (tape) add({ id: `sst:${q.leave?.from ?? q.takes[0]!.at}`, area: "righe", tone: "aperto", spot: "radio", title: "Il monitor non ha dormito", text: tape === 1 ? "La bobina ha preso un'immagine. È storta, ma c'è." : `La bobina ha preso ${tape} immagini. Sono storte, ma ci sono.`, go: { view: "slow", tab: "tavolo" }, act: "Accendi il tavolo", score: 39 });
+        if (full) add({ id: `sss:${full.id}`, area: "righe", tone: "aperto", spot: "radio", title: "Una serie è completa", text: `«${full.label}»: c'è un attestato da ritirare.`, go: { view: "slow", tab: "album" }, act: "Ritiralo", score: 42 });
+        if (echo) add({ id: `sse:${echo.id}`, area: "righe", tone: "gusto", spot: "radio", title: `${echo.who} ha ricevuto una tua immagine`, text: `È arrivata a ${echo.city}, e si vede come.`, go: { view: "slow", tab: "amici" }, act: "Guarda come", score: 31 });
+        if (near) add({ id: `ssn:${near.id}`, area: "righe", tone: "aperto", spot: "radio", title: "Restano poche città", text: `${near.call || "Chi non ha nominativo"}: ${near.cands === 1 ? "ne resta una" : `ne restano ${near.cands}`}. Si può provare a dirla.`, go: { view: "slow", tab: "archivio" }, act: "Apri la carta", score: 27 });
+        else if (bent) add({ id: `ssf:${bent.id}`, area: "righe", tone: "gusto", spot: "radio", title: "Un'immagine ancora storta", text: "È sul vetro, e pende. Basta poco.", go: { view: "slow", tab: `tavolo:${bent.id}` }, act: "Raddrizzala", score: 23 });
+        if (on) add({ id: `sso:${on.id}`, area: "righe", tone: "invito", spot: "radio", title: "Passa un'immagine", text: on.meet ? "Al ritrovo qualcuno sta trasmettendo, una riga alla volta." : "Una battuta regolare, sulle onde corte. Fra poco finisce.", go: { view: "slow", tab: "ritrovo" }, act: "Accendi il monitor", until: on.till, score: 26 });
+      }
+    }
     // i numeri: un nastro da ascoltare, un posto dove andare, una scheda a metà
     {
       const nv = opened(a, "numbers") ? w.numbers.view(a) : null;
@@ -655,8 +670,9 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
 
 const SPOT_IDS: SpotId[] = ["porta", "telefono", "terminale", "radio", "banco", "sughero", "valigia", "finestra", "letto", "borsone", "giornale", "diario"];
 /** Quale oggetto della stanza racconta ogni cosa, e perché vale la pena provarla. */
-const SPOT: Record<AreaId, SpotId> = { numeri: "radio", cielo: "finestra", orbite: "radio", latta: "banco", rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", nomi: "valigia", misure: "giornale", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
+const SPOT: Record<AreaId, SpotId> = { numeri: "radio", righe: "radio", cielo: "finestra", orbite: "radio", latta: "banco", rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", nomi: "valigia", misure: "giornale", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
 const TRY: Record<AreaId, string> = {
+  righe: "Quel fischio regolare, sulle onde corte, è una fotografia. Basta tenerla fra due staffe per mezzo minuto, e guardare chi c'è.",
   numeri: "Fra i seimila e i settemila kHz, di notte, qualcuno legge cinquanta cifre e saluta. Non si sa chi. Si può cominciare dal come.",
   latta: "Sotto il banco c'è una scatola: un barattolo, due forchette, otto pile. Montati nell'ordine giusto, dicono buongiorno.",
   orbite: "Ventuno satelliti, un'antenna fatta con due bacchette. Ogni tanto uno passa proprio sopra casa, e ha qualcosa da dire.",

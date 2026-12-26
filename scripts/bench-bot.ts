@@ -1,8 +1,8 @@
 // Un automa che ripara come una persona attenta: vede solo quello che vede chi gioca (sintomi, segni, misure) e ne tira le
 // conseguenze. Serve a misurare se il tempo di riferimento, le stelle e la paga sono giusti, apparecchio per apparecchio.
 // Uso: node scripts/bench-bot.ts [prove] [nudo|pieno] [occhio 0-1: quanto guarda bene prima di toccare]
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { tempDir } from "./temp-dir.ts";
+import { rmSync } from "node:fs";
 import { join } from "node:path";
 import { MODELS, PARTS, modelById, nodeOf, toolFor, type BenchReply, type BenchView, type ModelId, type UnitView } from "../shared/bench.ts";
 
@@ -20,7 +20,7 @@ const { RESIDENTS } = await import("../server/crowd-gen.ts");
 const N = Number(process.argv[2] ?? 20);
 const kit = process.argv[3] === "pieno";
 const eye = Number(process.argv[4] ?? 1);
-const dir = mkdtempSync(join(tmpdir(), "aether-bench-"));
+const dir = tempDir("aether-bench-");
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} } as never);
 const orgs = installOrgs(game);
 const crowd = installCrowd(game, orgs);

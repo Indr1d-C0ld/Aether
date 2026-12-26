@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.58.0](https://img.shields.io/badge/version-0.58.0-39ff88)
+![Version 0.59.0](https://img.shields.io/badge/version-0.59.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -28,7 +28,7 @@ page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/relea
 The game is played in **Italian** or **English**, and players who picked either language share the same world at the
 same time. The server writes in Italian; each English client translates what it shows (interface, rules, achievements,
 and everything the world writes: mail, notifications, contracts, the Chronicle, residents, BBSes) with a catalog of
-about 27,100 phrases and 5,000 templates. Only IRC stays as people write it. How it works:
+about 28,600 phrases and 5,100 templates. Only IRC stays as people write it. How it works:
 [DESIGN.md, «Due lingue nello stesso mondo»](DESIGN.md) (in Italian).
 
 ## How it plays
@@ -449,6 +449,29 @@ At night, on short wave, somebody reads out digits in groups of five. It really 
 
 ![The cabinet of true cases](docs/img/en-numbers-archive.jpg)
 
+### Slow-scan pictures
+
+Some people transmit photographs with a whistle: one line at a time, a minute to a picture. It really happens, and has since the late Fifties. The **Pictures** tab holds a studio with a monitor, a light table, a camera and a line to hang the prints on.
+
+- **Around forty stations at a time, never the same.** Sixteen kinds: private people, lighthouses, a polar base, a ship, a school, a press agency, an observatory, a cat collector. Each has its own hours, one of twelve formats, its own frame and one of 24 flaws.
+- **Receiving is a gesture.** The picture comes down while the tone drifts: keep it between two brackets. The narrow filter takes away snow, and colour. What is missing comes back by merging another reception, and the monitor can stay on overnight.
+- **The light table.** Pick the format, if the header wasn't heard; straighten the picture; put the edge back where it belongs.
+- **Reading, in seven ways.** The light, the weather, the streets, the slant, the hands it went through, the redone patch, the tint that hides something else. The answers rule out cities one after another, until you can name the one they transmit from.
+- **Transmitting.** A card made by hand, the sky, the street, your own room, the robot, a photo from the phone. First you ask whether the frequency is free. Whoever is watching answers and sends one back, and in time becomes a correspondent with tastes of their own. You also receive other players' pictures.
+- **What you see is the game's own world:** 73 cities with their time and weather, shops, people, animals, plus 48 subjects drawn for the occasion.
+- **Thirty sets** with certificates, a weekly exhibition, and the odd picture somebody would like back.
+- **Twenty true cases** in a separate cabinet, each with its source.
+
+268 achievements and one feat included.
+
+![The studio](docs/img/en-pictures-studio.jpg)
+
+![A picture coming in, and the tone to keep between the brackets](docs/img/en-pictures-receive.jpg)
+
+![The correspondents](docs/img/en-pictures-pals.jpg)
+
+![The forty-eight new subjects](docs/img/en-pictures-subjects.png)
+
 ### On Site
 
 There's a building behind every node, and now you can walk into it: **384 real buildings in 73 cities**, plus 66 computer halls underground. You see them from
@@ -541,12 +564,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 3976 achievements in 994 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 4244 achievements in 1061 series.
 
-Every achievement and every feat has its own pixel art **icon**: 3998 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 4267 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 3998 achievement and feat icons](docs/img/traguardi.png)
+![The 4267 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 
@@ -592,7 +615,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (76 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (78 smoke tests,
 each on a fresh world) and `node scripts/collaudo.ts` (simulated weeks of play with every system running). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

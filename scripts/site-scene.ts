@@ -1,6 +1,6 @@
 // Le sedi da disegnare senza browser: un gioco vero in memoria, una persona finta che entra, e la vista che ne esce.
-import { mkdtempSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { tempDir } from "./temp-dir.ts";
+import { rmSync } from "node:fs";
 import { join } from "node:path";
 import type { SceneIn } from "../client/src/site-art.ts";
 import { GH, GW, at, xOf, yOf, type Level } from "../shared/site-plan.ts";
@@ -16,7 +16,7 @@ const { installBlock } = await import("../server/block.ts");
 const { installTravel } = await import("../server/travel.ts");
 const { installSite } = await import("../server/site.ts");
 const { TOWNS } = await import("../server/crowd-gen.ts");
-const dir = mkdtempSync(join(tmpdir(), "aether-sede-"));
+const dir = tempDir("aether-sede-");
 process.on("exit", () => rmSync(dir, { recursive: true, force: true }));
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} } as never);
 const orgs = installOrgs(game);
