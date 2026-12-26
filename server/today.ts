@@ -47,7 +47,7 @@ const EXACT = new Set(KEYS.filter((k) => !k.endsWith("*")));
 const PREFIX = KEYS.filter((k) => k.endsWith("*")).map((k) => k.slice(0, -1));
 const watched = (k: string) => EXACT.has(k) || PREFIX.some((p) => k.startsWith(p));
 
-export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "block" | "travel" | "orgs" | "sky" | "orbit">) {
+export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "block" | "travel" | "orgs" | "sky" | "orbit" | "robot">) {
   const people = w.crowd.api;
   const state: State = { me: {}, ...(game.store.get<Partial<State>>("today", "state") ?? {}) };
   let dirty = false;
@@ -379,6 +379,16 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
         if (bet) add({ id: `med:${bet.at}`, area: "cielo", tone: "gusto", spot: "finestra", title: `Che tempo farà domani a ${bet.city}?`, text: "L'Ufficio ha già detto la sua. Si può fare meglio.", go: { view: "sky", tab: "previsioni" }, act: "Fai la previsione", score: 14 });
       }
     }
+    // il robot: è tornato, ha una domanda, sta aspettando un comando
+    {
+      const rv = opened(a, "robot") ? w.robot.view(a) : null;
+      if (rv?.open) {
+        if (rv.report) add({ id: `ror:${rv.report.at}`, area: "latta", tone: "aperto", spot: "porta", title: "Il robot è tornato a casa", text: rv.report.lines[0]!, go: { view: "robot", tab: "casa" }, act: "Senti com'è andata", score: 34 });
+        else if (rv.run) add({ id: "rog", area: "latta", tone: "aperto", spot: "banco", title: "Il robot è là fuori, e aspetta te", text: rv.run.job, go: { view: "robot", tab: "esplora" }, act: "Dagli un comando", score: 36 });
+        else if (rv.talk) add({ id: `rot:${rv.talk.id}`, area: "latta", tone: "gusto", spot: "banco", title: "Il robot ha una domanda", text: rv.talk.says, go: { view: "robot", tab: "casa" }, act: "Rispondi", score: 25 });
+        if (rv.tale === "pronto") add({ id: "roz", area: "latta", tone: "aperto", spot: "diario", title: "I ricordi stanno in fila", text: "Dodici, e raccontano di qualcuno che è tornato tardi.", go: { view: "robot", tab: "ricordi" }, act: "Ascoltali", score: 45 });
+      } else if (rv) add({ id: "rob", area: "latta", tone: "gusto", spot: "banco", title: "C'è un robot da finire", text: "I pezzi sono nella scatola sotto il banco. Mancano solo le mani di qualcuno.", go: { view: "robot", tab: "banco" }, act: "Montalo", score: 27 });
+    }
     // le orbite: conta quello che passa adesso, e quello che aspetta una risposta
     {
       const ov = opened(a, "orbit") ? w.orbit.view(a) : null;
@@ -633,8 +643,9 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
 
 const SPOT_IDS: SpotId[] = ["porta", "telefono", "terminale", "radio", "banco", "sughero", "valigia", "finestra", "letto", "borsone", "giornale", "diario"];
 /** Quale oggetto della stanza racconta ogni cosa, e perché vale la pena provarla. */
-const SPOT: Record<AreaId, SpotId> = { cielo: "finestra", orbite: "radio", rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", nomi: "valigia", misure: "giornale", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
+const SPOT: Record<AreaId, SpotId> = { cielo: "finestra", orbite: "radio", latta: "banco", rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", nomi: "valigia", misure: "giornale", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
 const TRY: Record<AreaId, string> = {
+  latta: "Sotto il banco c'è una scatola: un barattolo, due forchette, otto pile. Montati nell'ordine giusto, dicono buongiorno.",
   orbite: "Ventuno satelliti, un'antenna fatta con due bacchette. Ogni tanto uno passa proprio sopra casa, e ha qualcosa da dire.",
   cielo: "Sul tetto ci sono due strumenti e molto spazio. Il cielo cambia ogni ora, e ogni volta ha un nome.",
   misure: "Quanti passi, quante porte, quanti crediti: qui qualcuno ne tiene il conto. Quel qualcuno abita alla stessa parete degli strumenti.",

@@ -358,6 +358,21 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Il robot (0.57.0)
+
+**Perché.** Il mondo era pieno di gente, e la casa era vuota. Serviva qualcuno che aspettasse, chiedesse, e facesse a modo suo.
+
+- **Un pezzo, una figura.** Quello che si monta si vede: ogni pezzo ha un disegno suo, con vernice, grado e usura, e il ritratto si compone da lì. Lo stesso disegno sta in casa, sul ring, nella classifica e addosso ai robot degli altri.
+- **I difetti sono carattere.** Dodici, tutti con un pregio attaccato. Si riconoscono solo quando si vedono all'opera, e toglierli costa anche quello che davano di buono.
+- **Comandare in differita.** Nei posti non si guida: si mette in fila e si guarda. La memoria dice quanti comandi, i difetti ci mettono del loro. Il guaio nasce dalla distanza fra l'intenzione e quello che esce.
+- **Il server tiene la mappa.** Al browser arrivano solo le caselle viste e i nemici in vista; la mano dell'avversario si mostra quanto il fiuto permette. La pianta del giorno non si può sbirciare.
+- **Il ring è un discorso.** Otto stili leggibili, uno schema per ciascuno e poco caso: chi guarda le riprese passate vince di più.
+- **Fuori casa lavora per il resto del gioco.** Guardia per il gateway, dritte per «Sul posto», conoscenze per la gente, compagnia per il furgone, pezzi dal banco e dai ritrovi.
+- **C'era qualcuno, prima.** I pezzi hanno una storia, che torna un ricordo alla volta. Non raccontarla in README, diario o schermate.
+- **Anche da soli.** Avversari e destinatari sono abitanti del mondo; gli altri giocatori portano in classifica i loro.
+
+**I disegni.** 56 pezzi, casa 480×250, dieci piante e dieci cartoline, palestra 480×236 con il pubblico, quaranta cimeli, dodici fotografie, sei mosse: tutto dal codice, entro 256 colori (`smoke-robot-art`).
+
 ## Il cielo sopra (0.56.0)
 
 **Perché.** Il tempo aveva dato un cielo alle città. Mancava qualcosa che ci passasse, a un'ora precisa, che ci si sia o no.
@@ -744,8 +759,8 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 3484 traguardi (3324 nella 0.55.0, 3136 nella 0.54.0, 2996 nella 0.53.0, 2760 nella 0.52.0, 2540 nella 0.51.0, 2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
-in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..18.py` sono gli oggetti, `engine.py` luce,
+**Le icone dei traguardi (0.39.0).** 3712 traguardi (3484 nella 0.56.0, 3324 nella 0.55.0, 3136 nella 0.54.0, 2996 nella 0.53.0, 2760 nella 0.52.0, 2540 nella 0.51.0, 2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..19.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
 - Le scritte dentro le icone non si traducono: solo numeri, sigle e nomi propri.
@@ -1189,7 +1204,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 26 dicembre 2026 (0.56.0).
+Aggiornato al 26 dicembre 2026 (0.57.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

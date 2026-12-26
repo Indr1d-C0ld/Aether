@@ -42,6 +42,7 @@ const TB = await import("../shared/court.ts");
 const ID = await import("../shared/alias.ts");
 const SK = await import("../shared/sky.ts");
 const OB = await import("../shared/orbit.ts");
+const RO = await import("../shared/robot.ts");
 const RG = await import("../shared/ledger.ts");
 const FG = await import("../shared/van.ts");
 const LG = await import("../shared/loners.ts");
@@ -61,7 +62,7 @@ const { autoPlan } = await import("../shared/rooms.ts");
 const dir = mkdtempSync(join(tmpdir(), "aether-fuzz-"));
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
 const world = installWorld(game, () => {});
-const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, ledger, sky, orbit, away } = world;
+const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, ledger, sky, orbit, robot, away } = world;
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts", "world.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -71,7 +72,7 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["orbit", "orbit", "orbit", "orbit", "orbit", "sky", "sky", "sky", "sky", "ledger", "ledger", "ledger", "alias", "alias", "alias", "alias", "court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
+const mods = ["robot", "robot", "robot", "robot", "robot", "robot", "orbit", "orbit", "orbit", "orbit", "orbit", "sky", "sky", "sky", "sky", "ledger", "ledger", "ledger", "alias", "alias", "alias", "alias", "court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -499,6 +500,21 @@ for (let i = 0; i < steps; i += 1) {
     p.n = odd() || !v.issues.length ? pick(nasty) : pick(v.issues).n, p.i = odd() ? pick(nasty) : Math.floor(rnd() * 4), p.way = odd() ? pick(nasty) : pick([...LG.WAY_IDS, "out"]), p.sense = odd() ? pick(nasty) : pick(FG.SENSE_IDS), p.how = odd() ? pick(nasty) : pick(Object.keys(LG.ANGLES));
     const w = pick(v.who);
     p.who = odd() ? pick(nasty) : w.id, p.id = odd() ? pick(nasty) : p.cmd === "topic" ? pick(w.topics).id : p.cmd === "sell" ? (v.tales.length ? pick(v.tales).id : "x") : v.jobs.length ? pick(v.jobs).id : "x";
+  }
+  if (act === "robot" && rnd() < 0.95) {
+    const odd = () => rnd() < 0.05, dev = (q: Record<string, unknown>) => game.act(a.id, "robot", { cmd: "view", dev: true, ...q });
+    let v = robot.view(a);
+    if (!v.open && rnd() < 0.3) for (const k of RO.SLOT_IDS) dev({ piece: pick(RO.partsIn(k)), grade: 1 + Math.floor(rnd() * 5), quirk: pick(RO.QUIRK_IDS), known: rnd() < 0.5, worn: rnd() * 100 });
+    if (rnd() < 0.12) dev({ full: true, due: rnd() < 0.6 });
+    if (rnd() < 0.03) dev({ mem: 1 + Math.floor(rnd() * 5) });
+    v = robot.view(a);
+    const all = [...v.bag, ...RO.SLOT_IDS.map((k) => v.body[k]).filter(Boolean)] as typeof v.bag;
+    p.cmd = v.run && rnd() < 0.8 ? "cmds" : v.ring && !v.ring.bout.end && rnd() < 0.8 ? "hand" : pick(["view", "mount", "mount", "mount", "wake", "wake", "name", "paint", "fix", "cure", "sell", "talk", "talk", "go", "go", "go", "cmds", "recall", "send", "send", "call", "read", "fight", "fight", "hand", "leave", "leave", "tale"]);
+    delete p.dev;
+    p.id = odd() ? pick(nasty) : p.cmd === "fight" ? (v.league.length ? pick(v.league).id : "x") : p.cmd === "fix" && rnd() < 0.5 ? "tutti" : (p.cmd === "mount" || p.cmd === "sell") && v.bag.length ? pick(v.bag).id : all.length ? pick(all).id : "x";
+    p.name = odd() ? pick(nasty) : `Latta ${Math.floor(rnd() * 99)}`, p.coat = odd() ? pick(nasty) : pick(RO.COAT_IDS), p.opt = odd() ? pick(nasty) : p.cmd === "tale" ? pick(RO.TALE_WAYS)[0] : Math.floor(rnd() * 3), p.place = odd() ? pick(nasty) : pick(v.places).id;
+    p.list = odd() ? pick(nasty) : Array.from({ length: 1 + Math.floor(rnd() * Math.max(1, v.specs.slots)) }, () => (rnd() < 0.02 ? pick(nasty) : pick(RO.CMD_IDS))), p.hand = odd() ? pick(nasty) : [0, 1, 2].map(() => pick(RO.MOVE_IDS));
+    p.kind = odd() ? pick(nasty) : pick(RO.ERRAND_IDS), p.hours = odd() ? pick(nasty) : pick([1, 2, 4, 8]), p.to = odd() ? pick(nasty) : undefined;
   }
   if (act === "orbit" && rnd() < 0.94) {
     const odd = () => rnd() < 0.05;

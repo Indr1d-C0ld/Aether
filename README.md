@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.56.0](https://img.shields.io/badge/versione-0.56.0-39ff88)
+![Versione 0.57.0](https://img.shields.io/badge/versione-0.57.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -41,6 +41,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Il registro](#il-registro)
 - [Il tempo che fa](#il-tempo-che-fa)
 - [Il cielo sopra](#il-cielo-sopra)
+- [Il robot](#il-robot)
 - [Sul posto](#sul-posto)
 - [Istantanee](#istantanee)
 - [Cose rotte](#cose-rotte)
@@ -812,6 +813,38 @@ E 160 traguardi, più due imprese.
 
 <img src="docs/img/orbite-telefono.jpg" width="640" alt="Dal telefono: il tetto, l'antenna, i numeri">
 
+## Il robot
+
+Sotto il banco c'è una scatola: un barattolo, due forchette, delle rotelle. Montato tutto insieme sta in piedi. Poi gli serve un nome, e da quel momento in casa c'è qualcuno.
+
+![In casa, la sera](docs/img/robot-casa.jpg)
+
+- **Cinquantasei pezzi** per sette posti: testa, corpo, gambe, braccia, occhi, voce, pila. Si trovano esplorando, dai cassonetti, al banco delle riparazioni e alla Lega, in cinque gradi e dodici vernici. Ognuno si vede addosso al robot, si consuma e si aggiusta.
+- **Dodici difetti**, che si scoprono vivendoci insieme: zoppica, canticchia, si incanta. Hanno tutti un lato buono, e si possono togliere, ma poi mancano.
+- **Fa domande.** Dove va la luce quando si spegne, se le scale vanno più su o più giù. Le risposte gli restano addosso: il carattere, fra sedici, glielo date voi.
+- **Sei incarichi**: la guardia al gateway, dove rallenta chi entra e se ne ricorda la faccia; la vedetta davanti a una sede, da cui torna con i giri della ronda; cercare pezzi, fare visite, fare consegne, andare a spasso. E gli appostamenti nel furgone.
+- **Dieci posti dove voi non passate**: condotti, cantine, un museo di notte, un traghetto in disarmo. La pianta cambia ogni giorno e in ogni città. Gli si mettono in fila i comandi, poi si guarda: li esegue tutti, anche quando era meglio di no.
+- **La Lega della latta.** Tre mosse per ripresa, scelte prima di vedere quelle dell'altro. Undici avversari nuovi ogni settimana, otto stili da capire, e i robot degli altri giocatori. Si vince uno scolapasta.
+- **Una mensola** con quaranta cimeli che non servono a niente, venti biglietti scritti per qualcun altro, un diario tenuto da lui. E qualche ricordo che non dovrebbe avere.
+
+E 228 traguardi, più un'impresa.
+
+![Al banco: i pezzi, le doti, le vernici](docs/img/robot-banco.jpg)
+
+![In giro, con i comandi in fila](docs/img/robot-giro.jpg)
+
+![Un sabato alla Lega della latta](docs/img/robot-ring.jpg)
+
+![La classifica della settimana](docs/img/robot-lega.jpg)
+
+![I cinquantasei pezzi](docs/img/robot-pezzi.png)
+
+![Dieci posti dove voi non passate](docs/img/robot-posti.png)
+
+![L'album](docs/img/robot-album.jpg)
+
+<img src="docs/img/robot-telefono.jpg" width="640" alt="Dal telefono: in casa, al banco, in giro">
+
 ## Sul posto
 
 Dietro ogni nodo c'è un edificio, e adesso ci si può entrare di persona: **384 sedi vere in 73 città**, più 66 sale calcolo sotto terra. Si vedono dall'alto,
@@ -1057,13 +1090,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **3484 traguardi**: 871 serie in quattro gradi (bronzo, argento, oro, platino), più 20 imprese speciali.
+statistiche personali e **3712 traguardi**: 928 serie in quattro gradi (bronzo, argento, oro, platino), più 21 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 3504 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 3733 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 3504 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 3733 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -1098,6 +1131,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.57.0 | 26 dicembre 2026 | Il robot: un compagno da montare al banco con 56 pezzi, 12 vernici e 12 difetti; carattere che nasce dalle risposte, sei incarichi, dieci posti da esplorare mettendo in fila i comandi, la Lega della latta contro abitanti e giocatori, cimeli, biglietti e ricordi; 228 traguardi e un'impresa nuovi |
 | 0.56.0 | 26 dicembre 2026 | Il cielo sopra: ventuno satelliti con orbite e orari veri, diversi per ogni città; antenna da puntare a mano o registrazioni prenotate, dieci attrezzi, nuvole per l'Ufficio, fotografie a strisce da ricomporre, voci, il Belvedere, satelliti spenti da riparare e ribattezzare, otto stazioni che leggono numeri; 160 traguardi e due imprese nuovi |
 | 0.55.0 | 26 dicembre 2026 | Il tempo che fa: alte e basse pressioni, fronti e tempeste con un nome che girano sul mondo e pesano su viaggi, furgone, radio, gente e sistemi; terrazza con dodici strumenti e palloni sonda, carta del tempo da ieri a fra tre giorni, previsioni in vendita, sedici nuvole e trentaquattro fenomeni, caccia ai temporali, allerte da affrontare con gli abitanti, proverbi, meteo sulla mappa; 188 traguardi nuovi |
 | 0.54.0 | 26 dicembre 2026 | Il registro: sala strumenti con quattordici apparecchi da comprare, appendere e tarare a orecchio; scatole nere delle connessioni da rivedere sul mondo; andamento fino a un anno, conti divisi per voce, tabelle e CSV; sedici primati, stile in otto direzioni, scommesse contro di sé, domande a occhio, bollettino del lunedì, storia del Reticolo e confronto con gli altri; 140 traguardi nuovi |
@@ -1201,7 +1235,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 72 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 74 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/collaudo.ts 14 1 2 3    # il collaudo del mondo: due settimane simulate per tre semi, con tutte le pagine aperte a ogni ora, in due lingue
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
@@ -1314,6 +1348,8 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `client/src/onair-art.ts` | Il disegno della radio: gli otto studi, il banco della diretta, la mappa con il cerchio, le settanta copertine, le figure dei programmi |
 | `shared/orbit.ts`, `server/orbit.ts`, `server/orbit-text.ts` | Le orbite: passaggi, mira e qualità, attrezzi, telemetria, stazioni; azioni e peso sul mondo; tutte le frasi |
 | `client/src/views/Orbit*.tsx`, `client/src/orbit-dome.ts`, `client/src/orbit-pic.ts`, `client/src/orbit-art.ts` | La scheda Orbite: tetto, antenna, ricevuti, numeri, spenti, album; i disegni del tetto e della cupola, le fotografie dall'alto e la carta, i satelliti e le cartoline |
+| `shared/robot.ts`, `server/robot.ts`, `server/robot-text.ts` | Il robot: pezzi, doti, difetti, carattere, piante dei posti, regole del ring; azioni e peso sul mondo; tutte le frasi |
+| `client/src/views/Robot*.tsx`, `client/src/robot-*.ts` | La scheda Robot: casa, banco, giri, Lega, ricordi, album; i disegni di pezzi, casa, posti, ring e mosse |
 | `shared/air.ts`, `server/air-gen.ts` | L'atmosfera: centri di pressione, fronti, aria di ogni città, pericoli e rallentamenti; come nascono e si spostano le perturbazioni |
 | `server/sky.ts`, `server/sky-text.ts`, `shared/sky.ts` | Il meteo: terrazza, previsioni, clienti, caccia, allerte, primati; tutte le frasi; nuvole, fenomeni, strumenti e regole |
 | `client/src/views/Sky*.tsx`, `client/src/sky-dome.ts`, `client/src/sky-art.ts`, `client/src/sky-map.ts` | La scheda Meteo: terrazza, carta, previsioni, temporali, allerte, almanacco; i disegni del cielo, della terrazza, della carta e dei campi; il tempo sulla mappa del Reticolo |

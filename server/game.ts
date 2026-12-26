@@ -2997,6 +2997,7 @@ export class Game {
       ledger: this.ledgerPulse?.(a) ?? null,
       sky: this.skyPulse?.(a) ?? null,
       orbit: this.orbPulse?.(a) ?? null!,
+      robot: this.robPulse?.(a) ?? null,
       lone: this.lonePulse?.(a) ?? null,
       radio: this.radioPulse?.(a) ?? null,
       cooldowns: a.cooldowns ?? {},
@@ -3629,6 +3630,12 @@ export class Game {
     op: (op: Op, agent: Agent) => void;
     end: (op: Op, agent: Agent, how: "clean" | "caught" | "burned") => void;
   } | null = null;
+  /** Il robot (server/robot.ts): fa la guardia al gateway, viene alle veglie, trova pezzi ai ritrovi. */
+  robPulse: ((agent: Agent) => import("../shared/robot.ts").RobPulse) | null = null;
+  robGuard: ((agent: Agent) => { slow: number; sees: boolean } | null) | null = null;
+  robSaw: ((agent: Agent, who: string, caught: boolean) => void) | null = null;
+  robVan: ((agent: Agent) => string | null) | null = null;
+  robGather: ((agent: Agent, kind: string) => void) | null = null;
   orbPulse: ((agent: Agent) => import("../shared/orbit.ts").OrbPulse) | null = null;
   skyPulse: ((agent: Agent) => import("../shared/sky.ts").SkyPulse) | null = null;
   ledgerPulse: ((agent: Agent) => import("../shared/ledger.ts").LedgerPulse) | null = null;

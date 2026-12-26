@@ -332,6 +332,7 @@ export const FEATS: FeatDef[] = [
   { id: "swallow", name: "Non risulta", desc: "Scoperto di chi parlano i numeri.", fame: 25 },
   { id: "ninth", name: "Un nome in fondo all'elenco", desc: "Letti tutti i foglietti, e fatto il proprio turno.", fame: 35 },
   { id: "archivist", name: "Archivista", desc: "Cinque fra ripristini, recuperi e storni.", fame: 30, faction: "blue" },
+  { id: "tredici", name: "Il direttore è tornato", desc: "Chiudi la storia che il tuo robot si portava dentro.", fame: 45 },
 ];
 
 export const featDef = (id: string) => FEATS.find((f) => f.id === id) ?? null;

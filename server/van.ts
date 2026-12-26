@@ -258,6 +258,8 @@ export function installVan(game: Game, w: { crowd: ReturnType<typeof installCrow
     if (l3?.pid) cast.splice(1, 0, l3.pid), cast.length > 4 && cast.pop();
     const s: Stake = { spot, city: m.city, turn: 0, at: now(), att: m.hot[m.city] ? 24 : 4, nerve: nerveMax(st), watt: wattMax(st, m.cur), fit: fitOf(van(m).sign, spot, h), cast, things: [], knock: null, knocked: 0, notes: [], signs: {}, tips: [], waves: 0, cats: 0, trace: [], seed: Math.floor(Math.random() * 1e9), hid: false, n: 0, h0: h, boost: l3?.sense ?? null, lone: Boolean(l3?.near) };
     if (s.lone) s.nerve = Math.min(nerveMax(st), s.nerve + 1), note(s, pick(STAKESAY), "ok");
+    const mate = game.robVan?.(a);
+    if (mate) (s.att = Math.max(0, s.att - 3)), note(s, mate, "ok");
     m.stake = s;
     m.day.veglie += 1;
     for (let i = 0; i < 3; i += 1) { const t = spawn(m, s); if (t) s.things.push(t); }

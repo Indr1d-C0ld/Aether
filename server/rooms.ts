@@ -83,7 +83,8 @@ export function installRooms(game: Game) {
     const who = reds.find((x) => (r -= weight(x)) <= 0) ?? reds[0]!;
     let foe = d.foes.find((f) => f.handle === who.handle);
     if (!foe) d.foes.push((foe = { handle: who.handle, tries: 0, caught: 0, robbed: 0 }));
-    const skill = Math.min(0.75, who.skill + Math.min(LEARN.max, foe.caught * LEARN.each));
+    const guard = game.robGuard?.(a) ?? null;
+    const skill = Math.max(0.05, Math.min(0.75, who.skill + Math.min(LEARN.max, foe.caught * LEARN.each)) - (guard?.slow ?? 0));
     const plan = planOf(a);
     const { run, steps } = residentRun(plan, skill);
     foe.tries += 1;
@@ -100,7 +101,8 @@ export function installRooms(game: Game) {
     });
     line(gw, "CONNECT from {FROM}");
     const online = game.online.has(a.id);
-    const known = run.marked || run.state === "caught";
+    const known = run.marked || run.state === "caught" || Boolean(guard?.sees);
+    if (guard && known) game.robSaw?.(a, who.handle, run.state === "caught");
     let end: TapeEnd = "fled";
     let loss = 0;
     let gain = 0;
@@ -133,8 +135,8 @@ export function installRooms(game: Game) {
       for (const n of [...relays, gw]) for (const l of n.logs) if (l.opId === opId) l.keep = now() + DAY + H;
     }
     if (known) {
-      game.learn(a, who.gatewayIp, who.handle, end === "caught" ? "preso nelle stanze del tuo gateway" : "ripreso dalla tua telecamera");
-      if (end !== "caught") game.mail(a, "GATEWAY", `La telecamera ha ripreso ${who.handle}`, `${end === "robbed" ? "È arrivato alla cassaforte, ma ora sai chi è" : "Se n'è andato a mani vuote, ma ora sai chi è"}: ${who.handle}, gateway ${who.gatewayIp}. L'indirizzo è nella tua rubrica${end === "robbed" ? ", e vale per consegnare la rivalsa" : ""}.`);
+      game.learn(a, who.gatewayIp, who.handle, end === "caught" ? "preso nelle stanze del tuo gateway" : run.marked ? "ripreso dalla tua telecamera" : "visto dal tuo robot");
+      if (end !== "caught") game.mail(a, "GATEWAY", run.marked ? `La telecamera ha ripreso ${who.handle}` : `Il robot ha visto ${who.handle}`, `${end === "robbed" ? "È arrivato alla cassaforte, ma ora sai chi è" : "Se n'è andato a mani vuote, ma ora sai chi è"}: ${who.handle}, gateway ${who.gatewayIp}. L'indirizzo è nella tua rubrica${end === "robbed" ? ", e vale per consegnare la rivalsa" : ""}.`);
     }
     record(a, { plan, steps, end, who: known ? who.handle : null, loss, gain });
     if (online) game.out.toast(a.id, end === "caught" ? `${who.handle} è rimasto chiuso nelle tue stanze: +${fmtCr(gain)}` : end === "robbed" ? "Qualcuno è arrivato alla tua cassaforte. La registrazione è nella scheda Gateway." : "Qualcuno ha provato le tue stanze e se n'è andato a mani vuote.", end === "robbed" ? "bad" : "ok");

@@ -7,6 +7,35 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.57.0",
+    date: "2026-12-26",
+    title: "Il robot",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "Sotto il banco c'è una scatola: un barattolo, due forchette, delle rotelle. Nella nuova scheda «Robot» si montano, si accendono, e da quel momento in casa c'è qualcuno.",
+      "I pezzi sono 56, da trovare in giro, dai cassonetti, al banco delle riparazioni e alla Lega: ognuno si vede addosso al robot, con la sua vernice, la sua usura e a volte un difetto, che ha sempre anche un lato buono.",
+      "Fa domande. Quello che rispondi gli resta addosso, e il carattere che gli viene è il vostro: ce ne sono sedici.",
+      "Fa la guardia al gateway, la vedetta davanti alle sedi, le consegne, le visite; cerca pezzi, o va a spasso. Quando torna, racconta. E nel furgone viene volentieri.",
+      "Lo mandi dove tu non passi: dieci posti, con una pianta diversa ogni giorno e in ogni città. Gli metti in fila i comandi e lui li esegue tutti, anche quando era meglio di no.",
+      "Il sabato c'è la Lega della latta: tre mosse per ripresa, scelte prima di vedere quelle dell'altro. Otto stili da capire, undici avversari ogni settimana, e i robot degli altri giocatori.",
+      "Porta a casa quaranta cimeli inutili e venti biglietti scritti per qualcun altro. E ogni tanto si ricorda qualcosa che non dovrebbe sapere.",
+      "I traguardi nuovi sono 228, più un'impresa, ognuno con la sua icona: in tutto sono 3712.",
+    ],
+    en: {
+      title: "The robot",
+      items: [
+        "Under the bench there's a box: a can, two forks, some castors. In the new Robot tab you put them together, switch them on, and from then on there's somebody at home.",
+        "There are 56 parts, to be found out exploring, in dumpsters, at the repair bench and at the League: you see each one on the robot, with its own paint, its own wear and sometimes a quirk, which always has a good side too.",
+        "It asks questions. Whatever you answer stays with it, and the character it grows is the one you gave it: there are sixteen.",
+        "It guards the gateway, keeps a lookout in front of buildings, makes deliveries, pays visits; it hunts for parts, or goes for a walk. When it comes back, it tells you about it. And it likes coming along in the van.",
+        "You send it where you don't fit: ten places, with a different floor plan every day and in every city. You queue up its commands and it carries them all out, even when it shouldn't.",
+        "On Saturdays there's the Tin League: three moves a round, chosen before you see the other side's. Eight styles to figure out, eleven opponents every week, and other players' robots.",
+        "It brings home forty useless keepsakes and twenty notes written for somebody else. And every so often it remembers something it shouldn't know.",
+        "There are 228 new achievements, plus one feat, each with its own icon: 3712 in all.",
+      ],
+    },
+  },
+  {
     v: "0.56.0",
     date: "2026-12-26",
     title: "Il cielo sopra",

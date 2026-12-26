@@ -43,6 +43,7 @@ export const PAGES: Page[] = [
   { name: "Meteo: tabellone", act: "sky", p: { cmd: "table", city: "Milano" } },
   { name: "Meteo: pennino", act: "sky", p: { cmd: "series", city: "Roma", days: 30 } },
   { name: "Orbite", act: "orbit", p: { cmd: "view", open: true } },
+  { name: "Robot", act: "robot", p: { cmd: "view", open: true } },
   { name: "Registro", act: "ledger", p: { cmd: "view", tz: 60 } },
   { name: "Registro: andamento", act: "ledger", p: { cmd: "series", ids: ["punti", "ops", "entrate", "saldo"], range: "g365" } },
   { name: "Registro: conti", act: "ledger", p: { cmd: "flows", range: "g90" } },

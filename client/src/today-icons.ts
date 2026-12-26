@@ -8,6 +8,8 @@ export const TI = 26;
 const EMPTY = 0xff000001;
 type D = (s: Pix) => void;
 const AREA: Record<AreaId, D> = {
+  // la testa di latta, con due bottoni spaiati
+  latta: (s) => { s.p(12, 1, 2, 5, "#8a92a8"), s.disc(13, 2, 2, 2, "#ff5a4a"), s.p(4, 6, 18, 14, "#c8ccd8"), s.p(4, 6, 18, 2, "#f0f4fa"), s.p(4, 18, 18, 2, "#7a8298"), s.p(20, 8, 2, 10, "#9aa2b4"), s.disc(9, 12, 3, 3, "#1c2438"), s.disc(17, 12, 2, 2, "#1c2438"), s.p(8, 11, 2, 2, "#8affc8"), s.p(17, 11, 1, 1, "#ffd23d"), s.p(9, 16, 8, 1, "#3a4258"), s.p(2, 10, 2, 5, "#d89a34"), s.p(22, 10, 2, 5, "#d89a34"), s.p(9, 20, 8, 3, "#6a7288"), s.p(6, 23, 14, 2, "#d88a4a"); },
   // un satellite sopra il bordo della Terra
   orbite: (s) => { s.disc(13, 34, 17, 14, "#4a9aff"), s.disc(13, 35, 16, 14, "#1e5a9a"), s.disc(8, 24, 4, 2, "#4a9450"), s.disc(18, 23, 3, 1, "#4a9450"); s.p(2, 7, 8, 7, "#c8ccd8"), s.p(3, 8, 6, 5, "#2a5ac0"), s.p(16, 7, 8, 7, "#c8ccd8"), s.p(17, 8, 6, 5, "#2a5ac0"), s.p(5, 8, 1, 5, "#8ab0ff"), s.p(20, 8, 1, 5, "#8ab0ff"), s.p(9, 10, 8, 1, "#a8b0c0"), s.p(11, 5, 5, 10, "#d89a34"), s.p(11, 5, 2, 10, "#ffd890"), s.p(12, 3, 3, 2, "#e8ecf4"), s.p(13, 15, 1, 3, "#e8ecf4"), s.p(11, 18, 5, 1, "#8affd0"); },
   // il sole dietro la nuvola, e due gocce

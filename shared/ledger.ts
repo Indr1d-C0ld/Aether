@@ -150,7 +150,7 @@ export const AXES: Record<AxisId, { label: string; areas: AreaId[]; /** il nome 
   scudo: { label: "Scudo", areas: ["caccia"], noun: "Sentinella", tail: "con la porta sbarrata" },
   voce: { label: "Voce", areas: ["gente", "filo", "linea", "amici", "nomi"], noun: "Voce", tail: "di molte parole" },
   strada: { label: "Strada", areas: ["viaggi", "ruote", "sedi"], noun: "Bussola", tail: "con la valigia pronta" },
-  mani: { label: "Mani", areas: ["banco", "stanze", "virus"], noun: "Chiave inglese", tail: "dal cacciavite facile" },
+  mani: { label: "Mani", areas: ["banco", "stanze", "virus", "latta"], noun: "Chiave inglese", tail: "dal cacciavite facile" },
   occhio: { label: "Occhio", areas: ["foto", "agenzia", "cielo"], noun: "Lente", tail: "che guarda due volte" },
   etere: { label: "Etere", areas: ["etere", "onda", "orbite"], noun: "Antenna", tail: "in ascolto" },
   carte: { label: "Carte", areas: ["affari", "toga", "casa", "botteghe"], noun: "Penna", tail: "con le ricevute in ordine" },

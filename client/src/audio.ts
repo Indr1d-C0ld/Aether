@@ -399,6 +399,33 @@ export const sfx = {
     if (what === "scatto") noise(s.bus, s.t, 0.018, 0.13, { type: "highpass", freq: 2600 }), noise(s.bus, s.t + 0.07, 0.024, 0.1, { type: "bandpass", freq: 1500 });
     if (what === "sonda") noise(s.bus, s.t, 0.06, 0.12, { type: "lowpass", freq: 420 }), tone(s.bus, 1180, s.t + 0.16, 0.07, 0.04, { type: "sine" }), tone(s.bus, 1180, s.t + 0.32, 0.07, 0.04, { type: "sine" });
   },
+  /** Il robot: passi di latta, servi, inciampi, il ring e la sua voce (una frase di bip, diversa per ogni umore). */
+  robot: (what: "tasto" | "vite" | "passo" | "gira" | "muro" | "preso" | "zap" | "acqua" | "visto" | "fischio" | "leva" | "salto" | "sveglio" | "via" | "gong" | "colpo" | "vuoto" | "vinto" | "perso" | "voce" | "olio" | "ricordo", n = 0) => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    if (what === "tasto") noise(s.bus, s.t, 0.016, 0.09, { type: "bandpass", freq: 1250 });
+    if (what === "vite") for (const i of [0, 1, 2]) noise(s.bus, s.t + i * 0.11, 0.06, 0.09, { type: "bandpass", freq: 1000 + i * 260 });
+    if (what === "passo") noise(s.bus, s.t, 0.03, 0.11, { type: "bandpass", freq: n % 2 ? 620 : 780 }), tone(s.bus, n % 2 ? 180 : 210, s.t, 0.05, 0.03, { type: "square", filter: 700 });
+    if (what === "gira") tone(s.bus, 320, s.t, 0.12, 0.03, { type: "sawtooth", slideTo: 440, filter: 1200 });
+    if (what === "muro") noise(s.bus, s.t, 0.1, 0.16, { type: "lowpass", freq: 700 }), fm(s.bus, 190, s.t, 0.3, 0.06, { ratio: 2.7, index: 2, decay: 0.2, sustain: 0 });
+    if (what === "preso") for (const [i, m] of [72, 76, 84].entries()) fm(s.bus, midi(m), s.t + i * 0.07, 0.35, 0.06, { ratio: 3, index: 0.8, decay: 0.2, sustain: 0.1 });
+    if (what === "zap") for (let i = 0; i < 6; i += 1) noise(s.bus, s.t + i * 0.03, 0.02, 0.14, { type: "highpass", freq: 2400 + (i % 3) * 900 });
+    if (what === "acqua") noise(s.bus, s.t, 0.3, 0.1, { type: "lowpass", freq: 900, sweepTo: 300 });
+    if (what === "visto") tone(s.bus, 660, s.t, 0.12, 0.06, { type: "square", filter: 1800 }), tone(s.bus, 880, s.t + 0.13, 0.2, 0.06, { type: "square", filter: 1800 });
+    if (what === "fischio") tone(s.bus, 1200, s.t, 0.22, 0.05, { type: "sine", slideTo: 1700 }), tone(s.bus, 1700, s.t + 0.25, 0.25, 0.05, { type: "sine", slideTo: 1300 });
+    if (what === "leva") noise(s.bus, s.t, 0.05, 0.14, { type: "bandpass", freq: 900 }), noise(s.bus, s.t + 0.18, 0.4, 0.1, { type: "lowpass", freq: 420 });
+    if (what === "salto") tone(s.bus, 200, s.t, 0.2, 0.06, { type: "triangle", slideTo: 620 }), noise(s.bus, s.t + 0.26, 0.05, 0.13, { type: "bandpass", freq: 600 });
+    if (what === "sveglio") { noise(s.bus, s.t, 0.5, 0.04, { type: "bandpass", freq: 400, sweepTo: 1800 }); for (const [i, m] of [60, 64, 67, 72, 76, 74, 79].entries()) fm(s.bus, midi(m), s.t + 0.5 + i * 0.11, 0.5, 0.055, { ratio: 2, index: 1, decay: 0.35, sustain: 0.2 }); }
+    if (what === "via") for (let i = 0; i < 5; i += 1) noise(s.bus, s.t + i * 0.16, 0.03, 0.1 - i * 0.017, { type: "bandpass", freq: i % 2 ? 620 : 780 });
+    if (what === "gong") fm(s.bus, 160, s.t, 1.6, 0.13, { ratio: 1.41, index: 3.4, decay: 1.2, sustain: 0 });
+    if (what === "colpo") noise(s.bus, s.t, 0.12, 0.2, { type: "lowpass", freq: 1200, sweepTo: 300 }), fm(s.bus, 240 + n * 40, s.t, 0.4, 0.08, { ratio: 2.76, index: 2.6, decay: 0.3, sustain: 0 });
+    if (what === "vuoto") noise(s.bus, s.t, 0.22, 0.07, { type: "bandpass", freq: 700, sweepTo: 2200 });
+    if (what === "vinto") for (const [i, m] of [67, 72, 76, 79, 76, 79, 84].entries()) tone(s.bus, midi(m), s.t + i * 0.12, 0.2, 0.05, { type: "square", filter: 2200 });
+    if (what === "perso") for (const [i, m] of [64, 63, 62, 57].entries()) tone(s.bus, midi(m), s.t + i * 0.22, 0.3, 0.05, { type: "triangle" });
+    if (what === "olio") tone(s.bus, 900, s.t, 0.05, 0.05, { type: "sine", slideTo: 1300 }), tone(s.bus, 700, s.t + 0.14, 0.05, 0.05, { type: "sine", slideTo: 1100 });
+    if (what === "ricordo") for (const [i, m] of [76, 72, 69, 74, 71, 67].entries()) fm(s.bus, midi(m), s.t + i * 0.28, 1.1, 0.04, { ratio: 4, index: 0.6, decay: 0.8, sustain: 0 });
+    if (what === "voce") for (let i = 0; i < 5 + (n % 4); i += 1) { const f = 420 + ((n * 37 + i * 53) % 9) * 62; tone(s.bus, f, s.t + i * 0.085, 0.07, 0.035, { type: i % 2 ? "triangle" : "square", slideTo: f * (((n >> i) & 1) ? 1.2 : 0.86), filter: 1700 }); }
+  },
   /** Le orbite: manopole, il satellite che sorge, il fruscio, e le voci che leggono numeri (ogni cifra ha la sua nota). */
   orbit: (what: "tasto" | "vite" | "bene" | "male" | "sorge" | "preso" | "neve" | "bip" | "striscia" | "sveglio" | "matita" | "turno" | "sigla" | "cifra", n = 0) => {
     const s = sfxBusOrNull();

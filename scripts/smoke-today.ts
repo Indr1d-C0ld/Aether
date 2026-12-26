@@ -47,7 +47,7 @@ const check = (name: string, ok: boolean, why = "") => {
   const i18n = await import("../client/src/i18n.ts");
   i18n.load(JSON.parse(readFileSync(new URL("../client/src/i18n/en.json", import.meta.url), "utf8")));
   const it = /[àèéìòù]|\b(il|lo|gli|una|un|che|di|del|della|nel|con|per|sono|più|mi|ti|chi|ho|hai)\b/i;
-  const lost = [...all].map(fill).filter((s) => i18n.t(s) === s || it.test(i18n.t(s)));
+  const lost = [...all].map(fill).filter((s) => s !== "Robot" && (i18n.t(s) === s || it.test(i18n.t(s))));
   check("tutte con il loro inglese, intero", i18n.lang === "en" && !lost.length, lost.slice(0, 6).map((s) => `${s} → ${i18n.t(s)}`).join(" | "));
   const mix = ["Proposito mantenuto: Chiudi un caso. +320 CR, +40 XP", "Fra le facce di oggi: Aiko Tanaka, Sven Berg e Omar Haddad.", "Non hai mai provato: Botteghe e sala giochi", "Casa è a Londra. Il tabellone delle partenze cambia ogni pochi minuti.", "La Guardia guarda i log di un sistema", "Etere: si apre più avanti, facendo esperienza."].map((s) => i18n.t(s));
   check("anche le frasi composte escono intere", mix.every((s) => !it.test(s)), mix.join(" | "));

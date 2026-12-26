@@ -44,6 +44,7 @@ import { installLoners } from "./loners.ts";
 import { installOnAir } from "./onair.ts";
 import { installSky } from "./sky.ts";
 import { installOrbit } from "./orbit.ts";
+import { installRobot } from "./robot.ts";
 import { installLedger } from "./ledger.ts";
 import { installToday } from "./today.ts";
 import { installPlaces } from "./places.ts";
@@ -103,11 +104,12 @@ export function installWorld(game: Game, ircOut: Parameters<typeof installIrc>[2
   const alias = installAlias(game, { crowd, shops, travel });
   const sky = installSky(game, { crowd, orgs, shops, travel, scars });
   const orbit = installOrbit(game, { crowd, orgs, shops, travel, sky });
+  const robot = installRobot(game, { crowd, shops, travel, site });
   const ledger = installLedger(game, { crowd, shops, travel, stocks });
-  const today = installToday(game, { crowd, shops, block, travel, orgs, sky, orbit });
+  const today = installToday(game, { crowd, shops, block, travel, orgs, sky, orbit, robot });
   const away = installAway(game, orgs);
 
   /** i sistemi che tengono uno stato proprio, da salvare */
-  const keep = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away, heist, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, sky, orbit, ledger, today };
+  const keep = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away, heist, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, sky, orbit, robot, ledger, today };
   return { ...keep, social, zones, keep };
 }

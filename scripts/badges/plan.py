@@ -669,6 +669,66 @@ ob:shift = swal 0 -3 *.8; hand:skin 0 11 *.5 | swal 0 2 *.8; arrow 0 -11 *.5 | m
 ob:memory = tape 0 0 *.95 | reel 0 3 *.85; swal 0 -9 *.5 | tape:blue 0 5 *.75; heart 0 -8 *.6 | tape:gold 0 3 *.85; swal 0 -9 *.55
 # fine orbite
 
+# il robot
+ro:open = canh 0 0 *.95 | rbt 0 0 *.95 | door:open 0 0 *.95; rbt 0 4 *.5 | house 0 3 *.9; rbt 0 -9 *.45
+ro:piece = gear 0 0 *.95 | boxp 0 1 *.95 | cart 0 3 *.85; gear 0 -9 *.5 | boxp:gold 0 3 *.85; canh 0 -9 *.5
+ro:unique = gear:gold 0 0 *.95; star 8 -9 *.45 | chest 0 5 *.85; gear:gold 0 -8 *.55 | phone 0 3 *.85; gear:gold 7 -8 *.55 | cased 0 0 *.95; gear:gold 0 -3 *.45
+ro:kinds = spool 0 0 *.95 | album 0 0 *.95; gear 0 0 *.5 | cartw 0 0 *.95 | album:gold 0 1 *.95; btns 0 0 *.5
+ro:coats = pnts:teal 0 0 *.95 | pnts:red -6 3 *.65; pnts:blue 6 3 *.65; pnts:yellow 0 -8 *.55 | brushp 0 0 *.95 | palette 0 0 *.95; canh 7 7 *.45
+ro:paint = brushp -4 0 *.8; canh 7 6 *.55 | pnts 0 5 *.75; rbt 0 -7 *.5 | mirror 0 0 *.95; rbt 0 -2 *.5 | rosette 0 0 *.95; brushp 0 -2 *.5
+ro:mount = driver 0 0 *.95 | rbt:dead 0 0 *.85; ask 9 -9 *.5 | scalpel -4 0 *.85; canh 6 5 *.6 | blinds 0 -6 *.8; driver 0 7 *.6
+ro:weight = scales 0 0 *.95; canh 0 -10 *.4 | stairs 0 3 *.9; rbt 0 -7 *.5 | anvil 0 5 *.85; rbt:gold 0 -8 *.5 | bang 7 -8 *.5; rbt:red -3 2 *.85
+ro:fix = oilc 0 0 *.95 | wrench -3 0 *.9; gear 8 7 *.5 | aid 0 3 *.85; canh 0 -9 *.45 | oilc:gold 0 0 *.95; star 9 -9 *.4
+ro:revive = bandaid 0 0 *.9; gear 0 0 *.45 | boxp 0 4 *.8; heart 0 -8 *.55 | sprg 0 0 *.95 | rbt 0 3 *.8; halo 0 -12 *.55
+ro:broken = gear:brown 0 0 *.9; bang 8 -8 *.5 | sprg:brown 0 0 *.95 | heap 0 4 *.9; canh 0 -7 *.5 | tomb 0 1 *.95; forkr 0 2 *.45
+ro:quirk = lens -2 -2 *.85; gear 6 6 *.5 | rbt 0 1 *.9; ask 10 -10 *.45 | notep 0 0 *.9; gear:red 6 6 *.5 | rbh 0 0 *.95; lens 8 8 *.45
+ro:quirks = bent3 0 0 *.95 | book 0 0 *.95; bent3 0 0 *.5 | rbh 0 3 *.85; zzz 9 -9 *.5 | openbook 0 5 *.85; rbt 0 -7 *.5
+ro:cure = pills 0 0 *.9; gear 7 7 *.45 | sofa 0 4 *.9; rbt 0 -5 *.5 | solder 0 0 *.95 | bubs 0 -5 *.7; rbt 0 5 *.6
+ro:sell = tag -4 -3 *.8; gear 5 5 *.6 | shop 0 2 *.9; canh 0 6 *.4 | shake 0 3 *.85; gear 0 -9 *.5 | cashbox 0 3 *.9; gear:gold 0 -9 *.5
+ro:ten:* = star:gold 0 0 *.9 | rbt 0 2 *.85; star -9 -9 *.4; star 9 -9 *.4 | barsr 0 0 *.95 | barsr:gold 0 2 *.85; crown 0 -12 *.5
+ro:talk = rbt -4 3 *.75; bub:? 7 -7 *.6 | moon -7 -7 *.55; rbh 3 4 *.7 | bench 0 5 *.8; bubs 0 -6 *.7 | bub:? -4 -4 *.75; bub:!/gold 5 5 *.65
+ro:bond = hand:skin/palm 0 1 *.9; pincr 9 -8 *.45 | shake 0 3 *.9; gear 0 -9 *.5 | plate 0 3 *.9; heart 0 -8 *.5 | frame 0 0 *.95; rbt 0 0 *.5
+ro:type:* = rbh:red 0 0 *.95 | rbh:red -7 4 *.55; rbh:blue 7 4 *.55; rbh:green 0 -7 *.55 | wheelr 0 0 *.9; rbh 0 0 *.45 | mask 0 -4 *.8; rbt 0 9 *.45
+ro:errand = door 0 0 *.95; rbt 0 5 *.45 | map 0 0 *.95; rbt 0 -2 *.5 | cal 0 0 *.95; rbh 0 3 *.5 | frame:gold/star 0 0 *.95; rbh 0 0 *.5
+ro:errand:ok = rbt -2 2 *.85; check 9 -8 *.55 | steps 0 0 *.95; check 8 8 *.5 | clock 0 0 *.95; rbh 0 0 *.4 | loco 0 3 *.9; rbh 0 -8 *.5
+ro:errand:no = drop 0 0 *.9; canh 7 7 *.45 | bubs 0 -4 *.8; rbt:brown 0 6 *.55 | wall 0 3 *.9; rbt 0 -8 *.45 | rbt:brown 0 0 *.9; bandaid 6 -6 *.5
+ro:go:* = toolbox 0 3 *.85; rbh 0 -8 *.5 | hats3 0 0 *.95 | rbt:blue 0 3 *.8; hardhat 0 -11 *.45 | hats3 0 -5 *.75; rbt:gold 0 7 *.55
+ro:long = moon -5 -5 *.7; rbt 5 4 *.65 | hourg 0 0 *.9; canh 8 8 *.4 | flats 0 1 *.9; lamp 7 -7 *.45 | windk 0 0 *.95
+ro:guard = shield 0 0 *.95; rbh 0 0 *.5 | keyring 0 0 *.95; rbh 7 7 *.45 | eye 0 -2 *.9; rbt 0 9 *.45 | shield:gold 0 0 *.95; rbt 0 0 *.5
+ro:guard:caught = cam 0 2 *.85; mask 0 -8 *.45 | photo 0 0 *.95; mask 0 0 *.5 | poster 0 0 *.95; mask 0 1 *.5 | fedora 0 -9 *.6; rbt 0 4 *.75
+ro:lookout = lampb 0 0 *.9; rbt 8 7 *.45 | binoc 0 2 *.9; rbh 0 -9 *.45 | bin 0 2 *.85; eyes 0 0 *.5 | sentry 0 0 *.95; rbh 0 -7 *.4
+ro:visit = doorb2 0 0 *.95 | flower -3 0 *.85; rbt 6 5 *.6 | tcup 0 0 *.95 | crowdp:gold/red/cyan 0 5 *.8; rbt 0 -7 *.5
+ro:relic = marbl 0 0 *.95 | sackm 0 0 *.95 | lens -4 -3 *.8; marbl 6 6 *.5 | column 0 3 *.85; marbl 0 -10 *.5
+ro:shelf = shelr 0 0 *.95 | shelr:teal 0 -3 *.8; shelr:brown 0 8 *.6 | bin 0 2 *.85; xmark 0 0 *.5 | shelr:gold 0 2 *.9; crown 0 -12 *.45
+ro:notes = foldn 0 0 *.95 | foldn -5 -4 *.7; foldn:pink 5 5 *.7 | lips 0 -5 *.65; foldn 0 5 *.75 | board 0 0 *.95; foldn 0 0 *.5
+ro:enter = gratr 0 0 *.95 | gratr 0 4 *.8; rbt 0 -6 *.5 | tmap 0 0 *.95 | city 0 -4 *.8; rbt 0 8 *.5
+ro:out = arrow 0 -7 *.7; rbt 0 5 *.65 | signp 0 0 *.95; rbh 0 9 *.4 | tornado 0 0 *.9; rbt 0 0 *.45 | keyhole 0 0 *.95; rbt 0 1 *.4
+ro:places = tmap -5 -4 *.65; tmap:red 5 5 *.65 | map 0 0 *.95; gear 5 4 *.5 | column 0 0 *.95; ask 9 -9 *.45 | globe 0 2 *.9; canh 0 -9 *.5
+ro:end:* = doors 0 0 *.95 | doors 0 4 *.8; rbh 0 -8 *.5 | wheelr 0 0 *.95 | filmcan 0 0 *.95; rbh 0 0 *.45
+ro:goal = target 0 0 *.95; gear:gold 0 0 *.5 | pincr 0 -3 *.85; gear:gold 0 9 *.5 | dog 0 2 *.9; gear:gold 8 -7 *.45 | trophy 0 3 *.85; gear:gold 0 -9 *.5
+ro:all = btns 0 0 *.95 | broom -3 0 *.9; gear 7 6 *.45 | magnet 0 -3 *.85; gear 0 9 *.45 | bird 0 -7 *.6; boxp 0 5 *.75
+ro:ghost = torcr 0 0 *.95 | slipper 0 3 *.9; canh 0 -8 *.45 | shadow 0 0 *.95; gear 0 0 *.4 | torcr -4 -3 *.75; ghost 6 5 *.6
+ro:whole = canh 0 0 *.85; sparks 8 -8 *.5 | rbt:cyan 0 0 *.95; star 9 -9 *.4 | dash 0 0 *.95; rbt 2 0 *.6 | openbox 0 4 *.85; rbt 0 -6 *.55
+ro:fumes = lemb 0 0 *.95 | battp:red 0 0 *.95 | rope 0 0 *.9; rbt 0 7 *.45 | door:open 0 0 *.95; zzz 0 -2 *.55
+ro:hard = castle 0 0 *.95; canh 0 9 *.4 | moon 0 -6 *.65; tmap:red 0 5 *.7 | flag 0 0 *.95; rbh 0 8 *.45 | vault 0 0 *.95; rbh 0 0 *.4
+ro:cmd = cmdq 0 0 *.95 | cmdq -3 -4 *.8; cmdq:gold 3 6 *.8 | brain 0 -4 *.75; cmdq 0 8 *.65 | cmdq:gold 0 4 *.85; bubs 0 -8 *.6
+ro:memory = photo 0 0 *.95; canh 0 0 *.45 | paph 0 0 *.95 | sign 0 0 *.95; flower 0 -1 *.45 | door:open 0 1 *.95; paph 0 -8 *.45
+ro:bout = clashr 0 0 *.95 | ringp 0 0 *.95 | ringp 0 5 *.8; boxg 0 -7 *.55 | gongr 0 0 *.95
+ro:win = boxg 0 0 *.95 | rbt:red 0 3 *.8; laurel 0 0 | glove:red -6 0 *.7; icecubr 6 1 *.75 | rbt:gold 0 2 *.85; crown 0 -13 *.5
+ro:lose = bandaid 0 -5 *.7; boxg:grey 0 6 *.7 | rbt:dead 0 0 *.9; star 0 -12 *.4 | quill 0 0 *.95 | sprg 0 5 *.8; rbt 0 -7 *.5
+ro:beat:* = rams 0 0 *.95 | clashr:red 0 0 *.95 | paper 0 1 *.9; rbh 0 -2 *.45 | laurel 0 0; clashr 0 -2 *.7
+ro:beaten = notep 0 0 *.95; xmark 4 4 *.5 | ladderr 0 0 *.95; rbh 0 -7 *.4 | podium 0 3 *.9; rbh 0 -9 *.45 | broom 0 0 *.95; crown 0 -12 *.45
+ro:pts = scorb 0 0 *.95 | scorb 0 2 *.85; star 0 -11 *.45 | poster 0 0 *.95; rbh 0 -1 *.5 | scorb:gold 0 2 *.85; fire 0 -11 *.5
+ro:clean3 = check -7 3 *.5; check 0 -4 *.5; check 7 3 *.5 | target 0 0 *.95; boxg 0 0 *.5 | shield:cyan 0 0 *.95; rbt 0 0 *.5 | shoe 0 4 *.8; note 0 -8 *.6
+ro:quick = stopw 0 0 *.95 | clock:red 0 0 *.95; boxg 6 6 *.5 | jchair 0 2 *.9; bolt 7 -8 *.5 | bolt:gold 0 0 *.95; rbh 0 1 *.4
+ro:edge = cartw 0 3 *.85; bang 8 -8 *.5 | rope 0 5 *.8; rbt 0 -5 *.6 | seesw 0 0 *.95 | rbt:brown 0 2 *.85; medal 8 -7 *.5
+ro:david = rbt 7 7 *.5; rbt:slate -4 -1 *.85 | icecubr 0 0 *.95 | scales 0 0 *.95; quill 0 -9 *.45 | forkr 0 0 *.95; star 0 -11 *.45
+ro:podium = podium 0 2 *.95; canh 0 -8 *.5 | cam 0 0 *.95; medal 8 7 *.45 | medal -6 0 *.7; medal:silver 6 3 *.7 | podium:gold 0 4 *.85; rbt:gold 0 -8 *.5
+ro:champion = coland 0 0 *.95 | coland 0 -5 *.7; plate 0 7 *.7 | coland -5 -4 *.6; coland:silver 5 5 *.6 | coland:gold 0 1 *.9; crown 0 -13 *.5
+ro:gather = crowdp:gold/red/cyan 0 6 *.8; clashr 0 -6 *.6 | solder 0 0 *.95; rbh 7 -7 *.45 | whistle 0 0 *.95; driver 7 7 *.5 | tent 0 2 *.95; rbt 0 4 *.45
+ro:van = van 0 2 *.95; rbh 0 -8 *.45 | van:red 0 4 *.8; eyes 0 -8 *.55 | sandw 0 3 *.9; canh 0 -8 *.5 | van:navy 0 4 *.85; moon 0 -9 *.55
+# fine robot
+
 # le identità
 id:new = namet | bizc | idc -5 -4 *.7; idc:red 5 5 *.7 | crowdp:gold/red/cyan 0 1 *.95
 id:out = door:open 0 1 *.95; mask 0 0 *.5 | city 0 2 *.9; mask:white 0 -4 *.6 | potplant -7 5 *.7; maskd 5 -2 *.7 | shake 0 2 *.95; maskd 0 -10 *.5
@@ -930,6 +990,7 @@ ce:coins = gett 0 0 *.95; plus 9 -9 *.4 | purse 0 1 *.9; gett 7 -6 *.5 | receipt
 """
 
 FEATS = """
+tredici = paph 0 -6 *.75; rbt:gold 0 7 *.6
 first = plug -5 5 *.85; socket 6 -6 *.7
 planet = globe:net; key 0 0 *.95 @-45
 ghost5 = dash; ask 0 -4 *.6

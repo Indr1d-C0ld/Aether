@@ -334,6 +334,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
       default: what = "hai stretto un sacco di mani";
     }
     game.bump(a, "cr:meet");
+    game.robGather?.(a, g.kind);
     game.touch("agent", a.id);
     game.dirty.add(a.id);
     dirty = true;

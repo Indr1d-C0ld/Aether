@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.56.0](https://img.shields.io/badge/version-0.56.0-39ff88)
+![Version 0.57.0](https://img.shields.io/badge/version-0.57.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -28,7 +28,7 @@ page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/relea
 The game is played in **Italian** or **English**, and players who picked either language share the same world at the
 same time. The server writes in Italian; each English client translates what it shows (interface, rules, achievements,
 and everything the world writes: mail, notifications, contracts, the Chronicle, residents, BBSes) with a catalog of
-about 24,800 phrases and 4,700 templates. Only IRC stays as people write it. How it works:
+about 26,100 phrases and 4,800 templates. Only IRC stays as people write it. How it works:
 [DESIGN.md, «Due lingue nello stesso mondo»](DESIGN.md) (in Italian).
 
 ## How it plays
@@ -406,6 +406,26 @@ Twenty-one satellites travel over the cities of the Lattice, with real orbits an
 
 ![The postcards of twenty-one satellites](docs/img/cartoline-satelliti.png)
 
+### The robot
+
+Under the bench there's a box: a can, two forks, some castors. Put together, it stands up. After that it needs a name, and from then on there's somebody at home.
+
+- **Fifty-six parts** for seven slots: head, body, legs, arms, eyes, voice, battery. They turn up out exploring, in dumpsters, at the repair bench and at the League, in five grades and twelve paints. You see every one of them on the robot; they wear out, and you fix them.
+- **Twelve quirks** you discover by living together: it limps, it hums, it gets spellbound. Each has a good side. You can remove them, but then you miss them.
+- **It asks questions.** Where the light goes when you switch it off, whether stairs go more up or more down. The answers stay with it: its character, one of sixteen, comes from you.
+- **Six errands**: guarding the gateway, where it slows down whoever breaks in and remembers their face; keeping a lookout in front of a building, and coming back with the patrol rounds; hunting for parts, visits, deliveries, walks. And stakeouts in the van.
+- **Ten places where you don't fit**: air ducts, cellars, a museum at night, a decommissioned ferry. The floor plan changes every day and in every city. You queue up the commands, then watch: it carries them all out, even when it shouldn't.
+- **The Tin League.** Three moves a round, chosen before you see the other side's. Eleven new opponents every week, eight styles to figure out, and other players' robots. The trophy is a colander.
+- **A shelf** with forty keepsakes that are no use at all, twenty notes written for somebody else, a diary it keeps by itself. And a few memories it shouldn't have.
+
+228 achievements and one feat included.
+
+![At home](docs/img/en-robot-home.jpg)
+
+![Out exploring, with a queue of commands](docs/img/en-robot-trip.jpg)
+
+![The fifty-six parts](docs/img/robot-pezzi.png)
+
 ### On Site
 
 There's a building behind every node, and now you can walk into it: **384 real buildings in 73 cities**, plus 66 computer halls underground. You see them from
@@ -498,12 +518,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 3484 achievements in 871 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 3712 achievements in 928 series.
 
-Every achievement and every feat has its own pixel art **icon**: 3504 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 3733 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 3504 achievement and feat icons](docs/img/traguardi.png)
+![The 3733 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 
@@ -549,7 +569,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (72 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (74 smoke tests,
 each on a fresh world) and `node scripts/collaudo.ts` (simulated weeks of play with every system running). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

@@ -121,7 +121,7 @@ const red = await bot("novizio", "red");
 check("(il nodo di prova è davvero rovinato: file cancellato, firewall più alto)", erased && red.state().nodes.find((n) => n.id === "halcyon-uni")!.sec.firewall > 1);
 
 // ---- rosso: solo quello che dice la guida
-check("chi comincia ha la guida e poche schede", red.state().me.guide?.stage === "job" && closedTabs(red.state()).length === 25);
+check("chi comincia ha la guida e poche schede", red.state().me.guide?.stage === "job" && closedTabs(red.state()).length === 26);
 const c0 = red.state().me.credits;
 const r = await follow(red);
 check(`rosso: dalla bacheca alla consegna (${r.seen.join(" → ")})`, r.seen.at(-1) === "next" && r.errors.length === 0);
