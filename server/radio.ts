@@ -3,6 +3,7 @@
 // è di persona, dall'ora e dal cielo. Regole in shared/radio.ts, testi in radio-text.ts. Ascoltare non lascia tracce; trasmettere sì.
 import type { AgentDoc, Game, NodeDoc } from "./game.ts";
 import type { installBlock } from "./block.ts";
+import { kpAt } from "./air-gen.ts";
 import { SIGN, type installCrowd } from "./crowd.ts";
 import type { installShops } from "./shops.ts";
 import type { installTravel } from "./travel.ts";
@@ -122,7 +123,10 @@ export function installRadio(game: Game, crowd: ReturnType<typeof installCrowd>,
   function airOf(a: AgentDoc, w: Where): Record<Band, number> {
     // un'antenna nuova sul tetto del palazzo si sente anche da qui
     const roof = !w.kind && shops.home(a).city === w.city && block.workOf(w.city, block.week()) === "antenna" ? 1.05 : 1;
-    return Object.fromEntries(BAND_IDS.map((b) => [b, airNoise(b, w.sky, nightAt(w.hour)) * roof])) as Record<Band, number>;
+    // quando il sole tossisce le onde corte gracchiano; con l'alta pressione la banda alta arriva più lontano
+    const kp = kpAt(now()), calm = people.airNow(townByName.get(w.city)!).p > 1024;
+    const storm = (b: Band) => (game.clockForce ? 1 : b === "corte" ? (kp >= 6 ? 0.8 : kp >= 4.5 ? 0.9 : 1) : b === "alta" && calm ? 1.04 : 1);
+    return Object.fromEntries(BAND_IDS.map((b) => [b, airNoise(b, w.sky, nightAt(w.hour)) * roof * storm(b)])) as Record<Band, number>;
   }
   const label = (d: SigDef, org: NodeDoc | null) => d.label.replaceAll("{o}", org?.org ?? "un ufficio");
   /** Chi trasmette senza permesso, e fin dove si sente: la riempie server/onair.ts. */

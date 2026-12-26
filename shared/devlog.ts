@@ -7,6 +7,39 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.55.0",
+    date: "2026-12-26",
+    title: "Il tempo che fa",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "Il Reticolo ha un'atmosfera. Alte e basse pressioni, fronti e tempeste con un nome girano intorno al mondo, e ogni città ha il tempo che le tocca, ora per ora.",
+      "E il tempo pesa: rallenta viaggi e furgone, disturba le onde corte, porta più gente alla radio, cambia la giornata di chi è per strada. Dove c'è un'allerta, i sistemi si guardano un poco meno.",
+      "Nella nuova scheda «Meteo» c'è la tua terrazza, con dodici strumenti da comprare e da tenere in ordine: nidi, ghiaccio e ragnatele compresi. E i palloni sonda, che poi cadono da qualcuno.",
+      "La carta del mondo va da ieri a fra tre giorni: cielo, pressione, gradi, pioggia, vento. La tua previsione diventa più precisa con gli strumenti, quella dell'Ufficio no.",
+      "Guarda su: sedici nuvole da chiamare per nome e trentaquattro fenomeni da trovare, dall'arcobaleno al fulmine globulare. Ognuno ha la sua figurina.",
+      "Spose, muratori e mongolfiere ti chiedono che tempo farà. Dici quanto sei sicuro, e ti pagano di conseguenza. E ogni giorno puoi sfidare l'Ufficio.",
+      "Si inseguono i temporali: una mappa di campi e strade, due sonde da lasciare, tre foto, e la grandine da evitare.",
+      "Quando arriva un'allerta, gli abitanti si danno da fare e puoi farlo anche tu. Se nessuno si muove e l'allerta è rossa, la città resta al buio.",
+      "Sulla mappa del Reticolo c'è il pulsante «Meteo», con nuvole, fronti e allerte.",
+      "I traguardi nuovi sono 188, ognuno con la sua icona: in tutto sono 3324.",
+    ],
+    en: {
+      title: "What the weather does",
+      items: [
+        "The Lattice has an atmosphere. Highs and lows, fronts and named storms travel around the world, and every city gets the weather it's due, hour by hour.",
+        "And the weather matters: it slows trips and the van, disturbs shortwave, brings more people to the radio, changes the day of whoever is out on the street. Where there's a warning, systems are watched a little less.",
+        "The new Weather tab has your rooftop, with twelve instruments to buy and keep in order: nests, ice and cobwebs included. And weather balloons, which then land on somebody.",
+        "The world chart runs from yesterday to three days ahead: sky, pressure, degrees, rain, wind. Your forecast gets sharper with your instruments; the Office's doesn't.",
+        "Look up: sixteen clouds to call by name and thirty-four sights to find, from the rainbow to ball lightning. Each one has its own card.",
+        "Brides, builders and balloonists ask you what the weather will do. You say how sure you are, and they pay accordingly. And every day you can take on the Office.",
+        "You can chase storms: a map of fields and roads, two probes to drop, three photos, and hail to avoid.",
+        "When a warning comes in, the residents get busy and so can you. If nobody moves and the warning is red, the city goes dark.",
+        "The map of the Lattice has a Weather button, with clouds, fronts and warnings.",
+        "There are 188 new achievements, each with its own icon: 3324 in all.",
+      ],
+    },
+  },
+  {
     v: "0.54.0",
     date: "2026-12-26",
     title: "Il registro",

@@ -9,6 +9,7 @@ import type { installOrgs } from "./orgs.ts";
 import type { installShops } from "./shops.ts";
 import type { installTravel } from "./travel.ts";
 import type { Resident, Town } from "./crowd-gen.ts";
+import { airAt, placeOf } from "./air-gen.ts";
 import { LINES } from "../shared/travel.ts";
 import { fmtCr } from "../shared/rules.ts";
 import {
@@ -111,7 +112,9 @@ export function installOnAir(game: Game, w: { crowd: ReturnType<typeof installCr
     const l = people.agenda(r, localDay(t.x, at));
     const act = (l.find((s) => h >= s.from && h < s.to) ?? l.at(-1)!).act;
     const ear = act === "lavoro" ? (DESK[people.tradeOf(r).id] ?? 0.22) : (EAR[act] ?? 0);
-    return { ear: isWhite(t.x, at) ? Math.max(ear, act === "dorme" ? 0.35 : 0.6) : ear, act };
+    // quando fuori piove o nevica si resta in casa, e la radio resta accesa
+    const wet = act !== "dorme" && airAt(placeOf(t), at).rain > 0 ? 1.15 : 1;
+    return { ear: Math.min(1, (isWhite(t.x, at) ? Math.max(ear, act === "dorme" ? 0.35 : 0.6) : ear) * wet), act };
   }
   const cellOf = (a: AgentDoc, m: Me, at: number): Cell => { const x = homeOf(a).x; return m.lived?.hour === hourN(at) ? { s: m.lived.s, g: m.lived.g } : (m.grid[kindOf(x, at)][Math.floor(localTime(x, at))] ?? null); };
   /** Quanto è venuta bene quell'ora: da 0.05 a 1.2. */

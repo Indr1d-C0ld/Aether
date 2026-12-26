@@ -12,6 +12,8 @@ import type { OnAirView } from "../shared/onair.ts";
 import { JOB_KIND, type FurgoReply } from "../shared/van.ts";
 import type { LoneReply } from "../shared/loners.ts";
 import { AIMS as ASKS, type CallsReply } from "../shared/calls.ts";
+import { HAZARDS, LEVELS } from "../shared/air.ts";
+import type { SkyReply } from "../shared/sky.ts";
 import { METRICS, type LedgerReply } from "../shared/ledger.ts";
 import type { AliasReply } from "../shared/alias.ts";
 import { PLACES } from "../shared/alias.ts";
@@ -44,7 +46,7 @@ const EXACT = new Set(KEYS.filter((k) => !k.endsWith("*")));
 const PREFIX = KEYS.filter((k) => k.endsWith("*")).map((k) => k.slice(0, -1));
 const watched = (k: string) => EXACT.has(k) || PREFIX.some((p) => k.startsWith(p));
 
-export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "block" | "travel" | "orgs">) {
+export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "block" | "travel" | "orgs" | "sky">) {
   const people = w.crowd.api;
   const state: State = { me: {}, ...(game.store.get<Partial<State>>("today", "state") ?? {}) };
   let dirty = false;
@@ -362,6 +364,20 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
       if (lv.guesses.every((q) => !q.done)) add({ id: `rgg:${lv.day}`, area: "misure", tone: "gusto", spot: "giornale", title: "Tre domande a occhio", text: "Riguardano te e il Reticolo. Non vale contare sulle dita.", go: { view: "record", tab: "sfide" }, act: "Tira a indovinare", score: 12 });
       if (off) add({ id: "rgt", area: "misure", tone: "gusto", spot: "giornale", title: off === 1 ? "Uno strumento sbaglia i conti" : `${off} strumenti sbagliano i conti`, text: "Serve un orecchio, e un giro di vite.", go: { view: "record", tab: "sala" }, act: "Vai a tarare", score: 15 });
     }
+    // il meteo: un'allerta riguarda tutti, il resto chi ci è già salito
+    {
+      const al = [...w.sky.alertsNow()].sort((x, y) => y.level - x.level).find((x) => x.city === home.city) ?? w.sky.alertsNow().find((x) => x.level >= 3), open = opened(a, "sky"), sv = open ? (read<SkyReply>(a, "sky")?.view ?? null) : null;
+      const row = al && sv?.alerts.find((x) => x.id === al.id);
+      if (al && !row?.mine) add({ id: `mea:${al.id}`, area: "cielo", tone: al.city === home.city ? "urgente" : "aperto", spot: "finestra", title: `${al.city}: ${LEVELS[al.level]}`, text: `Per ${HAZARDS[al.kind].label}. Chi può dà una mano, chi vuole ne approfitta.`, go: { view: "sky", tab: "allerte" }, act: "Guarda che cosa serve", score: al.city === home.city ? 82 : 38 });
+      if (sv) {
+        const o = [...sv.offers].sort((x, y) => y.pay - x.pay)[0], bad = sv.tools.filter((x) => x.bad), bet = sv.days.find((x) => !x.mine);
+        if (sv.chase && !sv.chase.over) add({ id: "mec", area: "cielo", tone: "aperto", spot: "borsone", title: "Un temporale ti aspetta in mezzo a un campo", text: "La caccia è rimasta a metà: lui non si è mosso, e nemmeno tu.", go: { view: "sky", tab: "caccia" }, act: "Riprendi la caccia", score: 66 });
+        if (o && sv.jobs.filter((j) => !j.done).length < 6) add({ id: `meo:${o.id}`, area: "cielo", tone: "invito", spot: "finestra", title: `${o.who}, a ${o.city}`, text: o.text, go: { view: "sky", tab: "previsioni" }, act: "Rispondi", until: o.until, pay: o.pay, score: 26 });
+        if (sv.probe && !sv.probe.up) add({ id: `mep:${sv.probe.at}`, area: "cielo", tone: "aperto", spot: "telefono", title: "Qualcuno ha trovato la tua sonda", text: `${sv.probe.who} chiama da ${sv.probe.city}.`, go: { view: "sky", tab: "tetto" }, act: "Riprendila", score: 42 });
+        if (bad.length) add({ id: "met", area: "cielo", tone: "gusto", spot: "finestra", title: bad.length === 1 ? "Uno strumento sul tetto non risponde" : `${bad.length} strumenti sul tetto non rispondono`, text: "Il tempo che fa lascia il segno anche su chi lo misura.", go: { view: "sky", tab: "tetto" }, act: "Sali a vedere", score: 17 });
+        if (bet) add({ id: `med:${bet.at}`, area: "cielo", tone: "gusto", spot: "finestra", title: `Che tempo farà domani a ${bet.city}?`, text: "L'Ufficio ha già detto la sua. Si può fare meglio.", go: { view: "sky", tab: "previsioni" }, act: "Fai la previsione", score: 14 });
+      }
+    }
     // le identità
     const iv = opened(a, "alias") ? (read<AliasReply>(a, "alias")?.view ?? null) : null;
     if (iv) {
@@ -605,8 +621,9 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
 
 const SPOT_IDS: SpotId[] = ["porta", "telefono", "terminale", "radio", "banco", "sughero", "valigia", "finestra", "letto", "borsone", "giornale", "diario"];
 /** Quale oggetto della stanza racconta ogni cosa, e perché vale la pena provarla. */
-const SPOT: Record<AreaId, SpotId> = { rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", nomi: "valigia", misure: "giornale", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
+const SPOT: Record<AreaId, SpotId> = { cielo: "finestra", rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", nomi: "valigia", misure: "giornale", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
 const TRY: Record<AreaId, string> = {
+  cielo: "Sul tetto ci sono due strumenti e molto spazio. Il cielo cambia ogni ora, e ogni volta ha un nome.",
   misure: "Quanti passi, quante porte, quanti crediti: qui qualcuno ne tiene il conto. Quel qualcuno abita alla stessa parete degli strumenti.",
   nomi: "Un nome sul biglietto, uno sul citofono e uno vero, da qualche parte. L'importante è rispondere quando chiamano quello giusto.",
   toga: "Quattro frasi, un fascicolo, e una che non torna. Il giudice ha poca pazienza e la giuria ha già una sua idea.",

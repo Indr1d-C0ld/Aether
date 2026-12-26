@@ -577,6 +577,56 @@ rg:varied = wheel16 0 0 *.95; gaug 0 0 *.45 | hats3 0 1 *.9; clock 7 7 *.5 | dia
 rg:night = moon 0 0 *.95; striprt 6 7 *.5 | city 0 2 *.95; reelt 0 -7 *.5 | door:open 0 0 *.95; moon 7 -8 *.45 | clock:gold 0 0 *.95; moon 0 0 *.5
 # fine registro
 
+# il meteo
+me:open = vane 0 0 *.95 | coffee -4 4 *.8; cloud 6 -9 *.55 | house 0 3 *.9; anemo 6 -9 *.5 | seat 0 3 *.85; anemo:gold 7 -7 *.6
+me:tool = drumb 0 0 *.95 | anemo 0 0 *.95 | house:slate 0 5 *.8; vane 0 -8 *.6 | hood 0 2 *.85; medal 7 6 *.5; anemo -8 -9 *.45
+me:fix = screwp 0 1 *.9; anemo 6 -5 *.6 | toolbox 0 4 *.9; vane 0 -9 *.55 | broom -3 0 *.95; raing 7 3 *.6 | anemo:gold 0 0 *.9; check 9 9 *.5
+me:trouble:* = webs 0 0 *.9; snow 6 6 *.55 | nestw 0 2 *.95 | anemo -4 0 *.85; leaf 8 6 *.6 | nestw 0 -5 *.7; fusev 0 10 *.7
+me:clumsy = bucket 0 2 *.9; xmark 8 8 *.45 | anemo -3 0 *.85; ask 9 -9 *.5 | fusev 0 0 *.95; xmark 6 7 *.5 | wrench 0 0 *.95; bandaid 5 5 *.55
+me:launch = sonde 0 0 *.95 | sonde:red -6 1 *.75; sonde 7 -2 *.7 | sonde -8 3 *.6; sonde:cyan 1 -3 *.65; sonde:yellow 9 2 *.55 | cloud 0 8 *.95; sonde:gold 0 -5 *.7
+me:high = sonde 0 -3 *.8; cloud 0 11 *.7 | plane 0 8 *.7; sonde 0 -6 *.65 | globe 0 11 *.95; sonde 0 -8 *.55 | orbit 0 4 *.95; sonde:gold 0 -5 *.6
+me:back = parcel 0 3 *.85; sonde 6 -7 *.5 | shake 0 4 *.95; sonde 0 -9 *.5 | person -6 1 *.85; sonde 7 -3 *.65 | rosette 0 0 *.95; sonde 0 0 *.45
+me:backself = steps 0 1 *.9; sonde 7 -6 *.5 | suitc -3 3 *.85; sonde 6 -6 *.55 | binoc 0 2 *.95; sonde 0 -10 *.4 | roadr 0 2 *.95; sonde:gold 0 -5 *.55
+me:fell:* = map 0 1 *.95; sonde 4 -5 *.5 | sock 0 0 *.95 | postcard 0 2 *.95; sonde 6 -6 *.45 | globe 0 0 *.95; pin 5 -7 *.55
+me:look = eye 0 5 *.85; cloud 0 -8 *.65 | binoc 0 3 *.9; cloud 0 -10 *.55 | bandaid 0 7 *.8; sun 0 -7 *.6 | eye:gold 0 2 *.95; parh 0 -9 *.5
+me:cloud = cloud 0 0 | tag -5 6 *.65; cloud 3 -4 *.85 | openbook 0 5 *.9; cloud 0 -7 *.65 | crown 0 -11 *.5; cloud 0 3 *.95
+me:cloud:* = cloud -6 -6 *.6; cloud:grey 6 6 *.6 | album 0 1 *.95; cloud 0 0 *.5 | cbnb 0 0 *.9 | cbnb 0 -2 *.75; laurel 0 3 *.95
+me:sight = rainb 0 0 *.95 | parh 0 0 *.95 | cam 0 4 *.85; rainb 0 -9 *.55 | curtain; rainb 0 1 *.65
+me:sight:* = moon -7 -6 *.55; sun 7 -5 *.55; star 0 9 *.55 | album 0 1 *.95; rainb 0 0 *.5 | book 0 1 *.95; aurob 0 0 *.5 | rainb 0 3 *.85; crown 0 -13 *.45
+me:rare = aurob 0 0 *.95 | parh 0 0 *.85; star 9 -10 *.45 | instc 0 2 *.9; aurob 0 -6 *.5 | clover 0 3 *.85; rainb 0 -8 *.55
+me:unique = gem 0 4 *.8; bolt 0 -9 *.6 | ball 0 2 *.95; bolt 0 0 *.5 | crystal 0 2 *.95; aurob 0 -4 *.4 | dragon 0 2 *.9; cloud 5 -11 *.45
+me:chart = front 0 0 *.95 | isob 0 0 *.95 | calcp 0 3 *.8; isob 0 -7 *.6 | front:x 0 0 *.9; check 9 9 *.5
+me:city:* = city 0 4 *.9; cloud 0 -10 *.6 | city 0 5 *.85; rainc 0 -7 *.6 | mail 0 5 *.85; rainc 0 -8 *.55 | globe 0 2 *.9; umb 0 -8 *.6
+me:answer = phone 0 5 *.85; rainc 0 -8 *.55 | bub:? 0 1 *.95 | deskb 0 5 *.85; cloud 0 -8 *.6 | crowdp:gold/red/cyan 0 5 *.85; bub:? 0 -9 *.55
+me:right = coin -4 4 *.75; rainc 5 -5 *.6 | umb 0 -2 *.9; coins 3 10 *.5 | sun 0 -4 *.8; bills 0 9 *.6 | sack 0 4 *.85; cloud 0 -9 *.65
+me:ask:* = rainc -5 -4 *.65; sock 7 5 *.55 | ask -5 0 *.8; thermt 7 0 *.6 | rainc:snow -5 -4 *.65; rainc:bolt 6 5 *.6 | rainc:bolt 0 -5 *.7; bub:? 6 8 *.55
+me:cli:* = ringj -5 4 *.7; hardhat 5 -4 *.7 | rolodex 0 1 *.95; sun 8 -9 *.4 | city 0 4 *.9; bub:! 0 -9 *.55 | crowdp:gold/red/cyan 0 4 *.9; umb 0 -8 *.65
+me:sure = pen -2 0 *.95; check 8 8 *.5 | checkl 0 0 *.95; sun 8 8 *.4 | stamp 0 0 *.95; sun 8 -9 *.45 | scales 0 1 *.95; sun 0 -11 *.4
+me:row = check -8 4 *.5; check 0 0 *.5; check 8 -4 *.5 | sun 0 0 *.85; loop 0 0 *.95 | flag 0 1 *.9; cloud -4 8 *.5 | ticket 0 0 *.95; clover 0 0 *.55
+me:rep = person -6 2 *.85; thumb 7 -3 *.65 | laundry 0 2 *.95; sun 7 -9 *.45 | tv 0 2 *.95; sun 0 1 *.4 | mega 0 2 *.9; crown 2 -11 *.45
+me:day = cal 0 0 *.95; sun 0 3 *.45 | openbook 0 4 *.9; cloud 4 -8 *.55 | cal:30 0 0 *.95; rainc 6 6 *.5 | quill -2 0 *.95; cal 8 7 *.5
+me:beat = boxg -5 2 *.8; isob 7 -5 *.5 | sword 0 0 *.95; cloud 5 6 *.55 | house -6 5 *.65; sat 6 -5 *.75 | phone:gold 0 4 *.9; rosette 0 -10 *.45
+me:perfect = thermt 0 0 *.9; target 7 7 *.5 | aim 0 0 *.95; sun 0 0 *.45 | micros 0 1 *.95; drop 8 -9 *.45 | target 0 0 *.95; rainc:bolt 0 -2 *.5
+me:chase = chasec 0 5 *.85; cloud:slate 4 -10 *.6 | chasec 0 4 *.9; arrow 9 -11 *.4 | gauge 0 2 *.9; bolt 7 -8 *.55 | chasec:red 0 5 *.85; rainc:bolt 3 -9 *.55
+me:chasetop = chasec -3 5 *.75; star 8 -8 *.5 | cam 0 4 *.85; rainc:bolt 0 -9 *.55 | photo 0 1 *.95; cbnb 0 -1 *.5 | grail 0 3 *.85; cbnb 0 -8 *.5
+me:probe = turtp 0 1 *.95 | turtp 0 6 *.8; bolt 0 -8 *.6 | turtp:cyan 0 6 *.8; tornado 0 -6 *.6 | potplant 0 -2 *.85; turtp:gold 4 8 *.6
+me:shot = instc 0 1 *.9; cbnb 0 6 *.35 | magz 0 0 *.95; rainc:bolt 0 0 *.5 | cam 0 6 *.8; cbnb 0 -7 *.65 | frame 0 0 *.95; cbnb 0 0 *.6
+me:dry = chasec 0 2 *.9; sparks 9 -10 *.5 | wrench -3 0 *.85; zzz 8 -8 *.5 | road 0 1 *.95; rainc:hail 0 -8 *.55 | shield 0 0 *.95; rainc:hail 0 -1 *.55
+me:storm:* = suitc 0 4 *.8; rainc:bolt 3 -8 *.6 | palm -4 1 *.9; rainc:bolt 7 -7 *.55 | city 0 5 *.85; rainc:bolt 0 -8 *.65 | globe 0 1 *.95; bolt 0 0 *.7
+me:named:* = cyclo 0 0 *.95 | cyclo:ice -3 -3 *.8; tag 8 8 *.5 | rolodex 0 3 *.9; cyclo 0 -9 *.5 | letter 0 5 *.85; cyclo:gold 0 -7 *.6
+me:tape = vhs 0 2 *.95; bolt 7 -8 *.5 | reelt 0 2 *.9; rainc:bolt 0 -10 *.45 | tv 0 1 *.95; rainc 0 1 *.4 | popc -3 3 *.85; rainc:bolt 7 -7 *.55
+me:close = chasec 0 9 *.6; cbnb 0 -5 *.75 | chasec 0 7 *.75; rainc:hail 0 -8 *.65 | tornado 0 -2 *.9; chasec 5 11 *.45 | warn 0 0 *.95; bolt 5 5 *.5
+me:deed = sandb 0 1 *.9 | hand:skin -4 0 *.85; sandb 6 7 *.5 | phone -3 2 *.85; rainc 7 -8 *.5 | hardhat 0 -3 *.85; sandb 0 9 *.55
+me:deed:* = sandb -5 6 *.6; phone 6 -5 *.6 | lamp -5 1 *.8; aid 7 5 *.55 | toolbox 0 4 *.85; umb 0 -8 *.6 | hardhat 0 -6 *.7; books 0 7 *.7
+me:haz:* = sock -5 -2 *.75; drop 8 6 *.6 | rainc:snow -5 -4 *.65; sun 7 6 *.55 | umb 0 -1 *.9; rainc:hail 7 -9 *.4 | mega -3 3 *.85; warn 7 -6 *.5
+me:help = sandb 0 2 *.9; plus 9 -9 *.45 | bucket -7 3 *.65; bucket 7 3 *.65 | city 0 -4 *.75; sandb:wall 0 8 *.6 | sandb:wall 0 1 *.95; person 0 -8 *.45
+me:saved = house 0 0 *.85; check 8 8 *.5 | wave 0 6 *.85; sandb:wall 0 -4 *.6 | umb 0 -4 *.95; house 0 9 *.5 | shield 0 0 *.95; city 0 1 *.55
+me:savedred = bulb 0 0 *.95; heart 9 8 *.4 | cyclo 0 -5 *.7; house 0 9 *.55 | revolv 0 2 *.9; bolt 8 -9 *.45 | candle 0 0 *.9; shield:red 8 7 *.45
+me:greedy = umb 0 -2 *.9; tag 7 9 *.5 | umb:red -4 -2 *.8; coins 7 7 *.55 | mask 0 2 *.85; rainc 5 -9 *.5 | cart 0 5 *.85; umb:gold 0 -8 *.6
+me:saying = frogl 0 0 *.95 | moon -6 -5 *.6; sun:red 6 5 *.65 | scroll 0 2 *.95; sun 0 0 *.4 | owl 0 1 *.9; bub 9 -10 *.45
+me:sayok = frogl -4 3 *.8; check 8 -8 *.5 | scales 0 1 *.95; frogl 0 -9 *.4 | chart 0 2 *.95; frogl 6 -7 *.45 | frogl 0 3 *.9; crown 0 -12 *.5
+# fine meteo
+
 # le identità
 id:new = namet | bizc | idc -5 -4 *.7; idc:red 5 5 *.7 | crowdp:gold/red/cyan 0 1 *.95
 id:out = door:open 0 1 *.95; mask 0 0 *.5 | city 0 2 *.9; mask:white 0 -4 *.6 | potplant -7 5 *.7; maskd 5 -2 *.7 | shake 0 2 *.95; maskd 0 -10 *.5

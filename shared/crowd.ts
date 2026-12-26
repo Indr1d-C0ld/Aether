@@ -117,6 +117,11 @@ export const ACTS: Record<string, Act> = {
   viaggio: { label: "è in viaggio", at: "fuori" },
   trasferta: { label: "è in trasferta", at: "fuori" },
   cella: { label: "è in custodia", at: "fuori" },
+  // quello che decide il tempo (server/crowd.ts, slotNow)
+  riparo: { label: "aspetta che spiova", at: "fuori" },
+  neve: { label: "gioca con la neve", at: "fuori" },
+  fresco: { label: "cerca un po' di fresco", at: "fuori" },
+  cappello: { label: "rincorre un cappello", at: "fuori" },
 };
 
 export type Weather = "sereno" | "nuvole" | "pioggia" | "temporale" | "nebbia" | "neve" | "vento" | "afa";

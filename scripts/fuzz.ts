@@ -40,6 +40,7 @@ const OA = await import("../shared/onair.ts");
 const CE = await import("../shared/calls.ts");
 const TB = await import("../shared/court.ts");
 const ID = await import("../shared/alias.ts");
+const SK = await import("../shared/sky.ts");
 const RG = await import("../shared/ledger.ts");
 const FG = await import("../shared/van.ts");
 const LG = await import("../shared/loners.ts");
@@ -59,7 +60,7 @@ const { autoPlan } = await import("../shared/rooms.ts");
 const dir = mkdtempSync(join(tmpdir(), "aether-fuzz-"));
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
 const world = installWorld(game, () => {});
-const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, ledger, away } = world;
+const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, ledger, sky, away } = world;
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts", "world.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -69,7 +70,7 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["ledger", "ledger", "ledger", "alias", "alias", "alias", "alias", "court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
+const mods = ["sky", "sky", "sky", "sky", "ledger", "ledger", "ledger", "alias", "alias", "alias", "alias", "court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -497,6 +498,25 @@ for (let i = 0; i < steps; i += 1) {
     p.n = odd() || !v.issues.length ? pick(nasty) : pick(v.issues).n, p.i = odd() ? pick(nasty) : Math.floor(rnd() * 4), p.way = odd() ? pick(nasty) : pick([...LG.WAY_IDS, "out"]), p.sense = odd() ? pick(nasty) : pick(FG.SENSE_IDS), p.how = odd() ? pick(nasty) : pick(Object.keys(LG.ANGLES));
     const w = pick(v.who);
     p.who = odd() ? pick(nasty) : w.id, p.id = odd() ? pick(nasty) : p.cmd === "topic" ? pick(w.topics).id : p.cmd === "sell" ? (v.tales.length ? pick(v.tales).id : "x") : v.jobs.length ? pick(v.jobs).id : "x";
+  }
+  if (act === "sky" && rnd() < 0.94) {
+    const odd = () => rnd() < 0.05;
+    const v = sky.view(a), me = sky.meOf(a);
+    p.cmd = v.chase && !v.chase.over && rnd() < 0.75 ? "step" : v.look && v.look.right === null && rnd() < 0.4 ? "name" : pick(["view", "map", "frames", "series", "table", "buy", "buy", "fix", "fix", "launch", "recover", "look", "look", "name", "spot", "spot", "answer", "answer", "day", "chase", "chase", "step", "deed", "deed", "deed", "saying"]);
+    delete p.dev;
+    const j = v.offers.length ? pick(v.offers) : null, al = v.alerts.length ? pick(v.alerts) : null, skies = ["sereno", "nuvole", "pioggia", "temporale", "nebbia", "neve", "vento", "afa"];
+    p.open = rnd() < 0.3, p.who = odd() ? pick(nasty) : pick(["tua", "ufficio"]), p.days = odd() ? pick(nasty) : pick([7, 30]);
+    p.city = odd() ? pick(nasty) : p.cmd === "day" && v.days.length ? pick(v.days).city : pick(towns);
+    p.id = odd() ? pick(nasty) : p.cmd === "buy" || p.cmd === "fix" ? (p.cmd === "fix" ? (v.tools.find((t) => t.bad)?.id ?? "barometro") : pick(SK.TOOL_IDS)) : p.cmd === "name" ? pick(v.look?.opts ?? SK.CLOUD_IDS) : p.cmd === "answer" ? j?.id : p.cmd === "chase" ? (v.storms.length ? pick(v.storms).id : "x") : al?.id;
+    p.how = odd() ? pick(nasty) : pick(SK.REMEDY_IDS), p.gas = odd() ? pick(nasty) : Math.floor(rnd() * 3), p.zone = odd() ? pick(nasty) : Math.floor(rnd() * 6), p.band = odd() ? pick(nasty) : Math.floor(rnd() * 4);
+    p.v = odd() ? pick(nasty) : j?.ask === "gradi" ? Math.floor(rnd() * 60) - 20 : j?.ask === "cielo" ? pick(skies) : pick([...SK.CONF]);
+    p.w = odd() ? pick(nasty) : pick(skies), p.t = odd() ? pick(nasty) : Math.floor(rnd() * 60) - 20, p.wind = odd() ? pick(nasty) : Math.floor(rnd() * 4);
+    p.k = odd() ? pick(nasty) : pick(["vai", "vai", "vai", "foto", "sonda", "aspetta", rnd() < 0.2 ? "via" : "foto"]);
+    const go = v.chase ? pick([...SK.reach(v.chase).keys()]) : 0;
+    p.x = odd() ? pick(nasty) : go % SK.CH_W, p.y = odd() ? pick(nasty) : Math.floor(go / SK.CH_W), p.deed = odd() || !al ? pick(nasty) : pick(al.deeds).id;
+    if (rnd() < 0.1) me.day.d -= 1;
+    if (rnd() < 0.08) for (const t of Object.values(me.tools)) t && (t.bad = pick(Object.keys(SK.TROUBLES)) as never);
+    if (rnd() < 0.08) sky.world.alerts.length < 3 && game.act(a.id, "sky", { cmd: "view", dev: true, alert: `${pick(towns)}:${pick(["pioggia", "vento", "neve", "gelo"])}:${1 + Math.floor(rnd() * 3)}` });
   }
   if (act === "ledger" && rnd() < 0.94) {
     const odd = () => rnd() < 0.06;

@@ -8,7 +8,7 @@ import { MOOD_LABEL, RALLY_RATIO, SCANDAL_AT, TRUST_HIGH, TRUST_LOW } from "../.
 import { net } from "../net.ts";
 import type { DeckCtx } from "./Deck.tsx";
 
-const TONE: Record<NewsKind, string> = { sabotaggio: "red", intrusione: "red", guerra: "amber", virus: "amber", economia: "", difesa: "green", legge: "fac", gente: "" };
+const TONE: Record<NewsKind, string> = { sabotaggio: "red", intrusione: "red", guerra: "amber", virus: "amber", economia: "", difesa: "green", legge: "fac", gente: "", meteo: "" };
 const day = (at: number, now: number) => {
   const d = Math.floor((new Date(now).setHours(0, 0, 0, 0) - new Date(at).setHours(0, 0, 0, 0)) / 86400_000);
   return d <= 0 ? "Oggi" : d === 1 ? "Ieri" : `${d} giorni fa`;

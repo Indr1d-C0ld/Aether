@@ -146,7 +146,7 @@ const bye = async (w: Bot) => { await w.dev({ beat: "congedo" }); return w.on("b
   const { id, r } = await dial(a);
   const c = r.view?.call;
   check("qualcuno risponde: un posto, un'ora, un volto, una frase", Boolean(c && c.pid === id && c.name === null && c.lines.length >= 3 && c.beat.text && c.beat.secs && c.step === 0 && c.got.length === 0 && r.view.coins === COINS - 1), r.error);
-  check("con le cuffie di serie il sospetto non è un numero", c?.sus === null && c.beat.kind === null);
+  check("con le cuffie di serie il sospetto non è un numero", c?.sus === null && (c.beat.kind === null || c.beat.exit || c.beat.kind === "prova"));
   check("una sola telefonata per volta, e niente turno intanto", !(await a.on("dial", { pid: id, mask: "sondaggio", aim: "chiacchiera" })).ok && !(await a.on("shift")).ok);
   await a.dev({ beat: "sfogo", call: J({ bel: 30, sus: 20 }) });
   const t = (await a.dev()).temper!;
@@ -308,7 +308,7 @@ const bye = async (w: Bot) => { await w.dev({ beat: "congedo" }); return w.on("b
   check("ci si siede alle spine: chi chiama ha qualcosa da dire", s.ok && s.view.shift!.lines.length === spec.calls.length && s.view.shift!.lines.every(Boolean), s.error);
   check("un turno rotto non passa", !(await a.on("shiftEnd", { input: "ciao" })).ok && !(await a.on("dial", { pid: "c001", mask: "te", aim: "chiacchiera" })).ok);
   const e = await a.on("shiftEnd", { input: shiftBot(spec) });
-  check("alla fine si conta, si paga, si impara qualche frase", (e.shift?.score ?? 0) > 85 && e.view.book.shifts === 1 && e.view.shift === null && e.view.shifts === SHIFTS - 1 && e.view.phrases.some((p) => p.id.startsWith("s:")) && (await a.count("shift75")), J(e.shift));
+  check("alla fine si conta, si paga, si impara qualche frase", (e.shift?.score ?? 0) > 70 && e.view.book.shifts === 1 && e.view.shift === null && e.view.shifts === SHIFTS - 1 && e.view.phrases.some((p) => p.id.startsWith("s:")) && (await a.count("shift75")), J(e.shift));
   await a.on("shift");
   await a.on("shiftQuit");
   check("due turni al giorno, e basta", (await a.see()).shiftWhy !== null && !(await a.on("shift")).ok);

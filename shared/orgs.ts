@@ -21,7 +21,7 @@ export type OrgView = {
   supply?: import("./domino.ts").SupplyView | null;
   history: { at: number; text: string }[];
 };
-export type NewsKind = "sabotaggio" | "intrusione" | "difesa" | "economia" | "guerra" | "legge" | "virus" | "gente";
+export type NewsKind = "sabotaggio" | "intrusione" | "difesa" | "economia" | "guerra" | "legge" | "virus" | "gente" | "meteo";
 export type NewsRow = { id: number; at: number; kind: NewsKind; text: string; org: string | null; orgName: string | null };
 export type WorldView = {
   news: NewsRow[];
@@ -33,6 +33,6 @@ export type WorldView = {
   intrusions24h: number;
   law: import("./law.ts").LawView | null;
 };
-export const NEWS_LABEL: Record<NewsKind, string> = { sabotaggio: "Sabotaggi", intrusione: "Intrusioni", difesa: "Sicurezza", economia: "Economia", guerra: "Guerre commerciali", legge: "Legge e ordine", virus: "Virus", gente: "Gente" };
+export const NEWS_LABEL: Record<NewsKind, string> = { sabotaggio: "Sabotaggi", intrusione: "Intrusioni", difesa: "Sicurezza", economia: "Economia", guerra: "Guerre commerciali", legge: "Legge e ordine", virus: "Virus", gente: "Gente", meteo: "Meteo" };
 /** Intrusioni in 24 ore oltre le quali scatta lo stato d'emergenza. */
 export const EMERGENCY_AT = 45;

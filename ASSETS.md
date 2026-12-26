@@ -33,7 +33,7 @@ Palette di riferimento (da `client/src/styles.css`):
 | `npc/nyx.png`, `npc/kite.png`, `npc/moth.png`, `npc/razor.png`, `npc/warden-sable.png`, `npc/iris.png`, `npc/hound.png` | 64×64 (mostrate a 24) | create_image_pixflux | Ritratti a mezzo busto: hacker rossi con occhiali a specchio, cappuccio, impianti; analisti blu con cuffie e visori |
 | `people/p001.png` … `people/p100.png` | 64×64 | create_image_pixflux | Foto tessera dei cento cittadini dello schedario (prompt da `scripts/people-jobs.ts`) |
 | `crowd/c001.png` … `crowd/c365.png` | 64×64 | `scripts/faces/build.py` | Ritratti degli abitanti, ricavati dalle foto tessera: nessuna generazione PixelLab in più |
-| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 3136 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
+| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 3324 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
 
 ## I ritratti degli abitanti
 
@@ -89,6 +89,8 @@ Il tribunale (0.52.0) è disegnato dal codice: `client/src/court-art.ts` (aule, 
 Le identità (0.53.0) sono disegnate dal codice: `client/src/alias-art.ts` (camerino, otto luoghi, figurine). I novantasei volti, `client/public/art/crowd/v010.png`–`v127.png` (due cifre per la faccia, una per il trucco), sono varianti dei ritratti PixelLab fatte con `scripts/faces/volti.py`; le icone dei 236 traguardi stanno in `scripts/badges/things15.py`. Comandi: `node scripts/scenes.ts stanza 480 …`, `uscita 480 …`, `aicons 24 …`.
 
 Il registro (0.54.0) è disegnato dal codice: `client/src/ledger-art.ts` (sala, quattordici strumenti, nastro, taratura) e `client/src/land-mask.ts` (le terre emerse); le icone dei 140 traguardi stanno in `scripts/badges/things16.py`. Comandi: `node scripts/scenes.ts sala 480 …`, `gauge 84 …`, `tape 480 …`, `fork 320 …`.
+
+Il meteo (0.55.0) è disegnato dal codice: `client/src/sky-dome.ts` (il cielo, le nuvole e i fenomeni), `client/src/sky-art.ts` (terrazza, strumenti, carta, campi, figurine) e `client/src/sky-map.ts` (il tempo sulla mappa); le icone dei 188 traguardi stanno in `scripts/badges/things17.py`. Comandi: `node scripts/sky-shots.ts <file> nuvole 1 10`, `fenomeni 1 10`, `cielo …`.
 
 La stanza della pagina Oggi (0.48.0) è disegnata dal codice: `client/src/home-art.ts` per la stanza e i trentatré arredi, `client/src/today-icons.ts` per le ventiquattro icone di attività e umori. Comandi: `node scripts/scenes.ts home …` e `giorno …`.
 

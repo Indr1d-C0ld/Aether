@@ -2995,6 +2995,7 @@ export class Game {
       court: this.courtPulse?.(a) ?? null,
       alias: this.aliasPulse?.(a) ?? null,
       ledger: this.ledgerPulse?.(a) ?? null,
+      sky: this.skyPulse?.(a) ?? null,
       lone: this.lonePulse?.(a) ?? null,
       radio: this.radioPulse?.(a) ?? null,
       cooldowns: a.cooldowns ?? {},
@@ -3627,6 +3628,7 @@ export class Game {
     op: (op: Op, agent: Agent) => void;
     end: (op: Op, agent: Agent, how: "clean" | "caught" | "burned") => void;
   } | null = null;
+  skyPulse: ((agent: Agent) => import("../shared/sky.ts").SkyPulse) | null = null;
   ledgerPulse: ((agent: Agent) => import("../shared/ledger.ts").LedgerPulse) | null = null;
   onPulse: (() => void)[] = [];
   /** Un pezzo del mondo che si rompe non deve fermare gli altri: il server lo scrive nel registro, le prove invece si fermano. */

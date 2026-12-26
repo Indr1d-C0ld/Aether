@@ -11,6 +11,8 @@ import {
   type CrowdNow, type GatherRow, type Hand, type How, type Moment, type NodeCrowd, type PersonView, type PlanRow, type Sign, type Slot, type StoryRow, type StreetRow, type StreetView,
 } from "../shared/crowd.ts";
 import type { Weather } from "../shared/crowd.ts";
+import { airAt, placeOf } from "./air-gen.ts";
+import { bend, riskOf, type Air } from "../shared/air.ts";
 import { LONERS, RESIDENTS, TIE, TOWNS, agendaOf, outingOf, atLocal, fits, gathersIn, hash, isLoner, localDay, lonerDay, localTime, residentByHandle, residentById, roll, tiesOf, townByName, weatherOf, type Extra, type GatherAt, type Life, type Resident, type Tie, type Town } from "./crowd-gen.ts";
 import { BACK, HAND_SAY, HELLO, JOB_JAIL, JOB_KO, JOB_OK, MOMENTS, MOTIVES_BLUE, MOTIVES_RED, TALK_BAD, TALK_GOOD, TALK_SO, TOPIC } from "./crowd-text.ts";
 import { TALES, taleById, type Fx, type Opt, type Tale } from "./crowd-stories.ts";
@@ -72,7 +74,9 @@ export function installCrowd(game: Game, orgs: Orgs) {
     const id = o && "job" in o ? (o.job ?? null) : r.job;
     return id && game.nodes.has(id) ? id : null;
   };
-  const skyNow = (t: Town) => ((state.sky[t.city]?.until ?? 0) > now() ? state.sky[t.city]!.w : weatherOf(t, localDay(t.x, now()), hourAt(t.x)));
+  /** L'aria di adesso: quella dell'atmosfera, piegata se una storia ha deciso il cielo. */
+  const airNow = (t: Town): Air => { const a = airAt(placeOf(t), now()), s = state.sky[t.city]; return s && s.until > now() ? bend(a, s.w) : a; };
+  const skyNow = (t: Town): Weather => airNow(t).w;
   const jailed = (r: Resident) => (state.over[r.id]?.jail ?? 0) > now();
   const ver = new Map<string, number>();
   let world = 0; // sale quando cambia qualcosa che riguarda i posti (chi lavora dove)
@@ -127,8 +131,16 @@ export function installCrowd(game: Game, orgs: Orgs) {
     const t = townOf(r);
     const h = hourAt(t.x);
     const l = agenda(r, localDay(t.x, now()));
-    return l.find((s) => h >= s.from && h < s.to) ?? l.at(-1)!;
+    const s = l.find((x) => h >= x.from && h < x.to) ?? l.at(-1)!;
+    // chi è all'aperto fa i conti con il cielo: si ripara, cerca il fresco, gioca con la neve
+    if (!OUTDOOR.has(s.act) || s.nodeId || game.clockForce) return s;
+    const a = airNow(t), lv = riskOf(a).level, z = roll(`tempo:${r.id}:${localDay(t.x, now())}:${Math.floor(h)}`);
+    const act = a.w === "neve" ? (z < 0.35 ? "neve" : lv > 1 && z < 0.7 ? "riparo" : null) : a.w === "temporale" ? (z < 0.8 ? "riparo" : null) : a.w === "pioggia" ? (z < 0.2 + lv * 0.25 ? "riparo" : null) : a.w === "afa" ? (z < 0.45 ? "fresco" : null) : a.w === "vento" && z < 0.12 ? "cappello" : null;
+    return act ? { ...s, act, place: act === "riparo" ? RIPARI[hash(`${r.id}:rip`) % RIPARI.length]! : act === "fresco" ? FRESCHI[hash(`${r.id}:fre`) % FRESCHI.length]! : s.place } : s;
   }
+  const OUTDOOR = new Set(["strada", "corsa", "cane", "foto", "giro"]);
+  const RIPARI = ["sotto i portici", "sotto una tettoia", "dentro un portone", "sotto la pensilina del tram"];
+  const FRESCHI = ["vicino a una fontana", "all'ombra di un cortile", "davanti ai frigoriferi del magazzino"];
   const actText = (s: Slot) => ACTS[s.act]?.label ?? s.act;
 
   // ---------------------------------------------------------------- chi conosci
@@ -1190,7 +1202,7 @@ export function installCrowd(game: Game, orgs: Orgs) {
     },
     /** Quello che serve alle stanze dei mestieri (server/places.ts). */
     api: {
-      row: streetRow, hourAt, plan: (r: Resident) => jobPlan(r, localDay(townOf(r).x, now())), unreachable, clock: (t: Town) => clockLabel(t.x, now()), meet, addTrust, met, trust, say, note, townOf, tradeOf, jobOf, jailed, slotNow, tiesNow, gift, near, extra, tonight, skyNow, agenda, street, hello,
+      row: streetRow, hourAt, plan: (r: Resident) => jobPlan(r, localDay(townOf(r).x, now())), unreachable, clock: (t: Town) => clockLabel(t.x, now()), meet, addTrust, met, trust, say, note, townOf, tradeOf, jobOf, jailed, slotNow, tiesNow, gift, near, extra, tonight, skyNow, airNow, agenda, street, hello,
       secret: (a: AgentDoc) => ((dirty = true), secret(a)),
       free(r: Resident) {
         delete over(r.id).jail;

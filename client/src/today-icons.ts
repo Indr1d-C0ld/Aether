@@ -8,6 +8,8 @@ export const TI = 26;
 const EMPTY = 0xff000001;
 type D = (s: Pix) => void;
 const AREA: Record<AreaId, D> = {
+  // il sole dietro la nuvola, e due gocce
+  cielo: (s) => { for (let i = 0; i < 8; i += 1) { const a = i * 0.785; s.line(9 + Math.cos(a) * 6, 9 + Math.sin(a) * 6, 9 + Math.cos(a) * 8, 9 + Math.sin(a) * 8, "#ffb42a"); } s.disc(9, 9, 5, 5, "#ffd23d"), s.disc(8, 8, 2, 2, "#fff4b8"); sculpt(s, [{ x: 11, y: 16, rx: 5, ry: 4, c: "#dfe8f4" }, { x: 17, y: 14, rx: 5.4, ry: 5.4, z: 2, c: "#f4f8ff" }, { x: 21, y: 17, rx: 3.4, ry: 3, c: "#c8d4e8" }], { line: 0.3 }), s.p(8, 18, 16, 2, "#a8b8d0"); for (const [x, y] of [[11, 21], [16, 22], [21, 21]] as const) s.p(x, y, 1, 3, "#5ac0ff"), s.dot(x, y, "#c8f0ff"); },
   // un server con una porta socchiusa e la luce che esce
   rete: (s) => { s.box(5, 3, 16, 20, "#3a4460", 0.3); for (let i = 0; i < 3; i += 1) s.p(7, 5 + i * 5, 12, 4, "#222a40"), s.p(8, 6 + i * 5, 6, 1, "#5a6a94"), s.dot(17, 7 + i * 5, ["#4affa0", "#ffd23d", "#ff4a6a"][i]!); s.p(14, 11, 9, 13, "#ff2e88"), s.p(14, 11, 9, 1, "#ff9ac8"), s.p(15, 12, 2, 11, "#ffe0f0"), s.p(20, 17, 1, 2, "#5a1030"); },
   // la lente sull'impronta

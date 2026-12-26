@@ -358,6 +358,19 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Il tempo che fa (0.55.0)
+
+**Perché.** Ogni città aveva già un tempo, ma tirato a sorte e quasi solo da guardare. Adesso ha una causa, si può prevedere, e conta.
+
+- **Un'atmosfera sola.** `shared/air.ts` è una funzione pura dell'elenco dei centri di pressione: da lì escono pressione, fronti, vento, pioggia, gradi e fulmini di qualunque posto, a qualunque ora. Server e browser fanno lo stesso conto, e la carta disegna quello che succede davvero.
+- **La previsione è un errore, non un segreto.** Quella dell'Ufficio e la tua partono dalla stessa atmosfera e sbagliano di più andando avanti nel tempo. Gli strumenti in ordine e la pratica riducono l'errore di chi gioca; quello dell'Ufficio resta uguale.
+- **La fiducia si paga.** Al cliente si dice anche quanto si è sicuri: chi esagera e sbaglia perde reputazione, chi è troppo prudente guadagna poco.
+- **Pesa poco e dappertutto.** `dragOf` rallenta secondo il mezzo, e non ferma mai del tutto: nessuno resta bloccato per colpa di un dado.
+- **Le allerte nascono dal tempo.** Non sono in calendario: si aprono quando l'aria di una città passa una soglia, sei al massimo in tutto il mondo, e poi la città riposa dieci ore. Gli abitanti aiutano anche se non gioca nessuno.
+- **Anche da soli.** Quando non c'è un temporale vero, la caccia usa quelli dell'archivio.
+
+**I disegni.** Cielo e terrazza 480×270, carta, campi, cinquanta figurine da 96×60: tutto dal codice, entro 256 colori (`smoke-sky-art`).
+
 ## Il registro (0.54.0)
 
 **Perché.** Il gioco contava già tutto, ma con totali senza data: si sapeva quanto, mai quando. Il registro prende gli stessi contatori e li mette in fila, poi ne fa qualcosa da usare.
@@ -717,8 +730,8 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 3136 traguardi (2996 nella 0.53.0, 2760 nella 0.52.0, 2540 nella 0.51.0, 2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
-in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..16.py` sono gli oggetti, `engine.py` luce,
+**Le icone dei traguardi (0.39.0).** 3324 traguardi (3136 nella 0.54.0, 2996 nella 0.53.0, 2760 nella 0.52.0, 2540 nella 0.51.0, 2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..17.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
 - Le scritte dentro le icone non si traducono: solo numeri, sigle e nomi propri.
@@ -1162,7 +1175,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 26 dicembre 2026 (0.54.0).
+Aggiornato al 26 dicembre 2026 (0.55.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

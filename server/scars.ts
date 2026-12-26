@@ -131,6 +131,8 @@ export function installScars(game: Game, orgs: Orgs) {
   };
 
   return {
+    /** Una città resta al buio per un po': lo decide il maltempo, se nessuno si è dato da fare (server/sky.ts). */
+    dim(city: string, hours: number) { state.dark[city] = Math.max(state.dark[city] ?? 0, now() + hours * H), (dirty = true); },
     save() {
       if (!dirty) return;
       dirty = false;

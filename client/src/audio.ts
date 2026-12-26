@@ -382,6 +382,23 @@ export const sfx = {
     if (what === "festa") for (const [i, n] of [60, 64, 67, 71, 74, 79].entries()) fm(s.bus, midi(n), s.t + i * 0.075, 0.5, 0.06, { ratio: 2, index: 1.1, decay: 0.3, sustain: 0.2 });
     if (what === "brucia") { for (let i = 0; i < 9; i += 1) noise(s.bus, s.t + i * 0.09 + (i % 3) * 0.02, 0.03, 0.1, { type: "highpass", freq: 1800 + (i % 4) * 700 }); for (const [i, n] of [55, 54, 50].entries()) tone(s.bus, midi(n), s.t + 0.1 + i * 0.24, 0.5, 0.065, { type: "triangle" }); }
   },
+  /** Il meteo: vento, tuoni, grandine sulla lamiera, il gas che riempie un pallone, l'otturatore. */
+  sky: (what: "tasto" | "vite" | "bene" | "male" | "scoperta" | "vento" | "lancio" | "tuono" | "grandine" | "motore" | "scatto" | "sonda") => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    if (what === "tasto") noise(s.bus, s.t, 0.014, 0.07, { type: "bandpass", freq: 1900 });
+    if (what === "vite") for (const i of [0, 1, 2]) noise(s.bus, s.t + i * 0.1, 0.05, 0.08, { type: "bandpass", freq: 1300 + i * 300 });
+    if (what === "bene") for (const [i, n] of [67, 72, 76].entries()) fm(s.bus, midi(n), s.t + i * 0.09, 0.45, 0.055, { ratio: 2, index: 0.8, decay: 0.3, sustain: 0.1 });
+    if (what === "male") for (const [i, n] of [56, 53].entries()) tone(s.bus, midi(n), s.t + i * 0.18, 0.26, 0.065, { type: "triangle" });
+    if (what === "scoperta") for (const [i, n] of [64, 71, 76, 80, 83].entries()) fm(s.bus, midi(n), s.t + i * 0.1, 0.8, 0.05, { ratio: 3, index: 1.2, decay: 0.5, sustain: 0.2 });
+    if (what === "vento") noise(s.bus, s.t, 1.1, 0.06, { type: "bandpass", freq: 300, sweepTo: 900 });
+    if (what === "lancio") noise(s.bus, s.t, 0.7, 0.07, { type: "highpass", freq: 2400 }), tone(s.bus, 330, s.t + 0.6, 0.5, 0.04, { type: "sine" }), tone(s.bus, 495, s.t + 0.8, 0.6, 0.04, { type: "sine" });
+    if (what === "tuono") noise(s.bus, s.t, 1.3, 0.13, { type: "lowpass", freq: 260, sweepTo: 70 }), noise(s.bus, s.t + 0.22, 0.9, 0.08, { type: "lowpass", freq: 160 });
+    if (what === "grandine") for (let i = 0; i < 18; i += 1) noise(s.bus, s.t + i * 0.035 + (i % 3) * 0.012, 0.014, 0.05 + (i % 4) * 0.018, { type: "bandpass", freq: 2100 + (i % 5) * 480 });
+    if (what === "motore") tone(s.bus, 62, s.t, 0.5, 0.09, { type: "sawtooth", filter: 260 }), tone(s.bus, 78, s.t + 0.14, 0.44, 0.07, { type: "sawtooth", filter: 320 });
+    if (what === "scatto") noise(s.bus, s.t, 0.018, 0.13, { type: "highpass", freq: 2600 }), noise(s.bus, s.t + 0.07, 0.024, 0.1, { type: "bandpass", freq: 1500 });
+    if (what === "sonda") noise(s.bus, s.t, 0.06, 0.12, { type: "lowpass", freq: 420 }), tone(s.bus, 1180, s.t + 0.16, 0.07, 0.04, { type: "sine" }), tone(s.bus, 1180, s.t + 0.32, 0.07, 0.04, { type: "sine" });
+  },
   /** Il registro: viti, pennini, nastro che si riavvolge, la stampante del lunedì. */
   ledger: (what: "tasto" | "vite" | "palette" | "nastro" | "stampa" | "allarme" | "fine" | "bene" | "male" | "vinta") => {
     const s = sfxBusOrNull();

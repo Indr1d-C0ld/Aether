@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.54.0](https://img.shields.io/badge/versione-0.54.0-39ff88)
+![Versione 0.55.0](https://img.shields.io/badge/versione-0.55.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -39,6 +39,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Il processo](#il-processo)
 - [Doppia vita](#doppia-vita)
 - [Il registro](#il-registro)
+- [Il tempo che fa](#il-tempo-che-fa)
 - [Sul posto](#sul-posto)
 - [Istantanee](#istantanee)
 - [Cose rotte](#cose-rotte)
@@ -743,6 +744,40 @@ E 140 traguardi.
 
 <img src="docs/img/registro-telefono.jpg" width="640" alt="Dal telefono: la sala strumenti, una scatola nera, le scommesse">
 
+## Il tempo che fa
+
+Il Reticolo ha un'atmosfera. Alte e basse pressioni si spostano sul mondo con i loro fronti, e ogni città ha il tempo che le tocca. Non è uno sfondo: chi guarda prima di uscire arriva prima.
+
+![La terrazza al tramonto, con dodici strumenti](docs/img/terrazza.jpg)
+
+- **Il tempo pesa.** Neve, nebbia e temporali rallentano viaggi e furgone, ognuno a modo suo: la nebbia ferma gli aerei, il vento le navi, la neve i treni. Il tempo disturba le onde corte, porta ascolti alla radio pirata e cambia la giornata di chi è per strada. Dove c'è un'allerta, i sistemi si guardano un poco meno.
+- **La terrazza.** Dodici strumenti da comprare e da tenere in ordine: nidi, ghiaccio e ragnatele compresi. Più ne hai, e più a lungo guardi, più la tua previsione è precisa. E i palloni sonda, che poi cadono da qualcuno.
+- **La carta del tempo.** Da ieri a fra tre giorni, con cielo, pressione, gradi, pioggia e vento. Si può confrontare la tua previsione con quella dell'Ufficio.
+- **Previsioni in vendita.** Ventisei clienti, dalle spose alle mongolfiere, con nove domande diverse. Dici quanto sei sicuro e ti pagano di conseguenza. Ogni giorno c'è la sfida con l'Ufficio.
+- **Guarda su.** Sedici nuvole da chiamare per nome e trentaquattro fenomeni da trovare, dall'arcobaleno al fulmine globulare, ognuno con la sua figurina.
+- **I temporali.** Si inseguono su una mappa di campi e strade: due sonde da lasciare, tre foto, e la grandine da evitare. Quando fuori è sereno, si rigiocano quelli dell'archivio.
+- **Le allerte.** Gli abitanti si danno da fare, e puoi farlo anche tu: trentatré gesti, compresi quelli di chi ne approfitta. Se nessuno si muove e l'allerta è rossa, la città resta al buio.
+- **L'almanacco.** Sedici proverbi da mettere alla prova con i dati veri, il pennino degli ultimi trenta giorni e i primati del mondo.
+- **Sulla mappa del Reticolo** il pulsante «Meteo» accende nuvole, fronti, fulmini e allerte.
+
+E 188 traguardi.
+
+![La carta del tempo, con le basse che hanno un nome](docs/img/carta-tempo.jpg)
+
+![Guarda su: che nuvola è?](docs/img/guarda-su.jpg)
+
+![Le sedici nuvole e i trentaquattro fenomeni](docs/img/figurine-cielo.png)
+
+![A caccia di un temporale](docs/img/caccia-temporali.jpg)
+
+![Le allerte](docs/img/allerte-meteo.jpg)
+
+![L'almanacco](docs/img/almanacco.jpg)
+
+![Il meteo sulla mappa del Reticolo](docs/img/meteo-mappa.jpg)
+
+<img src="docs/img/meteo-telefono.jpg" width="640" alt="Dal telefono: la terrazza, la carta del tempo, un temporale">
+
 ## Sul posto
 
 Dietro ogni nodo c'è un edificio, e adesso ci si può entrare di persona: **384 sedi vere in 73 città**, più 66 sale calcolo sotto terra. Si vedono dall'alto,
@@ -988,13 +1023,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **3136 traguardi**: 784 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **3324 traguardi**: 831 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 3154 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 3342 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 3154 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 3342 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -1029,6 +1064,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.55.0 | 26 dicembre 2026 | Il tempo che fa: alte e basse pressioni, fronti e tempeste con un nome che girano sul mondo e pesano su viaggi, furgone, radio, gente e sistemi; terrazza con dodici strumenti e palloni sonda, carta del tempo da ieri a fra tre giorni, previsioni in vendita, sedici nuvole e trentaquattro fenomeni, caccia ai temporali, allerte da affrontare con gli abitanti, proverbi, meteo sulla mappa; 188 traguardi nuovi |
 | 0.54.0 | 26 dicembre 2026 | Il registro: sala strumenti con quattordici apparecchi da comprare, appendere e tarare a orecchio; scatole nere delle connessioni da rivedere sul mondo; andamento fino a un anno, conti divisi per voce, tabelle e CSV; sedici primati, stile in otto direzioni, scommesse contro di sé, domande a occhio, bollettino del lunedì, storia del Reticolo e confronto con gli altri; 140 traguardi nuovi |
 | 0.53.0 | 25 dicembre 2026 | Doppia vita: identità da inventare e tenere in piedi a memoria, con abitanti che ricordano e confrontano; dodici mestieri, otto trucchi, dieci vestiti, novantasei ritratti, otto posti, ventiquattro inviti, abitudini, documenti, fili rossi, nomi che bruciano, una doppia vita al giorno da smascherare; effetti nelle sedi, al centralino e alle frontiere; 236 traguardi nuovi |
 | 0.52.0 | 25 dicembre 2026 | Il processo: l'arresto diventa una causa da giocare, con testimoni da smentire, sette giurati presi fra gli abitanti, nove toghe, otto giudici, otto abiti, accordi, ricorsi e lavori utili; cause degli abitanti, giuria popolare, causa celebre della settimana, memorie dei blu; 220 traguardi nuovi |
@@ -1130,7 +1166,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 68 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 70 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/collaudo.ts 14 1 2 3    # il collaudo del mondo: due settimane simulate per tre semi, con tutte le pagine aperte a ogni ora, in due lingue
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
@@ -1241,6 +1277,9 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/onair.ts`, `server/onair-text.ts`, `shared/onair.ts` | La radio pirata: palinsesto, ascolti, redazione, posta, rivali, il cerchio della Guardia; le frasi, i dischi e le stazioni; le regole e la diretta, uguale nel browser e sul server |
 | `client/src/views/OnAir.tsx`, `client/src/views/OnAirDesk.tsx`, `client/src/views/OnAirAir.tsx`, `client/src/views/OnAirLive.tsx`, `client/src/views/OnAirBits.tsx` | La pagina In onda: studio e apertura; palinsesto, redazione, posta e dischi; segnale, stazioni e diario di bordo; la diretta; i pezzi in comune |
 | `client/src/onair-art.ts` | Il disegno della radio: gli otto studi, il banco della diretta, la mappa con il cerchio, le settanta copertine, le figure dei programmi |
+| `shared/air.ts`, `server/air-gen.ts` | L'atmosfera: centri di pressione, fronti, aria di ogni città, pericoli e rallentamenti; come nascono e si spostano le perturbazioni |
+| `server/sky.ts`, `server/sky-text.ts`, `shared/sky.ts` | Il meteo: terrazza, previsioni, clienti, caccia, allerte, primati; tutte le frasi; nuvole, fenomeni, strumenti e regole |
+| `client/src/views/Sky*.tsx`, `client/src/sky-dome.ts`, `client/src/sky-art.ts`, `client/src/sky-map.ts` | La scheda Meteo: terrazza, carta, previsioni, temporali, allerte, almanacco; i disegni del cielo, della terrazza, della carta e dei campi; il tempo sulla mappa del Reticolo |
 | `server/ledger.ts`, `server/ledger-text.ts`, `shared/ledger.ts` | Il registro: contatori per giorno e per ora, voci del conto, scatole nere, strumenti, primati, scommesse, bollettino; le frasi; le regole |
 | `client/src/views/Record*.tsx`, `client/src/ledger-art.ts`, `client/src/land-mask.ts` | La scheda Registro: sala, grafici, nastri, sfide, bollettino; i disegni degli strumenti, della sala e del nastro; le terre emerse |
 | `server/alias.ts`, `server/alias-text.ts`, `shared/alias.ts` | Le identità: chi ricorda che cosa, uscite, fili rossi, «Due facce»; tutte le frasi; le regole |

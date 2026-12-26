@@ -151,7 +151,7 @@ export const AXES: Record<AxisId, { label: string; areas: AreaId[]; /** il nome 
   voce: { label: "Voce", areas: ["gente", "filo", "linea", "amici", "nomi"], noun: "Voce", tail: "di molte parole" },
   strada: { label: "Strada", areas: ["viaggi", "ruote", "sedi"], noun: "Bussola", tail: "con la valigia pronta" },
   mani: { label: "Mani", areas: ["banco", "stanze", "virus"], noun: "Chiave inglese", tail: "dal cacciavite facile" },
-  occhio: { label: "Occhio", areas: ["foto", "agenzia"], noun: "Lente", tail: "che guarda due volte" },
+  occhio: { label: "Occhio", areas: ["foto", "agenzia", "cielo"], noun: "Lente", tail: "che guarda due volte" },
   etere: { label: "Etere", areas: ["etere", "onda"], noun: "Antenna", tail: "in ascolto" },
   carte: { label: "Carte", areas: ["affari", "toga", "casa", "botteghe"], noun: "Penna", tail: "con le ricevute in ordine" },
 };

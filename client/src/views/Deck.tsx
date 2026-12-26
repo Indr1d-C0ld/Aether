@@ -37,6 +37,7 @@ import { AgencyPanel } from "./Agency.tsx";
 import { OnAirPanel } from "./OnAir.tsx";
 import { CallsPanel } from "./Calls.tsx";
 import { AliasPanel } from "./Alias.tsx";
+import { SkyPanel } from "./Sky.tsx";
 import { RecordPanel } from "./Record.tsx";
 import { CourtPanel } from "./Court.tsx";
 import { VanPanel } from "./Van.tsx";
@@ -49,7 +50,7 @@ import { TodayPanel } from "./Today.tsx";
 import { oops, Safe } from "./Safe.tsx";
 import { ALWAYS, readPins, TAB_NAMES, usePins } from "../tabs.ts";
 
-export type ViewId = "today" | "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "photo" | "agency" | "bench" | "radio" | "onair" | "calls" | "van" | "court" | "alias" | "record" | "site";
+export type ViewId = "today" | "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "photo" | "agency" | "bench" | "radio" | "onair" | "calls" | "van" | "court" | "alias" | "record" | "sky" | "site";
 
 export type DeckCtx = {
   state: GameState;
@@ -183,6 +184,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
     { id: "agency", badge: me.agency?.end ? "!" : me.agency?.cases || undefined, alert: Boolean(me.agency?.end) },
     { id: "court", badge: me.court?.live || me.court?.own ? "!" : undefined, alert: Boolean(me.court?.live || me.court?.own) },
     { id: "alias", badge: me.alias?.burning ? "!" : me.alias?.live || me.alias?.risk || me.alias?.habit ? "•" : undefined, alert: Boolean(me.alias?.burning) },
+    { id: "sky", badge: me.sky?.bad ? "•" : undefined, alert: (me.sky?.here.level ?? 0) >= 3 },
     { id: "record", badge: me.ledger?.won || (me.ledger?.news ? "•" : undefined) },
     { id: "stocks" },
     { id: "crew", badge: state.duels.length + state.trades.filter((x) => x.incoming).length || undefined, alert: state.duels.some((d) => d.incoming || d.state === "live") },
@@ -307,6 +309,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
               {view === "van" && <VanPanel ctx={ctx} />}
               {view === "court" && <CourtPanel ctx={ctx} />}
               {view === "alias" && <AliasPanel ctx={ctx} />}
+              {view === "sky" && <SkyPanel ctx={ctx} />}
               {view === "record" && <RecordPanel ctx={ctx} />}
               {view === "agency" && <AgencyPanel ctx={ctx} />}
               {view === "stocks" && <StocksPanel ctx={ctx} />}

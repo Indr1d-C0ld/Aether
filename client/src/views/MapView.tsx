@@ -11,6 +11,9 @@ import { PART_NAME, clockLabel, dayPart, statusLine } from "../../../shared/cloc
 import { Tones } from "./Tones.tsx";
 import { net } from "../net.ts";
 import { MAP_H, MAP_STYLES, MAP_VIEWS, MAP_W, RELAY_COLOR, drawMap, loadBaseMap, KIND_COLOR, type MapRect } from "../pixel.ts";
+import { drawMapSky, useMapSky } from "../sky-map.ts";
+import { WEATHER } from "../../../shared/crowd.ts";
+import { LEVELS } from "../../../shared/air.ts";
 import { sfx } from "../audio.ts";
 import { Art, art } from "../art.tsx";
 import { NoteStrip } from "./Notes.tsx";
@@ -177,8 +180,11 @@ export function MapView({ ctx, trace }: { ctx: DeckCtx; trace: number | null }) 
     return () => window.clearInterval(t);
   }, [folkOn]);
   const folkMarks = folkOn ? folk : null;
-  const sceneRef = useRef({ nodes: drawNodes, route: activeRoute, live: Boolean(op), trace, selected, presiding: me.presiding.map((x) => x.nodeId), view, now: ctx.serverNow, turf: turfMarks, crowd: folkMarks });
-  sceneRef.current = { nodes: drawNodes, route: activeRoute, live: Boolean(op), trace, selected, presiding: me.presiding.map((x) => x.nodeId), view, now: ctx.serverNow, turf: turfMarks, crowd: folkMarks };
+  const [skyOn, setSkyOn] = useState(() => { try { return localStorage.getItem("aether.mapSky") === "1"; } catch { return false; } });
+  const sky = useMapSky(skyOn);
+  const toggleSky = () => { setSkyOn(!skyOn); try { localStorage.setItem("aether.mapSky", skyOn ? "0" : "1"); } catch { /* ignora */ } };
+  const sceneRef = useRef({ nodes: drawNodes, route: activeRoute, live: Boolean(op), trace, selected, presiding: me.presiding.map((x) => x.nodeId), view, now: ctx.serverNow, turf: turfMarks, crowd: folkMarks, sky: skyOn ? sky : null });
+  sceneRef.current = { nodes: drawNodes, route: activeRoute, live: Boolean(op), trace, selected, presiding: me.presiding.map((x) => x.nodeId), view, now: ctx.serverNow, turf: turfMarks, crowd: folkMarks, sky: skyOn ? sky : null };
 
   useEffect(() => {
     const c = canvas.current;
@@ -188,6 +194,7 @@ export function MapView({ ctx, trace }: { ctx: DeckCtx; trace: number | null }) 
     const loop = (t: number) => {
       const s = sceneRef.current;
       drawMap(g, base, { nodes: s.nodes, gateway: gw, route: s.route, live: s.live, traceFrac: s.trace, selected: s.selected, presiding: s.presiding, view: s.view, t, now: s.now, turf: s.turf, crowd: s.crowd });
+      if (s.sky) drawMapSky(g, s.sky, s.view, t);
       raf = requestAnimationFrame(loop);
     };
     raf = requestAnimationFrame(loop);
@@ -377,6 +384,9 @@ export function MapView({ ctx, trace }: { ctx: DeckCtx; trace: number | null }) 
             <button className={`btn small ${folkOn ? "primary" : ""}`} onClick={() => setFolkOn(!folkOn)} title="Un lumino per ogni persona sveglia, azzurro se è in linea; gli archi sono telefonate">
               Gente
             </button>
+            <button className={`btn small ${skyOn ? "primary" : ""}`} onClick={toggleSky} title="Nuvole, fronti, temporali e allerte: dove il tempo è brutto i sistemi guardano un poco meno">
+              Meteo
+            </button>
             <button className={`btn small ${daysOn ? "primary" : ""}`} onClick={() => setDaysOn(!daysOn)} title="Solo i sistemi che oggi non sono come al solito: verde se guardano meno, rosso se guardano di più">
               Giornate
             </button>
@@ -393,6 +403,11 @@ export function MapView({ ctx, trace }: { ctx: DeckCtx; trace: number | null }) 
           {folkOn && folk ? (
             <button className="folk-line" onClick={() => ctx.go("people")}>
               <i className="live-dot" /> <span style={{ color: "#ffc86e" }}>{folk.up} svegli</span> · <span style={{ color: "#78f6ff" }}>{folk.on} in linea</span> · <span>{folk.out} per strada</span>
+            </button>
+          ) : null}
+          {skyOn && sky ? (
+            <button className="folk-line" onClick={() => ctx.go("sky")}>
+              <span style={{ color: "#5ac0ff" }}>{`piove o nevica in ${sky.towns.filter((c) => c.w === "pioggia" || c.w === "neve").length} città`}</span> · <span style={{ color: "#fff0a0" }}>{`temporali in ${sky.towns.filter((c) => c.w === "temporale").length}`}</span> · <span style={{ color: "#ff9a3a" }}>{`allerte in ${sky.towns.filter((c) => c.level > 1).length}`}</span>
             </button>
           ) : null}
           {turfOn && turf ? (
@@ -743,6 +758,7 @@ function NodePanel({ ctx, node }: { ctx: DeckCtx; node: NodeView }) {
         )}
         {node.kind !== "registry" ? (
           <div className="row">
+            <SkyChip city={node.city} />
             <span className="chip" title={statusLine(node.kind, node.x, ctx.serverNow)}>{clockLabel(node.x, ctx.serverNow)} · {PART_NAME[dayPart(node.x, ctx.serverNow)]}</span>
             <span className={`chip ${node.sec.proxy ? "red" : ""}`}>proxy {node.sec.proxy}</span>
             <span className={`chip ${node.sec.firewall ? "red" : ""}`}>firewall {node.sec.firewall}</span>
@@ -870,3 +886,9 @@ const sameSet = (a: string[], b: string[]) => a.length === b.length && a.every((
 
 /** Il massimo ingrandimento: un'inquadratura larga 40 unità del mondo, otto volte il planisfero intero. */
 const MAP_MIN_W = 40;
+
+/** Che tempo fa dove sta un sistema: col maltempo serio chi sorveglia ha altro da guardare. */
+function SkyChip({ city }: { city: string }) {
+  const c = useMapSky()?.towns.find((t) => t.city === city);
+  return c ? <span className="chip" title={c.level ? `${LEVELS[c.level]}: qui oggi si guarda un poco meno` : undefined}>{`${WEATHER[c.w]}, ${c.t}°`}</span> : null;
+}

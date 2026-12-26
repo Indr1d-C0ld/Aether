@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.54.0](https://img.shields.io/badge/version-0.54.0-39ff88)
+![Version 0.55.0](https://img.shields.io/badge/version-0.55.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -28,7 +28,7 @@ page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/relea
 The game is played in **Italian** or **English**, and players who picked either language share the same world at the
 same time. The server writes in Italian; each English client translates what it shows (interface, rules, achievements,
 and everything the world writes: mail, notifications, contracts, the Chronicle, residents, BBSes) with a catalog of
-about 16,900 phrases and 3,400 templates. Only IRC stays as people write it. How it works:
+about 23,900 phrases and 4,600 templates. Only IRC stays as people write it. How it works:
 [DESIGN.md, «Due lingue nello stesso mondo»](DESIGN.md) (in Italian).
 
 ## How it plays
@@ -363,6 +363,28 @@ How many steps, how many doors, how many credits: the Logbook tab keeps count, a
 
 ![Fourteen instruments](docs/img/strumenti-registro.png)
 
+### What the weather does
+
+The Lattice has an atmosphere. Highs and lows travel around the world with their fronts, and every city gets the weather it's due. It isn't a backdrop: those who look before going out get there first.
+
+- **The weather matters.** Snow, fog and storms slow trips and the van, each in its own way: fog holds up planes, wind holds up ships, snow holds up trains. Weather disturbs shortwave, brings listeners to pirate radio and changes the day of whoever is out on the street. Where there's a warning, systems are watched a little less.
+- **The rooftop.** Twelve instruments to buy and keep in order, nests, ice and cobwebs included. They make your forecast sharper. And weather balloons, which then land on somebody.
+- **The chart.** From yesterday to three days ahead: sky, pressure, degrees, rain and wind. Compare your forecast with the Office's.
+- **Forecasts for sale.** Twenty-six clients, from brides to balloonists, with nine kinds of question. Say how sure you are, and they pay accordingly.
+- **Look up.** Sixteen clouds to call by name and thirty-four sights to find, each with its own card.
+- **Storms.** Chase them across a map of fields and roads: two probes to drop, three photos, and hail to avoid.
+- **Warnings.** The residents get busy and so can you, with thirty-three things to do, some of them selfish. If nobody moves and the warning is red, the city goes dark.
+- **The almanac.** Sixteen sayings to test against real data, thirty days of pen recordings and the world's records.
+- **On the Lattice map**, the Weather button shows clouds, fronts, lightning and warnings.
+
+188 achievements included.
+
+![The rooftop](docs/img/en-weather.jpg)
+
+![The weather chart](docs/img/en-weather-chart.jpg)
+
+![Sixteen clouds and thirty-four sights](docs/img/figurine-cielo.png)
+
 ### On Site
 
 There's a building behind every node, and now you can walk into it: **384 real buildings in 73 cities**, plus 66 computer halls underground. You see them from
@@ -455,12 +477,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 3136 achievements in 784 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 3324 achievements in 831 series.
 
-Every achievement and every feat has its own pixel art **icon**: 3154 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 3342 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 3154 achievement and feat icons](docs/img/traguardi.png)
+![The 3342 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 
@@ -506,7 +528,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (68 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (70 smoke tests,
 each on a fresh world) and `node scripts/collaudo.ts` (simulated weeks of play with every system running). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

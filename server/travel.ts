@@ -81,6 +81,8 @@ const DEPS = new Map<string, Edge[]>(TOWNS.map((t) => {
 const dist = (a: string, b: string) => span(townByName.get(a)!, townByName.get(b)!);
 
 export function installTravel(game: Game, crowd: ReturnType<typeof installCrowd>, shops: ReturnType<typeof installShops>, block: ReturnType<typeof installBlock>) {
+  /** Quanto rallenta il maltempo: lo riempie server/sky.ts. */
+  const hooks: { skyDrag?: (from: Town, to: Town, kind: Kind) => number } = {};
   const people = crowd.api;
   const blank = (): State => ({ at: {}, trip: {}, came: {}, today: {}, job: {}, level: {}, album: {}, used: {}, book: {} });
   const state: State = { ...blank(), ...(game.store.get<Partial<State>>("travel", "state") ?? {}) };
@@ -198,7 +200,7 @@ export function installTravel(game: Game, crowd: ReturnType<typeof installCrowd>
     a.credits -= cost;
     let t0 = now() + 3000;
     const legs = path.slice(1).map((c, i): Leg => {
-      const ms = legMs(e.kind, dist(path[i]!, c), SHEET[e.style].pace);
+      const ms = Math.round(legMs(e.kind, dist(path[i]!, c), SHEET[e.style].pace) * (hooks.skyDrag?.(townByName.get(path[i]!)!, townByName.get(c)!, e.kind) ?? 1));
       const l = { from: path[i]!, to: c, dep: t0, arr: t0 + ms, lands: e.lands[i]! };
       t0 += ms + HALT;
       return l;
@@ -793,7 +795,7 @@ export function installTravel(game: Game, crowd: ReturnType<typeof installCrowd>
   const prevAct = game.socialAct;
   game.socialAct = (a, name, p) => (name === "travel" ? run(a, p) : (prevAct?.(a, name, p) ?? null));
 
-  return {
+  return Object.assign(hooks, {
     tick,
     save() {
       if (!dirty) return;
@@ -830,5 +832,5 @@ export function installTravel(game: Game, crowd: ReturnType<typeof installCrowd>
       const folk = RESIDENTS.filter((r) => { const s = people.slotNow(r); return s.act === "trasferta" ? s.place === city : s.act !== "viaggio" && people.townOf(r).city === city && !people.jailed(r); });
       return { key: city, city, to: null, kind: null, style: null, line: "", hour: people.hourAt(town.x), x: town.x, land: nearLand(city), sky: people.skyNow(town), leg: 0, folk };
     },
-  };
+  });
 }

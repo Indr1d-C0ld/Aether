@@ -9,6 +9,7 @@ import type { installShops } from "./shops.ts";
 import type { installSite } from "./site.ts";
 import type { installTravel } from "./travel.ts";
 import type { Resident } from "./crowd-gen.ts";
+import { dragOf } from "../shared/air.ts";
 import { fmtCr } from "../shared/rules.ts";
 import type { Face } from "../shared/crowd.ts";
 import {
@@ -399,7 +400,7 @@ export function installVan(game: Game, w: { crowd: ReturnType<typeof installCrow
       now: now(), open: m.open, van: vanView(m), garage: MODEL_IDS.map((k) => ({ model: k, have: Boolean(m.vans[k]) })), bag: m.bag, signs: m.signs, city: m.city, here: here(a, m), you, hour: h, sky: people.skyNow(t), tow: you && you !== m.city ? towCr(kmOf(t, town(you))) : 0, hot: m.hot[m.city] && m.hot[m.city]! > now() ? m.hot[m.city]! : 0,
       road: m.road ? { from: m.road.from, to: m.road.to, ferry: m.road.ferry, at: m.road.at, until: m.road.until } : null, drive: m.drive ? { spec: m.drive.spec, from: m.drive.from, to: m.drive.to, km: kmOf(town(m.drive.from), town(m.drive.to)) } : null, stake: m.stake ? stakeView(a, m, m.stake) : null,
       card: c ? { id: c.id, text: c.text, opts: c.opts.map((o) => ({ id: o.id, label: o.label, note: o.eff.cr && o.eff.cr < 0 ? fmtCr(-o.eff.cr) : null, why: o.eff.cr && a.credits < -o.eff.cr ? `servono ${fmtCr(-o.eff.cr)}` : null })) } : null,
-      roads: m.open ? roadsFrom(m.city).map(({ road, to, lands }) => { const q = town(to); const km = kmOf(t, q); const l = litres(km, m.cur); return { id: road.id, to, ferry: road.ferry, name: road.name, lands, km, litres: road.ferry ? 0 : l, cr: road.ferry ? ferryCr(km) : 0, easy: easyMs(km, road.ferry), sky: people.skyNow(q), hour: people.hourAt(q.x), done: m.book.roads.includes(road.id), sticker: m.stickers.includes(to), why: gw ?? (road.ferry ? (a.credits < ferryCr(km) ? `servono ${fmtCr(ferryCr(km))}` : null) : v.fuel < l ? "non basta quello che c'è nel serbatoio" : v.wear.motore < 8 ? "il motore non parte: va riparato" : null) }; }).sort((x, y) => x.km - y.km) : [],
+      roads: m.open ? roadsFrom(m.city).map(({ road, to, lands }) => { const q = town(to); const km = kmOf(t, q); const l = litres(km, m.cur); return { id: road.id, to, ferry: road.ferry, name: road.name, lands, km, litres: road.ferry ? 0 : l, cr: road.ferry ? ferryCr(km) : 0, easy: Math.round(easyMs(km, road.ferry) * (game.clockForce ? 1 : Math.max(dragOf(people.airNow(t), road.ferry ? "nave" : "strada"), dragOf(people.airNow(q), road.ferry ? "nave" : "strada")))), sky: people.skyNow(q), hour: people.hourAt(q.x), done: m.book.roads.includes(road.id), sticker: m.stickers.includes(to), why: gw ?? (road.ferry ? (a.credits < ferryCr(km) ? `servono ${fmtCr(ferryCr(km))}` : null) : v.fuel < l ? "non basta quello che c'è nel serbatoio" : v.wear.motore < 8 ? "il motore non parte: va riparato" : null) }; }).sort((x, y) => x.km - y.km) : [],
       jobs: m.jobs.map((j) => jobView(a, m, j)), spots: spotsOf(m).map((id) => ({ id, fit: fitOf(v.sign, id, h), folk: Math.round(SPOTS[id].folk * (within(h, SPOTS[id].busy) ? 1.25 : 0.8) * 100) })), veglie: Math.max(0, VEGLIE - m.day.veglie), stakeWhy: stakeWhy(a, m), stickers: m.stickers, lone: Boolean(lone.near?.(m.city)), folk: folkIn(m.city).filter((r) => people.slotNow(r).act !== "dorme").slice(0, 6).map((r) => people.row(a, r)), book: m.book, map: MAPXY,
     };
   }

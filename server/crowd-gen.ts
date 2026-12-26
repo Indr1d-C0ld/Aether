@@ -3,6 +3,7 @@
 // perso, un trasloco, un arresto, un appuntamento nato da una storia) sta in server/crowd.ts, e qui arriva già pronto.
 import { LINES, span } from "../shared/travel.ts";
 import { ACTS, GATHERS, TEMPERS, TRADES, tradeById, type Gather, type Slot, type Temper, type Trade, type Weather } from "../shared/crowd.ts";
+import { airAt, placeOf } from "./air-gen.ts";
 import { WORLD, WORLD_CITIES, type GenNode } from "./worldgen.ts";
 import { PERSONAS } from "./life-text.ts";
 import { GHOSTS } from "./content.ts";
@@ -80,7 +81,7 @@ export const ABOUTS = [
   "Legge i manuali come se fossero romanzi.", "Parla nel sonno, e in tre lingue.", "Ha una cicatrice e sette versioni diverse per spiegarla.", "Non butta mai uno scatolone.", "Perde le chiavi ogni martedì.",
   "Vince sempre a carte, e nessuno sa come.", "Conta i gradini di ogni scala.", "Ha giurato di smettere col caffè. Domani.",
 ];
-export const HOBBIES = Object.keys(ACTS).filter((k) => !["dorme", "sveglia", "strada", "lavoro", "ronda", "giro", "pranzo", "cena", "incontro", "corso", "visita", "colloquio", "ritrovo", "colpo", "questura", "viaggio", "trasferta", "cella"].includes(k));
+export const HOBBIES = Object.keys(ACTS).filter((k) => !["dorme", "sveglia", "strada", "lavoro", "ronda", "giro", "pranzo", "cena", "incontro", "corso", "visita", "colloquio", "ritrovo", "colpo", "questura", "viaggio", "trasferta", "cella", "riparo", "neve", "fresco", "cappello"].includes(k));
 const NET_HOBBIES = HOBBIES.filter((h) => ACTS[h]!.on);
 const LAND_HOBBIES = HOBBIES.filter((h) => !ACTS[h]!.on);
 
@@ -188,21 +189,8 @@ const TIES = new Map<string, { id: string; tie: Tie }[]>();
 export const tiesOf = (id: string) => TIES.get(id) ?? [];
 
 // ------------------------------------------------------------------ il tempo che fa
-/** Il tempo di una città in un giorno e una parte del giorno: dipende da dove sta e dalla stagione. */
-export function weatherOf(t: { city: string; lat: number }, day: number, hour: number): Weather {
-  const r = roll(`w:${t.city}:${day}:${Math.floor(hour / 6)}`);
-  const month = new Date(day * 86400_000).getUTCMonth();
-  const winter = t.lat >= 0 ? month <= 1 || month === 11 : month >= 5 && month <= 7;
-  const abs = Math.abs(t.lat);
-  if (winter && abs > 40 && r < 0.3) return "neve";
-  if (abs < 24 && r < 0.22) return "afa";
-  if (r < 0.42) return "sereno";
-  if (r < 0.6) return "nuvole";
-  if (r < 0.75) return "pioggia";
-  if (r < 0.82) return "temporale";
-  if (r < 0.91) return abs > 35 ? "nebbia" : "sereno";
-  return "vento";
-}
+/** Il tempo di una città in un giorno e a un'ora locale: lo portano le alte e le basse pressioni (server/air-gen.ts). */
+export const weatherOf = (t: { city: string; x: number; lat: number }, day: number, hour: number): Weather => airAt(placeOf(t), atLocal(t.x, day, hour)).w;
 
 // ------------------------------------------------------------------ la giornata
 const DAY = 86400_000;
