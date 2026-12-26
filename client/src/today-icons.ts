@@ -8,6 +8,8 @@ export const TI = 26;
 const EMPTY = 0xff000001;
 type D = (s: Pix) => void;
 const AREA: Record<AreaId, D> = {
+  // un foglietto di cifre, e le cuffie appoggiate sopra
+  numeri: (s) => { s.p(5, 8, 16, 16, "#e8dcb8"), s.p(5, 8, 16, 1, "#fff8e0"), s.p(20, 9, 1, 15, "#b8a880"); for (const [y, l] of [[13, "11011"], [16, "10110"], [19, "11101"]] as const) [...l].forEach((c, i) => { if (c === "1") s.p(8 + i * 2, y, 1, 2, "#a83a34"); }); s.p(7, 22, 9, 1, "#a89870"), s.p(6, 3, 14, 2, "#5a6484"), s.p(5, 4, 2, 5, "#4a5474"), s.p(19, 4, 2, 5, "#3a4260"), s.p(7, 3, 11, 1, "#8a94b8"), s.disc(5, 11, 3, 4, "#2a3048"), s.disc(20, 11, 3, 4, "#20263c"), s.p(4, 9, 2, 3, "#ffb42a"), s.p(20, 9, 1, 3, "#c88a1a"); },
   // la testa di latta, con due bottoni spaiati
   latta: (s) => { s.p(12, 1, 2, 5, "#8a92a8"), s.disc(13, 2, 2, 2, "#ff5a4a"), s.p(4, 6, 18, 14, "#c8ccd8"), s.p(4, 6, 18, 2, "#f0f4fa"), s.p(4, 18, 18, 2, "#7a8298"), s.p(20, 8, 2, 10, "#9aa2b4"), s.disc(9, 12, 3, 3, "#1c2438"), s.disc(17, 12, 2, 2, "#1c2438"), s.p(8, 11, 2, 2, "#8affc8"), s.p(17, 11, 1, 1, "#ffd23d"), s.p(9, 16, 8, 1, "#3a4258"), s.p(2, 10, 2, 5, "#d89a34"), s.p(22, 10, 2, 5, "#d89a34"), s.p(9, 20, 8, 3, "#6a7288"), s.p(6, 23, 14, 2, "#d88a4a"); },
   // un satellite sopra il bordo della Terra

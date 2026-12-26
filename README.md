@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.57.0](https://img.shields.io/badge/versione-0.57.0-39ff88)
+![Versione 0.58.0](https://img.shields.io/badge/versione-0.58.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -42,6 +42,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Il tempo che fa](#il-tempo-che-fa)
 - [Il cielo sopra](#il-cielo-sopra)
 - [Il robot](#il-robot)
+- [Le stazioni di numeri](#le-stazioni-di-numeri)
 - [Sul posto](#sul-posto)
 - [Istantanee](#istantanee)
 - [Cose rotte](#cose-rotte)
@@ -845,6 +846,39 @@ E 228 traguardi, più un'impresa.
 
 <img src="docs/img/robot-telefono.jpg" width="640" alt="Dal telefono: in casa, al banco, in giro">
 
+## Le stazioni di numeri
+
+Di notte, sulle onde corte, qualcuno legge cifre a gruppi di cinque. Succede davvero, da decenni, e quasi nessuno ha mai spiegato perché. Nella scheda **Numeri** c'è una stanza con un ricevitore: si comincia girando la manopola.
+
+![La stanza d'ascolto](docs/img/numeri-stanza.jpg)
+
+- **Quaranta reti in onda, sempre diverse.** Nascono, cambiano e spariscono da sole, combinando 18 voci, 12 lingue, 10 sigle, otto cerimonie, 14 calendari e nove modi di cambiare frequenza, in sei gradi di rarità. Chi ne scheda una per primo può darle un nome, che vale per tutti.
+- **Le onde corte si comportano da onde corte.** Di notte arrivano lontano le frequenze basse, di giorno quelle alte; sole, stagione, temporali e distanza decidono che cosa si sente, e da dove.
+- **Copiare è un gesto.** Il segnale scivola e la mano lo segue. Quello che scappa resta un puntino, finché non arriva la replica.
+- **Prevedere.** Il calendario si riempie di ascolti: da lì si ricavano i giorni, l'ora, la frequenza. Si prenota il registratore, e il giorno dopo si vede chi aveva ragione.
+- **Trovare da dove parlano.** Ogni foglio dà una direzione, con il suo dubbio. Con l'orecchio di altre dieci città le fasce si incrociano. E poi ci sono i particolari sfuggiti al microfono: un gallo, un treno, una campana.
+- **Capire il codice.** Al tavolo ci sono sette strade, ognuna un gioco a sé, tutte nate da errori di persone vere: un codice usato bene non si rompe. Chi ci riesce legge i messaggi, può andare a vedere sul posto, e decide che cosa farne.
+- **Un Circolo di ascoltatori** che tiene quaderni, turni e un bollettino, e che lavora anche quando si gioca da soli.
+- **Ventiquattro casi veri** in uno schedario a parte, ognuno con quello che si sa, quello che si crede, quello che resta aperto, e la fonte. Lì il gioco si ferma.
+
+E 264 traguardi, più un'impresa.
+
+![La mano sul segnale che scivola](docs/img/numeri-copia.jpg)
+
+![La carta dei rilevamenti](docs/img/numeri-carta.jpg)
+
+![Il calendario di una rete](docs/img/numeri-calendario.jpg)
+
+![Al tavolo, su un foglio di cifre](docs/img/numeri-tavolo.jpg)
+
+![Ogni rete ha la sua cartolina, composta da quello che se ne sa](docs/img/numeri-schede.png)
+
+![Lo schedario dei casi veri](docs/img/numeri-archivio.jpg)
+
+![Le ventiquattro buste](docs/img/numeri-casi.png)
+
+<img src="docs/img/numeri-telefono.jpg" width="640" alt="Dal telefono: la stanza, la copia, la carta">
+
 ## Sul posto
 
 Dietro ogni nodo c'è un edificio, e adesso ci si può entrare di persona: **384 sedi vere in 73 città**, più 66 sale calcolo sotto terra. Si vedono dall'alto,
@@ -1090,13 +1124,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **3712 traguardi**: 928 serie in quattro gradi (bronzo, argento, oro, platino), più 21 imprese speciali.
+statistiche personali e **3976 traguardi**: 994 serie in quattro gradi (bronzo, argento, oro, platino), più 22 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 3733 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 3998 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 3733 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 3998 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -1131,6 +1165,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.58.0 | 26 dicembre 2026 | Le stazioni di numeri: quaranta reti generate in onda sulle onde corte, da copiare, schedare, prevedere, localizzare e, qualche volta, capire; Circolo degli ascoltatori, 24 casi veri con le fonti; 264 traguardi e un'impresa nuovi |
 | 0.57.0 | 26 dicembre 2026 | Il robot: un compagno da montare al banco con 56 pezzi, 12 vernici e 12 difetti; carattere che nasce dalle risposte, sei incarichi, dieci posti da esplorare mettendo in fila i comandi, la Lega della latta contro abitanti e giocatori, cimeli, biglietti e ricordi; 228 traguardi e un'impresa nuovi |
 | 0.56.0 | 26 dicembre 2026 | Il cielo sopra: ventuno satelliti con orbite e orari veri, diversi per ogni città; antenna da puntare a mano o registrazioni prenotate, dieci attrezzi, nuvole per l'Ufficio, fotografie a strisce da ricomporre, voci, il Belvedere, satelliti spenti da riparare e ribattezzare, otto stazioni che leggono numeri; 160 traguardi e due imprese nuovi |
 | 0.55.0 | 26 dicembre 2026 | Il tempo che fa: alte e basse pressioni, fronti e tempeste con un nome che girano sul mondo e pesano su viaggi, furgone, radio, gente e sistemi; terrazza con dodici strumenti e palloni sonda, carta del tempo da ieri a fra tre giorni, previsioni in vendita, sedici nuvole e trentaquattro fenomeni, caccia ai temporali, allerte da affrontare con gli abitanti, proverbi, meteo sulla mappa; 188 traguardi nuovi |
@@ -1235,7 +1270,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 74 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 76 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/collaudo.ts 14 1 2 3    # il collaudo del mondo: due settimane simulate per tre semi, con tutte le pagine aperte a ogni ora, in due lingue
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
@@ -1348,6 +1383,9 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `client/src/onair-art.ts` | Il disegno della radio: gli otto studi, il banco della diretta, la mappa con il cerchio, le settanta copertine, le figure dei programmi |
 | `shared/orbit.ts`, `server/orbit.ts`, `server/orbit-text.ts` | Le orbite: passaggi, mira e qualità, attrezzi, telemetria, stazioni; azioni e peso sul mondo; tutte le frasi |
 | `client/src/views/Orbit*.tsx`, `client/src/orbit-dome.ts`, `client/src/orbit-pic.ts`, `client/src/orbit-art.ts` | La scheda Orbite: tetto, antenna, ricevuti, numeri, spenti, album; i disegni del tetto e della cupola, le fotografie dall'alto e la carta, i satelliti e le cartoline |
+| `shared/hf.ts`, `shared/numbers.ts` | La propagazione in onde corte; voci, lingue, cerimonie, regole, codici e padroni delle stazioni di numeri |
+| `server/numbers.ts`, `server/numbers-gen.ts`, `server/numbers-code.ts`, `server/numbers-text.ts` | Le stazioni di numeri: azioni, Circolo e peso sul mondo; le reti generate dal seme; i codici e le sette strade; tutte le frasi e i casi veri |
+| `client/src/views/Numbers*.tsx`, `client/src/numbers-*.ts` | La scheda Numeri: ascolto, schede, calendario, cartina, tavolo, archivio; i disegni e le voci sintetiche |
 | `shared/robot.ts`, `server/robot.ts`, `server/robot-text.ts` | Il robot: pezzi, doti, difetti, carattere, piante dei posti, regole del ring; azioni e peso sul mondo; tutte le frasi |
 | `client/src/views/Robot*.tsx`, `client/src/robot-*.ts` | La scheda Robot: casa, banco, giri, Lega, ricordi, album; i disegni di pezzi, casa, posti, ring e mosse |
 | `shared/air.ts`, `server/air-gen.ts` | L'atmosfera: centri di pressione, fronti, aria di ogni città, pericoli e rallentamenti; come nascono e si spostano le perturbazioni |

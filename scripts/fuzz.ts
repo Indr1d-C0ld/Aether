@@ -43,6 +43,7 @@ const ID = await import("../shared/alias.ts");
 const SK = await import("../shared/sky.ts");
 const OB = await import("../shared/orbit.ts");
 const RO = await import("../shared/robot.ts");
+const NU = await import("../shared/numbers.ts");
 const RG = await import("../shared/ledger.ts");
 const FG = await import("../shared/van.ts");
 const LG = await import("../shared/loners.ts");
@@ -62,7 +63,7 @@ const { autoPlan } = await import("../shared/rooms.ts");
 const dir = mkdtempSync(join(tmpdir(), "aether-fuzz-"));
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
 const world = installWorld(game, () => {});
-const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, ledger, sky, orbit, robot, away } = world;
+const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, ledger, sky, orbit, robot, numbers, away } = world;
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts", "world.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -72,7 +73,7 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["robot", "robot", "robot", "robot", "robot", "robot", "orbit", "orbit", "orbit", "orbit", "orbit", "sky", "sky", "sky", "sky", "ledger", "ledger", "ledger", "alias", "alias", "alias", "alias", "court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
+const mods = ["numbers", "numbers", "numbers", "numbers", "numbers", "numbers", "robot", "robot", "robot", "robot", "robot", "robot", "orbit", "orbit", "orbit", "orbit", "orbit", "sky", "sky", "sky", "sky", "ledger", "ledger", "ledger", "alias", "alias", "alias", "alias", "court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -500,6 +501,21 @@ for (let i = 0; i < steps; i += 1) {
     p.n = odd() || !v.issues.length ? pick(nasty) : pick(v.issues).n, p.i = odd() ? pick(nasty) : Math.floor(rnd() * 4), p.way = odd() ? pick(nasty) : pick([...LG.WAY_IDS, "out"]), p.sense = odd() ? pick(nasty) : pick(FG.SENSE_IDS), p.how = odd() ? pick(nasty) : pick(Object.keys(LG.ANGLES));
     const w = pick(v.who);
     p.who = odd() ? pick(nasty) : w.id, p.id = odd() ? pick(nasty) : p.cmd === "topic" ? pick(w.topics).id : p.cmd === "sell" ? (v.tales.length ? pick(v.tales).id : "x") : v.jobs.length ? pick(v.jobs).id : "x";
+  }
+  if (act === "numbers" && rnd() < 0.95) {
+    const odd = () => rnd() < 0.05, dev = (q: Record<string, unknown>) => game.act(a.id, "numbers", { cmd: "view", dev: true, ...q });
+    let v = numbers.view(a);
+    if (rnd() < 0.1 && v.nets.length) dev({ due: true, arrive: rnd() < 0.5, cases: rnd() < 0.2 });
+    v = numbers.view(a);
+    p.cmd = pick(["view", "ear", "buy", "tune", "tune", "tune", "copy", "copy", "copy", "file", "file", "name", "rule", "hop", "book", "book", "unbook", "place", "place", "pad", "table", "table", "solve", "solve", "go", "send", "fate"]);
+    delete p.dev;
+    const n = v.nets.length ? pick(v.nets) : null, u = NU.dayOf(v.now);
+    p.net = odd() || !n ? pick(nasty) : n.id, p.id = odd() ? pick(nasty) : p.cmd === "tune" ? (v.signals.length ? pick(v.signals).id : "x") : p.cmd === "buy" ? pick(NU.GEAR_IDS) : p.cmd === "unbook" ? (v.books.length ? pick(v.books).id : "x") : v.leads.length ? pick(v.leads).id : "x";
+    p.hand = odd() ? pick(nasty) : Array.from({ length: odd() ? 7 : NU.STEPS }, () => rnd() * 2 - 1), p.city = odd() ? pick(nasty) : p.cmd === "ear" ? pick(v.ears).city : pick(v.towns).city;
+    p.format = odd() || !n?.ask ? pick(nasty) : pick(n.ask.format), p.voice = odd() || !n?.ask ? pick(nasty) : pick(n.ask.voice), p.lang = odd() || !n?.ask ? pick(nasty) : pick(n.ask.lang), p.tool = odd() || !n?.ask ? pick(nasty) : pick(n.ask.tool);
+    p.pick = odd() || !n ? pick(nasty) : p.cmd === "rule" && n.ruleOpts.length ? pick(n.ruleOpts) : p.cmd === "hop" && n.hopOpts.length ? pick(n.hopOpts) : pick(NU.FATE_IDS), p.name = odd() ? pick(nasty) : `La voce ${Math.floor(rnd() * 99)}`;
+    p.day = odd() ? pick(nasty) : u + Math.floor(rnd() * 8), p.turn = odd() ? pick(nasty) : Math.floor(rnd() * 72), p.khz = odd() ? pick(nasty) : 3000 + Math.floor(rnd() * 3000) * 5, p.way = odd() ? pick(nasty) : pick(NU.WAY_IDS);
+    p.ans = odd() ? pick(nasty) : pick([Math.floor(rnd() * 10), "12345678901234567890", [2, 0, 1, 3, 4], "somma"]);
   }
   if (act === "robot" && rnd() < 0.95) {
     const odd = () => rnd() < 0.05, dev = (q: Record<string, unknown>) => game.act(a.id, "robot", { cmd: "view", dev: true, ...q });

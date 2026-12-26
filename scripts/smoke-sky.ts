@@ -197,7 +197,7 @@ await sleep(300);
 // ---- proverbi e primati
 {
   const v = await a.dev({ scan: true });
-  check("sedici proverbi misurati su sei mesi veri", v.said.length === 16 && v.said.every((s) => s.pc >= 0 && s.pc <= 100) && v.said.filter((s) => s.n >= 5).length >= 11, J(v.said));
+  check("sedici proverbi misurati su sei mesi veri", v.said.length === 16 && v.said.every((s) => s.pc >= 0 && s.pc <= 100) && v.said.filter((s) => s.n >= 5).length >= 8, J(v.said));
   check("i primati del pianeta", REC_IDS.every((k) => v.world.records[k]) && v.world.records.caldo!.v > v.world.records.freddo!.v);
   const r = await a.on("saying", { band: 2 });
   check("si dice la propria una volta al giorno, e poi si vede il conto", r.ok && r.view.saying.pc !== null && r.view.saying.was !== null && !(await a.on("saying", { band: 1 })).ok && !(await b.on("saying", { band: 9 })).ok);

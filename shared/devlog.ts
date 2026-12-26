@@ -7,6 +7,35 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.58.0",
+    date: "2026-12-26",
+    title: "Le stazioni di numeri",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "Di notte, sulle onde corte, qualcuno legge cifre a gruppi di cinque. Nella nuova scheda «Numeri» c'è una stanza con un ricevitore, un sughero, un calendario, una carta e un tavolo: si comincia girando la manopola.",
+      "Le stazioni nascono, cambiano e spariscono da sole: 40 alla volta, sempre diverse, con 18 voci, 12 lingue, 10 sigle, otto cerimonie e sei gradi di rarità. Chi scopre per primo le può dare un nome, che vale per tutti.",
+      "Si copiano tenendo la mano sul segnale che scivola. Quello che scappa resta un puntino sul foglio, finché non arriva la replica.",
+      "Le onde corte fanno quello che fanno davvero: di notte si sente lontano sulle frequenze basse, di giorno su quelle alte, e il sole e i temporali ci mettono del loro.",
+      "Si prova a prevederle: i giorni, l'ora, la frequenza. Si prenota il registratore, e la mattina dopo si vede chi aveva ragione. Con i rilevamenti presi da città diverse si cerca da dove parlano.",
+      "Al tavolo ci sono sette strade per capire un codice, tutte nate da errori di persone vere. Chi ci riesce legge i messaggi, può andare sul posto, e decide che cosa farne.",
+      "Nello schedario si raccolgono 24 casi realmente accaduti, ognuno con quello che si sa, quello che si crede, quello che resta aperto, e la fonte.",
+      "I traguardi nuovi sono 264, più un'impresa, ognuno con la sua icona: in tutto sono 3976.",
+    ],
+    en: {
+      title: "The numbers stations",
+      items: [
+        "At night, on short wave, somebody reads out digits in groups of five. The new Numbers tab has a room with a receiver, a corkboard, a calendar, a map and a table: you start by turning the dial.",
+        "Stations are born, change and vanish on their own: 40 at a time, always different, with 18 voices, 12 languages, 10 signature tunes, eight ceremonies and six degrees of rarity. Whoever finds one first can give it a name, and the name holds for everybody.",
+        "You copy them by keeping your hand on a signal that drifts. Whatever slips away stays a dot on the sheet, until the repeat comes round.",
+        "Short wave does what it really does: at night the low frequencies carry far, by day the high ones do, and the sun and the thunderstorms have their say.",
+        "You try to predict them: the days, the time, the frequency. You set the recorder, and the next morning you find out who was right. With bearings taken from different cities you work out where they speak from.",
+        "At the table there are seven ways to make sense of a code, all born of mistakes real people made. If you manage it you can read the messages, go and see for yourself, and decide what to do about it.",
+        "The filing cabinet collects 24 cases that really happened, each with what is known, what is believed, what is still open, and the source.",
+        "There are 264 new achievements, plus one feat, each with its own icon: 3976 in all.",
+      ],
+    },
+  },
+  {
     v: "0.57.0",
     date: "2026-12-26",
     title: "Il robot",

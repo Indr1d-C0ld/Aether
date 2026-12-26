@@ -232,7 +232,8 @@ export const midi = (n: number) => 440 * 2 ** ((n - 69) / 12);
 
 // ------------------------------------------------------------ effetti sonori
 
-function sfxBusOrNull() {
+/** Il canale degli effetti, per chi costruisce suoni suoi (numbers-voice.ts). */
+export function sfxBusOrNull() {
   if (!settings.sfx) return null;
   const c = ensureAudio();
   return c && sfxBus ? { c, bus: sfxBus, t: c.currentTime + 0.005 } : null;
@@ -398,6 +399,23 @@ export const sfx = {
     if (what === "motore") tone(s.bus, 62, s.t, 0.5, 0.09, { type: "sawtooth", filter: 260 }), tone(s.bus, 78, s.t + 0.14, 0.44, 0.07, { type: "sawtooth", filter: 320 });
     if (what === "scatto") noise(s.bus, s.t, 0.018, 0.13, { type: "highpass", freq: 2600 }), noise(s.bus, s.t + 0.07, 0.024, 0.1, { type: "bandpass", freq: 1500 });
     if (what === "sonda") noise(s.bus, s.t, 0.06, 0.12, { type: "lowpass", freq: 420 }), tone(s.bus, 1180, s.t + 0.16, 0.07, 0.04, { type: "sine" }), tone(s.bus, 1180, s.t + 0.32, 0.07, 0.04, { type: "sine" });
+  },
+  /** Le stazioni di numeri: manopola, matita, nastro, timbro, fruscio. Le voci sono in numbers-voice.ts. */
+  numbers: (what: "tasto" | "manopola" | "matita" | "timbro" | "nastro" | "bene" | "male" | "spillo" | "foglio" | "fruscio" | "trovato" | "chiave", n = 0) => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    if (what === "tasto") noise(s.bus, s.t, 0.014, 0.08, { type: "bandpass", freq: 1700 });
+    if (what === "manopola") tone(s.bus, 500 + n * 1400, s.t, 0.07, 0.022, { type: "sine", slideTo: 420 + n * 1400 }), noise(s.bus, s.t, 0.06, 0.03, { type: "bandpass", freq: 900 + n * 1600 });
+    if (what === "matita") for (let i = 0; i < 3; i += 1) noise(s.bus, s.t + i * 0.05, 0.035, 0.05, { type: "bandpass", freq: 3000 + (i % 2) * 700 });
+    if (what === "timbro") noise(s.bus, s.t, 0.05, 0.2, { type: "lowpass", freq: 520 }), noise(s.bus, s.t + 0.12, 0.03, 0.05, { type: "bandpass", freq: 1500 });
+    if (what === "nastro") noise(s.bus, s.t, 0.45, 0.06, { type: "bandpass", freq: 500, sweepTo: 3200 }), noise(s.bus, s.t + 0.46, 0.03, 0.14, { type: "bandpass", freq: 1100 });
+    if (what === "bene") for (const [i, m] of [62, 69, 74].entries()) fm(s.bus, midi(m), s.t + i * 0.11, 0.6, 0.05, { ratio: 2, index: 0.8, decay: 0.4, sustain: 0.15 });
+    if (what === "male") for (const [i, m] of [57, 51].entries()) tone(s.bus, midi(m), s.t + i * 0.2, 0.3, 0.055, { type: "triangle" });
+    if (what === "spillo") fm(s.bus, 1900, s.t, 0.12, 0.05, { ratio: 2.4, index: 1, decay: 0.08, sustain: 0 }), noise(s.bus, s.t, 0.03, 0.1, { type: "lowpass", freq: 900 });
+    if (what === "foglio") noise(s.bus, s.t, 0.16, 0.05, { type: "highpass", freq: 2400, sweepTo: 5200 });
+    if (what === "fruscio") noise(s.bus, s.t, 0.2 + n * 0.3, 0.03 + n * 0.06, { type: "bandpass", freq: 1500 });
+    if (what === "trovato") for (const [i, m] of [50, 57, 62, 65, 69, 74].entries()) fm(s.bus, midi(m), s.t + i * 0.13, 1.3, 0.045, { ratio: 1, index: 1.1, decay: 0.9, sustain: 0.2 });
+    if (what === "chiave") for (const [i, m] of [69, 68, 69, 76, 74, 81].entries()) fm(s.bus, midi(m), s.t + i * 0.16, 0.9, 0.045, { ratio: 3.5, index: 0.7, decay: 0.6, sustain: 0.1 });
   },
   /** Il robot: passi di latta, servi, inciampi, il ring e la sua voce (una frase di bip, diversa per ogni umore). */
   robot: (what: "tasto" | "vite" | "passo" | "gira" | "muro" | "preso" | "zap" | "acqua" | "visto" | "fischio" | "leva" | "salto" | "sveglio" | "via" | "gong" | "colpo" | "vuoto" | "vinto" | "perso" | "voce" | "olio" | "ricordo", n = 0) => {

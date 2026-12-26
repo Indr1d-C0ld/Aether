@@ -33,7 +33,7 @@ Palette di riferimento (da `client/src/styles.css`):
 | `npc/nyx.png`, `npc/kite.png`, `npc/moth.png`, `npc/razor.png`, `npc/warden-sable.png`, `npc/iris.png`, `npc/hound.png` | 64×64 (mostrate a 24) | create_image_pixflux | Ritratti a mezzo busto: hacker rossi con occhiali a specchio, cappuccio, impianti; analisti blu con cuffie e visori |
 | `people/p001.png` … `people/p100.png` | 64×64 | create_image_pixflux | Foto tessera dei cento cittadini dello schedario (prompt da `scripts/people-jobs.ts`) |
 | `crowd/c001.png` … `crowd/c365.png` | 64×64 | `scripts/faces/build.py` | Ritratti degli abitanti, ricavati dalle foto tessera: nessuna generazione PixelLab in più |
-| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 3712 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
+| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 3976 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
 
 ## I ritratti degli abitanti
 
@@ -95,6 +95,8 @@ Il meteo (0.55.0) è disegnato dal codice: `client/src/sky-dome.ts` (il cielo, l
 Le orbite (0.56.0) sono disegnate dal codice: `client/src/orbit-dome.ts` (tetto, cupola, attrezzi, stazioni, tavolo dei numeri), `client/src/orbit-pic.ts` (nuvole, posti dall'alto, carta del mondo) e `client/src/orbit-art.ts` (satelliti, cartoline, Belvedere); le icone dei 160 traguardi stanno in `scripts/badges/things18.py`. Quadri di prova: `node scripts/orbit-shots.ts <file> …`, con le scene di `scripts/orbit-scene.ts`.
 
 Il robot (0.57.0) è disegnato dal codice: `client/src/robot-art.ts` (pezzi e ritratto), `robot-room.ts` (casa, cimeli, ricordi), `robot-places.ts` (piante e cartoline), `robot-ring.ts` (la palestra) e `robot-moves.ts` (le mosse); le icone dei 228 traguardi stanno in `scripts/badges/things19.py`. Quadri di prova: `node scripts/robot-shots.ts <file> …`, con le scene di `scripts/robot-scene.ts` e `scripts/robot-scene2.ts`.
+
+Le stazioni di numeri (0.58.0) sono disegnate dal codice: `client/src/numbers-room.ts` (stanza e attrezzi), `numbers-fall.ts` (cascata e mano), `numbers-map.ts` (carta dei rilevamenti) e `numbers-card.ts` (cartoline e buste); le voci e le sigle sono sintetizzate da `numbers-voice.ts`, senza file audio; le icone dei 264 traguardi stanno in `scripts/badges/things20.py`. Quadri di prova: `node scripts/numbers-shots.ts <file> …`, con le scene di `scripts/numbers-scene.ts` e `scripts/numbers-scene2.ts`.
 
 La stanza della pagina Oggi (0.48.0) è disegnata dal codice: `client/src/home-art.ts` per la stanza e i trentatré arredi, `client/src/today-icons.ts` per le ventiquattro icone di attività e umori. Comandi: `node scripts/scenes.ts home …` e `giorno …`.
 

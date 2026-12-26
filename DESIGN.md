@@ -358,6 +358,21 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Le stazioni di numeri (0.58.0)
+
+**Perché.** La radio di AETHER diceva sempre qualcosa a chi ascoltava. Mancava una voce che parlasse a qualcun altro.
+
+- **Prima lo studio, poi il gioco.** Le regole vengono dai casi veri: calendari, cerimonie, repliche, messaggi vuoti, errori di chi trasmette. I casi stanno in uno schedario separato dalla finzione, con la fonte; dove è un'ipotesi si scrive «si ritiene». Niente conflitti in corso.
+- **Una rete è un seme.** `server/numbers-gen.ts` ne ricava voce, lingua, sigla, regola dei giorni, salti di frequenza, città, codice e padrone; gli orari si calcolano, non si salvano.
+- **Un motore comune per le onde corte.** `shared/hf.ts` decide che cosa arriva, da dove, a che ora: lo stesso conto per il server e per la fascia consigliata a schermo.
+- **Il server tiene le soluzioni.** Al browser arrivano le cifre copiate, i rilevamenti con il loro errore e le quattro risposte possibili; mai la città, la regola o il testo in chiaro prima del tempo.
+- **I codici non si rompono, si rompono le persone.** Sette strade, tutte da un'abitudine o da una svista: ognuna è un gesto diverso al tavolo.
+- **Il mistero resta.** Non raccontare soluzioni in README, diario o schermate.
+- **Anche da soli.** Il Circolo è fatto di abitanti del mondo, che ascoltano, segnano il calendario e danno nomi.
+- **Senza audio e senza colori.** Voci e sigle sono sintetizzate nel browser, ma tutto si può giocare guardando; i segni del calendario hanno forme diverse.
+
+**I disegni.** Stanza 480×260 con luce e tempo della città, cascata, mano, carta con le fasce, una cartolina per rete composta dai suoi tratti, 24 buste, nove attrezzi: tutto dal codice, entro 256 colori (`smoke-numbers-art`).
+
 ## Il robot (0.57.0)
 
 **Perché.** Il mondo era pieno di gente, e la casa era vuota. Serviva qualcuno che aspettasse, chiedesse, e facesse a modo suo.
@@ -759,8 +774,8 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 3712 traguardi (3484 nella 0.56.0, 3324 nella 0.55.0, 3136 nella 0.54.0, 2996 nella 0.53.0, 2760 nella 0.52.0, 2540 nella 0.51.0, 2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
-in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..19.py` sono gli oggetti, `engine.py` luce,
+**Le icone dei traguardi (0.39.0).** 3976 traguardi (3712 nella 0.57.0, 3484 nella 0.56.0, 3324 nella 0.55.0, 3136 nella 0.54.0, 2996 nella 0.53.0, 2760 nella 0.52.0, 2540 nella 0.51.0, 2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..20.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
 - Le scritte dentro le icone non si traducono: solo numeri, sigle e nomi propri.
@@ -1204,7 +1219,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 26 dicembre 2026 (0.57.0).
+Aggiornato al 26 dicembre 2026 (0.58.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

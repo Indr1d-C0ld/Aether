@@ -47,7 +47,7 @@ const EXACT = new Set(KEYS.filter((k) => !k.endsWith("*")));
 const PREFIX = KEYS.filter((k) => k.endsWith("*")).map((k) => k.slice(0, -1));
 const watched = (k: string) => EXACT.has(k) || PREFIX.some((p) => k.startsWith(p));
 
-export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "block" | "travel" | "orgs" | "sky" | "orbit" | "robot">) {
+export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "block" | "travel" | "orgs" | "sky" | "orbit" | "robot" | "numbers">) {
   const people = w.crowd.api;
   const state: State = { me: {}, ...(game.store.get<Partial<State>>("today", "state") ?? {}) };
   let dirty = false;
@@ -379,6 +379,18 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
         if (bet) add({ id: `med:${bet.at}`, area: "cielo", tone: "gusto", spot: "finestra", title: `Che tempo farà domani a ${bet.city}?`, text: "L'Ufficio ha già detto la sua. Si può fare meglio.", go: { view: "sky", tab: "previsioni" }, act: "Fai la previsione", score: 14 });
       }
     }
+    // i numeri: un nastro da ascoltare, un posto dove andare, una scheda a metà
+    {
+      const nv = opened(a, "numbers") ? w.numbers.view(a) : null;
+      if (nv?.nets.length) {
+        const tape = nv.sheets.find((s) => s.auto && !s.seen), lead = nv.leads.find((l) => !l.sent), ask = nv.nets.find((n) => n.ask && !n.wait), put = nv.nets.find((n) => !n.city && n.fixes.length >= 3 && !n.wait), on = nv.signals.find((s) => s.net && !s.done && s.till > now()), nm = (id: string) => nv.nets.find((n) => n.id === id)?.name ?? "";
+        if (tape) add({ id: `nut:${tape.id}`, area: "numeri", tone: "aperto", spot: "radio", title: "Il registratore si è acceso da solo", text: `Ha trovato ${nm(tape.net)}, all'ora che avevi detto tu.`, go: { view: "numbers", tab: "schede" }, act: "Leggi il foglio", score: 40 });
+        if (lead) add({ id: `nul:${lead.id}`, area: "numeri", tone: lead.city === home.city ? "urgente" : "aperto", spot: "radio", title: `I numeri dicono ${lead.city}`, text: lead.text, go: { view: "numbers", tab: "tavolo" }, act: "Verifica di persona", until: lead.until, score: lead.city === home.city ? 70 : 37 });
+        if (put) add({ id: `nuc:${put.id}`, area: "numeri", tone: "aperto", spot: "radio", title: "Le fasce si incrociano", text: `Tre rilevamenti di ${put.name}: da qualche parte, lì sotto, c'è un'antenna.`, go: { view: "numbers", tab: "carta" }, act: "Metti lo spillo", score: 28 });
+        else if (ask) add({ id: `nus:${ask.id}`, area: "numeri", tone: "gusto", spot: "radio", title: "Una scheda da compilare", text: `${ask.name}: la voce, la lingua, la sigla. Meglio prima di dimenticarsele.`, go: { view: "numbers", tab: "schede" }, act: "Compila la scheda", score: 24 });
+        if (on) add({ id: `nuo:${on.net}`, area: "numeri", tone: "invito", spot: "radio", title: `${nm(on.net!)} sta leggendo`, text: "La stessa voce, altri numeri. Fra poco saluta e smette.", go: { view: "numbers", tab: "ascolto" }, act: "Vai alla radio", until: on.till, score: 30 });
+      }
+    }
     // il robot: è tornato, ha una domanda, sta aspettando un comando
     {
       const rv = opened(a, "robot") ? w.robot.view(a) : null;
@@ -643,8 +655,9 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
 
 const SPOT_IDS: SpotId[] = ["porta", "telefono", "terminale", "radio", "banco", "sughero", "valigia", "finestra", "letto", "borsone", "giornale", "diario"];
 /** Quale oggetto della stanza racconta ogni cosa, e perché vale la pena provarla. */
-const SPOT: Record<AreaId, SpotId> = { cielo: "finestra", orbite: "radio", latta: "banco", rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", nomi: "valigia", misure: "giornale", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
+const SPOT: Record<AreaId, SpotId> = { numeri: "radio", cielo: "finestra", orbite: "radio", latta: "banco", rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", nomi: "valigia", misure: "giornale", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
 const TRY: Record<AreaId, string> = {
+  numeri: "Fra i seimila e i settemila kHz, di notte, qualcuno legge cinquanta cifre e saluta. Non si sa chi. Si può cominciare dal come.",
   latta: "Sotto il banco c'è una scatola: un barattolo, due forchette, otto pile. Montati nell'ordine giusto, dicono buongiorno.",
   orbite: "Ventuno satelliti, un'antenna fatta con due bacchette. Ogni tanto uno passa proprio sopra casa, e ha qualcosa da dire.",
   cielo: "Sul tetto ci sono due strumenti e molto spazio. Il cielo cambia ogni ora, e ogni volta ha un nome.",

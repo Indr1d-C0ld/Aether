@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.57.0](https://img.shields.io/badge/version-0.57.0-39ff88)
+![Version 0.58.0](https://img.shields.io/badge/version-0.58.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -28,7 +28,7 @@ page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/relea
 The game is played in **Italian** or **English**, and players who picked either language share the same world at the
 same time. The server writes in Italian; each English client translates what it shows (interface, rules, achievements,
 and everything the world writes: mail, notifications, contracts, the Chronicle, residents, BBSes) with a catalog of
-about 26,100 phrases and 4,800 templates. Only IRC stays as people write it. How it works:
+about 27,100 phrases and 5,000 templates. Only IRC stays as people write it. How it works:
 [DESIGN.md, «Due lingue nello stesso mondo»](DESIGN.md) (in Italian).
 
 ## How it plays
@@ -426,6 +426,29 @@ Under the bench there's a box: a can, two forks, some castors. Put together, it 
 
 ![The fifty-six parts](docs/img/robot-pezzi.png)
 
+### The numbers stations
+
+At night, on short wave, somebody reads out digits in groups of five. It really happens, it has for decades, and hardly anybody has ever explained why. The **Numbers** tab holds a room with a receiver: you start by turning the dial.
+
+- **Forty networks on the air, never the same.** They appear, change and vanish by themselves, combining 18 voices, 12 languages, 10 signature tunes, eight ceremonies, 14 calendars and nine ways of changing frequency, in six grades of rarity. Whoever files one first may name it, for everybody.
+- **Short wave behaves like short wave.** Low frequencies travel far at night, high ones by day; sun, season, storms and distance decide what you hear, and from where.
+- **Copying is a gesture.** The signal drifts and your hand follows it. What gets away stays a dot, until the repeat comes round.
+- **Predicting.** The calendar fills up with receptions: from those you work out the days, the time, the frequency. You set the recorder, and the next day you see who was right.
+- **Finding where they speak from.** Every sheet gives a direction, with its margin of doubt. Borrow the ears of ten other cities and the bands begin to cross. Then there are the details that slipped past the microphone: a rooster, a train, a bell.
+- **Making sense of the code.** There are seven ways in at the table, each a game of its own, all born of human error: a code used properly can't be broken. If you manage it you read the messages, go and see for yourself, and decide what to do about it.
+- **A Circle of listeners** with notebooks, shifts and a bulletin, at work even when you play alone.
+- **Twenty-four true cases** in a separate cabinet, each with what is known, what is believed, what is still open, and the source. The game stops there.
+
+264 achievements and one feat included.
+
+![The listening room](docs/img/en-numbers-room.jpg)
+
+![Keeping a hand on the drifting signal](docs/img/en-numbers-copy.jpg)
+
+![Every network has its own postcard, made from what is known about it](docs/img/numeri-schede.png)
+
+![The cabinet of true cases](docs/img/en-numbers-archive.jpg)
+
 ### On Site
 
 There's a building behind every node, and now you can walk into it: **384 real buildings in 73 cities**, plus 66 computer halls underground. You see them from
@@ -518,12 +541,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 3712 achievements in 928 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 3976 achievements in 994 series.
 
-Every achievement and every feat has its own pixel art **icon**: 3733 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 3998 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 3733 achievement and feat icons](docs/img/traguardi.png)
+![The 3998 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 
@@ -569,7 +592,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (74 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (76 smoke tests,
 each on a fresh world) and `node scripts/collaudo.ts` (simulated weeks of play with every system running). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

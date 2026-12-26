@@ -669,6 +669,75 @@ ob:shift = swal 0 -3 *.8; hand:skin 0 11 *.5 | swal 0 2 *.8; arrow 0 -11 *.5 | m
 ob:memory = tape 0 0 *.95 | reel 0 3 *.85; swal 0 -9 *.5 | tape:blue 0 5 *.75; heart 0 -8 *.6 | tape:gold 0 3 *.85; swal 0 -9 *.55
 # fine orbite
 
+# i numeri
+nu:net = fallr 0 0 *.95 | mic 0 0 *.95; digc:5 7 6 *.5 | anon 0 0 *.95; earw 6 -6 *.5 | shadow 0 0 *.95; nslip 6 7 *.5
+nu:sheet = nslip 0 0 *.95 | pencil 0 0 *.95; nslip -5 5 *.5 | cardr 0 2 *.9; nslip 0 -8 *.5 | nslip:#a83a34 -5 -3 *.75; fbox 5 6 *.65
+nu:digits = digc:5 0 0 *.95 | digc:3 -7 -2 *.65; digc:8 7 3 *.65 | moon -5 -6 *.65; digc:5 5 4 *.65 | digc:1 -9 0 *.55; digc:0 0 -3 *.55; digc:0 9 0 *.55
+nu:clean = nslip -2 -1 *.85; check 8 8 *.5 | handw 0 0 *.95 | digc:7 0 0 *.85; sparks 8 -8 *.5 | quill 0 0 *.95; nslip 6 6 *.5
+nu:null = zeros 0 0 *.95 | zeros -1 -6 *.75; zeros:dred 1 6 *.75 | bub:... 0 -4 *.85; zeros 0 9 *.55 | tapem -3 -3 *.8; zeros:violet 4 9 *.6
+nu:tape = reelt 0 0 *.95 | reelt 0 5 *.75; zzz 6 -8 *.6 | reelt 0 5 *.75; moon -6 -8 *.5 | tape -5 5 *.6; tape:blue 5 0 *.6; tape:gold -2 -8 *.6
+nu:faint = fogd 0 0 *.95 | fogd 0 -3 *.8; earw 6 6 *.6 | fogd:cyan 0 0 *.9; ghost 0 0 *.5 | heap 0 5 *.8; fogd 0 -7 *.6
+nu:second = nslip -4 -4 *.7; nslip:#a83a34 5 5 *.7 | clock 0 0 *.9; bub:x2/gold 7 -8 *.5 | tv 0 0 *.95; digc:2 0 -1 *.4 | ticket 0 0 *.95; digc:2 0 0 *.45
+nu:far = globe 0 0 *.95; bolt 7 -8 *.5 | globe:net -2 2 *.8; moon 9 -9 *.45 | globh 0 0 *.95 | globe -4 -3 *.7; hand:skin 7 7 *.55
+nu:vice = roost2 0 0 *.95 | mic -3 -1 *.85; bang 8 -8 *.5 | tcup 0 3 *.85; note 0 -9 *.5 | peeph 0 0 *.95; roost2 0 0 *.4
+nu:vice:* = door:open -4 0 *.8; loco 7 7 *.5 | nagra 0 3 *.85; roost2:white 0 -9 *.5 | openbook 0 5 *.85; roost2 0 -7 *.6 | cat -6 4 *.6; dog 6 4 *.6; roost2 0 -8 *.5
+nu:fix = fanb 0 0 *.95 | fanb:orange 0 0 *.8; ask 9 -9 *.45 | gonio 0 0 *.95 | gonio:silver -3 -3 *.75; fanb 6 7 *.5
+nu:fixes = crossmap 0 0 *.95 | fans 0 0 *.95 | target 0 0 *.95; fallr 0 0 *.4 | globe:net 0 0 *.95; fans 0 0 *.45
+nu:patched = holep 0 0 *.95 | holep -3 0 *.8; btnp 7 6 *.55 | holep 2 0 *.75; needle -7 7 *.5 | holep -5 -3 *.65; nslip 5 4 *.65
+nu:whole = puzzle 0 0 *.9; nslip 0 0 *.45 | nslip -7 0 *.6; plus 0 0 *.35; holep 7 0 *.6 | brushp -5 0 *.8; holep 6 5 *.6 | rosette 0 0 *.95; nslip 0 -3 *.4
+nu:turn:* = utc 0 0 *.95 | utc -4 4 *.7; sun 8 -8 *.55 | utc:gold 0 0 *.95; moon 8 -8 *.5 | utc 0 0 *.7; sun -10 -10 *.4; moon 10 10 *.4
+nu:ear:* = ear 0 0 *.95; pinp 8 -8 *.45 | roomw 0 0 *.95; ear 0 1 *.5 | rphone 0 3 *.8; globe 0 -9 *.5 | globh:teal 0 0 *.9; star 9 -9 *.4
+nu:tune = bigknob 0 0 *.95 | bigknob:gold 0 0 *.85; fallr 8 8 *.45 | dialst 0 0 *.95; ear 0 0 *.45 | bigknob:red 0 2 *.85; heart 0 -11 *.45
+nu:decoy = fishb 0 0 *.95; note 8 -8 *.5 | umbr -2 0 *.85; note 8 8 *.45 | crowdp:gold/red/cyan 0 5 *.8; mic 0 -7 *.5 | signp 0 0 *.95; note 0 8 *.5
+nu:decoy:* = redx 0 0 *.95; ear 0 0 *.5 | buzzr 0 0 *.95 | xmark -7 6 *.45; fallr:#ff5a7a 2 -1 *.8 | whale 0 0 *.95; note 8 -9 *.45
+nu:file = idc 0 0 *.95; digc:1 7 6 *.45 | cardr 0 0 *.95; shadow 0 -6 *.4 | tag 0 0 *.95; nslip 3 3 *.45 | fbox 0 3 *.9; earw 0 -8 *.5
+nu:misfile = idc 0 0 *.9; ask 7 -7 *.55 | ear -4 0 *.75; bub:?! 7 -6 *.55 | eraser 0 0 *.95; digc:8 7 -7 *.45 | idc:red 0 0 *.85; xmark 5 5 *.55
+nu:format:* = cari 0 0 *.95; digc:2 8 7 *.4 | bub:.../cyan -3 -4 *.75; digc:6 6 6 *.5 | book -2 0 *.85; fallr 6 6 *.5 | candle 0 0 *.95; digc:8 8 6 *.45
+nu:voice:* = face:skin -7 0 *.55; face:skin2 7 0 *.55; mic 0 6 *.5 | mask -5 -3 *.65; mask:white 5 4 *.65; note 8 -9 *.4 | lips 0 -4 *.7; zeros 0 8 *.65 | shadow -7 2 *.6; shadow 7 2 *.6; mic 0 0 *.7
+nu:lang:* = bub:7/cyan -6 -4 *.65; bub:VII/gold 6 5 *.65 | bub:1 -6 -5 *.6; bub:2/cyan 7 -3 *.55; bub:3/gold 0 7 *.6 | globe 0 2 *.85; bub:9 7 -8 *.5 | books 0 2 *.85; bub:10/cyan 5 -8 *.6
+nu:tool:* = cari:gold 0 0 *.95; note 9 -9 *.4 | organ 0 0 *.95 | organ:teal -3 3 *.75; bell 7 -7 *.5 | gira 0 3 *.85; crown 0 -11 *.45
+nu:grade:* = gem 0 0 *.9; digc:1 7 7 *.4 | gem:green -7 4 *.5; gem:blue 7 4 *.5; gem:red 0 -7 *.5 | stairs 0 3 *.9; gem 0 -8 *.5 | rainb 0 2 *.95; nslip 0 6 *.4
+nu:rare = gem:violet -3 -2 *.8; earw 7 6 *.5 | cased 0 0 *.95; fallr 0 -2 *.4 | magnet 0 -4 *.75; gem:violet 0 8 *.55 | cape 0 1 *.95; gem:violet 0 4 *.4
+nu:rarest = star:gold 0 0 *.95; ear 0 0 *.4 | phoenix 0 0 *.95 | ghost -3 0 *.85; rphone 6 7 *.5 | dragon 0 0 *.95; nslip 8 8 *.4
+nu:unfiled = dash 0 0 *.95; nslip 0 0 *.45 | book:black 0 0 *.95; ask 0 0 *.45 | openbook 0 4 *.85; ghost 0 -6 *.5 | book:violet 0 0 *.9; spark 7 -7 *.6
+nu:name = namet 0 0 *.95; mic 8 -7 *.45 | stamp 0 -2 *.8; namet 0 8 *.55 | cakeb 0 2 *.9; mic 0 -8 *.45 | namet -5 -4 *.65; namet:gold 5 5 *.65
+nu:rule = calg 0 0 *.95 | calg:red 0 2 *.85; bub:! 7 -8 *.5 | calg -3 0 *.8; utc 7 7 *.5 | crystal 0 0 *.95; calg 0 -3 *.4
+nu:rule:* = calg:green -5 -3 *.65; calg:violet 5 4 *.65 | calg:navy 0 0 *.9; moon 0 3 *.55 | orryp 0 0 *.95; calg 7 7 *.45 | calg:gold 0 2 *.9; crown 0 -12 *.45
+nu:hop = snow 0 0 *.8; bigknob 6 6 *.55 | frogl 0 0 *.95; fallr 8 -8 *.4 | netf 0 0 *.95; bolt 5 5 *.45 | fallr -4 -3 *.75; eyes 5 7 *.55
+nu:hop:* = arrow -6 0 *.65; arrow:cyan 7 3 *.5 | shoe 0 5 *.7; wave 0 -7 *.6 | stairs 0 3 *.9; frogl 0 -7 *.5 | foot -6 5 *.5; foot 3 0 *.5; fallr 7 -8 *.4
+nu:misrule = calg 0 0 *.85; xmark 6 6 *.55 | moon -3 -3 *.8; xmark 7 7 *.5 | orryp 0 0 *.9; calg:grey 7 7 *.45 | blackb 0 0 *.95; ask 5 -4 *.45
+nu:clock = utc 0 -3 *.75; bigknob 0 9 *.55 | utc:violet 0 0 *.95; key 0 0 *.5 | openbook 0 4 *.9; utc 0 -6 *.5 | sched 0 0 *.95; crown 0 -10 *.45
+nu:book = cal:21 0 0 *.95; tape 7 7 *.5 | blinds 0 0 *.95; tape 6 7 *.5 | notep 0 0 *.95; tape 4 4 *.5 | chair 0 1 *.9; tape:gold 0 -3 *.45
+nu:blank = tape:grey 0 0 *.95 | tape 0 3 *.8; webs 6 -6 *.5 | jarp 0 0 *.95; bub:... 6 -8 *.45 | medal 0 0 *.95; tape:grey 0 4 *.4
+nu:right = utc 0 0 *.9; check 7 7 *.55 | target 0 0 *.95; tape 0 0 *.45 | ghost -4 0 *.8; utc 6 6 *.5 | bench 0 5 *.85; swrad 0 -5 *.5
+nu:streak = tape -4 -3 *.7; tape:blue 4 4 *.7 | chain 0 0 *.95; tape 0 0 *.45 | heart 0 0 *.95; utc 0 0 *.45 | tcup -7 4 *.55; tcup 7 4 *.55; swrad 0 -6 *.55
+nu:place = pinmap 0 0 *.95 | bub:... -5 -6 *.6; plaq 3 4 *.7 | map:blue 0 0 *.95; pinp 5 -5 *.5 | pinmap:gold 0 0 *.95; house 0 6 *.4
+nu:at:* = pinmap -5 -3 *.65; pinmap:blue 5 4 *.65 | flats 0 2 *.9; loopa 0 -9 *.45 | antf 0 0 *.95 | globe 0 2 *.9; pinp -7 -6 *.4; pinp 4 -9 *.4; pinp 8 1 *.4
+nu:misplace = bread 0 1 *.9; loopa 6 -7 *.5 | gonio:red 0 0 *.9; ask 0 0 *.5 | map 0 0 *.95; pencil 4 -3 *.6 | pinmap:grey -2 0 *.85; xmark 7 7 *.5
+nu:three = fans:gold 0 0 *.9; check 8 8 *.45 | pencil 0 0 *.9; digc:3 -6 6 *.45 | scalpel -4 0 *.85; map 6 4 *.55 | lens -2 -2 *.9; digc:3 -4 -4 *.4
+nu:farthest = signp 0 0 *.95; pinp 7 -8 *.45 | wave 0 7 *.8; pinmap 0 -5 *.6 | globe:net 0 0 *.95; pinp 0 -6 *.6 | rocket 0 0 *.9; earw 8 7 *.45
+nu:pad = otp 0 0 *.95 | otp 0 -2 *.8; fire 7 6 *.55 | padn 0 0 *.95; scissors 7 7 *.5 | shop 0 1 *.95; otp 0 5 *.45
+nu:padfound = swrad 0 3 *.85; otp 5 -6 *.5 | paper 0 0 *.95; otp:cyan 6 5 *.5 | clover 0 0 *.9; otp 5 6 *.5 | folder 0 1 *.95; otp:gold 0 0 *.45
+nu:try = nslip 0 0 *.85; lens 6 6 *.55 | coffee 0 1 *.85; nslip 7 -7 *.45 | deskb 0 0 *.95; nslip 8 8 *.4 | camel 0 0 *.95
+nu:wrong = dice 0 0 *.9; xmark 7 7 *.5 | digc:6 0 0 *.95; mask 6 7 *.45 | checkl 0 0 *.95; xmark 5 -5 *.5 | maze 0 0 *.95; xmark 0 0 *.45
+nu:read = nslip -5 -3 *.7; bub:!/gold 6 5 *.6 | key 0 0 *.95; digc:5 -5 5 *.45 | openbook 0 4 *.9; digc:5 0 -7 *.45 | brain 0 -3 *.8; otp 0 9 *.5
+nu:way:* = strips2 0 0 *.95 | colsw 0 0 *.95 | histo 0 0 *.95 | keyring 0 0 *.95; strips2 5 6 *.5
+nu:owner:* = curtain 0 0 *.95; shadow 0 2 *.55 | anon -5 -4 *.6; anon 5 5 *.6; ask 8 -8 *.4 | folders 0 0 *.95; mask 2 1 *.5 | pbook 0 0 *.95; mask:white 3 3 *.45
+nu:text = umbr 0 0 *.95 | mail 0 0 *.95; nslip 6 -6 *.45 | book:red -2 0 *.85; bub:... 7 -7 *.5 | glasses 0 5 *.8; nslip 0 -6 *.6
+nu:msg:* = hand:skin/palm -3 2 *.8; bub:... 7 -8 *.45 | letter 0 4 *.75; umbr 0 -7 *.5 | eraser -4 4 *.7; mail 5 -5 *.6 | moon -6 -6 *.55; mail:gold 3 4 *.75
+nu:lead = nslip -4 -3 *.75; pinp 7 5 *.6 | notep 0 0 *.95; mask 4 4 *.45 | cal 0 0 *.95; umbr 5 5 *.5 | map 0 0 *.95; umbr 0 -2 *.6
+nu:sitetip = city 0 2 *.95; earw 6 -8 *.5 | sentry 0 0 *.95; mic 8 7 *.45 | blueprt 0 0 *.95; swrad 6 6 *.5 | keyhole 0 0 *.95; blueprt 0 1 *.4
+nu:dig = wall 0 0 *.95; hcoin 0 0 *.45 | stump 0 0 *.95 | hcoin 0 0 *.95 | bench 0 3 *.95; anon 0 -7 *.5
+nu:sent = shoe 0 3 *.9; clubp 0 -9 *.45 | clubp 0 -3 *.8; shoew 0 10 *.5 | skateb 0 3 *.95; clubp 8 -9 *.4 | graph 0 0 *.95; clubp 0 0 *.45
+nu:met = umbr 0 -5 *.75; person 0 7 *.55 | newsh 0 0 *.95; umbr 8 -8 *.45 | mic -6 2 *.7; face:skin/smile 6 0 *.65 | crowdp:red/red/red 0 4 *.85; umbr 0 -9 *.45
+nu:fate = scales 0 0 *.95; nslip 0 -9 *.35 | anvil 0 5 *.8; nslip 0 -7 *.55 | gavel 0 0 *.95; earw 8 -8 *.45 | undrd 0 0 *.95
+nu:fate:* = signp 0 0 *.95; heart 0 9 *.4 | cardr 0 2 *.9; halo 0 -11 *.6 | doors 0 0 *.95; digc:4 0 8 *.4 | wheelr 0 0 *.95; undrd 0 0 *.45
+nu:gears = loopa 0 0 *.95 | deskb 0 1 *.9; loopa 7 -7 *.5 | buzzr:teal 0 0 *.9; xmark 6 6 *.5 | roomw 0 -2 *.85; headset:gold 0 5 *.6
+nu:away = rphone 0 3 *.85; note 6 -8 *.5 | roomw 0 0 *.95; headset 0 1 *.5 | loco 0 3 *.85; headset 0 -8 *.55 | headset:cyan 0 0 *.95; dash 0 1 *.4
+nu:case = arcenv 0 0 *.95 | arcenv:open 0 0 *.95 | arcenv -5 -5 *.65; arcenv 5 5 *.65 | arcenv:open 0 3 *.85; ask 0 -8 *.45
+nu:rank = clubp 0 0 *.95 | clubp:red -4 -3 *.7; card:gold 6 6 *.6 | owlh 0 0 *.95 | clubp:gold 0 2 *.85; crown 0 -13 *.5
+# fine numeri
+
 # il robot
 ro:open = canh 0 0 *.95 | rbt 0 0 *.95 | door:open 0 0 *.95; rbt 0 4 *.5 | house 0 3 *.9; rbt 0 -9 *.45
 ro:piece = gear 0 0 *.95 | boxp 0 1 *.95 | cart 0 3 *.85; gear 0 -9 *.5 | boxp:gold 0 3 *.85; canh 0 -9 *.5
@@ -990,6 +1059,7 @@ ce:coins = gett 0 0 *.95; plus 9 -9 *.4 | purse 0 1 *.9; gett 7 -6 *.5 | receipt
 """
 
 FEATS = """
+cisei = swrad -4 5 *.7; hand:skin/palm 7 -5 *.65
 tredici = paph 0 -6 *.75; rbt:gold 0 7 *.6
 first = plug -5 5 *.85; socket 6 -6 *.7
 planet = globe:net; key 0 0 *.95 @-45
