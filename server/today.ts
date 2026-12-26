@@ -12,6 +12,7 @@ import type { OnAirView } from "../shared/onair.ts";
 import { JOB_KIND, type FurgoReply } from "../shared/van.ts";
 import type { LoneReply } from "../shared/loners.ts";
 import { AIMS as ASKS, type CallsReply } from "../shared/calls.ts";
+import { METRICS, type LedgerReply } from "../shared/ledger.ts";
 import type { AliasReply } from "../shared/alias.ts";
 import { PLACES } from "../shared/alias.ts";
 import type { CourtReply } from "../shared/court.ts";
@@ -351,6 +352,16 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
       if (j && cv.coins > 0 && !cv.tapped) add({ id: `cj:${j.id}`, area: "filo", tone: "invito", spot: "telefono", title: `Una telefonata per conto di ${j.client.name}`, text: `${ASKS[j.aim].label}: ${j.who.name}, ${j.who.city}.`, go: { view: "calls", tab: "incarichi" }, act: "Leggi l'incarico", who: face({ id: j.client.id, name: j.client.name, face: j.client.face }), score: 27 });
       if (cv.shifts > 0 && !cv.shiftWhy) add({ id: "cs", area: "filo", tone: "gusto", spot: "telefono", title: "Un posto libero alle spine", text: "Sessanta secondi, dodici destinazioni, una città che ha fretta di parlarsi.", go: { view: "calls", tab: "quadro" }, act: "Fai un turno", score: 14 });
     } else if (cv) add({ id: "co", area: "filo", tone: "gusto", spot: "telefono", title: "In fondo al corridoio squilla qualcosa", text: "Un vecchio centralino, ancora attaccato. Manca solo chi risponde.", go: { view: "calls" }, act: "Vai a vedere", score: 17 });
+    // il registro
+    const lv = opened(a, "record") ? (read<LedgerReply>(a, "ledger")?.view ?? null) : null;
+    if (lv) {
+      const won = lv.duels.find((q) => q.done === "vinta"), news = lv.bulletins.find((q) => !q.read), bet = lv.duels.filter((q) => !q.done).sort((x, y) => y.have / y.goal - x.have / x.goal)[0], off = lv.pieces.filter((q) => q.slot !== null && q.drift).length;
+      if (won) add({ id: `rgw:${won.id}`, area: "misure", tone: "aperto", spot: "giornale", title: "Hai vinto una scommessa contro di te", text: `${METRICS[won.m].label}: ${Math.round(won.have)}, e ne bastavano ${won.goal}.`, go: { view: "record", tab: "sfide" }, act: "Riscuoti", pay: won.pay, score: 60 });
+      if (news) add({ id: `rgn:${news.w}`, area: "misure", tone: "gusto", spot: "giornale", title: "È uscito il bollettino della settimana", text: `Il titolo è «${news.title}».`, go: { view: "record", tab: "bollettino" }, act: "Leggilo", score: 33 });
+      if (bet && bet.have >= bet.goal * 0.5) add({ id: `rgb:${bet.id}`, area: "misure", tone: "aperto", spot: "giornale", title: "La scommessa è a buon punto", text: `${METRICS[bet.m].label}: ${Math.round(bet.have)} su ${bet.goal}.`, go: { view: "record", tab: "sfide" }, act: "Guarda", until: bet.until, pay: bet.pay, score: 24 });
+      if (lv.guesses.every((q) => !q.done)) add({ id: `rgg:${lv.day}`, area: "misure", tone: "gusto", spot: "giornale", title: "Tre domande a occhio", text: "Riguardano te e il Reticolo. Non vale contare sulle dita.", go: { view: "record", tab: "sfide" }, act: "Tira a indovinare", score: 12 });
+      if (off) add({ id: "rgt", area: "misure", tone: "gusto", spot: "giornale", title: off === 1 ? "Uno strumento sbaglia i conti" : `${off} strumenti sbagliano i conti`, text: "Serve un orecchio, e un giro di vite.", go: { view: "record", tab: "sala" }, act: "Vai a tarare", score: 15 });
+    }
     // le identità
     const iv = opened(a, "alias") ? (read<AliasReply>(a, "alias")?.view ?? null) : null;
     if (iv) {
@@ -594,8 +605,9 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
 
 const SPOT_IDS: SpotId[] = ["porta", "telefono", "terminale", "radio", "banco", "sughero", "valigia", "finestra", "letto", "borsone", "giornale", "diario"];
 /** Quale oggetto della stanza racconta ogni cosa, e perché vale la pena provarla. */
-const SPOT: Record<AreaId, SpotId> = { rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", nomi: "valigia", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
+const SPOT: Record<AreaId, SpotId> = { rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", nomi: "valigia", misure: "giornale", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
 const TRY: Record<AreaId, string> = {
+  misure: "Quanti passi, quante porte, quanti crediti: qui qualcuno ne tiene il conto. Quel qualcuno abita alla stessa parete degli strumenti.",
   nomi: "Un nome sul biglietto, uno sul citofono e uno vero, da qualche parte. L'importante è rispondere quando chiamano quello giusto.",
   toga: "Quattro frasi, un fascicolo, e una che non torna. Il giudice ha poca pazienza e la giuria ha già una sua idea.",
   rete: "Un sistema, una strada per arrivarci, e un trace che comincia a correre.",

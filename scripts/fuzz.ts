@@ -40,6 +40,7 @@ const OA = await import("../shared/onair.ts");
 const CE = await import("../shared/calls.ts");
 const TB = await import("../shared/court.ts");
 const ID = await import("../shared/alias.ts");
+const RG = await import("../shared/ledger.ts");
 const FG = await import("../shared/van.ts");
 const LG = await import("../shared/loners.ts");
 const { tailBot, stakePlan } = await import("../shared/agency-play.ts");
@@ -58,7 +59,7 @@ const { autoPlan } = await import("../shared/rooms.ts");
 const dir = mkdtempSync(join(tmpdir(), "aether-fuzz-"));
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
 const world = installWorld(game, () => {});
-const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, away } = world;
+const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, ledger, away } = world;
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts", "world.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -68,7 +69,7 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["alias", "alias", "alias", "alias", "court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
+const mods = ["ledger", "ledger", "ledger", "alias", "alias", "alias", "alias", "court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -496,6 +497,19 @@ for (let i = 0; i < steps; i += 1) {
     p.n = odd() || !v.issues.length ? pick(nasty) : pick(v.issues).n, p.i = odd() ? pick(nasty) : Math.floor(rnd() * 4), p.way = odd() ? pick(nasty) : pick([...LG.WAY_IDS, "out"]), p.sense = odd() ? pick(nasty) : pick(FG.SENSE_IDS), p.how = odd() ? pick(nasty) : pick(Object.keys(LG.ANGLES));
     const w = pick(v.who);
     p.who = odd() ? pick(nasty) : w.id, p.id = odd() ? pick(nasty) : p.cmd === "topic" ? pick(w.topics).id : p.cmd === "sell" ? (v.tales.length ? pick(v.tales).id : "x") : v.jobs.length ? pick(v.jobs).id : "x";
+  }
+  if (act === "ledger" && rnd() < 0.94) {
+    const odd = () => rnd() < 0.06;
+    const v = ledger.view(a), me = ledger.meOf(a), x = pick(v.pieces);
+    p.cmd = v.tuning && rnd() < 0.7 ? "turn" : pick(["view", "buy", "buy", "hang", "set", "set", "scrap", "tune", "series", "flows", "op", "star", "play", "duel", "duel", "claim", "guess", "guess", "read", "versus", "world", "export"]);
+    delete p.dev;
+    p.tz = odd() ? pick(nasty) : pick([-840, -300, 0, 60, 840]), p.range = odd() ? pick(nasty) : pick(Object.keys(RG.RANGES)), p.ids = odd() ? pick(nasty) : [pick(RG.METRIC_IDS), odd() ? pick(nasty) : pick(RG.METRIC_IDS)];
+    p.kind = odd() ? pick(nasty) : pick(RG.GAUGE_IDS), p.finish = odd() ? pick(nasty) : pick(RG.FINISH_IDS), p.src = odd() ? pick(nasty) : pick([...RG.METRIC_IDS, ...RG.LIVE_IDS]), p.span = odd() ? pick(nasty) : pick(RG.SPAN_IDS), p.slot = odd() ? pick(nasty) : rnd() < 0.2 ? null : Math.floor(rnd() * RG.SLOTS_WALL);
+    p.id = odd() ? pick(nasty) : ["op", "star", "play"].includes(p.cmd as string) ? (v.ops.length ? pick(v.ops).id : "x") : p.cmd === "claim" ? (v.duels.length ? pick(v.duels).id : "x") : p.cmd === "versus" ? pick([...game.agents.keys()]) : x.id;
+    p.at = odd() ? pick(nasty) : Math.floor(rnd() * 101), p.m = odd() ? pick(nasty) : pick(RG.DUEL_IDS), p.level = odd() ? pick(nasty) : Math.floor(rnd() * 3), p.i = odd() ? pick(nasty) : Math.floor(rnd() * 3), p.n = odd() ? pick(nasty) : Math.floor(rnd() * 60), p.w = odd() || !v.bulletins.length ? pick(nasty) : pick(v.bulletins).w;
+    if (rnd() < 0.08) for (const q of me.days) q.d -= 1;
+    if (rnd() < 0.05) for (const q of me.duels) q.until -= 4 * 86400_000;
+    if (rnd() < 0.1) x.tunedAt = 0, me.pieces.forEach((q) => (q.tunedAt -= 9 * 86400_000));
   }
   if (act === "alias" && rnd() < 0.94) {
     const odd = () => rnd() < 0.05;

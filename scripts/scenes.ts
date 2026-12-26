@@ -19,6 +19,7 @@
 //     · torch 480 "bottega|stanza,quale[,x[,y[,seme[,trovati]]]]" · office 480 "ora,meteo,pieno|nudo|vuoto,casi[,arredo=scelta+…]" · clues 30 "chiave" "mano:destra" "gear:torcia"
 //   e per la radio pirata: studio 480 "posto,ora,meteo,attrezzi 0-3,acceso|spento|bussano[,arredo=scelta+…[,ospite]]" · live 480 "secondo,programma,genere[,seme]"
 //     · ring 240 "città,cerchio[,x[,y]]" · covers 36 "numero" · shows 24 "programma"
+//   e per il registro: sala 480 "ora,meteo,quanti[,da quale[,deriva]]" · gauge 84 "tipo[,finitura[,deriva]]" · tape 480 "salti,clean|caught,secondo" · fork 320 "manopola[,battimenti]"
 // Stampa per ognuna i ms della prima immagine, quelli delle successive e quanti colori usa.
 import { deflateSync } from "node:zlib";
 import { writeFileSync } from "node:fs";
@@ -48,6 +49,8 @@ import { AULA_H, COURT_ICONS, HALL_H, drawAula, drawCourtIcon, drawHall } from "
 import { corridoio, udienza } from "./court-scene.ts";
 import { AIC, ALIAS_ICONS, OUT_H, ROOM2_H, drawAliasIcon, drawOut, drawStanza } from "../client/src/alias-art.ts";
 import { camera, uscita } from "./alias-scene.ts";
+import { drawFork, drawGauge, drawSala, drawTape, FORK_H, GAUGE_PX, SALA_H, TAPE_H } from "../client/src/ledger-art.ts";
+import { nastro, sala as registro, strumento } from "./ledger-scene.ts";
 import { drawYard, YARD_H } from "../client/src/van-art.ts";
 import { drawVanRoom, ROOM_H as VAN_H } from "../client/src/van-room.ts";
 import { drawRoad, ROAD_H } from "../client/src/van-road.ts";
@@ -135,7 +138,7 @@ if (!file || !list.length) throw new Error("uso: node scripts/scenes.ts rooms|st
 const W = +w!;
 const tt = list.map((d, i) => {
   const a = d.split(",");
-  const t = new Tela(W, what === "clues" ? CH + 2 : what === "stanza" ? ROOM2_H : what === "uscita" ? OUT_H : what === "aicons" ? AIC : what === "aula" ? AULA_H : what === "hall" ? HALL_H : what === "gicons" ? 24 : what === "studio" ? STU_H : what === "board" ? ROOM_H : what === "yard" ? YARD_H : what === "press" ? PRESS_H : what === "cover" ? COVER_H : what === "veglia" ? STK_H : what === "road" ? ROAD_H : what === "vanroom" ? VAN_H : what === "call" ? CALL_H : what === "plugs" ? SHIFT_H : what === "cicons" ? 24 : what === "live" ? LIVE_H : what === "ring" ? RING_H : what === "covers" ? COVER : what === "shows" ? OI : what === "tail" ? TAIL_H : what === "office" ? OFF_H : what === "home" ? HOME_H : what === "giorno" ? TI : what === "torch" ? TORCH_H : what === "stake" ? STAKE_H : what === "lens" ? WIN_H : what === "photos" ? 160 : what === "cam" ? CAM_H : what === "films" ? FILM_H : what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "travel" || what === "rx" ? TH : what === "nets" ? (a[3] ? TH : NET_H) : what === "near" ? NEAR_H : what === "fox" ? MAP_H : what === "qsl" ? QSL_H : what === "ricons" ? IC : what === "site" ? SITE_H : what === "blue" ? BLUE_H : what === "props" ? 48 : what === "minis" ? 34 : what === "sicons" ? 24 : what === "shelf" ? SHELF_H : what === "cards" ? 82 : what === "models" ? 112 : what === "keys" ? 24 : what === "blocks" ? BLOCK_H : what === "board" ? BH : what === "gadgets" ? DH + 6 : what === "bench" ? HUB_H : what === "piazza" ? PIAZZA_H : what === "queue" ? QUEUE_H : what === "items" ? ICON_H : STREET_H);
+  const t = new Tela(W, what === "clues" ? CH + 2 : what === "stanza" ? ROOM2_H : what === "uscita" ? OUT_H : what === "sala" ? SALA_H : what === "gauge" ? GAUGE_PX : what === "tape" ? TAPE_H : what === "fork" ? FORK_H : what === "aicons" ? AIC : what === "aula" ? AULA_H : what === "hall" ? HALL_H : what === "gicons" ? 24 : what === "studio" ? STU_H : what === "board" ? ROOM_H : what === "yard" ? YARD_H : what === "press" ? PRESS_H : what === "cover" ? COVER_H : what === "veglia" ? STK_H : what === "road" ? ROAD_H : what === "vanroom" ? VAN_H : what === "call" ? CALL_H : what === "plugs" ? SHIFT_H : what === "cicons" ? 24 : what === "live" ? LIVE_H : what === "ring" ? RING_H : what === "covers" ? COVER : what === "shows" ? OI : what === "tail" ? TAIL_H : what === "office" ? OFF_H : what === "home" ? HOME_H : what === "giorno" ? TI : what === "torch" ? TORCH_H : what === "stake" ? STAKE_H : what === "lens" ? WIN_H : what === "photos" ? 160 : what === "cam" ? CAM_H : what === "films" ? FILM_H : what === "rooms" || what === "shops" ? PLACE_H : what === "cabs" ? 144 : what === "folk" ? 48 : what === "travel" || what === "rx" ? TH : what === "nets" ? (a[3] ? TH : NET_H) : what === "near" ? NEAR_H : what === "fox" ? MAP_H : what === "qsl" ? QSL_H : what === "ricons" ? IC : what === "site" ? SITE_H : what === "blue" ? BLUE_H : what === "props" ? 48 : what === "minis" ? 34 : what === "sicons" ? 24 : what === "shelf" ? SHELF_H : what === "cards" ? 82 : what === "models" ? 112 : what === "keys" ? 24 : what === "blocks" ? BLOCK_H : what === "board" ? BH : what === "gadgets" ? DH + 6 : what === "bench" ? HUB_H : what === "piazza" ? PIAZZA_H : what === "queue" ? QUEUE_H : what === "items" ? ICON_H : STREET_H);
   const g = t as unknown as CanvasRenderingContext2D;
   let draw: (ms: number) => void;
   if (what === "rooms") {
@@ -186,6 +189,10 @@ const tt = list.map((d, i) => {
   else if (what === "torch") { const z = buio(a); draw = (ms) => drawTorch(g, z.v, z.q, ms); }
   else if (what === "office") { const v = ufficio(a); draw = (ms) => drawOffice(g, v, ms); }
   else if (what === "board") { const v = centralino(a); draw = (ms) => drawRoom(g, v, ms); }
+  else if (what === "sala") { const v = registro(a); draw = (ms) => drawSala(g, v, ms); }
+  else if (what === "gauge") { const v = strumento(a); draw = (ms) => drawGauge(g, v, ms); }
+  else if (what === "tape") { const v = nastro(a); draw = (ms) => drawTape(g, v.o, v.at, ms); }
+  else if (what === "fork") draw = (ms) => drawFork(g, +(a[0] ?? 50), a[1] === "" || a[1] === undefined ? null : +a[1], ms);
   else if (what === "uscita") { const z = uscita(a); draw = (ms) => drawOut(g, z.v, ms, z.fx && { ...z.fx, at: ms - 400 }); }
   else if (what === "stanza") { const v = camera(a); draw = (ms) => drawStanza(g, v, ms); }
   else if (what === "aicons") draw = () => drawAliasIcon(g, d);
@@ -256,7 +263,7 @@ const tt = list.map((d, i) => {
     const v = { ...strada(a[0]!, +(a[1] ?? 12), a[2] || "sereno", i + 1, 6, +(a[3] ?? 2)), day: +(a[5] ?? 0) };
     draw = (ms) => drawStreet(g, W, v, ms, null, a[6] ? `shop:${a[6]}` : null);
   }
-  const end = ["stanza", "uscita", "aicons", "aula", "hall", "gicons", "travel", "rx", "nets", "near", "fox", "site", "blue", "board", "gadgets", "bench", "piazza", "queue", "items", "tail", "stake", "lens", "torch", "office", "studio", "live", "ring", "covers", "shows", "call", "plugs", "cicons", "yard", "press", "cover", "veglia", "road", "vanroom"].includes(what!) ? 7300 : +(a[4] ?? 7300);
+  const end = ["sala", "gauge", "tape", "fork", "stanza", "uscita", "aicons", "aula", "hall", "gicons", "travel", "rx", "nets", "near", "fox", "site", "blue", "board", "gadgets", "bench", "piazza", "queue", "items", "tail", "stake", "lens", "torch", "office", "studio", "live", "ring", "covers", "shows", "call", "plugs", "cicons", "yard", "press", "cover", "veglia", "road", "vanroom"].includes(what!) ? 7300 : +(a[4] ?? 7300);
   const t0 = performance.now();
   draw(end - 800);
   const t1 = performance.now();

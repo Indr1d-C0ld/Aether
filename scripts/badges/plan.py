@@ -539,6 +539,44 @@ on:duel = needle 0 0 *.95 | bolt 0 0 *.9; mic -8 7 *.5; mic 8 7 *.5 ~ | swords 0
 on:swap = ribc | parcel 0 2 *.9; vinyl 7 -7 *.55 | ribc 0 0 *.95; star 10 -10 *.45 | passport -3 0 *.9; vinyl 7 6 *.6
 on:twin = mast:cyan -7 1 *.65; mast:pink 7 1 *.65 | links 0 0 *.95; note 0 -10 *.45 | flag 0 0 *.95; mast 8 7 *.45 | globe 0 0 *.95; headset 0 -4 *.8
 
+# il registro
+rg:open = gaug | gaug:brass 0 0 *.95; eye 0 -9 *.5 | wallg 0 0 *.95 | house 0 2 *.9; gaug 0 4 *.5
+rg:buy = parcel 0 2 *.9; gaug 5 -6 *.6 | segd 0 0 *.95; tag 9 -9 *.45 | cart 0 2 *.95; gaug 0 -6 *.5 | wallg:gold 0 0 *.95; crown 0 -13 *.4
+rg:kind:* = nixt | thermt -7 0 *.8; hourg 7 1 *.75 | striprt 0 0 *.95; ask 9 -9 *.45 | shelfw 0 0 *.95; gaug:gold 0 -6 *.5
+rg:hang = hammer -4 0 *.9; gaug 7 6 *.55 | screwp 0 0 *.95; arrow 9 -8 *.4 | gaug 0 0 *.8; loop 0 0 *.95 ~ | wallg 0 0 *.95; bandaid 5 6 *.55
+rg:wall = wallg:green 0 0 *.95 | wallg:blue 0 0 *.9; eyes 0 -10 *.55 | wallg:red 0 0 *.95; star 10 -10 *.4 | wallg:gold 0 0 *.95; check 9 9 *.5
+rg:tones = gaug:brass -5 -4 *.7; gaug:red 6 5 *.7 | pcan 0 1 *.95; gaug 0 -8 *.5 | brushp 0 0 *.95; gaug:green 6 6 *.55 | chan8 0 0 *.95; gaug:gold 0 5 *.55
+rg:finish:* = brushp:red 0 0 *.95 | pcan:red -7 1 *.65; pcan:blue 7 1 *.65 | brushp:gold 0 0 *.9; drop 9 6 *.5 | chan8 0 0 *.95; brushp 4 -3 *.55
+rg:src:* = plugc 0 0 *.95; ask 8 -8 *.5 | plugc:cyan -4 3 *.75; gaug 6 -5 *.6 | crowdp:gold/red/cyan 0 2 *.9; gaug 0 -9 *.5 | globe 0 0 *.95; gaug 0 0 *.5
+rg:tune = forkt | forkt:gold 0 0 *.95; check 9 8 *.45 | earw 0 0 *.95; forkt 8 3 *.55 | forkt:gold 0 1 *.95; crown 0 -13 *.4
+rg:ear = earw 0 0 *.95 | wavef 0 0 *.95; heart 0 -9 *.45 | forkt:cyan -3 0 *.85; xmark 6 6 *.5 | earw 0 0 *.9; rosette 7 7 *.5
+rg:see:* = striprt 0 0 *.95; coffee 8 8 *.45 | striprt:cyan 0 0 *.95 | wavef:gold 0 0 *.9; clock 7 7 *.5 | graph 0 0 *.95; striprt 0 1 *.5
+rg:export = sheet 0 0 *.95; arrow 7 5 *.5 ~ | floppy 0 0 *.95; sheet 7 6 *.45 | groups 0 0 *.95 | cardr 0 0 *.95; floppy 0 -9 *.45
+rg:ops = reelt | bboxr 0 0 *.95 | bboxr -5 -4 *.7; bboxr 5 5 *.7 | reelt:gold 0 0 *.95; star 0 0 *.4
+rg:play = reelt:cyan 0 0 *.95; loop 0 0 *.5 | reelt 0 1 *.9; eye 0 -8 *.55 | boomm 0 0 *.95; reelt 6 7 *.5 | reelt:red 0 0 *.95; hand:skin 6 6 *.5
+rg:star = bboxr 0 1 *.9; star 0 -9 *.5 | shelfw 0 0 *.95; star 0 -9 *.45 | bboxr:red 0 1 *.9; star -6 -9 *.4; star 6 -9 *.4 | vitrine 0 0 *.95; bboxr 0 0 *.5
+rg:swift = coffee 0 2 *.9; dash 0 -8 *.6 | clock 0 0 *.95; door 0 1 *.5 | dash 0 0 *.95; hand:skin 5 0 *.55 | rphone 0 0 *.95; bolt 7 -6 *.6
+rg:breath = cloud 0 1 *.9; bolt 0 2 *.5 | gaug:red 0 0 *.95; drop 9 -9 *.5 | thermt:red 0 0 *.95; dash -7 4 *.5 | crt:95% 0 0 *.95
+rg:long = hourg | armch 0 1 *.95; plugc 7 -7 *.5 | hourg:orange 0 0 *.95; flames 0 9 *.5 | house 0 2 *.95; reelt 0 4 *.5
+rg:best = trophy 0 0 *.95 | podiu 0 1 *.95 | plaq 0 0 *.95; star 0 -9 *.5 | podiu:red 0 1 *.95; crown 0 -11 *.45
+rg:best:* = rosette:cyan 0 0 *.95 | rosette -6 -3 *.7; rosette:red 6 4 *.7 | podiu 0 2 *.9; dash 0 -8 *.55 | podiu:violet 0 1 *.95; trophy 0 -7 *.5
+rg:duel = swords 0 0 *.9; ask 0 -10 *.5 | twinf:cyan 0 1 *.9; swords 0 -7 *.5 | mirror 0 0 *.95; hand:skin 0 3 *.6 | mirror 0 0 *.95; swords 0 0 *.6
+rg:duelwin = drink 0 0 *.95; star 9 -9 *.4 | striprt:green 0 0 *.95; arrow 7 -4 *.5 | twinf:gold 0 1 *.9; dash 0 -8 *.5 | trophy 0 0 *.9; mirror 7 6 *.45
+rg:duelhard = flames 0 0 *.95; swords 0 1 *.5 | coinroll 0 0 *.95; coinroll 6 -6 *.5 | brain 0 0 *.95; valis 6 7 *.5 | dice 0 0 *.95; crown 0 -11 *.45
+rg:duelon:* = swords 0 0 *.95; checkl 7 7 *.45 | hats3 0 1 *.95; swords 0 8 *.45 | checkl 0 0 *.95; trophy 7 6 *.5 | mirror:gold 0 0 *.95; crown 0 -11 *.45
+rg:guess = eye 0 -3 *.9; bub:? 6 7 *.5 | hand:skin/palm 0 2 *.95; bub:?/yellow 6 -8 *.45 | face:skin 0 1 *.95; ask 9 -8 *.55 | tapem 0 0 *.95; xmark 5 5 *.55
+rg:spot = target 0 0 *.95 | moon 0 0 *.9; target 5 5 *.55 | eye 0 0 *.95; target 0 0 *.4 | crystal 0 1 *.95
+rg:near = target 0 0 *.9; arrow 9 5 *.5 | tapem 0 0 *.95; check 7 -7 *.5 | gaug:green 0 0 *.95; heart 8 8 *.45 | target:cyan 0 0 *.95; dash -6 6 *.55
+rg:eye = checkl 0 0 *.95; eye 0 -9 *.5 | cal:3 0 0 *.95; star 9 9 *.5 | bub:?/yellow 0 0 *.9; eyes 0 0 *.5 | crystal:violet 0 1 *.95; eye 0 -3 *.5
+rg:news = striprt:paper -3 0 *.9; news 5 5 *.6 | news 0 0 *.95; cal:8 7 7 *.45 | news 0 0 *.95; mirror 0 1 *.5 | sackm 0 1 *.95; news 0 -7 *.5
+rg:green = coins 0 0 *.9; arrow 8 -5 *.5 | striprt:green 0 0 *.9; coins 6 7 *.5 | calcp 0 0 *.95; heart 8 -8 *.45 | safe 0 0 *.95; arrow:green 7 -6 *.5
+rg:style:* = radr 0 0 *.95 | radr:violet 0 0 *.95; mask 7 7 *.45 | radr:orange 0 0 *.95; ask 9 -9 *.5 | compass 0 0 *.95; radr:cyan 0 0 *.5
+rg:streak = cal:3 0 0 *.95; check 8 8 *.5 | cal:14/green 0 0 *.95; flames 8 -7 *.45 | cal:45/blue 0 0 *.95; heart 8 -8 *.45 | rise 0 0 *.95; cal:120 0 6 *.5
+rg:days = striprt:cyan -2 0 *.9; cal:7 7 6 *.5 | drumb 0 0 *.95 | scroll 0 0 *.95; striprt 0 2 *.5 | drumb:gold 0 0 *.95; cal:365 7 7 *.5
+rg:varied = wheel16 0 0 *.95; gaug 0 0 *.45 | hats3 0 1 *.9; clock 7 7 *.5 | diaryb 0 0 *.95; hand:skin 0 4 *.6 | orryp 0 0 *.95
+rg:night = moon 0 0 *.95; striprt 6 7 *.5 | city 0 2 *.95; reelt 0 -7 *.5 | door:open 0 0 *.95; moon 7 -8 *.45 | clock:gold 0 0 *.95; moon 0 0 *.5
+# fine registro
+
 # le identità
 id:new = namet | bizc | idc -5 -4 *.7; idc:red 5 5 *.7 | crowdp:gold/red/cyan 0 1 *.95
 id:out = door:open 0 1 *.95; mask 0 0 *.5 | city 0 2 *.9; mask:white 0 -4 *.6 | potplant -7 5 *.7; maskd 5 -2 *.7 | shake 0 2 *.95; maskd 0 -10 *.5

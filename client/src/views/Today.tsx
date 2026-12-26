@@ -14,6 +14,7 @@ import { openAgency } from "./Agency.tsx";
 import { openOnAir } from "./OnAir.tsx";
 import { openCalls } from "./Calls.tsx";
 import { openAlias } from "./Alias.tsx";
+import { openRecord } from "./Record.tsx";
 import { openCourt } from "./Court.tsx";
 import { openVan } from "./Van.tsx";
 import { openBench } from "./Bench.tsx";
@@ -48,6 +49,7 @@ function visit(ctx: DeckCtx, go: Card["go"], home: string) {
   if (view === "van") return openVan(ctx, tab ?? "");
   if (view === "court") return openCourt(ctx, tab ?? "");
   if (view === "alias") return openAlias(ctx, tab ?? "");
+  if (view === "record") return openRecord(ctx, tab ?? "");
   if (view === "bench") return openBench(ctx, tab ?? "");
   ctx.go(view as ViewId);
 }

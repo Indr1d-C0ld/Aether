@@ -37,6 +37,11 @@ export const PAGES: Page[] = [
   { name: "Furgone", act: "van", p: { cmd: "view" } },
   { name: "Tribunale", act: "court", p: { cmd: "view" } },
   { name: "Identità", act: "alias", p: { cmd: "view" } },
+  { name: "Registro", act: "ledger", p: { cmd: "view", tz: 60 } },
+  { name: "Registro: andamento", act: "ledger", p: { cmd: "series", ids: ["punti", "ops", "entrate", "saldo"], range: "g365" } },
+  { name: "Registro: conti", act: "ledger", p: { cmd: "flows", range: "g90" } },
+  { name: "Registro: gli altri", act: "ledger", p: { cmd: "versus" } },
+  { name: "Registro: il Reticolo", act: "ledger", p: { cmd: "world" } },
 ];
 
 /** Apre tutto, botteghe della città comprese, e dice che cosa non si è aperto. */

@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.53.0](https://img.shields.io/badge/versione-0.53.0-39ff88)
+![Versione 0.54.0](https://img.shields.io/badge/versione-0.54.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -38,6 +38,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Il furgone](#il-furgone)
 - [Il processo](#il-processo)
 - [Doppia vita](#doppia-vita)
+- [Il registro](#il-registro)
 - [Sul posto](#sul-posto)
 - [Istantanee](#istantanee)
 - [Cose rotte](#cose-rotte)
@@ -709,6 +710,39 @@ Un'identità è un nome, un mestiere, una faccia e dodici cose da raccontare sem
 
 <img src="docs/img/identita-telefono.jpg" width="640" alt="Dal telefono: il camerino, un incontro, il fascicolo">
 
+## Il registro
+
+Quanti passi, quante porte, quanti crediti: la scheda «Registro» ne tiene il conto, e ne fa un posto dove stare. Niente è inventato: se un numero c'è, è successo. Il conto comincia dal giorno in cui questa versione arriva; per quello che c'era prima valgono i totali della Carriera.
+
+![La sala strumenti: dieci apparecchi alla parete, il registratore, il blocco, il diapason](docs/img/sala-strumenti.jpg)
+
+- **La sala strumenti.** Dieci posti alla parete e quattordici apparecchi, dall'indicatore ad ago al planetario da scrivania. Per ognuno si sceglie che cosa misura (venticinque misure e sette letture dal vivo), su quanto tempo, in quale delle otto finiture e in che posto. Tre sono gratis. Anche gli oggetti sul banco si toccano, e fuori dalla finestra c'è l'ora della città dove sei.
+- **La taratura.** Dopo sei giorni uno strumento comincia a sbagliare, e un cartellino giallo lo dice. Si ascoltano due suoni: più sono lontani, più in fretta battono. Quando il battito sparisce, è tarato. Sei giri al massimo, e i battiti si leggono anche a occhio.
+- **Le scatole nere.** Ogni connessione lascia un nastro: la rotta sul mondo, il monitor che risale i rimbalzi, e che cosa hai fatto, secondo per secondo. Si ferma, si scorre, si accelera. Restano le ultime novanta, più venticinque messe da parte.
+- **Andamento e conti.** Giorno per giorno, ora per ora, fino a un anno. I crediti divisi per provenienza e destinazione. Ogni grafico ha un mirino, funziona da tastiera e si apre come tabella; tutto si scarica in CSV.
+- **Primati e stile.** Sedici primati, con quello che c'era prima. Otto direzioni dicono che tipo sei, da sempre e nell'ultimo mese: «Chiave inglese che non lascia log», per esempio.
+- **Contro di me.** L'avversario è la tua settimana media. Quindici misure, tre livelli, tre scommesse alla volta. E ogni giorno tre domande a cui rispondere a occhio.
+- **Il bollettino.** Esce il lunedì: un titolo, qualche riga scritta da chi legge i pennini, e i numeri accanto a quelli della settimana prima.
+- **Il Reticolo.** La guerra, la fiducia nella Guardia, la Borsa e le connessioni di tutti, giorno per giorno. Più il tuo posto in quattro classifiche e un confronto con chi vuoi.
+
+E 140 traguardi.
+
+![Quattordici strumenti](docs/img/strumenti-registro.png)
+
+![Una scatola nera: la rotta, il monitor, quello che è successo](docs/img/scatola-nera.jpg)
+
+![Taratura a orecchio](docs/img/taratura.jpg)
+
+![I conti](docs/img/conti.jpg)
+
+![L'andamento](docs/img/andamento.jpg)
+
+![Contro di me: tre domande a occhio e le scommesse](docs/img/contro-di-me.jpg)
+
+![Il bollettino della settimana](docs/img/bollettino.jpg)
+
+<img src="docs/img/registro-telefono.jpg" width="640" alt="Dal telefono: la sala strumenti, una scatola nera, le scommesse">
+
 ## Sul posto
 
 Dietro ogni nodo c'è un edificio, e adesso ci si può entrare di persona: **384 sedi vere in 73 città**, più 66 sale calcolo sotto terra. Si vedono dall'alto,
@@ -954,13 +988,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **2996 traguardi**: 749 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
+statistiche personali e **3136 traguardi**: 784 serie in quattro gradi (bronzo, argento, oro, platino), più 18 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 3014 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 3154 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 3014 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 3154 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -995,6 +1029,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.54.0 | 26 dicembre 2026 | Il registro: sala strumenti con quattordici apparecchi da comprare, appendere e tarare a orecchio; scatole nere delle connessioni da rivedere sul mondo; andamento fino a un anno, conti divisi per voce, tabelle e CSV; sedici primati, stile in otto direzioni, scommesse contro di sé, domande a occhio, bollettino del lunedì, storia del Reticolo e confronto con gli altri; 140 traguardi nuovi |
 | 0.53.0 | 25 dicembre 2026 | Doppia vita: identità da inventare e tenere in piedi a memoria, con abitanti che ricordano e confrontano; dodici mestieri, otto trucchi, dieci vestiti, novantasei ritratti, otto posti, ventiquattro inviti, abitudini, documenti, fili rossi, nomi che bruciano, una doppia vita al giorno da smascherare; effetti nelle sedi, al centralino e alle frontiere; 236 traguardi nuovi |
 | 0.52.0 | 25 dicembre 2026 | Il processo: l'arresto diventa una causa da giocare, con testimoni da smentire, sette giurati presi fra gli abitanti, nove toghe, otto giudici, otto abiti, accordi, ricorsi e lavori utili; cause degli abitanti, giuria popolare, causa celebre della settimana, memorie dei blu; 220 traguardi nuovi |
 | 0.51.0 | 25 dicembre 2026 | Il furgone: otto modelli, trentotto pezzi per gli interni, vernici e insegne, novantacinque strade da guidare fra le 73 città, veglie dal finestrino, lavori e incontri; e il furgone di una rivista, con tre persone da conoscere, un numero nuovo ogni due giorni, bozze, articoli, consegne e un sotterraneo; 336 traguardi nuovi |
@@ -1095,7 +1130,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti i 66 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti i 68 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/collaudo.ts 14 1 2 3    # il collaudo del mondo: due settimane simulate per tre semi, con tutte le pagine aperte a ogni ora, in due lingue
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
@@ -1206,6 +1241,8 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/onair.ts`, `server/onair-text.ts`, `shared/onair.ts` | La radio pirata: palinsesto, ascolti, redazione, posta, rivali, il cerchio della Guardia; le frasi, i dischi e le stazioni; le regole e la diretta, uguale nel browser e sul server |
 | `client/src/views/OnAir.tsx`, `client/src/views/OnAirDesk.tsx`, `client/src/views/OnAirAir.tsx`, `client/src/views/OnAirLive.tsx`, `client/src/views/OnAirBits.tsx` | La pagina In onda: studio e apertura; palinsesto, redazione, posta e dischi; segnale, stazioni e diario di bordo; la diretta; i pezzi in comune |
 | `client/src/onair-art.ts` | Il disegno della radio: gli otto studi, il banco della diretta, la mappa con il cerchio, le settanta copertine, le figure dei programmi |
+| `server/ledger.ts`, `server/ledger-text.ts`, `shared/ledger.ts` | Il registro: contatori per giorno e per ora, voci del conto, scatole nere, strumenti, primati, scommesse, bollettino; le frasi; le regole |
+| `client/src/views/Record*.tsx`, `client/src/ledger-art.ts`, `client/src/land-mask.ts` | La scheda Registro: sala, grafici, nastri, sfide, bollettino; i disegni degli strumenti, della sala e del nastro; le terre emerse |
 | `server/alias.ts`, `server/alias-text.ts`, `shared/alias.ts` | Le identità: chi ricorda che cosa, uscite, fili rossi, «Due facce»; tutte le frasi; le regole |
 | `client/src/views/Alias*.tsx`, `client/src/alias-art.ts` | La scheda Identità: camerino, fascicolo, uscite, due facce, registro; i disegni del camerino, degli otto posti e delle figurine |
 | `server/court.ts`, `server/court-gen.ts`, `server/court-text.ts`, `shared/court.ts` | Il tribunale: cause, udienze, sentenze; come nascono deposizioni e atti; tutte le frasi; le regole |

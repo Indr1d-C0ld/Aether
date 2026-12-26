@@ -156,6 +156,8 @@ export function installStocks(game: Game, orgs: Orgs) {
   return {
     /** I titoli quotati, e una spinta al prezzo (server/places.ts): poi il mercato torna a guardare i conti. */
     listed: () => listed,
+    /** Dove sta il mercato: 100 è il valore di partenza dei titoli. */
+    index: () => (listed.length ? Math.round((100 * listed.reduce((n, x) => n + tick(x).price / base(x), 0)) / listed.length) : 100),
     isListed: (n: NodeDoc) => tickers.has(n.id),
     push(n: NodeDoc, f: number) {
       if (!tickers.has(n.id)) return false;

@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.53.0](https://img.shields.io/badge/version-0.53.0-39ff88)
+![Version 0.54.0](https://img.shields.io/badge/version-0.54.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -342,6 +342,27 @@ Records and 236 achievements included.
 
 ![Eight places to be somebody else](docs/img/posti.png)
 
+### The Logbook
+
+How many steps, how many doors, how many credits: the Logbook tab keeps count, and turns it into a place to be. Nothing is made up: if there's a number, it happened. Counting starts on the day this version arrives.
+
+- **The instrument room.** Ten spots on the wall and fourteen devices, from the needle gauge to the desk orrery. Choose what each one measures (twenty-five measures and seven live readings), over how long, in which of eight finishes and where it hangs. Three are free.
+- **Calibration by ear.** After six days an instrument starts getting its sums wrong. Listen to two sounds: the further apart they are, the faster they beat. When the beat disappears, it's calibrated. You can read the beats by eye too.
+- **Black boxes.** Every connection leaves a tape: the route on the world map, the monitor climbing back, and what you did, second by second. Pause it, scrub it, speed it up.
+- **Trends and accounts.** Day by day and hour by hour, up to a year, with credits split by where they came from and where they went. Every chart works from the keyboard, opens as a table and exports to CSV.
+- **Records and style.** Sixteen records, and eight directions that say what type you are.
+- **Against myself.** Your opponent is your own average week. Plus three questions a day to answer by eye.
+- **The bulletin.** It comes out on Monday: a headline, a few lines and the week's numbers next to the previous ones.
+- **The Lattice.** The war, trust in the Watch, the stock market and everyone's connections over time, your place in four rankings, and a comparison with whoever you like.
+
+140 achievements included.
+
+![The instrument room](docs/img/en-logbook.jpg)
+
+![A black box](docs/img/en-black-box.jpg)
+
+![Fourteen instruments](docs/img/strumenti-registro.png)
+
 ### On Site
 
 There's a building behind every node, and now you can walk into it: **384 real buildings in 73 cities**, plus 66 computer halls underground. You see them from
@@ -434,12 +455,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 2996 achievements in 749 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 3136 achievements in 784 series.
 
-Every achievement and every feat has its own pixel art **icon**: 3014 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 3154 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 3014 achievement and feat icons](docs/img/traguardi.png)
+![The 3154 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 
@@ -485,7 +506,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (58 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (68 smoke tests,
 each on a fresh world) and `node scripts/collaudo.ts` (simulated weeks of play with every system running). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

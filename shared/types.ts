@@ -92,7 +92,8 @@ export type AgentView = {
   lone: import("./loners.ts").LonePulse; // la rivista: un numero da leggere, il loro furgone in città
   van: import("./van.ts").VanPulse; // il furgone: lavori in mano, se è in viaggio, se qualcosa aspetta
   court: import("./court.ts").CourtPulse; // il tribunale: una causa tua che aspetta, un'udienza a metà
-  alias: import("./alias.ts").AliasPulse; // il tribunale: una causa tua che aspetta, un'udienza a metà
+  alias: import("./alias.ts").AliasPulse; // le identità: chi sei fuori di casa, e se un nome sta bruciando
+  ledger: import("./ledger.ts").LedgerPulse; // il registro: un bollettino da leggere, una scommessa vinta, strumenti da tarare
   calls: import("./calls.ts").CallsPulse; // il centralino: quante spie accese, e se qualcuno ascolta
   onair: import("./onair.ts").OnAirPulse; // la stazione pirata: se è in onda, che musica passa, chi bussa
   agency: import("./agency.ts").AgencyPulse | null; // casi aperti, e quello che c'è da decidere

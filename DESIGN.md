@@ -358,6 +358,20 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Il registro (0.54.0)
+
+**Perché.** Il gioco contava già tutto, ma con totali senza data: si sapeva quanto, mai quando. Il registro prende gli stessi contatori e li mette in fila, poi ne fa qualcosa da usare.
+
+- **Un solo punto di ascolto.** `game.meter` riceve ogni contatore (`bump`), l'inizio e la fine di ogni azione (`open`, `close`) e la vita di ogni connessione (`op`, `end`). Le altre parti del gioco non sanno che il registro esiste.
+- **I conti tornano.** Quello che cambia fra `open` e `close` va alla voce di quell'azione; il resto è «Arrivati e partiti da soli». La somma delle voci è sempre uguale alla variazione del saldo, e `smoke-ledger` lo controlla.
+- **Niente passato inventato.** I giorni prima del registro restano vuoti e si vede che sono vuoti.
+- **Le risposte non escono dal server.** Le domande a occhio arrivano senza il numero giusto, e la taratura dice solo quanto batte, non da che parte girare.
+- **Non si guadagna a vuoto.** Le scommesse partono dalla settimana media, con un minimo; una misura riscossa riposa fino a lunedì. Appendere strumenti e rivedere nastri non dà punti attività.
+- **Si legge senza colori e senza mouse.** Un asse per grafico, tinte provate per chi le distingue male, tabella dei numeri sempre a portata, battiti contati anche in cifre.
+- **Il peso.** Novanta scatole nere più venticinque da parte, un anno di giorni. Nel collaudo di sette giorni il registro occupa 109 kB su 5,2 MB di stato.
+
+**I disegni.** Sala 480×262, quattordici strumenti da 84×84 in otto finiture, nastro e taratura: tutto dal codice, entro 256 colori (`smoke-ledger-art`).
+
 ## Doppia vita (0.53.0)
 
 **Perché.** I 365 abitanti avevano già orari, amicizie e memoria, ma chi gioca restava sempre la stessa persona. Un'identità usa tutto questo: vive soltanto nei ricordi degli altri, e regge finché i ricordi vanno d'accordo.
@@ -703,8 +717,8 @@ e ritagliati, così una strada piena costa quanto prima.
 **Le scenette (0.39.0).** `street-life.ts` sceglie che cosa succede sul marciapiede da città, giorno, ora e tempo, e cambia ogni due ore.
 È solo scena: non si tocca e non cambia il gioco. Le persone con un nome restano quelle della simulazione; chi suona o spazza è un passante.
 
-**Le icone dei traguardi (0.39.0).** 2996 traguardi (2760 nella 0.52.0, 2540 nella 0.51.0, 2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
-in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..15.py` sono gli oggetti, `engine.py` luce,
+**Le icone dei traguardi (0.39.0).** 3136 traguardi (2996 nella 0.53.0, 2760 nella 0.52.0, 2540 nella 0.51.0, 2204 nella 0.50.0, 1992 nella 0.49.0, 1768 nella 0.48.0, 1732 nella 0.47.0, 1504 nella 0.46.0, 1336 nella 0.45.0, 1200 nella 0.44.0, 1052 nella 0.43.0, 964 nella 0.42.0, 912 nella 0.41.0, 888 nella 0.40.0, 860 prima) più 18 imprese, 48×48 punti, mostrate a 48 o 96. `scripts/badges/plan.py` dice che cosa si vede
+in ognuna, partendo dal nome del grado (non dalla serie: quattro gradi, quattro soggetti); `things1..16.py` sono gli oggetti, `engine.py` luce,
 contorno e cornici. La forma della cornice dice la categoria, il metallo il grado.
 - Un foglio per categoria, 256 colori l'uno, caricato solo quando serve. `build.py` si ferma se due icone vengono uguali.
 - Le scritte dentro le icone non si traducono: solo numeri, sigle e nomi propri.
@@ -1148,7 +1162,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 25 dicembre 2026 (0.53.0).
+Aggiornato al 26 dicembre 2026 (0.54.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

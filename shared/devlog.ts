@@ -7,6 +7,37 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.54.0",
+    date: "2026-12-26",
+    title: "Il registro",
+    tags: ["dati", "minigiochi", "grafica"],
+    items: [
+      "Nella nuova scheda «Registro» il gioco tiene il conto di quello che fai: giorno per giorno, ora per ora, credito per credito.",
+      "La sala strumenti ha dieci posti alla parete e quattordici apparecchi da comprare, dal quadrante ad ago alle valvole a cifre. Per ognuno scegli che cosa misura, su quanto tempo e di che colore è. Tre sono gratis.",
+      "Con il tempo gli strumenti sbagliano i conti. Si tarano a orecchio: due suoni quasi uguali battono, e quando il battito sparisce ci sei.",
+      "Ogni connessione lascia una scatola nera: la rivedi sul mondo, con la rotta, il monitor che risale e quello che hai fatto, secondo per secondo.",
+      "I conti dicono da dove arrivano i crediti e dove se ne vanno. I grafici si toccano, hanno la tabella dei numeri e si scaricano in un file.",
+      "Sedici primati da battere, e uno stile in otto direzioni che dice che tipo sei.",
+      "Puoi scommettere contro la tua settimana media, e ogni giorno rispondere a occhio a tre domande su di te e sul Reticolo.",
+      "Il lunedì esce il bollettino della tua settimana. E c'è una pagina per vedere come vanno la guerra, la Borsa, la Guardia e chi ti sta vicino in classifica.",
+      "I traguardi nuovi sono 140, ognuno con la sua icona: in tutto sono 3136.",
+    ],
+    en: {
+      title: "The Logbook",
+      items: [
+        "In the new Logbook tab the game keeps count of what you do: day by day, hour by hour, credit by credit.",
+        "The instrument room has ten spots on the wall and fourteen devices to buy, from the needle gauge to nixie tubes. For each one you choose what it measures, over how long and its colour. Three are free.",
+        "Over time the instruments get their sums wrong. You calibrate them by ear: two almost equal sounds beat against each other, and when the beat disappears you're there.",
+        "Every connection leaves a black box: you replay it on the world map, with the route, the monitor climbing back and what you did, second by second.",
+        "The accounts show where your credits come from and where they go. You can touch the charts, read the table of numbers and download everything to a file.",
+        "Sixteen records to break, and a style in eight directions that says what type you are.",
+        "You can bet against your own average week, and every day answer three questions by eye about you and the Lattice.",
+        "Your week's bulletin comes out on Monday. And there's a page to see how the war, the stock market, the Watch and your neighbours in the rankings are doing.",
+        "There are 140 new achievements, each with its own icon: 3136 in all.",
+      ],
+    },
+  },
+  {
     v: "0.53.0",
     date: "2026-12-25",
     title: "Doppia vita",

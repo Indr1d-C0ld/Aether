@@ -382,6 +382,27 @@ export const sfx = {
     if (what === "festa") for (const [i, n] of [60, 64, 67, 71, 74, 79].entries()) fm(s.bus, midi(n), s.t + i * 0.075, 0.5, 0.06, { ratio: 2, index: 1.1, decay: 0.3, sustain: 0.2 });
     if (what === "brucia") { for (let i = 0; i < 9; i += 1) noise(s.bus, s.t + i * 0.09 + (i % 3) * 0.02, 0.03, 0.1, { type: "highpass", freq: 1800 + (i % 4) * 700 }); for (const [i, n] of [55, 54, 50].entries()) tone(s.bus, midi(n), s.t + 0.1 + i * 0.24, 0.5, 0.065, { type: "triangle" }); }
   },
+  /** Il registro: viti, pennini, nastro che si riavvolge, la stampante del lunedì. */
+  ledger: (what: "tasto" | "vite" | "palette" | "nastro" | "stampa" | "allarme" | "fine" | "bene" | "male" | "vinta") => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    if (what === "tasto") noise(s.bus, s.t, 0.012, 0.08, { type: "bandpass", freq: 2400 });
+    if (what === "vite") for (const i of [0, 1, 2]) noise(s.bus, s.t + i * 0.09, 0.04, 0.09, { type: "bandpass", freq: 1500 + i * 260 }); if (what === "vite") tone(s.bus, 180, s.t + 0.3, 0.07, 0.1, { type: "square", filter: 600 });
+    if (what === "palette") for (let i = 0; i < 7; i += 1) noise(s.bus, s.t + i * 0.032, 0.012, 0.07, { type: "bandpass", freq: 2600 - i * 130 });
+    if (what === "nastro") noise(s.bus, s.t, 0.3, 0.05, { type: "bandpass", freq: 800, sweepTo: 3600 }), noise(s.bus, s.t + 0.32, 0.02, 0.13, { type: "bandpass", freq: 1200 });
+    if (what === "stampa") for (let i = 0; i < 16; i += 1) noise(s.bus, s.t + i * 0.034, 0.02, i % 5 === 4 ? 0.02 : 0.055, { type: "bandpass", freq: 3100 + (i % 3) * 340 });
+    if (what === "allarme") tone(s.bus, 988, s.t, 0.07, 0.04, { type: "square", filter: 2400 }), tone(s.bus, 740, s.t + 0.09, 0.07, 0.035, { type: "square", filter: 2000 });
+    if (what === "fine") tone(s.bus, 523, s.t, 0.1, 0.04, { type: "triangle" }), tone(s.bus, 392, s.t + 0.1, 0.16, 0.04, { type: "triangle" });
+    if (what === "bene") for (const [i, n] of [69, 73, 76].entries()) fm(s.bus, midi(n), s.t + i * 0.08, 0.4, 0.055, { ratio: 3, index: 0.7, decay: 0.3, sustain: 0.1 });
+    if (what === "male") for (const [i, n] of [57, 56].entries()) tone(s.bus, midi(n), s.t + i * 0.17, 0.24, 0.065, { type: "triangle" });
+    if (what === "vinta") for (const [i, n] of [62, 66, 69, 74, 78].entries()) fm(s.bus, midi(n), s.t + i * 0.08, 0.5, 0.06, { ratio: 2, index: 1, decay: 0.3, sustain: 0.2 });
+  },
+  /** Il diapason e lo strumento insieme: la differenza fra i due suoni si sente davvero, come un tremolio. */
+  beat: (n: number) => {
+    const s = sfxBusOrNull();
+    if (!s) return;
+    tone(s.bus, 440, s.t, 1.7, 0.07, { type: "sine" }), tone(s.bus, 440 + n, s.t, 1.7, 0.07, { type: "sine" });
+  },
   /** Il centralino: spine, spie, rulli del nastro, una linea che cade. */
   calls: (what: "tasto" | "spina" | "sbagliata" | "spia" | "urgente" | "compone" | "vuoto" | "nastro" | "cade" | "giu" | "scoperto" | "bene" | "accende" | "fine") => {
     const s = sfxBusOrNull();

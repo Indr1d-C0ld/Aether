@@ -1222,6 +1222,7 @@ export class Game {
     this.touch("agent", agent.id);
     if (!agent.npc) {
       this.gstat(key, n);
+      this.meter?.bump(agent, key, n);
       this.achieve(agent, key);
     }
     return agent.counters[key]!;
@@ -2993,6 +2994,7 @@ export class Game {
       van: this.vanPulse?.(a) ?? null,
       court: this.courtPulse?.(a) ?? null,
       alias: this.aliasPulse?.(a) ?? null,
+      ledger: this.ledgerPulse?.(a) ?? null,
       lone: this.lonePulse?.(a) ?? null,
       radio: this.radioPulse?.(a) ?? null,
       cooldowns: a.cooldowns ?? {},
@@ -3258,6 +3260,7 @@ export class Game {
         const total = op.trace.hopTimes.reduce((s, v) => s + v, 0);
         if (op.trace.progressMs >= total) this.caught(op, agent);
       }
+      if (!agent.npc && this.ops.has(agent.id)) this.meter?.op(op, agent);
       this.dirty.add(agent.id);
     }
     for (const a of this.agents.values()) {
@@ -3419,6 +3422,7 @@ export class Game {
     const target = op.chain.at(-1)!;
     const agent = this.agents.get(op.agentId);
     if (agent) {
+      if (!agent.npc) this.meter?.end(op, agent, how);
       agent.stats.ops += 1;
       this.touch("agent", agent.id);
       this.dirty.add(agent.id);
@@ -3460,6 +3464,7 @@ export class Game {
     const opBefore = this.ops.get(agent.id);
     const nodeBefore = opBefore ? this.node(opBefore.chain.at(-1)!) : null;
     p = cleanParams(p);
+    if (!agent.npc) this.meter?.open(agent, a);
     const r = this.actInner(agent, a, p);
     if (r.ok && !agent.npc) {
       if (a === "sys") this.deed(agent, `sys:${String(p.cmd)}`, nodeBefore);
@@ -3483,6 +3488,7 @@ export class Game {
       if (delta < 0 && (a === "buyTool" || a === "buyHw")) this.bump(agent, "spent", -delta);
       this.achieveSelf(agent);
     }
+    if (!agent.npc) this.meter?.close(agent);
     return r;
   }
 
@@ -3612,6 +3618,16 @@ export class Game {
   crowdGossip: (() => { who: string; city: string; text: string; tone: string } | null) | null = null;
   /** Il riassunto di quello che è successo mentre era via (server/away.ts). */
   awayView: ((a: Agent) => import("../shared/away.ts").AwayReport | null) | null = null;
+  /** Il registro (server/ledger.ts): prende nota di ogni contatore, azione e connessione dei giocatori. */
+  meter: {
+    bump: (agent: Agent, key: string, n: number) => void;
+    /** prima e dopo un'azione: i crediti mossi in mezzo sono suoi */
+    open: (agent: Agent, name: string) => void;
+    close: (agent: Agent) => void;
+    op: (op: Op, agent: Agent) => void;
+    end: (op: Op, agent: Agent, how: "clean" | "caught" | "burned") => void;
+  } | null = null;
+  ledgerPulse: ((agent: Agent) => import("../shared/ledger.ts").LedgerPulse) | null = null;
   onPulse: (() => void)[] = [];
   /** Un pezzo del mondo che si rompe non deve fermare gli altri: il server lo scrive nel registro, le prove invece si fermano. */
   onFault: (where: string, err: unknown) => void = (_where, err) => {
@@ -3633,6 +3649,10 @@ export class Game {
   bioBlock: ((op: Op, agent: Agent, target: WNode) => string | null) | null = null;
   bioSamples: ((a: Agent) => unknown[]) | null = null;
   bioGadget: ((agent: Agent, op: Op, target: WNode, kind: "voce" | "impronta" | "retina") => string | null) | null = null;
+  homePos(a: Agent) {
+    const { x, y } = gatewayPos(a.gatewayIp);
+    return { x, y };
+  }
   homeX(a: Agent) {
     return gatewayPos(a.gatewayIp).x;
   }

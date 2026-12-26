@@ -11971,3 +11971,596 @@ button.ag-card:focus-visible,
     grid-row: 2;
   }
 }
+
+/* ---- il registro ---- */
+.rg ul,
+.rg ol,
+.rg dl,
+.rg dd,
+.rg figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.rg-body {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.rg-body section {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.rg-tiles {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+}
+.rg-tiles > div,
+.rg-recs article,
+.rg-places article,
+.rg-guess article,
+.rg-duels li {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+}
+.rg-tiles dt {
+  color: var(--dim);
+  font-size: 13px;
+}
+.rg-tiles dd {
+  font-size: 20px;
+  color: var(--ink);
+}
+.rg-tiles.small dd {
+  font-size: 16px;
+}
+.rg-big {
+  font-size: 20px;
+  font-weight: normal;
+  color: var(--ink);
+}
+.rg-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.rg-pills .btn {
+  min-height: 34px;
+}
+.rg-pills > small.faint:first-child {
+  flex: 0 0 90px;
+}
+.rg-bar-top {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.rg-field {
+  display: grid;
+  gap: 4px;
+  max-width: 420px;
+}
+.rg-field.in {
+  display: flex;
+  align-items: center;
+}
+.rg select {
+  min-height: 36px;
+  padding: 4px 8px;
+  background: var(--deep);
+  color: var(--ink);
+  border: 1px solid var(--line-hi);
+  font: inherit;
+  max-width: 100%;
+}
+.rg input[type="range"] {
+  flex: 1 1 120px;
+  min-width: 0;
+  width: 100%;
+  min-height: 32px;
+  accent-color: var(--cyan);
+}
+/* gli strumenti */
+.rg-box,
+.rg-shop {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+}
+.rg-box {
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+}
+.rg-box button,
+.rg-ops button {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  padding: 8px;
+}
+.rg-box button {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  text-align: center;
+}
+.rg-box button.on,
+.rg-ops button.on {
+  border-color: var(--amber);
+}
+.rg-box button:hover,
+.rg-ops button:hover {
+  border-color: var(--line-hi);
+}
+.rg-shop article {
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+}
+.rg-shop article > canvas {
+  flex: none;
+}
+.rg-shop article > span {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  justify-items: start;
+  min-width: 0;
+}
+.rg-paint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.rg-paint button {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--line-hi);
+  cursor: pointer;
+}
+.rg-paint button.on {
+  border-color: #fff;
+}
+.rg-sheet {
+  padding: 10px;
+  border: 1px solid var(--line-hi);
+}
+.rg-one {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 252px minmax(0, 1fr);
+  align-items: start;
+}
+.rg-one > div:last-child {
+  display: grid;
+  gap: 10px;
+}
+.rg-now {
+  display: grid;
+}
+.rg-now b {
+  font-size: 24px;
+  font-weight: normal;
+}
+.rg-fork {
+  max-width: 640px;
+}
+.rg-knob {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.rg-knob b {
+  min-width: 44px;
+  text-align: right;
+}
+.rg-tries {
+  display: grid;
+  gap: 4px;
+  justify-items: start;
+}
+.rg-tries .btn {
+  display: flex;
+  gap: 10px;
+}
+.rg-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.rg-dots i {
+  width: 4px;
+  height: 10px;
+  background: var(--line);
+}
+.rg-dots i.on {
+  background: var(--amber);
+}
+/* i grafici */
+.rg-fig {
+  display: grid;
+  gap: 4px;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+.rg-fig figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  align-items: baseline;
+}
+.rg-plot {
+  position: relative;
+  overflow: hidden;
+}
+.rg-plot svg {
+  display: block;
+  touch-action: pan-y;
+}
+.rg-plot text,
+.rg-radar text {
+  fill: var(--dim);
+  font: 12px var(--mono);
+}
+.rg-grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.rg-base {
+  stroke: var(--line-hi);
+  stroke-width: 1;
+}
+.rg-hair {
+  stroke: var(--dim);
+  stroke-width: 1;
+}
+.rg-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  color: var(--ink);
+  font-size: 14px;
+}
+.rg-legend > span,
+.rg-tip > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rg-legend i,
+.rg-tip i {
+  width: 12px;
+  height: 3px;
+  flex: none;
+}
+.rg-tip {
+  position: absolute;
+  top: 4px;
+  transform: translateX(8px);
+  display: grid;
+  gap: 2px;
+  padding: 6px 8px;
+  background: #060914;
+  border: 1px solid var(--line-hi);
+  font-size: 14px;
+  pointer-events: none;
+  white-space: nowrap;
+}
+.rg-tip.left {
+  transform: translateX(calc(-100% - 8px));
+}
+.rg-table summary,
+.rg-choose summary {
+  cursor: pointer;
+  color: var(--dim);
+  min-height: 28px;
+}
+.rg-choose[open] {
+  display: grid;
+  gap: 8px;
+}
+.rg-choose .rg-pills {
+  margin-top: 6px;
+}
+.rg-table > div {
+  max-height: 260px;
+  overflow: auto;
+}
+.rg-table table,
+.rg-paper table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+.rg-table th,
+.rg-table td,
+.rg-paper th,
+.rg-paper td {
+  text-align: right;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--line);
+}
+.rg-table th:first-child,
+.rg-table td:first-child,
+.rg-paper th:first-child,
+.rg-paper td:first-child {
+  text-align: left;
+}
+.rg-scale {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--dim);
+}
+.rg-scale i {
+  width: 11px;
+  height: 11px;
+}
+.rg-two {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+.rg-bars {
+  display: grid;
+  gap: 4px;
+}
+.rg-bars li {
+  display: grid;
+  grid-template-columns: 26px minmax(90px, 34%) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+}
+.rg-bar-name {
+  overflow-wrap: anywhere;
+}
+.rg-bars b,
+.rg-ops b,
+.rg-knob b {
+  font-weight: normal;
+}
+.rg-bar {
+  display: block;
+  height: 12px;
+  background: #0a0f1e;
+}
+.rg-bar i {
+  display: block;
+  height: 100%;
+  border-radius: 0 3px 3px 0;
+}
+/* le scatole nere */
+.rg-ops {
+  display: grid;
+  gap: 4px;
+}
+.rg-ops button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 110px repeat(3, 72px) 96px;
+  align-items: center;
+  gap: 8px;
+}
+.rg-ops .chip {
+  justify-self: start;
+}
+.rg-op-name,
+.rg-op-n {
+  display: grid;
+  min-width: 0;
+}
+.rg-op-name b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rg-log {
+  display: grid;
+  max-height: 260px;
+  overflow: auto;
+}
+.rg-log button {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  padding: 4px 2px;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.rg-log button:hover {
+  background: var(--panel-2);
+}
+.rg-log b {
+  color: var(--dim);
+  font-weight: normal;
+  min-width: 44px;
+}
+.rg-log li.later {
+  opacity: 0.4;
+}
+.rg-route li + li::before {
+  content: "↓ ";
+  color: var(--faint);
+}
+/* primati, scommesse, classifiche */
+.rg-body .rg-style {
+  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+}
+.rg-style > div {
+  display: grid;
+  gap: 6px;
+}
+.rg-radar {
+  width: 100%;
+  height: auto;
+}
+.rg-recs,
+.rg-places {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+}
+.rg-recs .none {
+  opacity: 0.55;
+}
+.rg-places {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.rg-fallen li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+}
+.rg-guess {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.rg-guess article {
+  align-content: space-between;
+  gap: 8px;
+}
+.rg-guess article > b:first-child {
+  font-weight: normal;
+}
+.rg-rule {
+  position: relative;
+  display: block;
+  height: 26px;
+  border-bottom: 2px solid var(--line-hi);
+}
+.rg-rule i {
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1px;
+}
+.rg-rule .said {
+  height: 14px;
+  background: var(--dim);
+}
+.rg-rule .was {
+  height: 24px;
+  background: var(--green);
+}
+.rg-duels {
+  display: grid;
+  gap: 8px;
+}
+.rg-duels .vinta {
+  border-color: var(--green);
+}
+.rg-duels .persa {
+  opacity: 0.7;
+}
+.rg-levels {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+}
+.rg-levels .btn {
+  display: grid;
+  gap: 2px;
+  height: auto;
+  white-space: normal;
+  padding: 10px;
+}
+/* il bollettino: carta, non schermo */
+.rg-paper {
+  max-width: 640px;
+  width: 100%;
+  margin-inline: auto;
+  box-sizing: border-box;
+  padding: 18px 20px;
+  background: #ece4cc;
+  color: #2a241c;
+  display: grid;
+  gap: 10px;
+}
+.rg-paper header {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  border-bottom: 3px double #6a5c44;
+  padding-bottom: 6px;
+  color: #5a4c36;
+}
+.rg-paper h3 {
+  margin: 0;
+  font: 34px/1 var(--pixel);
+  color: #1c1814;
+  text-shadow: none;
+}
+.rg-paper p {
+  margin: 0;
+}
+.rg-paper th,
+.rg-paper td {
+  border-color: #b8a988;
+}
+.rg-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  align-items: end;
+}
+.rg-week > span {
+  display: grid;
+  justify-items: center;
+}
+.rg-week i {
+  width: 100%;
+  max-width: 44px;
+  background: #a8323c;
+}
+.rg-week b,
+.rg-week small {
+  font-weight: normal;
+  font-size: 14px;
+}
+@media (max-width: 720px) {
+  .rg-one,
+  .rg-body .rg-style {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .rg-one .bn-live {
+    max-width: 200px;
+  }
+  .rg-ops button {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .rg-op-name {
+    grid-column: 1 / 4;
+  }
+  .rg-ops .chip {
+    justify-self: end;
+  }
+  .rg-pills > small.faint:first-child {
+    flex-basis: 100%;
+  }
+  .rg-paper {
+    padding: 14px;
+  }
+}
