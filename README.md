@@ -705,7 +705,7 @@ Un'identità è un nome, un mestiere, una faccia e dodici cose da raccontare sem
 
 ![Un nome che brucia](docs/img/nome-che-brucia.jpg)
 
-![Novantasei ritratti: dodici facce, otto trucchi](docs/img/volti.png)
+![Novantasei ritratti: dodici facce, otto trucchi](docs/img/volti-identita.png)
 
 <img src="docs/img/identita-telefono.jpg" width="640" alt="Dal telefono: il camerino, un incontro, il fascicolo">
 
