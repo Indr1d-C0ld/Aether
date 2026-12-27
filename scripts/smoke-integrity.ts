@@ -219,6 +219,23 @@ const wire = (game: any, who: any, bank: any, to: string, amount: number, opId: 
   } else check("una sfida si lancia", false, r);
 }
 
+// ---- le scorciatoie per andare più veloci non cambiano il risultato
+{
+  const g = w.game, blues = Array.from({ length: 6 }, (_, i) => g.createAgent(`Guardia${i}`, "blue")), ids = [...g.nodes.keys()].slice(0, 40), t = Date.now();
+  blues.forEach((x: any, i: number) => { if (i % 3) g.online.add(x.id); else if (i) x.analystUntil = t + 9e5; x.presiding = ids.filter((_, k) => (k + i) % 4 === 0).flatMap((nodeId) => [{ nodeId, until: t + 9e5 }, { nodeId, until: t + 8e5 }]).concat({ nodeId: ids[1]!, until: t - 1 }); });
+  const by = g.wardensByNode(), same = [...g.nodes.keys()].every((id) => JSON.stringify((by.get(id) ?? []).map((x: any) => x.id)) === JSON.stringify(g.wardensOf(id).map((x: any) => x.id)));
+  check("chi presidia i nodi: tutto insieme o uno per uno è lo stesso", same && by.size > 10, by.size);
+  blues.forEach((x: any) => g.online.delete(x.id));
+  const den = () => g.stateFor(b.id, false).den, one = den(), two = den();
+  one.plan.cells[0] = "rovinata";
+  check("la pianta di serie è sempre la stessa, e nessuno può rovinarla", JSON.stringify(two) === JSON.stringify(den()) && den().plan.cells[0] !== "rovinata");
+  const was = b.hw.shield, small = JSON.stringify(den().plan);
+  b.hw.shield = was + 3;
+  const big = JSON.stringify(den().plan);
+  b.hw.shield = was;
+  check("se cambiano le Difese cambia anche la pianta, e torna com'era", big !== small && JSON.stringify(den().plan) === small);
+}
+
 // ---- Ringroad: si urta dove si è disegnati
 {
   let early = 0, ran = 0;

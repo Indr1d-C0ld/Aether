@@ -7,6 +7,14 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.62.2",
+    date: "2026-12-27",
+    title: "Passo svelto",
+    tags: ["correzioni"],
+    items: ["Il server regge più gente insieme: con tanti giocatori collegati nello stesso momento le risposte arrivano molto prima. Per il resto non cambia niente."],
+    en: { title: "Quick step", items: ["The server can handle more people at once: with many players connected at the same time, answers arrive much sooner. Nothing else changes."] },
+  },
+  {
     v: "0.62.1",
     date: "2026-12-27",
     title: "Conti in ordine",

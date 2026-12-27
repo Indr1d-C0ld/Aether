@@ -2897,10 +2897,11 @@ export class Game {
       for (const o of m.objectives ?? []) if (o.nodeId) known.add(o.nodeId);
     }
     for (const id of op?.chain ?? []) known.add(id);
+    const guards = withNodes && seeWardens ? this.wardensByNode() : null;
     const nodes: NodeView[] | null = withNodes
       ? [...this.nodes.values()]
           .filter((n) => n.kind !== "gateway" && (n.hidden ? me.discovered.includes(n.id) : known.has(n.id)))
-          .map((n) => this.nodeView(n, me, seeWardens))
+          .map((n) => this.nodeView(n, me, guards))
       : null;
     const myFame = me.fame;
     const missions: MissionView[] = [...this.missions.values()]
@@ -3123,7 +3124,7 @@ export class Game {
     };
   }
 
-  nodeView(n: WNode, me: Agent, seeWardens: boolean): NodeView {
+  nodeView(n: WNode, me: Agent, guards: Map<string, Agent[]> | null): NodeView {
     const sec = this.effSec(n);
     const mine = n.backdoors.some((b) => b.ownerId === me.id);
     const visibleDoors = n.backdoors.filter((b) => b.ownerId === me.id || (me.faction === "blue" && b.version < 3));
@@ -3144,7 +3145,7 @@ export class Game {
       mineBackdoor: mine,
       myWorm: Boolean(n.worms?.some((w) => w.ownerId === me.id)),
       worms: me.faction === "blue" ? (n.worms?.length ?? 0) : 0,
-      wardens: seeWardens ? this.wardensOf(n.id).map((a) => a.handle) : [],
+      wardens: guards?.get(n.id)?.map((a) => a.handle) ?? [],
       activity: n.activity,
       catalog: n.kind === "gateway" ? [] : this.plainFiles(n).map((f) => ({ id: f.id, name: f.name })),
       hidden: Boolean(n.hidden),
@@ -3165,6 +3166,19 @@ export class Game {
       landmark: !n.gen,
       ...(this.nodeMarks?.(n) ?? {}),
     };
+  }
+
+  /** Chi presidia che cosa, tutto insieme: per la mappa, che altrimenti ripasserebbe tutti gli agenti per ogni nodo. */
+  wardensByNode() {
+    const t = now(), by = new Map<string, Agent[]>();
+    for (const a of this.agents.values()) {
+      if (a.faction !== "blue" || a.npc || !(this.online.has(a.id) || a.analystUntil > t)) continue;
+      for (const id of new Set(a.presiding.filter((x) => x.until > t).map((x) => x.nodeId))) {
+        const l = by.get(id);
+        l ? l.push(a) : by.set(id, [a]);
+      }
+    }
+    return by;
   }
 
   wardensOf(nodeId: string) {
@@ -3249,7 +3263,7 @@ export class Game {
       lockedUntil: op.lockedUntil,
       wardens: op.boostUntil > t && op.boostBy ? [op.boostBy] : (me.tools.monbypass ?? 0) >= 2 ? this.wardensOf(target.id).map((a) => a.handle) : [],
       poisoned: op.poisoned,
-      target: this.nodeView(target, me, false),
+      target: this.nodeView(target, me, null),
       dept: null,
       clearance: 0,
       zones: [],

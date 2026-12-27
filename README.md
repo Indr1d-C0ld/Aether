@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.62.1](https://img.shields.io/badge/versione-0.62.1-39ff88)
+![Versione 0.62.2](https://img.shields.io/badge/versione-0.62.2-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -1276,6 +1276,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.62.2 | 27 dicembre 2026 | Passo svelto: con 100 giocatori insieme la risposta tipica scende da circa 0,4 s a 0,05 s; `scripts/load.ts` misura il server sotto carico |
 | 0.62.1 | 27 dicembre 2026 | Conti in ordine: salvataggio del mondo in una transazione sola, bonifici e sfide che sopravvivono a un riavvio, guadagni contati una volta, margine unico in Borsa, Lega dei robot, archivi pieni, Ringroad |
 | 0.62.0 | 27 dicembre 2026 | Penombra: il mondo ha un'atmosfera più profonda, e in «Feed» si sceglie quanta |
 | 0.61.0 | 27 dicembre 2026 | La sala d'ascolto: buste, rotolo della notte, mani da riconoscere, sughero, direzioni sulla carta, rapporti con quanto se ne è sicuri e un mondo che poi risponde; catena da montare con 22 pezzi, 12 lezioni, 20 casi veri con le fonti; 312 traguardi e un'impresa nuovi |
@@ -1387,6 +1388,7 @@ node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
 scripts/test-all.sh                 # tutti gli 84 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+node scripts/load.ts 25,50,100      # quanto regge il server con tanti giocatori finti insieme: attese, tempi di risposta, traffico, memoria
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/collaudo.ts 14 1 2 3    # il collaudo del mondo: due settimane simulate per tre semi, con tutte le pagine aperte a ogni ora, in due lingue
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)

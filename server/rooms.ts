@@ -53,12 +53,18 @@ export function installRooms(game: Game) {
     game.dirty.add(a.id);
   };
 
+  const stock = new Map<string, { budget: number; plan: Plan }>();
   /** La pianta in vigore: quella del giocatore, o una di serie. Se le Difese scendono, gli ultimi moduli si spengono. */
   function planOf(a: AgentDoc): Plan {
     const budget = planBudget(a.hw.shield);
     if (a.npc) return autoPlan(budget, seeded(`${a.id}:${Math.floor(now() / (7 * DAY))}`));
     const p = state.dens[a.id]?.plan;
-    if (!p) return autoPlan(budget, seeded(a.id));
+    if (!p) {
+      // quella di serie dipende solo da chi è e da quanto può spendere: si calcola una volta, non a ogni aggiornamento
+      let k = stock.get(a.id);
+      if (k?.budget !== budget) stock.set(a.id, (k = { budget, plan: autoPlan(budget, seeded(a.id)) }));
+      return structuredClone(k.plan);
+    }
     const cells = [...p.cells];
     for (let i = cells.length - 1; i >= 0 && planCost({ cells, vault: p.vault }) > budget; i -= 1) cells[i] = null;
     return { cells, vault: p.vault };

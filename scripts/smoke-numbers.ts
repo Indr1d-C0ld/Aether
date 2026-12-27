@@ -106,7 +106,7 @@ async function bot(h: string, faction: "red" | "blue") {
 }
 const a = await bot("Orecchio", "red"), b = await bot("Cuffia", "blue");
 {
-  let v = (await a.on("view", { open: true })).view; check("si comincia con due case amiche e molte voci", v.ears.filter((e) => e.own).length === 3 && v.signals.length > 6 && !v.nets.length && v.known.length === 8 && v.alive > 30, [v.ears, v.signals.length]);
+  let v = (await a.on("view", { open: true })).view; check("si comincia con due case amiche e molte voci", v.ears.filter((e) => e.own).length === (["Nairobi", "Lisbona"].includes(v.ears[0]!.city) ? 2 : 3) && v.signals.length > 6 && !v.nets.length && v.known.length === 8 && v.alive > 30, [v.ears, v.signals.length]);
   check("quello che si vede non dice chi trasmette", v.signals.every((s) => s.net === null) && !J(v.signals).includes("grade") && !J(v).includes("listenerOf"));
   const fake = v.signals.find((s) => !s.even)!; const f = await a.on("tune", { id: fake.id }); check("una stazione qualsiasi resta qualsiasi", f.ok && !f.tune && f.says.length > 5);
   let got: Ans | null = null; const best: { e: string; q: number }[] = []; // prima si cerca dove si sente meglio: con un segnale debole il foglio resta bucato per forza

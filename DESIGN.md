@@ -369,6 +369,15 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 - **Lega della latta**: `past` tiene i punti delle ultime 30 settimane di ciascuno, così una settimana chiusa non cambia più.
 - Prova: `scripts/smoke-integrity.ts` (errori del disco, riavvii, storni, settimane, archivi pieni).
 
+## Quanti giocatori insieme (0.62.2)
+
+`scripts/load.ts` misura il server con giocatori finti (`node scripts/load.ts 25,50,100 40`; `PROF=cartella` salva anche il profilo della CPU): sei su dieci collegati a un sistema, 250 nodi conosciuti a testa, un'azione ogni pochi secondi. Il costo sta quasi tutto in `stateFor`, che riparte a ogni azione e quattro volte al secondo per chi è collegato. Per questo:
+
+- la pianta di serie della tana (`server/rooms.ts`) si calcola una volta per giocatore e per livello di Difese;
+- chi presidia i nodi si raccoglie una volta per aggiornamento (`wardensByNode`), non nodo per nodo.
+
+Prossimi passi, se i giocatori aumentano: la parte fissa di `nodeView`, e non rimandare la mappa dopo le azioni che leggono soltanto.
+
 ## Penombra (0.62.0)
 
 Il mondo ha un'atmosfera più profonda. Chi la vuole più leggera la sceglie in «Feed», alla voce «Atmosfera»: «piena» o «lieve». Regole: niente sangue, niente spaventi improvvisi, niente notifiche, niente che esca dal gioco o usi dati veri di chi gioca, e niente che tocchi crediti già guadagnati, album o quaderni. Il resto non si racconta qui.
@@ -1278,7 +1287,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 27 dicembre 2026 (0.62.1).
+Aggiornato al 27 dicembre 2026 (0.62.2).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.
