@@ -3000,6 +3000,7 @@ export class Game {
       robot: this.robPulse?.(a) ?? null,
       numbers: this.numPulse?.(a) ?? null,
       slow: this.slowPulse?.(a) ?? null,
+      traffic: this.trafficPulse?.(a) ?? null,
       lone: this.lonePulse?.(a) ?? null,
       radio: this.radioPulse?.(a) ?? null,
       cooldowns: a.cooldowns ?? {},
@@ -3492,6 +3493,7 @@ export class Game {
       if (delta > 0) this.bump(agent, "earned", delta);
       if (delta < 0 && (a === "buyTool" || a === "buyHw")) this.bump(agent, "spent", -delta);
       this.achieveSelf(agent);
+      this.margin?.(agent, a, p, r);
     }
     if (!agent.npc) this.meter?.close(agent);
     return r;
@@ -3635,6 +3637,9 @@ export class Game {
   /** Il robot (server/robot.ts): fa la guardia al gateway, viene alle veglie, trova pezzi ai ritrovi. */
   /** Le immagini a scansione lenta (server/slow.ts). */
   slowPulse: ((agent: Agent) => import("../shared/slow.ts").SlowPulse) | null = null;
+  /** Dopo un'azione riuscita (server/margin.ts). */
+  margin: ((agent: Agent, act: string, p: Record<string, unknown>, r: { ok: boolean; data?: unknown }) => void) | null = null;
+  trafficPulse: ((agent: Agent) => import("../shared/traffic.ts").TrafficPulse) | null = null;
   /** Le stazioni di numeri (server/numbers.ts). */
   numPulse: ((agent: Agent) => import("../shared/numbers.ts").NumPulse) | null = null;
   robPulse: ((agent: Agent) => import("../shared/robot.ts").RobPulse) | null = null;

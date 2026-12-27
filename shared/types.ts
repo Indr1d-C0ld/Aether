@@ -95,6 +95,7 @@ export type AgentView = {
   alias: import("./alias.ts").AliasPulse; // le identità: chi sei fuori di casa, e se un nome sta bruciando
   robot: import("./robot.ts").RobPulse; // il robot: è tornato, ha una domanda, è in giro
   slow: import("./slow.ts").SlowPulse; // le immagini a scansione lenta: un nastro da raddrizzare, qualcuno che rivuole una foto
+  traffic: import("./traffic.ts").TrafficPulse; // il traffico aereo: la Guardia sopra casa, qualcuno che chiede aiuto, notizie dalla lavagna
   numbers: import("./numbers.ts").NumPulse; // le stazioni di numeri: un nastro da ascoltare, un appuntamento in città
   orbit: import("./orbit.ts").OrbPulse; // il cielo sopra: chi passa adesso, che cosa aspetta una risposta, quale stazione parla
   sky: import("./sky.ts").SkyPulse; // il meteo: allerte in corso, previsioni richieste, strumenti guasti, il tempo dove si è

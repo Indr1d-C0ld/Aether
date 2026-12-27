@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.59.0](https://img.shields.io/badge/version-0.59.0-39ff88)
+![Version 0.60.0](https://img.shields.io/badge/version-0.60.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -28,7 +28,7 @@ page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/relea
 The game is played in **Italian** or **English**, and players who picked either language share the same world at the
 same time. The server writes in Italian; each English client translates what it shows (interface, rules, achievements,
 and everything the world writes: mail, notifications, contracts, the Chronicle, residents, BBSes) with a catalog of
-about 28,600 phrases and 5,100 templates. Only IRC stays as people write it. How it works:
+about 30,400 phrases and 5,400 templates. Only IRC stays as people write it. How it works:
 [DESIGN.md, «Due lingue nello stesso mondo»](DESIGN.md) (in Italian).
 
 ## How it plays
@@ -472,6 +472,32 @@ Some people transmit photographs with a whistle: one line at a time, a minute to
 
 ![The forty-eight new subjects](docs/img/en-pictures-subjects.png)
 
+### Air traffic
+
+Every aircraft tells everyone its name, all the time: it really happens, and anyone who cares to can listen. The **Traffic** tab is an attic with a round screen, an aerial, a skylight and a notebook.
+
+- **A sky that is always different, and comes back.** 64 models in 14 families, 40 airlines, 26 jobs, seven liveries. Thousands of machines grow from the seed, each with a life of its own: the code never changes, everything else does. You can follow one for years, on the blackboard.
+- **Locking on is a gesture.** The aerial chases the aircraft while the messages overlap: you listen to one at a time, and you want code, name, altitude, heading and destination.
+- **The skylight.** Whoever passes close by can really be seen, with the city's own time and weather. You recognise them by shape, or by sound in fog, and you photograph them.
+- **The cases.** When the paper and the sky disagree, you open a file. Eight readings (the path, the register, the twin code, the delay between three roofs, the echo, the wind, the blot, the drawing) and six verdicts. It is nearly always a fault, and crying fake costs you trust.
+- **Lights in the sky.** Now and then somebody says they saw something. Eight tests, a few hours of night, fourteen explanations. And “don't know”, which is an answer too.
+- **The roofs.** You rent receivers near and far: three can measure, and one in another city lets you hear the sky over there. You can rent out your own.
+- **Calls for help.** Sometimes somebody up there needs a calm voice. Everyone always ends up on the ground, in one piece.
+- **It touches the rest of the world.** The Guard's helicopters, company deals and the Exchange, people who travel, people who live under the flight paths, the robot at the window.
+- **Thirty sets**, ten pieces of gear, six ranks, and **thirty true cases** in the archive, ten of them about lights in the sky, each with its source.
+
+308 achievements and one feat included. It is all invented: no real flight data, no links to outside services, and you only ever listen.
+
+![The attic](docs/img/en-traffic-attic.jpg)
+
+![Somebody passing the skylight](docs/img/en-traffic-window.jpg)
+
+![The notebook](docs/img/en-traffic-notebook.jpg)
+
+![A light in the sky](docs/img/en-traffic-light.jpg)
+
+![The sixty-four models](docs/img/traffico-aerei.png)
+
 ### On Site
 
 There's a building behind every node, and now you can walk into it: **384 real buildings in 73 cities**, plus 66 computer halls underground. You see them from
@@ -564,12 +590,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 4244 achievements in 1061 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 4552 achievements in 1138 series.
 
-Every achievement and every feat has its own pixel art **icon**: 4267 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 4576 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 4267 achievement and feat icons](docs/img/traguardi.png)
+![The 4576 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 
@@ -615,7 +641,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (78 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (81 smoke tests,
 each on a fresh world) and `node scripts/collaudo.ts` (simulated weeks of play with every system running). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

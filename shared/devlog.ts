@@ -7,6 +7,39 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.60.0",
+    date: "2026-12-27",
+    title: "Traffico",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "Ogni aereo dice il proprio nome a tutti, di continuo. Nella nuova scheda «Traffico» c'è una soffitta con uno schermo tondo, un'antenna, un lucernario e un quaderno: basta stare a sentire.",
+      "Sessantaquattro modelli, quaranta compagnie, ventisei mestieri: di linea, cargo di notte, idrovolanti, dirigibili, mongolfiere, qualche prototipo. Ogni macchina ha il suo codice, la sua vernice e il suo vizio, e la si può ritrovare dopo mesi.",
+      "Agganciare è un gesto: l'antenna insegue l'aereo mentre i messaggi si accavallano. Dal lucernario si riconosce chi passa, dalla forma o dal rumore, e si fotografa.",
+      "Quando una cosa non torna si apre un fascicolo: otto letture e sei verdetti. Quasi sempre è un guasto.",
+      "Qualcuno, ogni tanto, racconta di avere visto una luce nel cielo. Otto prove, quattordici spiegazioni, e il diritto di scrivere «non lo so».",
+      "Si affittano tetti vicini e lontani, si lascia acceso il registratore per la notte, si aiuta chi lassù ha bisogno di una voce calma. E se la Guardia manda l'elicottero, si tirano le tende.",
+      "Il cielo tocca il resto del mondo: la Borsa, chi viaggia, chi abita sotto le rotte, chi sta con la Guardia.",
+      "Trenta serie da completare e un archivio di 30 casi realmente accaduti, ognuno con la sua fonte.",
+      "I traguardi nuovi sono 308, più un'impresa, ognuno con la sua icona: in tutto sono 4552.",
+      "E poi ci sono cose, sparse per il gioco, che non sono scritte qui.",
+    ],
+    en: {
+      title: "Traffic",
+      items: [
+        "Every aircraft tells everyone its name, all the time. The new Traffic tab is an attic with a round screen, an aerial, a skylight and a notebook: all you have to do is listen.",
+        "Sixty-four models, forty airlines, twenty-six jobs: airliners, night freighters, seaplanes, airships, balloons, the odd prototype. Every machine has its own code, its own paint and its own quirk, and you can meet it again months later.",
+        "Locking on is a gesture: the aerial chases the aircraft while the messages overlap. From the skylight you recognise whoever goes by, by shape or by sound, and take a photograph.",
+        "When something doesn't add up you open a file: eight readings and six verdicts. It is nearly always a fault.",
+        "Now and then somebody says they saw a light in the sky. Eight tests, fourteen explanations, and the right to write “don't know”.",
+        "You can rent roofs near and far, leave the recorder on overnight, and help whoever up there needs a calm voice. And if the Guard sends its helicopter, you draw the curtains.",
+        "The sky touches the rest of the world: the Exchange, people who travel, people who live under the flight paths, those who side with the Guard.",
+        "Thirty sets to complete and an archive of 30 cases that really happened, each with its source.",
+        "There are 308 new achievements, plus one feat, each with its own icon: 4552 in all.",
+        "And then there are things, scattered around the game, that aren't written here.",
+      ],
+    },
+  },
+  {
     v: "0.59.0",
     date: "2026-12-26",
     title: "A scansione lenta",

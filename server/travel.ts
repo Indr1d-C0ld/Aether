@@ -53,7 +53,7 @@ const border = (a: string, b: string) => !LANDS_OF.some((l) => l.includes(a) && 
 // ------------------------------------------------------------------ la rete: chi arriva dove
 type Edge = { dep: string; kind: Kind; style: Style; name: string; from: string; to: string; stops: string[]; lands: Land[][] };
 const hubsOf = (t: Town) => Object.keys(HUBS).filter((h) => h !== t.city).sort((p, q) => span(townByName.get(p)!, t) - span(townByName.get(q)!, t)).slice(0, 2);
-function flightsFrom(city: string): string[] {
+export function flightsFrom(city: string): string[] {
   const t = townByName.get(city)!;
   const out = new Set<string>(HUBS[city] ?? []);
   if (!HUBS[city]) for (const h of hubsOf(t)) out.add(h);

@@ -1,6 +1,7 @@
 // La giornata (regole in shared/today.ts): mette in fila quello che gli altri sistemi sanno già, sceglie che cosa mostrarti
 // secondo come giochi, tiene i propositi e scrive il diario. Non aggiunge scadenze: le legge.
 import { SETS } from "../shared/slow.ts";
+import { GRADES, SETS as SKY_SETS } from "../shared/traffic.ts";
 import type { AgentDoc, Game } from "./game.ts";
 import { TRACKS } from "../shared/achievements.ts";
 import { KINDS, SATS, STATIONS } from "../shared/orbit.ts";
@@ -48,7 +49,7 @@ const EXACT = new Set(KEYS.filter((k) => !k.endsWith("*")));
 const PREFIX = KEYS.filter((k) => k.endsWith("*")).map((k) => k.slice(0, -1));
 const watched = (k: string) => EXACT.has(k) || PREFIX.some((p) => k.startsWith(p));
 
-export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "block" | "travel" | "orgs" | "sky" | "orbit" | "robot" | "numbers" | "slow">) {
+export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "block" | "travel" | "orgs" | "sky" | "orbit" | "robot" | "numbers" | "slow" | "traffic">) {
   const people = w.crowd.api;
   const state: State = { me: {}, ...(game.store.get<Partial<State>>("today", "state") ?? {}) };
   let dirty = false;
@@ -380,6 +381,23 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
         if (bet) add({ id: `med:${bet.at}`, area: "cielo", tone: "gusto", spot: "finestra", title: `Che tempo farà domani a ${bet.city}?`, text: "L'Ufficio ha già detto la sua. Si può fare meglio.", go: { view: "sky", tab: "previsioni" }, act: "Fai la previsione", score: 14 });
       }
     }
+    // il traffico: chi chiede aiuto, chi gira sopra casa, chi ha cambiato vernice
+    {
+      const q = opened(a, "traffic") ? w.traffic.view(a) : null;
+      if (q) {
+        const full = SKY_SETS.find((s) => !q.claimed.includes(s.id) && s.need.every((k) => q.keys.includes(k))), news = q.watch.find((x) => x.news), open = q.cases.find((x) => !x.verdict && x.until > now()), rare = q.blips.find((b) => !b.pid && b.q > 0.4 && b.known.length < 2 && !b.car), want = q.wants.find((x) => !x.done), known = q.blips.find((b) => (b.grade ?? 0) >= 4);
+        if (q.sos && !q.sos.done) add({ id: q.sos.id, area: "rotte", tone: "urgente", spot: "radio", title: "Qualcuno, lassù, chiede aiuto", text: `${q.sos.name || "Qualcuno"}: ${q.sos.why}`, go: { view: "traffic", tab: "schermo" }, act: "Rispondi", until: q.sos.until, score: 82 });
+        if (q.guard && !q.guard.hid) add({ id: `tfg:${q.guard.from}`, area: "rotte", tone: "urgente", spot: "finestra", title: "SENTINELLA punta verso casa tua", text: "C'è ancora qualche minuto per tirare le tende.", go: { view: "traffic", tab: "schermo" }, act: "Corri in soffitta", until: q.guard.until, score: 78 });
+        if (q.night?.ready) add({ id: `tfn:${q.night.until}`, area: "rotte", tone: "aperto", spot: "radio", title: "Il rotolo di carta è finito", text: "Il registratore ha scritto chi è passato, a modo suo.", go: { view: "traffic", tab: "quaderno" }, act: "Leggilo", score: 38 });
+        if (news) add({ id: `tfw:${news.pid}`, area: "rotte", tone: "aperto", spot: "radio", title: `Notizie di ${news.name}`, text: news.news!, go: { view: "traffic", tab: `quaderno:${news.pid}` }, act: "Apri la scheda", score: 34 });
+        if (full) add({ id: `tfs:${full.id}`, area: "rotte", tone: "aperto", spot: "radio", title: "Una serie di aerei è completa", text: `«${full.label}»: c'è un premio da ritirare.`, go: { view: "traffic", tab: "quaderno" }, act: "Ritiralo", score: 41 });
+        if (q.meet?.ready) add({ id: `tfm:${q.meet.week}`, area: "rotte", tone: "aperto", spot: "giornale", title: "Tre notti, due aziende, un paese piccolo", text: `${q.meet.a} e ${q.meet.b} si vedono a ${q.meet.town}. Non lo sa ancora nessuno.`, go: { view: "traffic", tab: "indagini" }, act: "Decidi", score: 47 });
+        if (open) add({ id: `tfc:${open.id}`, area: "rotte", tone: "aperto", spot: "radio", title: "Un fascicolo aperto in soffitta", text: `${open.name}: manca il timbro.`, go: { view: "traffic", tab: `indagini:${open.id}` }, act: "Riprendilo", until: open.until, score: 28 });
+        if (known) add({ id: `tfr:${known.bid}`, area: "rotte", tone: "invito", spot: "finestra", title: `Passa ${known.name || "un mezzo raro"}`, text: `Un incontro ${GRADES[known.grade!].label}. È sopra ${q.sky} adesso.`, go: { view: "traffic", tab: "finestra" }, act: "Vai alla finestra", score: 32 });
+        else if (rare) add({ id: `tfb:${rare.bid}`, area: "rotte", tone: "invito", spot: "radio", title: "Un segnale senza nome", text: "Passa adesso, e dice qualcosa. Fra poco è dietro l'orizzonte.", go: { view: "traffic", tab: "schermo" }, act: "Aggancialo", score: 21 });
+        if (want) add({ id: `tfq:${want.id}`, area: "rotte", tone: "gusto", spot: "telefono", title: `${want.who} cerca un aereo`, text: want.text, go: { view: "traffic", tab: "quaderno" }, act: "Guarda chi cerca", until: want.until, pay: want.pay, score: 16 });
+      }
+    }
     // le immagini: qualcuno ne rivuole una, qualcuno ha risposto, e quelle prese di notte
     {
       const q = opened(a, "slow") ? w.slow.view(a) : null;
@@ -670,8 +688,9 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
 
 const SPOT_IDS: SpotId[] = ["porta", "telefono", "terminale", "radio", "banco", "sughero", "valigia", "finestra", "letto", "borsone", "giornale", "diario"];
 /** Quale oggetto della stanza racconta ogni cosa, e perché vale la pena provarla. */
-const SPOT: Record<AreaId, SpotId> = { numeri: "radio", righe: "radio", cielo: "finestra", orbite: "radio", latta: "banco", rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", nomi: "valigia", misure: "giornale", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
+const SPOT: Record<AreaId, SpotId> = { numeri: "radio", righe: "radio", rotte: "finestra", cielo: "finestra", orbite: "radio", latta: "banco", rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", nomi: "valigia", misure: "giornale", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
 const TRY: Record<AreaId, string> = {
+  rotte: "Lassù ognuno dice come si chiama, e nessuno controlla. In soffitta c'è uno schermo tondo: basta accenderlo e guardare chi passa.",
   righe: "Quel fischio regolare, sulle onde corte, è una fotografia. Basta tenerla fra due staffe per mezzo minuto, e guardare chi c'è.",
   numeri: "Fra i seimila e i settemila kHz, di notte, qualcuno legge cinquanta cifre e saluta. Non si sa chi. Si può cominciare dal come.",
   latta: "Sotto il banco c'è una scatola: un barattolo, due forchette, otto pile. Montati nell'ordine giusto, dicono buongiorno.",

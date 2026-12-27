@@ -239,6 +239,12 @@ export function sfxBusOrNull() {
   return c && sfxBus ? { c, bus: sfxBus, t: c.currentTime + 0.005 } : null;
 }
 
+/** Il traffico ha un volume suo: i messaggi ticchettano di continuo, e qualcuno li vuole più piano del resto. */
+const TF_KEY = "aether.traffic.vol"; let tfVol = 0.8, tfBus: GainNode | null = null; try { const n = Number(localStorage.getItem(TF_KEY) ?? 0.8); if (Number.isFinite(n)) tfVol = Math.max(0, Math.min(1, n)); } catch { /* senza memoria vale il solito */ }
+export const trafficVol = () => tfVol;
+export function setTrafficVol(n: number) { tfVol = Math.max(0, Math.min(1, n)); try { localStorage.setItem(TF_KEY, String(tfVol)); } catch { /* vale finché la pagina è aperta */ } if (tfBus && ctx) tfBus.gain.setTargetAtTime(tfVol, ctx.currentTime, 0.03); }
+export function trafficBusOrNull() { const s = sfxBusOrNull(); if (!s || !tfVol) return null; if (!tfBus || tfBus.context !== s.c) (tfBus = s.c.createGain()), (tfBus.gain.value = tfVol), tfBus.connect(s.bus); return { c: s.c, bus: tfBus as AudioNode, t: s.t }; }
+
 /** Compatibilità: il vecchio bip. */
 export function blip(freq = 660, dur = 0.05, type: OscillatorType = "square", vol = 0.04) {
   const s = sfxBusOrNull();
@@ -416,6 +422,30 @@ export const sfx = {
     if (what === "fruscio") noise(s.bus, s.t, 0.2 + n * 0.3, 0.03 + n * 0.06, { type: "bandpass", freq: 1500 });
     if (what === "trovato") for (const [i, m] of [50, 57, 62, 65, 69, 74].entries()) fm(s.bus, midi(m), s.t + i * 0.13, 1.3, 0.045, { ratio: 1, index: 1.1, decay: 0.9, sustain: 0.2 });
     if (what === "chiave") for (const [i, m] of [69, 68, 69, 76, 74, 81].entries()) fm(s.bus, midi(m), s.t + i * 0.16, 0.9, 0.045, { ratio: 3.5, index: 0.7, decay: 0.6, sustain: 0.1 });
+  },
+  /** Il traffico: i messaggi che ticchettano, l'antenna, la matita, l'otturatore, il timbro. Il rombo di chi passa è in traffic-sound.ts. */
+  traffic: (what: "tasto" | "scala" | "eco" | "messaggio" | "preso" | "perso" | "foglio" | "spillo" | "scatto" | "fuoco" | "bene" | "male" | "timbro" | "serie" | "busta" | "gesso" | "aiuto" | "guardia" | "raro", n = 0) => {
+    const s = trafficBusOrNull();
+    if (!s) return;
+    if (what === "tasto") noise(s.bus, s.t, 0.012, 0.09, { type: "bandpass", freq: 1700 });
+    if (what === "scala") noise(s.bus, s.t, 0.02, 0.1, { type: "bandpass", freq: 900 + n * 300 }), tone(s.bus, 260 + n * 90, s.t, 0.07, 0.03, { type: "triangle" });
+    if (what === "eco") fm(s.bus, 740, s.t, 0.7, 0.045, { ratio: 1.41, index: 0.5, decay: 0.5, sustain: 0.05 });
+    if (what === "messaggio") for (let i = 0; i < 5; i += 1) if ((n >> i) & 1 || i % 2 === 0) noise(s.bus, s.t + i * 0.016, 0.007, 0.055, { type: "bandpass", freq: 2100 + (n % 5) * 420 });
+    if (what === "preso") tone(s.bus, midi(72 + [0, 2, 4, 7, 9][n % 5]!), s.t, 0.12, 0.05, { type: "triangle" }), noise(s.bus, s.t, 0.014, 0.08, { type: "highpass", freq: 3000 });
+    if (what === "perso") noise(s.bus, s.t, 0.08, 0.05, { type: "lowpass", freq: 700 });
+    if (what === "foglio") noise(s.bus, s.t, 0.15, 0.05, { type: "highpass", freq: 2000, sweepTo: 4600 });
+    if (what === "spillo") noise(s.bus, s.t, 0.018, 0.14, { type: "lowpass", freq: 1000 }), tone(s.bus, 1900, s.t, 0.04, 0.02, { type: "sine" });
+    if (what === "scatto") noise(s.bus, s.t, 0.02, 0.18, { type: "bandpass", freq: 1500 }), noise(s.bus, s.t + 0.07, 0.03, 0.13, { type: "bandpass", freq: 900 }), tone(s.bus, 220, s.t + 0.12, 0.22, 0.018, { type: "sawtooth", slideTo: 320 });
+    if (what === "fuoco") tone(s.bus, 1200 + n * 500, s.t, 0.03, 0.02, { type: "sine" });
+    if (what === "bene") for (const [i, m] of [67, 72, 76].entries()) fm(s.bus, midi(m), s.t + i * 0.09, 0.6, 0.05, { ratio: 2, index: 0.6, decay: 0.4, sustain: 0.15 });
+    if (what === "male") for (const [i, m] of [57, 50].entries()) tone(s.bus, midi(m), s.t + i * 0.18, 0.28, 0.05, { type: "triangle" });
+    if (what === "timbro") noise(s.bus, s.t, 0.05, 0.2, { type: "lowpass", freq: 420 }), noise(s.bus, s.t + 0.02, 0.03, 0.08, { type: "bandpass", freq: 1600 });
+    if (what === "serie") for (const [i, m] of [60, 64, 67, 72, 74, 79, 84].entries()) fm(s.bus, midi(m), s.t + i * 0.1, 1.1, 0.045, { ratio: 2, index: 0.9, decay: 0.8, sustain: 0.2 });
+    if (what === "busta") noise(s.bus, s.t, 0.2, 0.07, { type: "bandpass", freq: 1400, sweepTo: 2600 });
+    if (what === "gesso") for (let i = 0; i < 3; i += 1) noise(s.bus, s.t + i * 0.08, 0.05, 0.05, { type: "bandpass", freq: 3200 + i * 300 });
+    if (what === "aiuto") for (const [i, m] of [76, 71, 76, 71].entries()) tone(s.bus, midi(m), s.t + i * 0.16, 0.13, 0.05, { type: "square", filter: 1800 });
+    if (what === "guardia") for (let i = 0; i < 12; i += 1) noise(s.bus, s.t + i * 0.085, 0.05, 0.11, { type: "lowpass", freq: 260 + (i % 2) * 60 });
+    if (what === "raro") for (const [i, m] of [69, 73, 76, 81, 85].entries()) fm(s.bus, midi(m), s.t + i * 0.12, 1.2, 0.042, { ratio: 3, index: 0.5, decay: 0.9, sustain: 0.2 });
   },
   /** Le immagini a scansione lenta: manopola, tavolo di luce, puntine, forbici, la telecamera che si accende. Il canto delle righe è in slow-sound.ts. */
   slow: (what: "tasto" | "manopola" | "luce" | "foglio" | "puntina" | "filtro" | "camera" | "onda" | "bene" | "male" | "dritta" | "serie" | "busta" | "timbro", n = 0) => {

@@ -45,6 +45,8 @@ const OB = await import("../shared/orbit.ts");
 const RO = await import("../shared/robot.ts");
 const NU = await import("../shared/numbers.ts");
 const SL = await import("../shared/slow.ts");
+const TF = await import("../shared/traffic.ts");
+const LM = await import("../shared/lamps.ts");
 const RG = await import("../shared/ledger.ts");
 const FG = await import("../shared/van.ts");
 const LG = await import("../shared/loners.ts");
@@ -64,7 +66,7 @@ const { autoPlan } = await import("../shared/rooms.ts");
 const dir = tempDir("aether-fuzz-");
 const game = new Game(new Store(join(dir, "s.db")), { toast() {} });
 const world = installWorld(game, () => {});
-const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, ledger, sky, orbit, robot, numbers, slow: scans, away } = world;
+const { zones, bbs, orgs, stocks, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, ledger, sky, orbit, robot, numbers, slow: scans, traffic, away } = world;
 
 // ---- i nomi di azioni e comandi si leggono dal codice: un'azione nuova entra nella prova da sola
 const src = readdirSync("server").filter((f) => f.endsWith(".ts") && !["admin.ts", "main.ts", "world.ts"].includes(f)).map((f) => readFileSync(join("server", f), "utf8"));
@@ -74,7 +76,7 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["slow", "slow", "slow", "slow", "slow", "slow", "numbers", "numbers", "numbers", "numbers", "numbers", "numbers", "robot", "robot", "robot", "robot", "robot", "robot", "orbit", "orbit", "orbit", "orbit", "orbit", "sky", "sky", "sky", "sky", "ledger", "ledger", "ledger", "alias", "alias", "alias", "alias", "court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
+const mods = ["traffic", "traffic", "traffic", "traffic", "traffic", "traffic", "traffic", "slow", "slow", "slow", "slow", "slow", "slow", "numbers", "numbers", "numbers", "numbers", "numbers", "numbers", "robot", "robot", "robot", "robot", "robot", "robot", "orbit", "orbit", "orbit", "orbit", "orbit", "sky", "sky", "sky", "sky", "ledger", "ledger", "ledger", "alias", "alias", "alias", "alias", "court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -517,6 +519,18 @@ for (let i = 0; i < steps; i += 1) {
     p.pick = odd() || !n ? pick(nasty) : p.cmd === "rule" && n.ruleOpts.length ? pick(n.ruleOpts) : p.cmd === "hop" && n.hopOpts.length ? pick(n.hopOpts) : pick(NU.FATE_IDS), p.name = odd() ? pick(nasty) : `La voce ${Math.floor(rnd() * 99)}`;
     p.day = odd() ? pick(nasty) : u + Math.floor(rnd() * 8), p.turn = odd() ? pick(nasty) : Math.floor(rnd() * 72), p.khz = odd() ? pick(nasty) : 3000 + Math.floor(rnd() * 3000) * 5, p.way = odd() ? pick(nasty) : pick(NU.WAY_IDS);
     p.ans = odd() ? pick(nasty) : pick([Math.floor(rnd() * 10), "12345678901234567890", [2, 0, 1, 3, 4], "somma"]);
+  }
+  if (act === "traffic" && rnd() < 0.95) {
+    const odd = () => rnd() < 0.05, dev = (q: Record<string, unknown>) => game.act(a.id, "traffic", { cmd: "dev", ...q });
+    if (rnd() < 0.12) dev({ all: true, seen: rnd() < 0.5, near: 3, credits: 5000, rested: true, count: 8 }); if (rnd() < 0.06) dev({ odd: pick(["muto", "falso", "copia", "spia", "guasto"]), guard: rnd() < 0.3, keys: rnd() < 0.2, night: rnd() < 0.3, arc: rnd() < 0.1, photos: 4 });
+    const v = traffic.view(a), b = v.blips.length ? pick(v.blips) : null, x = v.cases.length ? pick(v.cases) : null, l = v.sights.length ? pick(v.sights) : null;
+    p.cmd = pick(["view", "book", "sky", "buy", "look", "tune", "tune", "hook", "hook", "window", "window", "name", "name", "shoot", "shoot", "keep", "drop", "sell", "watch", "watch", "read", "list", "open", "open", "ask", "ask", "ask", "answer", "answer", "answer", "verdict", "verdict", "fate", "close", "sight", "sight", "probe", "probe", "probe", "cause", "cause", "tell", "tie", "reply", "rent", "unrent", "lend", "leave", "paper", "help", "help", "hide", "support", "deal", "claim"]);
+    p.bid = odd() || !b ? pick([...nasty, "pista", "vigilia", "accanto"]) : b.bid, p.pid = odd() || !b ? pick(nasty) : `${b.pid ?? ""}`, p.city = odd() ? pick(nasty) : pick(v.skies);
+    p.id = odd() ? pick(nasty) : p.cmd === "buy" ? pick(TF.GEAR_IDS) : p.cmd === "claim" ? pick(TF.SETS).id : ["keep", "drop", "sell"].includes(String(p.cmd)) ? (v.photos.length ? pick(v.photos).id : "x") : ["sight", "probe", "cause", "tell"].includes(String(p.cmd)) ? l?.id ?? "x" : ["rent", "unrent"].includes(String(p.cmd)) ? (v.roofs.length ? pick(v.roofs).id : "x") : x?.id ?? "x";
+    p.hand = odd() ? pick(nasty) : Array.from({ length: odd() ? 7 : TF.STEPS }, () => rnd() * 2 - 1), p.picks = odd() ? pick(nasty) : Array.from({ length: odd() ? 7 : TF.STEPS }, () => Math.floor(rnd() * 4) - 1), p.model = odd() ? pick(nasty) : pick(TF.MODELS).id, p.off = odd() ? pick(nasty) : rnd() * 2 - 1, p.sharp = odd() ? pick(nasty) : rnd();
+    p.read = odd() ? pick(nasty) : x?.can.length ? pick(x.can) : pick(TF.READ_IDS), p.v = odd() ? pick(nasty) : pick(TF.VERDICT_IDS), p.t = odd() ? pick(nasty) : pick(LM.TEST_IDS), p.c = odd() ? pick(nasty) : pick([...LM.CAUSE_IDS, "boh"]), p.f = odd() ? pick(nasty) : p.cmd === "tell" ? pick(LM.TELL_IDS) : pick(TF.FATE_IDS), p.how = odd() ? pick(nasty) : pick(["usa", "vendi"]), p.jam = rnd() < 0.2;
+    const e = v.echoes.length ? pick(v.echoes) : null; p.x = odd() ? pick(nasty) : p.cmd === "tie" ? pick(["a", 0, 1, "x"]) : p.cmd === "open" ? (rnd() < 0.4 && e ? e.x : undefined) : rnd() * 400 - 200, p.y = odd() ? pick(nasty) : p.cmd === "open" ? e?.y : rnd() * 400 - 200, p.k = pick([...nasty, 0, 1, 2]);
+    p.value = odd() ? pick(nasty) : v.sos?.now ? pick(v.sos.now.opts).id : pick(["si", "no", "uno", "due", "spia"]); if (p.model === "__proto__") p.model = "x";
   }
   if (act === "slow" && rnd() < 0.95) {
     const odd = () => rnd() < 0.05, dev = (q: Record<string, unknown>) => game.act(a.id, "slow", { cmd: "view", dev: true, ...q });
