@@ -358,6 +358,17 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Salvataggi e conti (0.62.1)
+
+- **Una transazione per tutto il mondo.** `saveWorld` (`server/world.ts`) raccoglie le scritture di tutti i moduli e di `Game.flush`, e `Store.transaction` le manda su disco insieme. Le transazioni si annidano: un modulo che si rompe butta solo le proprie. Se protesta il disco, le scritture restano in memoria (`pending`) e ci riprova il salvataggio dopo.
+- **Un modulo nuovo** segna `dirty = false` dopo `store.put`, mai prima.
+- **Denaro in transito** (`Game.adoptPending`, ogni 30 s): un movimento senza operazione viva e senza indagine ne apre una, come se chi l'ha mosso avesse staccato in quel momento.
+- **Sfide**: quelle aperte stanno in `meta.duels`; all'avvio le poste tornano indietro.
+- **`earned`**: i moduli segnano quello che pagano, `Game.act` aggiunge solo quello che manca. In Borsa conta il guadagno, non il capitale che torna.
+- **Borsa**: margine su tutti gli scoperti (50%), avviso sotto il 35%, chiusura d'ufficio sotto il 20%.
+- **Lega della latta**: `past` tiene i punti delle ultime 30 settimane di ciascuno, così una settimana chiusa non cambia più.
+- Prova: `scripts/smoke-integrity.ts` (errori del disco, riavvii, storni, settimane, archivi pieni).
+
 ## Penombra (0.62.0)
 
 Il mondo ha un'atmosfera più profonda. Chi la vuole più leggera la sceglie in «Feed», alla voce «Atmosfera»: «piena» o «lieve». Regole: niente sangue, niente spaventi improvvisi, niente notifiche, niente che esca dal gioco o usi dati veri di chi gioca, e niente che tocchi crediti già guadagnati, album o quaderni. Il resto non si racconta qui.
@@ -1267,7 +1278,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 27 dicembre 2026 (0.62.0).
+Aggiornato al 27 dicembre 2026 (0.62.1).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

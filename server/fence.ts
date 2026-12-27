@@ -61,8 +61,8 @@ export function installFence(game: Game) {
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       game.store.put("fence", "state", state);
+      dirty = false;
     },
   };
 }

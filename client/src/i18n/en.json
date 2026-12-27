@@ -2670,6 +2670,7 @@
   "Allevatore": "Breeder",
   "Allo scadere la Guardia del Reticolo segue i log dal nodo fino a un gateway. Se hai lasciato righe, o un relay le conserva ancora, hai questo tempo per tornare a cancellarle.": "When time runs out, the Lattice Guard follows the logs from the node to a gateway. If you left lines behind, or a relay still holds them, you have this long to go back and wipe them.",
   "Allo scoperto": "Step out",
+  "allo scoperto (serve in conto metà del controvalore di tutti i tuoi scoperti; se scende sotto un quinto, li chiude il banco). Si tratta solo quando in quella sede è orario d'ufficio: le notizie della notte si scontano all'apertura.": "short (you need half the value in your account, counting all your shorts; if it drops below a fifth, the house closes them). Trading only happens when it's office hours at that exchange: overnight news gets priced in at the open.",
   "allo scoperto (serve in conto metà del controvalore). Si tratta solo quando in quella sede è orario d'ufficio: le notizie della notte si scontano all'apertura.": "short (you need half the value in your account). Trading only happens when it's office hours at that exchange: overnight news gets priced in at the open.",
   "allo spogliatoio": "to the locker room",
   "Allo sportello ti danno il fascicolo sbagliato, e dentro c'è quello giusto.": "At the counter they give you the wrong file, and the right one is inside it.",
@@ -3185,6 +3186,7 @@
   "Archivio Mobile": "Mobile Archive",
   "Archivio parallelo": "Parallel archive",
   "archivio pieno": "archive full",
+  "archivio pieno: libera spazio prima di ritirarlo": "archive full: free some space before withdrawing it",
   "Archivio riservato": "Restricted archive",
   "Archivio studenti": "Student Records",
   "Archivio vuoto: i file si copiano dai nodi, o si comprano qui.": "Archive empty: copy files from nodes, or buy them here.",
@@ -6775,6 +6777,7 @@
   "contratto dell'altra cellula": "the other cell's contract",
   "contratto non disponibile": "contract not available",
   "contratto personale altrui": "someone else's personal contract",
+  "contratto scaduto": "contract expired",
   "Contribuisci a far traslocare un'organizzazione.": "Help force an organization to relocate.",
   "Contribuisci a una città conquistata dalla tua crew.": "Contribute to a city taken by your crew.",
   "Contribuisci a uno scandalo della Guardia del Reticolo.": "Contribute to a Lattice Guard scandal.",
@@ -12666,6 +12669,7 @@
   "Il mare torna al suo posto": "The sea goes back where it belongs",
   "il mare, con dentro tutti": "the sea, with everybody in it",
   "Il mare, e poi noi": "The sea, and then us",
+  "Il margine si assottiglia": "Your margin is wearing thin",
   "Il martedì del caffè": "Coffee Tuesday",
   "Il martedì delle patch": "Patch Tuesday",
   "Il martedì dopo ci vanno in tre.": "The following Tuesday there are three of them.",
@@ -13635,6 +13639,7 @@
   "Il tuo cappotto è ancora qui": "Your Coat Is Still Here",
   "Il tuo caso": "Your case",
   "Il tuo conto": "Your account",
+  "Il tuo conto ha un numero nuovo": "Your account has a new number",
   "Il tuo davanzale è vuoto. Una foto dal rullino ci sta bene.": "Your windowsill is empty. A photo from the roll would look good there.",
   "il tuo gateway": "your gateway",
   "Il tuo gateway": "Your gateway",
@@ -14376,6 +14381,7 @@
   "Interrogo elettrodomestici": "I interrogate appliances",
   "Interrogo nuvole": "I interrogate clouds",
   "Interrompi la trasmissione": "Interrupt the broadcast",
+  "interrotta da un riavvio": "interrupted by a restart",
   "Interrotto": "Broken",
   "interruttore": "switch",
   "Interruttore": "Light Switch",
@@ -18937,6 +18943,7 @@
   "Nessuno in casa. Un frigorifero che ronza.": "Nobody home. A fridge humming.",
   "Nessuno in linea. Goditelo.": "No one on the line. Enjoy it.",
   "Nessuno l'aveva mai scritta": "Nobody had ever written it down",
+  "Nessuno l'ha comprato in tempo, e nel tuo archivio non c'è posto: l'annuncio resta aperto allo stesso prezzo. Per ritirarlo, libera spazio.": "Nobody bought it in time, and there's no room in your archive: the listing stays open at the same price. To withdraw it, free some space.",
   "Nessuno l'ha comprato in tempo: il file è tornato nel tuo archivio.": "Nobody bought it in time: the file is back in your archive.",
   "Nessuno l'ha toccata": "Nobody touched it",
   "Nessuno le fa così.": "Nobody takes them like that.",
@@ -23135,6 +23142,7 @@
   "questo pezzo esiste solo per un altro modello": "that part only exists for another model",
   "questo pezzo sta solo sul suo modello": "that part only fits its own model",
   "Questo potrebbe servire": "This Could Come in Handy",
+  "questo serve per accenderlo: è l'unico che hai per quel posto": "you need this to switch it on: it's the only one you have for that slot",
   "questo si fa solo con la propria voce": "you can only do this in your own voice",
   "Questo si prende a stomaco pieno. E a schermo spento.": "Take this on a full stomach. And with the screen off.",
   "questo si prova con la mano e l'orecchio": "test this one by hand and by ear",
@@ -23854,6 +23862,7 @@
   "Ricomponi un'immagine arrivata a pezzi.": "Piece together a picture that arrived in bits.",
   "Ricomponi una fotografia dall'alto": "Put a photograph from above back together",
   "Ricomponi una fotografia dall'alto.": "Put a photograph from above back together.",
+  "riconnessione in corso: un momento": "reconnecting: just a moment",
   "riconosce": "recognize",
   "Riconosce chi insiste": "Recognizes persistent callers",
   "riconoscere chi passa": "recognizing passersby",
@@ -24935,6 +24944,7 @@
   "Scontrino": "Receipt",
   "Scontrino della sartoria": "Receipt from the Tailor",
   "scoperta e licenziata: calore +15": "caught and fired: heat +15",
+  "Scoperti chiusi dal banco": "Shorts closed by the house",
   "scoperto": "short",
   "Scoperto": "Short",
   "Scoperto di chi parlano i numeri.": "Found out who the numbers are about.",
@@ -32182,6 +32192,10 @@
    "Report on {0}. Sender: Box 19.\nComes back: almost certain.\nLooks left first: very likely.\nReads things twice: likely.\nTalks to the robot when nobody seems to be around: almost certain.\nClosed the door: even odds.\nNobody else was in: unlikely.\nWill notice: unlikely."
   ],
   [
+   "Commissione {0}% a ordine. Al massimo {1} titoli per società, {2} allo scoperto (serve in conto metà del controvalore di tutti i tuoi scoperti; se scende sotto un quinto, li chiude il banco). Si tratta solo quando in quella sede è orario d'ufficio: le notizie della notte si scontano all'apertura.",
+   "Fee {0}% per order. At most {1} shares per company, {2} short (you need half the value in your account, counting all your shorts; if it drops below a fifth, the house closes them). Trading only happens when it's office hours at that exchange: overnight news gets priced in at the open."
+  ],
+  [
    "Anche quando portano doni. {0} vuole un cavallo di Troia in circolazione: assemblane uno, chiama un BBS e caricalo in area file travestito da programma pirata. Poi, per non dare nell'occhio, impiantane una copia anche in un sistema qualunque.",
    "Even when they bring gifts. {0} wants a Trojan horse in circulation: assemble one, dial a BBS and upload it to the file area disguised as a pirated program. Then, to avoid drawing attention, plant a copy in some random system too."
   ],
@@ -32830,6 +32844,10 @@
    "The van's odometer has gone up by nineteen. It was last parked at {0}. The seat is adjusted for you."
   ],
   [
+   "I tuoi scoperti valgono {0} e il conto li copre appena. Versa crediti o ricopri qualcosa: sotto {1} li chiude il banco.",
+   "Your shorts are worth {0} and your account barely covers them. Add credits or buy some back: below {1} the house closes them."
+  ],
+  [
    "Ricerca comune: era a {0}, e l'avevi detto. Era un ripetitore montato al contrario: rimandava a ognuno la propria voce.",
    "Everybody's search: it was in {0}, and you'd said so. It was a repeater fitted the wrong way round: it sent everyone their own voice back."
   ],
@@ -33016,6 +33034,10 @@
   [
    "Da oggi il tuo nominativo è {0}. Usalo quando trasmetti, saluta sempre alla fine, e non disturbare chi ascolta.",
    "From today your call sign is {0}. Use it when you transmit, always say goodbye at the end, and don't disturb the people listening."
+  ],
+  [
+   "Per un errore di sportello due conti avevano lo stesso numero. Da oggi il tuo è {0}: i soldi non si sono mossi.",
+   "Because of a clerical error two accounts had the same number. From today yours is {0}: the money hasn't moved."
   ],
   [
    "Un BBS di {0} supera i mille utenti. Il sysop: «Ho dovuto mettere una seconda linea. Mia madre non è contenta».",
@@ -34040,6 +34062,10 @@
   [
    "Paziente: {0}. Braccio destro ingessato fino alla spalla. Da tenere fermo per {1} giorni.",
    "Patient: {0}. Right arm in a cast up to the shoulder. Keep still for {1} days."
+  ],
+  [
+   "per vendere allo scoperto servono {0} di margine in conto, contando tutti i tuoi scoperti",
+   "short selling needs {0} of margin in your account, counting all your shorts"
   ],
   [
    "Si comincia da qui: {0} punti di attività in sette giorni. Il pennino ha preso le misure.",
@@ -35452,6 +35478,10 @@
   [
    "I sotterranei di {0} sono allagati da un mese, e dentro c'era l'archivio.",
    "The basements at {0} have been flooded for a month, and the archive was down there."
+  ],
+  [
+   "Il conto non bastava più a coprirli. Ricomprati al prezzo di adesso: {0}.",
+   "Your account no longer covered them. Bought back at the current price: {0}."
   ],
   [
    "Mia madre ha chiamato alle {0}. Ha detto che ho la voce di chi non dorme.",
@@ -47311,7 +47341,7 @@
   ],
   [
    "Sfida {0}: posta restituita",
-   "Challenge {0}: stake returned"
+   "Duel {0}: stake returned"
   ],
   [
    "si sta ricaricando: {0} min",

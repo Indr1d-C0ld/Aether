@@ -406,10 +406,10 @@ export function installBlock(game: Game, crowd: ReturnType<typeof installCrowd>,
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       for (const m of [state.own, state.use, state.look, state.today, state.seen]) for (const id of Object.keys(m)) if (!game.agents.has(id)) delete (m as Record<string, unknown>)[id];
       state.loans = state.loans.filter((l) => game.agents.has(l.id));
       game.store.put("block", "state", state);
+      dirty = false;
     },
     /** Per le prove. */
     state, tenants, workOf, tally, week, rooms, towns: TOWNS,

@@ -799,9 +799,9 @@ export function installTravel(game: Game, crowd: ReturnType<typeof installCrowd>
     tick,
     save() {
       if (!dirty) return;
-      dirty = false;
       for (const m of [state.at, state.trip, state.came, state.today, state.job, state.level, state.album, state.used, state.book]) for (const id of Object.keys(m)) if (!game.agents.has(id)) delete (m as Record<string, unknown>)[id];
       game.store.put("travel", "state", state);
+      dirty = false;
     },
     /** Per le prove. */
     state, deps: DEPS, route, at,

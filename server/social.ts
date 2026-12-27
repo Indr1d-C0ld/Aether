@@ -33,6 +33,8 @@ export function installSocial(game: Game) {
   const crewOfAgent = (a: AgentDoc) => Object.values(crews()).find((c) => c.members.includes(a.id)) ?? null;
   const save = () => game.touch("meta", "world");
   const ping = (...ids: string[]) => ids.forEach((id) => game.dirty.add(id));
+  /** Le poste sono già uscite dai conti: le sfide aperte si salvano col mondo, così un riavvio le restituisce. */
+  const keepDuels = () => { game.meta.duels = [...duels.values()]; save(); };
   const say = (id: string, text: string, tone: "ok" | "warn" | "bad" | "info" = "info") => game.out.toast(id, text, tone);
 
   game.crewOf = (a) => crewOfAgent(a)?.tag ?? null;
@@ -251,6 +253,7 @@ export function installSocial(game: Game) {
       game.touch("agent", a.id);
       const d: Duel = { id: uid("du"), a: a.id, b: t.id, stake: n, state: "offered", nodeId: null, expiresAt: now() + 3 * 60_000 };
       duels.set(d.id, d);
+      keepDuels();
       say(t.id, `${a.handle} ti sfida: ${fmtCr(n)} a testa, vince chi buca per primo. Accetti?`, "warn");
       game.mail(t, "SFIDA", `${a.handle} ti sfida`, `Posta: ${fmtCr(n)} a testa. Un bersaglio a sorte, uguale per tutti e due: vince chi ottiene per primo l'accesso admin, entro 10 minuti.\nHai 3 minuti per accettare (scheda Crew e sfide, o su IRC «/accetta»).`);
       ping(a.id, t.id);
@@ -271,6 +274,7 @@ export function installSocial(game: Game) {
       d.state = "live";
       d.nodeId = node.id;
       d.expiresAt = now() + 10 * 60_000;
+      keepDuels();
       game.touch("agent", a.id);
       for (const p of [a, foe]) {
         game.reveal(p, node.id);
@@ -289,16 +293,20 @@ export function installSocial(game: Game) {
   };
   function refund(d: Duel, why: string) {
     duels.delete(d.id);
+    keepDuels();
     const a = game.agents.get(d.a);
     const b = game.agents.get(d.b);
     if (a) (a.credits += d.stake), game.touch("agent", a.id), say(a.id, `Sfida ${why}: posta restituita`, "info");
     if (b && d.state === "live") (b.credits += d.stake), game.touch("agent", b.id), say(b.id, `Sfida ${why}: posta restituita`, "info");
     ping(d.a, d.b);
   }
+  // quelle rimaste aperte quando il server si è spento: ognuno riprende la sua posta
+  for (const d of game.meta.duels ?? []) refund(d, "interrotta da un riavvio");
   game.onAdmin = (agent, target) => {
     const d = [...duels.values()].find((x) => x.state === "live" && x.nodeId === target.id && (x.a === agent.id || x.b === agent.id));
     if (!d) return;
     duels.delete(d.id);
+    keepDuels();
     const loser = game.agents.get(d.a === agent.id ? d.b : d.a);
     const pot = Math.round(d.stake * 2 * 0.95);
     agent.credits += pot;

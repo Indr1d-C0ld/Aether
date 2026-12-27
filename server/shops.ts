@@ -517,10 +517,10 @@ export function installShops(game: Game, crowd: ReturnType<typeof installCrowd>)
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       for (const m of [state.today, state.bag, state.gave, state.kinds, state.best, state.tops, state.beat, state.told]) for (const id of Object.keys(m)) if (!game.agents.has(id)) delete (m as Record<string, unknown>)[id];
       for (const l of Object.values(state.gave)) for (const [k, at] of Object.entries(l)) if (at < now() - 2 * DAY) delete l[k];
       game.store.put("shops", "state", state);
+      dirty = false;
     },
     /** Per le prove. */
     state, inside, weekBest, frequent, scoreOf, home,

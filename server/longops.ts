@@ -204,8 +204,8 @@ export function installLongOps(game: Game, orgs: Orgs, zones: Zones, citizens: C
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       game.store.put("longops", "state", state);
+      dirty = false;
     },
   };
 }

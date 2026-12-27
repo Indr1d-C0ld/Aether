@@ -1197,9 +1197,9 @@ export function installCrowd(game: Game, orgs: Orgs) {
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       for (const m of [state.know, state.went, state.line, state.handAt, state.tips, state.nudge]) for (const id of Object.keys(m)) if (!game.agents.has(id)) delete (m as Record<string, unknown>)[id];
       game.store.put("crowd", "state", state);
+      dirty = false;
     },
     /** Quello che serve alle stanze dei mestieri (server/places.ts). */
     api: {

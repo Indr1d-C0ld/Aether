@@ -884,8 +884,8 @@ export function installBbs(game: Game) {
 
   function save() {
     if (!dirty) return;
-    dirty = false;
     game.store.put("bbs", "state", state);
+    dirty = false;
   }
   const api = {
     adminAct,

@@ -129,8 +129,8 @@ export function installStartups(game: Game, orgs: Orgs, citizens: Citizens) {
     found,
     save() {
       if (!dirty) return;
-      dirty = false;
       game.store.put("startups", "state", state);
+      dirty = false;
     },
   };
 }

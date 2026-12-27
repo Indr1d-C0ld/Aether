@@ -153,8 +153,8 @@ export function installDomino(game: Game, orgs: Orgs) {
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       game.store.put("domino", "state", state);
+      dirty = false;
     },
   };
 }

@@ -795,12 +795,12 @@ export function installPlaces(game: Game, { orgs, zones, stocks, crowd }: Deps) 
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       for (const m of [state.odd, state.paid, state.finds, state.seen]) for (const id of Object.keys(m)) if (!game.agents.has(id)) delete (m as Record<string, unknown>)[id];
       // delle letture vecchie non serve ricordarsi
       const w = week();
       for (const [id, l] of Object.entries(state.finds)) state.finds[id] = l.filter((k) => Number(k.split(":").at(-1)) >= w - 1);
       game.store.put("places", "state", state);
+      dirty = false;
     },
     state,
     moodOf,

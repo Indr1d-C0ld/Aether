@@ -757,9 +757,9 @@ export function installCalls(game: Game, w: { crowd: ReturnType<typeof installCr
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       for (const id of Object.keys(state.me)) if (!game.agents.has(id)) delete state.me[id];
       game.store.put("calls", "state", state);
+      dirty = false;
     },
     state, view, pickup,
     /** Che cosa fa oggi una persona, visto da un'altra parte (server/van.ts). */

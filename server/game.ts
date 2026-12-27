@@ -376,6 +376,8 @@ type Meta = {
   totals?: Record<string, number>; // contatori globali dei giocatori (non NPC)
   daily?: Record<string, Record<string, number>>; // gli stessi, giorno per giorno (ultimi 60)
   audit?: AuditRow[];
+  /** Le sfide aperte, con la posta già versata (server/social.ts). */
+  duels?: { id: string; a: string; b: string; stake: number; state: "offered" | "live"; nodeId: string | null; expiresAt: number }[];
   ipBans?: IpBan[];
 };
 
@@ -383,6 +385,8 @@ type Meta = {
 const ALL_SEEDS: SeedNode[] = [...SEED_NODES, ...WORLD.nodes];
 
 const now = () => Date.now();
+/** Azioni che restituiscono crediti già tuoi (la Borsa segna da sé il guadagno vero): non sono un guadagno. */
+const GIVEN_BACK = new Set(["stock", "duelDecline", "cancelBounty"]);
 const uid = (p: string) => `${p}_${randomBytes(5).toString("hex")}`;
 const pick = <T>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)]!;
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
@@ -505,6 +509,7 @@ export class Game {
       a.lastSiphonAt ??= 0;
       this.ensureGateway(a);
     }
+    this.splitAccounts();
     this.fillBoard();
   }
 
@@ -617,6 +622,28 @@ export class Game {
   // ============================================================ PROFONDITÀ
   // Popolazione e archivi, banca, bottino, giustizia, fama, War Dialer, contratti nuovi.
 
+  /** Un numero di conto che non ha nessun altro. */
+  freshAccount(): string {
+    const used = new Set([...this.agents.values()].map((a) => a.account));
+    for (;;) {
+      const no = `00-${100000 + Math.floor(Math.random() * 900000)}`;
+      if (!used.has(no)) return no;
+    }
+  }
+
+  /** Due agenti con lo stesso conto (possibile nei mondi di prima): lo tiene chi c'era da più tempo, l'altro ne riceve uno nuovo. */
+  splitAccounts() {
+    const used = new Set<string>();
+    for (const a of [...this.agents.values()].sort((x, y) => (x.createdAt ?? 0) - (y.createdAt ?? 0))) {
+      if (used.has(a.account)) {
+        a.account = this.freshAccount();
+        this.touch("agent", a.id);
+        if (!a.npc) this.mail(a, "BANCA", "Il tuo conto ha un numero nuovo", `Per un errore di sportello due conti avevano lo stesso numero. Da oggi il tuo è ${a.account}: i soldi non si sono mossi.`);
+      }
+      used.add(a.account);
+    }
+  }
+
   depthBlank() {
     return {
       chips: [] as Item[],
@@ -627,7 +654,7 @@ export class Game {
       jailUntil: 0,
       feats: [] as string[],
       counters: {} as Record<string, number>,
-      account: `00-${100000 + Math.floor(Math.random() * 900000)}`,
+      account: this.freshAccount(),
       pending: [] as Agent["pending"],
       scanUntil: 0,
       discovered: [] as string[],
@@ -873,6 +900,28 @@ export class Game {
     }
   }
 
+  /**
+   * Denaro in transito rimasto senza indagine: l'operazione che l'ha mosso viveva solo in memoria (un riavvio) o è stata chiusa
+   * dall'amministrazione. L'indagine si apre adesso, come se chi l'ha mosso avesse staccato in quel momento.
+   */
+  adoptPending() {
+    const live = new Set([...this.ops.values()].map((o) => o.id));
+    for (const a of this.agents.values())
+      for (const p of [...a.pending]) {
+        if (live.has(p.opId) || !a.pending.includes(p)) continue;
+        const inc = this.incidents.get(p.opId);
+        if (inc && !inc.resolved) {
+          if (!p.clearAt) (p.clearAt = inc.sweepAt), this.touch("agent", a.id);
+          continue;
+        }
+        const led = this.node(p.bankId)?.ledger?.find((l) => l.id === p.ledgerId);
+        if (led?.reversed) (a.pending = a.pending.filter((x) => x !== p)), this.touch("agent", a.id);
+        else if (inc || !led) this.settlePending(p.opId);
+        else this.registerIncident({ id: p.opId, agentId: led.actorId, nodeId: p.bankId, touched: true, grave: true }), this.touch("agent", a.id);
+        this.dirty.add(a.id);
+      }
+  }
+
   reverseTransfer(agent: Agent, ledgerId: string) {
     const { op, target } = this.requireOpSafe(agent);
     if (!op || !target) return { ok: false, error: "non sei collegato" };
@@ -888,8 +937,10 @@ export class Game {
       const src = target.accounts?.find((x) => x.number === led.from);
       if (src) src.balance += led.amount;
       const dest = this.findAccount(led.to);
-      if (dest) dest.acct.balance = Math.max(0, dest.acct.balance - led.amount);
-      else if (pend) {
+      if (dest) {
+        dest.acct.balance = Math.max(0, dest.acct.balance - led.amount);
+        this.touch("node", dest.node.id);
+      } else if (pend) {
         pend.credits = Math.max(0, pend.credits - led.amount);
         this.touch("agent", pend.id);
         if (!pend.npc) this.mail(pend, target.org, "Storno forzoso", `${fmtCr(led.amount)} sono stati ripresi dal tuo conto: il bonifico è stato riconosciuto come frode.`);
@@ -3286,13 +3337,14 @@ export class Game {
     // eventi di mondo
     if (t - this.meta.lastDecay > 30_000) {
       this.meta.lastDecay = t;
+      this.adoptPending();
       for (const a of this.agents.values()) {
         if (a.heat > 0 && this.num("heatDecay") > 0) {
           a.heat = Math.max(0, a.heat - this.num("heatDecay"));
           this.touch("agent", a.id);
         }
         // la fama sbiadisce: circa l'1% l'ora, se non la alimenti
-        if (a.fame > 25) a.fame *= 0.99992;
+        if (a.fame > 25) (a.fame *= 0.99992), this.touch("agent", a.id);
         // i carichi corrotti si buttano da soli
         const live = a.storage.filter((st) => !st.expiresAt || st.expiresAt > t - 60_000);
         if (live.length !== a.storage.length) {
@@ -3360,6 +3412,14 @@ export class Game {
     }
     for (const l of [...this.listings.values()]) {
       if (l.expiresAt > t) continue;
+      const owner = this.agents.get(l.sellerId);
+      if (owner && !owner.npc && !this.fits(owner, l.file)) {
+        // non c'è dove rimetterlo: l'annuncio resta aperto, invece di sfondare l'archivio
+        l.expiresAt = t + LISTING_HOURS * 3600_000;
+        this.touch("listing", l.id);
+        this.mail(owner, "MERCATO NERO", `Invenduto: ${l.file.name}`, "Nessuno l'ha comprato in tempo, e nel tuo archivio non c'è posto: l'annuncio resta aperto allo stesso prezzo. Per ritirarlo, libera spazio.");
+        continue;
+      }
       this.listings.delete(l.id);
       this.touch("listing", l.id);
       const seller = this.agents.get(l.sellerId);
@@ -3469,6 +3529,7 @@ export class Game {
     }
     if (this.banned(agent)) return { ok: false, error: "account sospeso" };
     const before = agent.credits;
+    const earnedBefore = agent.counters.earned ?? 0;
     const opBefore = this.ops.get(agent.id);
     const nodeBefore = opBefore ? this.node(opBefore.chain.at(-1)!) : null;
     p = cleanParams(p);
@@ -3492,7 +3553,9 @@ export class Game {
       }
       if (a === "transfer" && String(p.to ?? "") === agent.account) this.bump(agent, "stolen", Math.max(0, Math.round(Number(p.amount) || 0)));
       const delta = agent.credits - before;
-      if (delta > 0) this.bump(agent, "earned", delta);
+      // molti sistemi segnano da sé quello che pagano: qui si aggiunge solo quello che manca, mai due volte lo stesso credito
+      const missing = delta - ((agent.counters.earned ?? 0) - earnedBefore);
+      if (missing > 0 && !GIVEN_BACK.has(a)) this.bump(agent, "earned", missing);
       if (delta < 0 && (a === "buyTool" || a === "buyHw")) this.bump(agent, "spent", -delta);
       this.achieveSelf(agent);
       this.margin?.(agent, a, p, r);
@@ -4727,6 +4790,7 @@ export class Game {
   take(agent: Agent, missionId: string) {
     const m = this.missions.get(missionId);
     if (!m || m.status !== "open") return { ok: false, error: "contratto non disponibile" };
+    if (m.expiresAt <= now()) return { ok: false, error: "contratto scaduto" };
     if (m.faction !== agent.faction) return { ok: false, error: "contratto dell'altra cellula" };
     if (m.ownerId && m.ownerId !== agent.id) return { ok: false, error: "contratto personale altrui" };
     if (agent.xp < m.minXp) return { ok: false, error: `serve rango più alto (${m.minXp} XP)` };
@@ -4767,6 +4831,7 @@ export class Game {
   deliver(agent: Agent, missionId: string, answer: string | null) {
     const m = this.missions.get(missionId);
     if (!m || m.takenBy !== agent.id || m.status !== "taken") return { ok: false, error: "non è un tuo contratto aperto" };
+    if (m.expiresAt <= now()) return { ok: false, error: "contratto scaduto" };
     const node = this.node(m.nodeId);
     if (!node) return { ok: false, error: "nodo scomparso" };
     const op = this.ops.get(agent.id);
@@ -5065,9 +5130,15 @@ export class Game {
     return { ok: true, note: `${st.name} in vendita a ${fmtCr(l.price)}` };
   }
 
+  /** C'è posto in archivio per quel file? */
+  fits(agent: Agent, file: StoredFile) {
+    return agent.storage.reduce((n, x) => n + x.size, 0) + file.size <= this.storageMax(agent);
+  }
+
   unlist(agent: Agent, id: string) {
     const l = this.listings.get(id);
     if (!l || l.sellerId !== agent.id) return { ok: false, error: "annuncio non tuo" };
+    if (!this.fits(agent, l.file)) return { ok: false, error: "archivio pieno: libera spazio prima di ritirarlo" };
     this.listings.delete(id);
     this.touch("listing", id);
     agent.storage.push(l.file);

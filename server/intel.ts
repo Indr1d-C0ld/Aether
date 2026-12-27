@@ -470,8 +470,8 @@ export function installIntel(game: Game, orgs: Orgs, citizens: Citizens) {
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       game.store.put("intel", "state", state);
+      dirty = false;
     },
   };
 }

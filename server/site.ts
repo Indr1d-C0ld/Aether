@@ -916,7 +916,6 @@ export function installSite(game: Game, orgs: ReturnType<typeof installOrgs>, cr
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       for (const [id, m] of Object.entries(state.me)) {
         if (!game.agents.has(id)) { delete state.me[id]; continue; }
         for (const k of Object.keys(m.last)) if (m.last[k]! < now() - DAY) delete m.last[k];
@@ -925,6 +924,7 @@ export function installSite(game: Game, orgs: ReturnType<typeof installOrgs>, cr
       }
       for (const k of Object.keys(state.vig)) if (vigOf(k) <= 0) delete state.vig[k];
       game.store.put("site", "state", state);
+      dirty = false;
     },
     /** Per le prove. */
     state, view, nodesOf,

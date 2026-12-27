@@ -158,8 +158,8 @@ export function installBlackMarket(game: Game, orgs: Orgs) {
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       game.store.put("black", "state", state);
+      dirty = false;
     },
   };
 }

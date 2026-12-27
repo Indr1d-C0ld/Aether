@@ -267,8 +267,8 @@ export function installCitizens(game: Game, zones: Zones, orgs: Orgs) {
     },
     save() {
       if (!dirty) return;
-      dirty = false;
       game.store.put("cit", "state", state);
+      dirty = false;
     },
   };
 }

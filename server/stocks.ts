@@ -4,11 +4,11 @@
 import type { Game, AgentDoc, NodeDoc } from "./game.ts";
 import { fmtCr } from "../shared/rules.ts";
 import { hoursOf, opensIn, staffed } from "../shared/clock.ts";
-import { INSIDER_RISK, STOCK_FEE, STOCK_MARGIN, STOCK_MAX_LONG, STOCK_MAX_SHORT, type StockRow, type StocksView } from "../shared/stocks.ts";
+import { INSIDER_RISK, STOCK_CALL, STOCK_FEE, STOCK_MARGIN, STOCK_MAX_LONG, STOCK_MAX_SHORT, STOCK_WARN, type StockRow, type StocksView } from "../shared/stocks.ts";
 
 type R = { ok: boolean; error?: string; note?: string; data?: unknown };
 type Tick = { price: number; hist: number[]; n: number };
-type State = { ticks: Record<string, Tick> };
+type State = { ticks: Record<string, Tick>; /** chi ha già ricevuto l'avviso sul margine */ warned?: Record<string, true> };
 type Pos = { n: number; avg: number; at: number };
 type Orgs = { org: (n: NodeDoc) => { cash: number; rep: number; fear: number; morale: number; strikeUntil: number; crisisSince: number }; statusOf: (n: NodeDoc) => string };
 const now = () => Date.now();
@@ -57,6 +57,40 @@ export function installStocks(game: Game, orgs: Orgs) {
       }
     }
     dirty = true;
+    for (const a of game.agents.values()) if (!a.npc && (a as unknown as { stocks?: Record<string, Pos> }).stocks) call(a);
+  }
+  /** Tutti gli scoperti insieme: quanto valgono adesso, e quanto resterebbe in conto a chiuderli. */
+  function shorts(a: AgentDoc) {
+    let worth = 0, equity = a.credits;
+    for (const n of listed) { const p = book(a)[n.id]; if (p && p.n < 0) (worth += -p.n * tick(n).price), (equity += (p.avg - tick(n).price) * -p.n); }
+    return { worth, equity };
+  }
+  /** Il conto non regge più gli scoperti: prima un avviso, poi il banco li ricopre, dal più in perdita. */
+  function call(a: AgentDoc) {
+    let s = shorts(a);
+    const warned = (state.warned ??= {});
+    if (!s.worth || s.equity >= s.worth * STOCK_WARN) return void delete warned[a.id];
+    if (s.equity >= s.worth * STOCK_CALL) {
+      if (!warned[a.id]) (warned[a.id] = true), game.mail(a, "BORSA DEL RETICOLO", "Il margine si assottiglia", `I tuoi scoperti valgono ${fmtCr(Math.round(s.worth))} e il conto li copre appena. Versa crediti o ricopri qualcosa: sotto ${fmtCr(Math.round(s.worth * STOCK_CALL))} li chiude il banco.`), game.dirty.add(a.id);
+      return;
+    }
+    const gone: string[] = [];
+    const loss = (n: NodeDoc) => (tick(n).price - book(a)[n.id]!.avg) * -book(a)[n.id]!.n;
+    for (const n of listed.filter((x) => (book(a)[x.id]?.n ?? 0) < 0 && open(x)).sort((x, y) => loss(y) - loss(x))) {
+      const p = book(a)[n.id]!;
+      settle(a, n, p, -p.n, tick(n).price);
+      delete book(a)[n.id];
+      gone.push(tickers.get(n.id)!);
+      s = shorts(a);
+      if (!s.worth || s.equity >= s.worth * STOCK_MARGIN) break;
+    }
+    if (!gone.length) return;
+    a.credits = Math.max(0, a.credits);
+    delete warned[a.id];
+    game.bump(a, "stock:called");
+    game.touch("agent", a.id);
+    game.dirty.add(a.id);
+    game.mail(a, "BORSA DEL RETICOLO", "Scoperti chiusi dal banco", `Il conto non bastava più a coprirli. Ricomprati al prezzo di adesso: ${gone.join(", ")}.`);
   }
   game.onPulse.push(pulse);
 
@@ -90,7 +124,7 @@ export function installStocks(game: Game, orgs: Orgs) {
       game.bump(a, "stock:seized");
       return { gain: 0, fee, seized: Math.round(gain) };
     }
-    if (gain > 0) game.bump(a, "stock:profit", Math.round(gain));
+    if (gain > 0) game.bump(a, "stock:profit", Math.round(gain)), game.bump(a, "earned", Math.round(gain));
     if (gain > 0 && mine) game.bump(a, "stock:insider");
     return { gain: Math.round(gain), fee, seized: 0 };
   }
@@ -142,8 +176,9 @@ export function installStocks(game: Game, orgs: Orgs) {
         return done(s.seized ? `venduti ${k} ${tk}, ma la vigilanza ha sequestrato il guadagno (${fmtCr(s.seized)}): guarda la posta` : `venduti ${k} ${tk} a ${t.price.toFixed(2)}: ${s.gain >= 0 ? "+" : "−"}${fmtCr(Math.abs(s.gain))} (commissione ${fmtCr(s.fee)})`);
       }
       if (-p.n + qty > STOCK_MAX_SHORT) return { ok: false, error: `allo scoperto al massimo ${STOCK_MAX_SHORT} titoli per società` };
-      const margin = Math.round(t.price * qty * STOCK_MARGIN);
-      if (a.credits < margin) return { ok: false, error: `per vendere allo scoperto servono ${fmtCr(margin)} di margine in conto` };
+      // il margine è uno solo per tutti gli scoperti: lo stesso credito non ne garantisce due
+      const s = shorts(a), margin = Math.round((s.worth + t.price * qty) * STOCK_MARGIN);
+      if (s.equity < margin) return { ok: false, error: `per vendere allo scoperto servono ${fmtCr(margin)} di margine in conto, contando tutti i tuoi scoperti` };
       p.avg = (p.avg * -p.n + t.price * qty) / (-p.n + qty);
       p.n -= qty;
       p.at = now();
@@ -168,8 +203,8 @@ export function installStocks(game: Game, orgs: Orgs) {
     },
     save() {
       if (!dirty) return;
-      dirty = false;
       game.store.put("stocks", "state", state);
+      dirty = false;
     },
   };
 }

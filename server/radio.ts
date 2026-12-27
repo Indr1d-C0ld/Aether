@@ -1264,7 +1264,6 @@ export function installRadio(game: Game, crowd: ReturnType<typeof installCrowd>,
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       for (const [id, m] of Object.entries(state.me)) {
         if (!game.agents.has(id)) { delete state.me[id]; continue; }
         // le reti e gli aggeggi dimenticati
@@ -1272,6 +1271,7 @@ export function installRadio(game: Game, crowd: ReturnType<typeof installCrowd>,
         for (const [k, s] of Object.entries(m.near)) if (s.at < now() - DAY) delete m.near[k];
       }
       game.store.put("radio", "state", state);
+      dirty = false;
     },
     /** Per le prove. */
     state, view, air, signals, nets, nearby, clones: CLONES,

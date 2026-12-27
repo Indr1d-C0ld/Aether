@@ -1,0 +1,243 @@
+// Il mondo non perde e non raddoppia niente: errori del disco, riavvii nel momento sbagliato, storni, settimane che finiscono
+// mentre qualcuno non c'è, archivi pieni. Tutto in memoria, senza rete, con lo stesso salvataggio del server.
+// Uso: node scripts/smoke-integrity.ts
+import { mkdtempSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+
+process.env.AETHER_DEV = "1";
+process.env.AETHER_FAST = "1";
+const real = Date.now;
+let ahead = 0;
+Date.now = () => real() + ahead;
+const { Game } = await import("../server/game.ts");
+const { Store } = await import("../server/db.ts");
+const { installWorld, saveWorld } = await import("../server/world.ts");
+const { laneOf, laneX, start, step } = (await import("../shared/arcade.ts")) as Record<string, any>;
+const { PARTS, SLOT_IDS } = (await import("../shared/robot.ts")) as Record<string, any>;
+
+const dir = mkdtempSync(join(tmpdir(), "aether-integrita-"));
+const fails: string[] = [];
+const check = (name: string, ok: unknown, more: unknown = "") => { console.log(`${ok ? "OK  " : "FAIL"} ${name}${ok ? "" : ` ${JSON.stringify(more)}`}`); if (!ok) fails.push(name); };
+const open = (file: string) => { const game: any = new Game(new Store(join(dir, file)), { toast() {} } as never); const world: any = installWorld(game, () => {}); return { game, world, save: () => saveWorld(game, world.keep) }; };
+const DAY = 86_400_000;
+
+// ---- il deposito
+{
+  const s: any = new Store(join(dir, "deposito.db"));
+  s.put("a", "1", { n: 1 });
+  try { s.transaction(() => { s.put("a", "1", { n: 2 }); throw new Error("rotto"); }); } catch { /* atteso */ }
+  check("una transazione che si rompe non lascia traccia", s.get("a", "1").n === 1);
+  s.transaction(() => { s.put("a", "1", { n: 3 }); try { s.transaction(() => { s.put("b", "1", 1); throw new Error("dentro"); }); } catch { /* atteso */ } check("dentro la transazione si legge quello che si è scritto", s.get("a", "1").n === 3 && s.get("b", "1") === null); });
+  check("un pezzo rotto non ferma il resto", s.get("a", "1").n === 3 && s.get("b", "1") === null);
+  s.db.exec("create trigger guasto before insert on docs when new.kind = 'c' begin select raise(abort, 'disco'); end");
+  let threw = false;
+  try { s.transaction(() => { s.put("a", "1", { n: 4 }); s.put("c", "1", 5); s.remove("a", "zero"); }); } catch { threw = true; }
+  const onDisk = () => JSON.parse((s.db.prepare("select data from docs where kind='a' and id='1'").get() as { data: string }).data).n;
+  check("se il disco protesta su disco non arriva niente a metà", threw && onDisk() === 3);
+  check("ma quello che manca non si dimentica", s.get("a", "1").n === 4 && s.all("c").length === 1);
+  s.db.exec("drop trigger guasto");
+  s.transaction(() => {});
+  check("e al giro dopo si scrive da sé", onDisk() === 4 && s.all("c")[0] === 5);
+}
+
+// ---- un acquisto e il disco che protesta
+let w = open("mondo.db");
+let a: any = w.game.createAgent("Uno", "red"), b: any = w.game.createAgent("Due", "blue");
+a.credits = b.credits = 50_000;
+w.save();
+{
+  w.game.store.db.exec("create trigger guasto before update on docs when new.kind = 'stocks' begin select raise(abort, 'disco'); end; create trigger guasto2 before insert on docs when new.kind = 'stocks' begin select raise(abort, 'disco'); end");
+  const v = w.game.act(a.id, "stock", {}).data, t = v.rows.find((r: any) => r.open);
+  const got = w.game.act(a.id, "stock", { cmd: "buy", id: t.id, n: 10 });
+  w.world.keep.stocks.push(w.game.node(t.id), 0.01);
+  let threw = false;
+  try { w.save(); } catch { threw = true; }
+  const disk = () => JSON.parse((w.game.store.db.prepare("select data from docs where kind='agent' and id=?").get(a.id) as { data: string }).data);
+  check("con un errore di scrittura i crediti spesi non arrivano su disco da soli", got.ok && threw && disk().credits === 50_000, [got, threw, disk().credits]);
+  w.game.store.db.exec("drop trigger guasto; drop trigger guasto2");
+  w.save();
+  check("al salvataggio dopo ci sono i crediti spesi e i titoli comprati", disk().credits === a.credits && a.credits < 50_000 && disk().stocks[t.id].n === 10);
+}
+
+// ---- un modulo che si rompe non ferma gli altri, e ci riprova
+{
+  const put = w.game.store.put;
+  w.world.keep.stocks.push(w.game.node(w.world.keep.stocks.listed()[0].id), 0.01);
+  w.game.store.put = function (k: string, ...r: unknown[]) { if (k === "stocks") throw new Error("rotto"); return put.call(this, k, ...r); };
+  a.credits += 1, w.game.touch("agent", a.id);
+  const seen: string[] = [];
+  saveWorld(w.game, w.world.keep, { server: (x: string) => void seen.push(x), save() {} });
+  w.game.store.put = put;
+  const price = w.world.keep.stocks.listed().length;
+  w.save();
+  check("un modulo rotto si segnala, gli altri salvano, e al giro dopo salva anche lui", seen.length === 1 && price > 0 && w.game.store.get("stocks", "state") !== null, seen);
+}
+
+// ---- bonifico in transito e riavvio
+const banks = [...w.game.nodes.values()].filter((n: any) => n.kind === "bank" && n.accounts?.length) as any[];
+const wire = (game: any, who: any, bank: any, to: string, amount: number, opId: string) => {
+  const acct = bank.accounts.reduce((x: any, y: any) => (x.balance > y.balance ? x : y));
+  game.ops.set(who.id, { id: opId, agentId: who.id, chain: [bank.id], access: "admin", bypass: { firewall: true, proxy: true, monitor: true }, touched: false, grave: false, stolen: 0, hist: [], trace: { active: false, hopTimes: [], progressMs: 0 } });
+  return { r: game.transfer(who, acct.number, to, amount), acct };
+};
+{
+  const { r } = wire(w.game, a, banks[0], a.account, 500, "op-orfana");
+  check("un bonifico va in transito", r.ok && a.pending.length === 1 && a.pending[0].clearAt === 0, r);
+  w.save();
+  w = open("mondo.db");
+  a = w.game.agents.get(a.id), b = w.game.agents.get(b.id);
+  check("dopo il riavvio l'operazione non c'è più, il bonifico sì", w.game.ops.size === 0 && a.pending.length === 1);
+  const before = a.credits;
+  ahead += 60_000, w.game.tick(250);
+  const inc = w.game.incidents.get("op-orfana");
+  check("l'indagine si apre da sé e il transito ha una data", inc && a.pending[0]?.clearAt === inc.sweepAt, [inc, a.pending]);
+  ahead += 3 * DAY, w.game.tick(250);
+  check("alla fine l'indagine si chiude: o arriva tutto o torna tutto indietro", a.pending.length === 0 && (a.credits - before === 500 || w.game.node(banks[0].id).ledger.find((l: any) => l.opId === "op-orfana").reversed), [a.pending, a.credits - before]);
+}
+
+// ---- operazione chiusa dall'amministrazione
+{
+  const bank = w.game.node(banks[0].id);
+  a.heistAt = 0;
+  const { r } = wire(w.game, a, bank, a.account, 300, "op-chiusa");
+  w.game.ops.delete(a.id);
+  w.game.adoptPending();
+  check("un'operazione chiusa d'autorità non lascia soldi appesi", r.ok && a.pending.every((p: any) => p.clearAt > 0), [r, a.pending]);
+}
+
+// ---- storno fra due banche, poi riavvio
+{
+  const [one, two] = [w.game.node(banks[0].id), w.game.node(banks[1].id)], dest = two.accounts[0];
+  const had = dest.balance, { r, acct } = wire(w.game, b, one, dest.number, 400, "op-storno"), from = acct.balance;
+  w.save();
+  const led = one.ledger.at(-1), back = w.game.reverseTransfer(b, led.id);
+  w.game.ops.clear(), w.save();
+  const again = open("mondo.db"), d2 = again.game.node(two.id).accounts[0].balance, f2 = again.game.node(one.id).accounts.find((x: any) => x.number === acct.number).balance;
+  check("lo storno si salva in tutte e due le banche", r.ok && back.ok && d2 === had && f2 === from + 400, [r, back, had, d2, from, f2]);
+  w = again, a = w.game.agents.get(a.id), b = w.game.agents.get(b.id);
+}
+
+// ---- conti senza doppioni
+{
+  for (let i = 0; i < 40; i += 1) w.game.createAgent(`Conto${i}`, "red");
+  const l = [...w.game.agents.values()] as any[], keep = l.at(-2).account;
+  l.at(-1).account = keep, l.at(-1).createdAt = l.at(-2).createdAt + 5;
+  w.game.splitAccounts();
+  check("i conti sono tutti diversi, e il numero resta a chi c'era prima", new Set(l.map((x) => x.account)).size === l.length && l.at(-2).account === keep);
+}
+
+// ---- guadagni contati una volta
+{
+  const e0 = a.counters.earned ?? 0, c0 = a.credits, bag = w.world.keep.robot.meOf(a);
+  bag.bag.push({ ...bag.bag[0], id: "doppio" });
+  const r = w.game.act(a.id, "robot", { cmd: "sell", id: "doppio" });
+  check("un credito guadagnato si conta una volta sola", r.ok && a.credits > c0 && a.counters.earned - e0 === a.credits - c0, [r, a.counters.earned - e0, a.credits - c0]);
+  const e1 = a.counters.earned, t = w.game.act(a.id, "stock", {}).data.rows.find((x: any) => x.open && !x.have);
+  w.game.act(a.id, "stock", { cmd: "buy", id: t.id, n: 5 }), w.game.act(a.id, "stock", { cmd: "sell", id: t.id, n: 5 });
+  check("riprendersi il capitale in Borsa non è un guadagno", a.counters.earned === e1, a.counters.earned - e1);
+}
+
+// ---- il robot prima di accenderlo
+{
+  const m = w.world.keep.robot.meOf(b);
+  const slots = (x: any) => new Set(x.bag.map((p: any) => PARTS[p.part].slot)).size;
+  const tries = [...m.bag].map((p: any) => w.game.act(b.id, "robot", { cmd: "sell", id: p.id }).ok);
+  check("l'unico pezzo per un posto non si vende finché il robot è spento", tries.includes(false) && slots(m) === SLOT_IDS.length, [tries, slots(m)]);
+  m.bag.splice(0, 3), w.game.store.put("robot", b.id, m);
+  w.save();
+  w = open("mondo.db"), a = w.game.agents.get(a.id), b = w.game.agents.get(b.id);
+  const n = w.world.keep.robot.meOf(b);
+  check("chi li aveva già venduti li ritrova", slots(n) === SLOT_IDS.length && new Set(n.bag.map((p: any) => p.id)).size === n.bag.length, n.bag);
+}
+
+// ---- la Lega: chi torna tardi non trova una classifica diversa
+{
+  const rob = w.world.keep.robot;
+  for (const x of [a, b]) {
+    const m = rob.meOf(x);
+    for (const p of [...m.bag]) w.game.act(x.id, "robot", { cmd: "mount", id: p.id });
+    const r = w.game.act(x.id, "robot", { cmd: "wake", name: `Latta${x.handle}` });
+    if (!m.open) check("il robot si accende", false, r);
+  }
+  const ma = rob.meOf(a), mb = rob.meOf(b);
+  ma.pts = 9000, mb.pts = 8000;
+  const wins = (x: any) => x.counters["ro:champion"] ?? 0;
+  ahead += 7 * DAY;
+  w.game.act(a.id, "robot", { cmd: "view" });
+  ahead += 7 * DAY;
+  w.game.act(b.id, "robot", { cmd: "view" });
+  check("una settimana ha un solo primo posto, anche per chi torna dopo", wins(a) === 1 && wins(b) === 0 && mb.last === 2, [wins(a), wins(b), ma.last, mb.last]);
+}
+
+// ---- archivio pieno, contratti scaduti
+{
+  const file = (key: string, size: number) => ({ key, name: `${key}.dat`, size, value: 100, nodeId: banks[0].id, fileId: key, at: Date.now() });
+  const cap = w.game.storageMax(a);
+  a.storage = [file("uno", cap)];
+  const put = w.game.listFile(a, "uno", 500), l: any = [...w.game.listings.values()].find((x: any) => x.sellerId === a.id);
+  a.storage = [file("due", cap)];
+  const no = w.game.unlist(a, l.id);
+  l.expiresAt = Date.now() - 1;
+  w.game.tick(250);
+  check("un file ritirato o invenduto non sfonda l'archivio, e non si perde", put.ok && !no.ok && a.storage.length === 1 && w.game.listings.has(l.id) && l.expiresAt > Date.now(), [put, no]);
+  a.storage = [];
+  check("con il posto libero si ritira", w.game.unlist(a, l.id).ok && a.storage.length === 1);
+  const m: any = [...w.game.missions.values()].find((x: any) => x.status === "open" && x.faction === a.faction && !x.ownerId);
+  if (m) {
+    m.expiresAt = Date.now() - 1, m.minXp = 0;
+    const t = w.game.take(a, m.id);
+    m.status = "taken", m.takenBy = a.id;
+    check("un contratto scaduto non si prende e non si consegna", !t.ok && /scaduto/.test(t.error) && /scaduto/.test(w.game.deliver(a, m.id, null).error ?? ""), t);
+  } else check("c'è un contratto da provare", false);
+}
+
+// ---- la Borsa: un margine solo
+{
+  w.game.clockForce = "giorno";
+  const rows = w.game.act(b.id, "stock", {}).data.rows.filter((r: any) => r.open);
+  b.credits = Math.ceil(rows[0].price * 100 * 0.5) + 5;
+  const one = w.game.act(b.id, "stock", { cmd: "sell", id: rows[0].id, n: 100 }), two = w.game.act(b.id, "stock", { cmd: "sell", id: rows[1].id, n: 100 });
+  check("lo stesso credito non garantisce due scoperti", one.ok && !two.ok, [one.error, two.error]);
+  for (let i = 0; i < 6; i += 1) w.world.keep.stocks.push(w.game.node(rows[0].id), 0.1);
+  for (const f of w.game.onPulse) f();
+  check("se il conto non regge più, il banco chiude e non si va sotto zero", !Object.values(b.stocks).some((p: any) => p.n < 0) && b.credits >= 0, [b.stocks, b.credits]);
+}
+
+// ---- le sfide aperte
+{
+  a.credits = 5000, b.credits = 5000, a.xp = b.xp = 500;
+  const c0 = a.credits, r = w.game.act(a.id, "duelOffer", { handle: b.handle, stake: 500 });
+  if (r.ok) {
+    w.save();
+    const again = open("mondo.db"), a2 = again.game.agents.get(a.id);
+    check("un riavvio restituisce la posta di una sfida aperta", a.credits < c0 && a2.credits === c0, [a.credits, a2.credits]);
+    again.save();
+    const e = a.counters.earned ?? 0;
+    check("ritirare una sfida non è un guadagno", w.game.act(a.id, "duelDecline", {}).ok && (a.counters.earned ?? 0) === e);
+    check("e la restituisce una volta sola", open("mondo.db").game.agents.get(a.id).credits === c0);
+  } else check("una sfida si lancia", false, r);
+}
+
+// ---- Ringroad: si urta dove si è disegnati
+{
+  let early = 0, ran = 0;
+  for (let seed = 1; seed <= 40; seed += 1) {
+    const s = start("ringroad", seed);
+    for (let i = 0; i < 1500 && !s.over; i += 1) {
+      const hop = s.hop, lives = s.lives;
+      step("ringroad", s, i % 23 === 22 ? 4 : 0);
+      ran += 1;
+      if (s.lives < lives && s.row > 4 && s.hop > 4 && hop === 0) {
+        const l = laneOf(s.level, s.row - s.hy);
+        let hit = false;
+        if (l && laneX) for (let q = 0; q < l.n; q += 1) { const x = laneX(l, q, s.t); if (s.x + 60 > x && s.x - 60 < x + l.len * 16) hit = true; }
+        if (!hit) early += 1;
+      }
+    }
+  }
+  check(`Ringroad: nessun urto nella corsia dove non si è ancora arrivati (${ran} passi)`, ran > 1000 && early === 0, early);
+}
+rmSync(dir, { recursive: true, force: true });
+console.log(fails.length ? `\n${fails.length} prove fallite` : "\nTutto a posto");
+process.exit(fails.length ? 1 : 0);

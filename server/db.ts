@@ -16,6 +16,10 @@ export async function hashPass(pass: string): Promise<PassHash> {
 /** Una sessione scade dopo tanto tempo senza usarla (variabile AETHER_SESSION_DAYS, predefinita 30 giorni). */
 export const TOKEN_TTL_MS = Math.max(1, Number(process.env.AETHER_SESSION_DAYS) || 30) * 86400_000;
 
+/** Un documento da scrivere (o da togliere, se `data` è nullo). */
+type Doc = { kind: string; id: string; data: string | null };
+type Layer = Map<string, Doc>;
+
 export class Store {
   db: DatabaseSync;
 
@@ -34,22 +38,49 @@ export class Store {
     this.purgeTokens();
   }
 
+  /** Scritture preparate ma non ancora su disco: se la scrittura fallisce restano qui, e si riprova al giro dopo. */
+  private pending: Layer = new Map();
+  /** Le transazioni aperte, dalla più esterna: ognuna vede quello che è stato scritto dentro le altre. */
+  private layers: Layer[] = [];
+
+  private waiting(key: string): Doc | undefined {
+    for (let i = this.layers.length - 1; i >= 0; i -= 1) if (this.layers[i]!.has(key)) return this.layers[i]!.get(key);
+    return this.pending.get(key);
+  }
+
   all<T>(kind: string): T[] {
-    const rows = this.db.prepare("select data from docs where kind = ?").all(kind) as { data: string }[];
-    return rows.map((r) => JSON.parse(r.data) as T);
+    const rows = this.db.prepare("select id, data from docs where kind = ?").all(kind) as { id: string; data: string }[];
+    const out = new Map(rows.map((r) => [r.id, r.data]));
+    for (const l of [this.pending, ...this.layers]) for (const d of l.values()) if (d.kind === kind) d.data === null ? out.delete(d.id) : out.set(d.id, d.data);
+    return [...out.values()].map((d) => JSON.parse(d) as T);
   }
 
   get<T>(kind: string, id: string): T | null {
+    const w = this.waiting(`${kind}\n${id}`);
+    if (w) return w.data === null ? null : (JSON.parse(w.data) as T);
     const row = this.db.prepare("select data from docs where kind = ? and id = ?").get(kind, id) as { data: string } | undefined;
     return row ? (JSON.parse(row.data) as T) : null;
   }
 
   put(kind: string, id: string, value: unknown) {
-    this.db.prepare("insert into docs (kind, id, data) values (?, ?, ?) on conflict(kind, id) do update set data = excluded.data").run(kind, id, JSON.stringify(value));
+    this.set({ kind, id, data: JSON.stringify(value) });
   }
 
   remove(kind: string, id: string) {
-    this.db.prepare("delete from docs where kind = ? and id = ?").run(kind, id);
+    this.set({ kind, id, data: null });
+  }
+
+  private set(d: Doc) {
+    const key = `${d.kind}\n${d.id}`;
+    const layer = this.layers.at(-1);
+    if (layer) return void layer.set(key, d);
+    this.write(d);
+    this.pending.delete(key);
+  }
+
+  private write(d: Doc) {
+    if (d.data === null) this.db.prepare("delete from docs where kind = ? and id = ?").run(d.kind, d.id);
+    else this.db.prepare("insert into docs (kind, id, data) values (?, ?, ?) on conflict(kind, id) do update set data = excluded.data").run(d.kind, d.id, d.data);
   }
 
   /** Quanto pesa ogni genere di documento, in byte (collaudo e pannello dell'amministratore). */
@@ -57,15 +88,35 @@ export class Store {
     return this.db.prepare("select kind, count(*) as n, sum(length(cast(data as blob))) as bytes from docs group by kind order by bytes desc").all() as { kind: string; n: number; bytes: number }[];
   }
 
+  /**
+   * Tutto insieme o niente. Le scritture si raccolgono in memoria e vanno su disco in un colpo solo alla fine della transazione
+   * più esterna. Se `fn` si rompe, le sue scritture si buttano; se si rompe il disco, si tengono e ci riprova la prossima.
+   */
   transaction(fn: () => void) {
-    this.db.exec("begin");
+    const mine: Layer = new Map();
+    this.layers.push(mine);
     try {
       fn();
+    } finally {
+      this.layers.pop();
+    }
+    const into = this.layers.at(-1) ?? this.pending;
+    for (const [k, d] of mine) into.set(k, d);
+    if (!this.layers.length) this.commit();
+  }
+
+  private commit() {
+    if (!this.pending.size) return;
+    this.db.exec("begin");
+    try {
+      for (const d of this.pending.values()) this.write(d);
       this.db.exec("commit");
     } catch (err) {
-      this.db.exec("rollback");
+      // a disco pieno SQLite può aver già annullato da sé
+      try { this.db.exec("rollback"); } catch { /* niente da annullare */ }
       throw err;
     }
+    this.pending.clear();
   }
 
   // ---- Account ----

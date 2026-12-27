@@ -7,7 +7,7 @@ import { WebSocketServer, type WebSocket } from "ws";
 import { hashPass, Store } from "./db.ts";
 import { Game, type AgentDoc } from "./game.ts";
 import { installAdmin } from "./admin.ts";
-import { installWorld } from "./world.ts";
+import { installWorld, saveWorld } from "./world.ts";
 import { installFaults, VERSION } from "./faults.ts";
 import { isResidentHandle } from "./crowd-gen.ts";
 import type { AdminSession } from "../shared/admin.ts";
@@ -328,6 +328,7 @@ wss.on("connection", (ws, req) => {
     set?.delete(ws);
     if (!set?.size) {
       sockets.delete(agentId);
+      nodesSentAt.delete(agentId);
       game.online.delete(agentId);
       if (me) irc.disconnected(me), bbs.hangup(me), away.leave(me);
     }
@@ -521,15 +522,7 @@ function pushState(agentId: string, full = false) {
 }
 
 function saveAll() {
-  // un modulo che non riesce a salvare non deve impedirlo agli altri
-  for (const [name, m] of Object.entries(world.keep))
-    try {
-      m.save();
-    } catch (err) {
-      faults.server(`salvataggio di ${name}`, err);
-    }
-  faults.save();
-  game.flush();
+  saveWorld(game, world.keep, faults);
 }
 
 let last = Date.now();

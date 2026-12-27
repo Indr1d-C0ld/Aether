@@ -171,8 +171,8 @@ export function installTurf(game: Game, orgs: Orgs, social: Social) {
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       game.store.put("turf", "state", state);
+      dirty = false;
     },
   };
 }

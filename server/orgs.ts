@@ -367,8 +367,8 @@ export function installOrgs(game: Game) {
     statusOf: (n: NodeDoc) => statusOf(n, org(n)),
     save() {
       if (!dirty) return;
-      dirty = false;
       game.store.put("world", "state", state);
+      dirty = false;
     },
   };
 }

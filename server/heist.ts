@@ -378,9 +378,9 @@ export function installHeist(game: Game, orgs: Orgs) {
     live: (id: string) => (roomOf(id)?.phase ?? "lobby") !== "lobby",
     save() {
       if (!dirty) return;
-      dirty = false;
       for (const [id, t] of Object.entries(store.last)) if (now() - t > 24 * 3600_000) delete store.last[id];
       game.store.put("heist", "state", store);
+      dirty = false;
     },
   };
 }

@@ -388,7 +388,7 @@ export function installLoners(game: Game, w: { crowd: ReturnType<typeof installC
   const prevAct = game.socialAct;
   game.socialAct = (a, name, p) => (name === "lone" ? run(a, p) : (prevAct?.(a, name, p) ?? null));
   return {
-    save() { if (!dirty) return; dirty = false; for (const id of Object.keys(state.me)) if (!game.agents.has(id)) delete state.me[id]; game.store.put("loners", "state", state); },
+    save() { if (!dirty) return; for (const id of Object.keys(state.me)) if (!game.agents.has(id)) delete state.me[id]; game.store.put("loners", "state", state); dirty = false; },
     state, view,
   };
 }

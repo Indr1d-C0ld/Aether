@@ -281,9 +281,9 @@ export function installRooms(game: Game) {
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       for (const id of Object.keys(state.dens)) if (!game.agents.has(id)) delete state.dens[id];
       game.store.put("den", "state", state);
+      dirty = false;
     },
   };
 }

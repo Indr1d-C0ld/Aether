@@ -222,8 +222,8 @@ export function installLaw(game: Game, orgs: Orgs) {
     move,
     save() {
       if (!dirty) return;
-      dirty = false;
       game.store.put("law", "state", state);
+      dirty = false;
     },
   };
 }

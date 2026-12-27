@@ -18,7 +18,7 @@ type Ring = { id: string; seed: number; bout: Bout; hand: Move[]; friendly: bool
 type Me = {
   open: boolean; name: string; born: number; body: Body; bag: Piece[]; coats: CoatId[]; temper: Temper; bond: number; charge: number; at: number; happy: number;
   talk: string | null; said: string[]; day: { d: number; talks: number; runs: number; bouts: number; gone: PlaceId[]; line: boolean };
-  run: Run | null; job: string; ring: Ring | null; week: number; pts: number; beaten: string[]; last: number | null;
+  run: Run | null; job: string; ring: Ring | null; week: number; pts: number; beaten: string[]; last: number | null; /** i punti delle settimane chiuse: la classifica di allora non cambia più */ past: Record<number, number>;
   out: Outing | null; report: Report | null; mems: number[]; tale: "cerca" | "pronto" | "fatto"; diary: RobView["diary"]; notes: number[]; relics: number[]; seen: PartId[]; quirks: QuirkId[]; book: Record<string, number>; n: number;
 };
 
@@ -55,10 +55,19 @@ export function installRobot(game: Game, w: { crowd: ReturnType<typeof installCr
 
   const blank = (id: string): Me => ({
     open: false, name: "", born: 0, body: {}, bag: START.map((part, i) => ({ id: `p${i + 1}`, part, grade: (roll(`grado:${id}:${i}`) < 0.6 ? 2 : 1) as Grade, coat: "latta", from: "la scatola sotto il banco", quirk: null, known: false, worn: 0 })), coats: ["latta", "crema", "ruggine"],
-    temper: { curioso: 0, ciarliero: 0, testardo: 0, tenero: 0 }, bond: 0, charge: 100, at: now(), happy: 0, talk: null, said: [], day: { d: 0, talks: 0, runs: 0, bouts: 0, gone: [], line: false }, run: null, job: "", ring: null, week: weekNow(), pts: 0, beaten: [], last: null,
+    temper: { curioso: 0, ciarliero: 0, testardo: 0, tenero: 0 }, bond: 0, charge: 100, at: now(), happy: 0, talk: null, said: [], day: { d: 0, talks: 0, runs: 0, bouts: 0, gone: [], line: false }, run: null, job: "", ring: null, week: weekNow(), pts: 0, beaten: [], last: null, past: {},
     out: null, report: null, mems: [], tale: "cerca", diary: [], notes: [], relics: [], seen: [...START], quirks: [], book: {}, n: START.length,
   });
-  function meOf(a: AgentDoc): Me { let m = mine.get(a.id); if (!m) mine.set(a.id, (m = { ...blank(a.id), ...(game.store.get<Partial<Me>>("robot", a.id) ?? {}) })); return m; }
+  function meOf(a: AgentDoc): Me {
+    let m = mine.get(a.id);
+    if (m) return m;
+    mine.set(a.id, (m = { ...blank(a.id), ...(game.store.get<Partial<Me>>("robot", a.id) ?? {}) }));
+    // chi aveva venduto un pezzo della scatola prima di accendere il robot lo ritrova: senza, non si accenderebbe più
+    if (!m.open) for (const b of blank(a.id).bag) if (!covers(m, PARTS[b.part].slot)) m.n += 1, m.bag.push({ ...b, id: `p${m.n}` }), dirty.add(a.id);
+    return m;
+  }
+  /** C'è almeno un pezzo per quel posto, montato o nella scatola (senza contare `but`)? */
+  function covers(m: Me, slot: SlotId, but?: Piece): boolean { const b = m.body[slot]; return Boolean(b && b !== but) || m.bag.some((q) => q !== but && PARTS[q.part].slot === slot); }
   const here = (a: AgentDoc): Town => townByName.get(w.travel.cityNow(a) ?? "") ?? w.shops.home(a);
   const aboard = (a: AgentDoc) => w.travel.cityNow(a) === null;
   const parts = (m: Me) => SLOT_IDS.map((k) => m.body[k]).filter((x): x is Piece => Boolean(x));
@@ -79,7 +88,7 @@ export function installRobot(game: Game, w: { crowd: ReturnType<typeof installCr
     if (p.grade === 5) stat(a, "unique");
     if (!m.seen.includes(p.part)) m.seen.push(p.part), peak(a, "kinds", m.seen.length);
     if (!m.coats.includes(p.coat)) m.coats.push(p.coat), peak(a, "coats", m.coats.length);
-    if (m.bag.length > BAG) { const x = [...m.bag].filter((q) => q !== p).sort((i, j) => priceOf(i) - priceOf(j))[0]!; m.bag.splice(m.bag.indexOf(x), 1), cash(a, priceOf(x)); }
+    if (m.bag.length > BAG) { const x = [...m.bag].filter((q) => q !== p && (m.open || covers(m, PARTS[q.part].slot, q))).sort((i, j) => priceOf(i) - priceOf(j))[0] ?? p; m.bag.splice(m.bag.indexOf(x), 1), cash(a, priceOf(x)); }
     touch(a);
     return PARTS[p.part].label;
   }
@@ -98,6 +107,7 @@ export function installRobot(game: Game, w: { crowd: ReturnType<typeof installCr
     if (m.open && !m.day.line && Math.random() < 0.5) { m.day.line = true; const k = [...AXIS_IDS].sort((x, y) => Math.abs(m.temper[y]) - Math.abs(m.temper[x]))[Math.random() < 0.6 ? 0 : Math.floor(Math.random() * 4)]!; const l = LINES[k][m.temper[k] >= 0 ? 1 : 0].filter((t) => !m.diary.some((q) => q.text === t)); if (l.length) write(m, pick(l)); }
     if (m.week !== weekNow()) {
       if (m.open && m.pts > 0) { const k = 1 + leagueOf(a, m, m.week, 1).filter((x) => x.pts > m.pts).length; m.last = k, stat(a, "week"); if (k <= 3) { stat(a, "podium"); if (k === 1) stat(a, "champion"), game.feed(`Il robot di ${a.handle} vince la settimana della Lega della latta.`, a.faction); const cr = [600, 350, 200][k - 1]!; cash(a, cr); const p = make(m, "la Lega della latta", 0.5 - k * 0.1); take(a, m, p); game.mail(a, "LEGA DELLA LATTA", k === 1 ? "Primo posto" : "Sul podio", `${WEEK(k)}\n\nPremio: ${fmtCr(cr)}.`); } write(m, WEEK(k)); }
+      if (m.pts > 0) { m.past[m.week] = m.pts; for (const k of Object.keys(m.past).map(Number).sort((x, y) => x - y).slice(0, -30)) delete m.past[k]; }
       m.week = weekNow(), (m.pts = 0), (m.beaten = []); if (m.ring && !m.ring.friendly) m.ring = null; dirty.add(a.id);
     }
     if (m.out && m.out.until <= n) back(a, m);
@@ -186,13 +196,13 @@ export function installRobot(game: Game, w: { crowd: ReturnType<typeof installCr
   }
   const styleOf = (t: Temper): StyleId => { const k = [...AXIS_IDS].sort((x, y) => Math.abs(t[y]) - Math.abs(t[x]))[0]!; return Math.abs(t[k]) < 2 ? "specchio" : t[k] < 0 ? "geometra" : STYLE_BY[k]!; };
   /** Chi gioca davvero e ha un robot acceso è in classifica con il suo. */
-  function realOf(a: AgentDoc): Rival[] {
+  function realOf(a: AgentDoc, week: number): Rival[] {
     const out: Rival[] = [];
-    for (const id of others.keys()) { const b = game.agents.get(id); if (!b || id === a.id || b.npc || game.banned(b)) continue; const m = meOf(b); if (!m.open || !complete(m.body)) continue; const body = Object.fromEntries(SLOT_IDS.map((k) => [k, { ...m.body[k]!, quirk: null, known: true, from: "" }])) as Body; out.push({ id: `g:${id}`, name: m.name, owner: b.handle, face: null, city: w.shops.home(b).city, style: styleOf(m.temper), body, specs: { ...specsOf(body), quirks: [] }, pts: m.week === weekNow() ? m.pts : 0, real: true, beaten: false }); }
+    for (const id of others.keys()) { const b = game.agents.get(id); if (!b || id === a.id || b.npc || game.banned(b)) continue; const m = meOf(b); if (!m.open || !complete(m.body)) continue; const body = Object.fromEntries(SLOT_IDS.map((k) => [k, { ...m.body[k]!, quirk: null, known: true, from: "" }])) as Body; out.push({ id: `g:${id}`, name: m.name, owner: b.handle, face: null, city: w.shops.home(b).city, style: styleOf(m.temper), body, specs: { ...specsOf(body), quirks: [] }, pts: m.week === week ? m.pts : (m.past[week] ?? 0), real: true, beaten: false }); }
     return out.sort((x, y) => y.pts - x.pts).slice(0, 8);
   }
   /** I punti degli avversari crescono con i giorni: `part` è quanta settimana è passata. */
-  const leagueOf = (a: AgentDoc, m: Me, week = weekNow(), part = clamp((now() - week * WEEK_MS - 4 * DAY) / WEEK_MS, 0, 1)): Rival[] => [...rivalsOf(week).map((r) => ({ ...r, pts: Math.floor(r.pts * part) })), ...realOf(a)].map((r) => ({ ...r, beaten: m.beaten.includes(r.id) })).sort((x, y) => y.pts - x.pts || (x.id < y.id ? -1 : 1));
+  const leagueOf = (a: AgentDoc, m: Me, week = weekNow(), part = clamp((now() - week * WEEK_MS - 4 * DAY) / WEEK_MS, 0, 1)): Rival[] => [...rivalsOf(week).map((r) => ({ ...r, pts: Math.floor(r.pts * part) })), ...realOf(a, week)].map((r) => ({ ...r, beaten: m.beaten.includes(r.id) })).sort((x, y) => y.pts - x.pts || (x.id < y.id ? -1 : 1));
   const deal = (q: Ring) => { q.hand = handOf(q.rival.style, q.bout, q.seed); };
   function tells(m: Me, q: Ring): (Move | null)[] { const n = readsOf(specsOf(m.body)), l = [0, 1, 2].sort((x, y) => roll(`occhio:${q.seed}:${q.bout.round}:${x}`) - roll(`occhio:${q.seed}:${q.bout.round}:${y}`)).slice(0, n); return q.hand.map((h, i) => (l.includes(i) ? h : null)); }
   function closeBout(a: AgentDoc, m: Me, q: Ring): { says: string; gains: string[]; piece: Piece | null } {
@@ -224,7 +234,7 @@ export function installRobot(game: Game, w: { crowd: ReturnType<typeof installCr
       talk: tk && m.open && !m.out ? { id: tk.id, says: tk.q, opts: tk.o.map((o) => o.t) } : null, talks: TALKS_DAY - m.day.talks, places: placesOf(a, m).map((x) => ({ ...x, seed: 0 })), runs: RUNS_DAY - m.day.runs, run: seenRun(m), bouts: BOUTS_DAY - m.day.bouts,
       ring: m.ring ? { bout: m.ring.bout, rival: m.ring.rival, tells: m.ring.bout.end ? [] : tells(m, m.ring), friendly: m.ring.friendly } : null, league, pts: m.pts, rank: 1 + league.filter((x) => x.pts > m.pts).length, week: { until: weekEnd(weekNow()), last: m.last },
       out: m.out, report: m.report ? { ...m.report, piece: m.report.piece ? show(m.report.piece) : null } : null, mems: m.mems, memText: m.mems.map((i) => MEMORY[i]!), tale: m.tale, diary: m.diary, notes: m.notes.map((i) => NOTES[i]!), relics: m.relics, seen: m.seen, quirks: m.quirks, book: m.book,
-      friends: m.open ? realOf(a).map((r) => { const o = meOf(game.agents.get(r.id.slice(2))!); return { name: r.name, owner: r.owner, shape: shapeOf(r.body, "sereno"), type: typeOf(o.temper), bond: bondOf(o.bond) }; }) : [],
+      friends: m.open ? realOf(a, weekNow()).map((r) => { const o = meOf(game.agents.get(r.id.slice(2))!); return { name: r.name, owner: r.owner, shape: shapeOf(r.body, "sereno"), type: typeOf(o.temper), bond: bondOf(o.bond) }; }) : [],
     };
   }
 
@@ -279,6 +289,7 @@ export function installRobot(game: Game, w: { crowd: ReturnType<typeof installCr
       }
       case "sell": {
         const q = m.bag.find((x) => x.id === p.id); if (!q) return no("si vende solo quello che è nella scatola");
+        if (!m.open && !covers(m, PARTS[q.part].slot, q)) return no("questo serve per accenderlo: è l'unico che hai per quel posto");
         m.bag.splice(m.bag.indexOf(q), 1), stat(a, "sell"); return say("Il rigattiere lo gira fra le dita e non fa domande.", [cash(a, priceOf(q))]);
       }
       // ------ due parole

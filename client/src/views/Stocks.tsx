@@ -184,7 +184,7 @@ export function StocksPanel({ ctx }: { ctx: DeckCtx }) {
             </div>
           ))}
           <p className="faint" style={{ margin: "8px 0 0", fontSize: 12 }}>
-            Commissione {Math.round(v.fee * 100)}% a ordine. Al massimo {v.maxLong} titoli per società, {v.maxShort} allo scoperto (serve in conto metà del controvalore). Si tratta solo quando in quella sede è orario d'ufficio: le notizie della notte si scontano all'apertura.
+            Commissione {Math.round(v.fee * 100)}% a ordine. Al massimo {v.maxLong} titoli per società, {v.maxShort} allo scoperto (serve in conto metà del controvalore di tutti i tuoi scoperti; se scende sotto un quinto, li chiude il banco). Si tratta solo quando in quella sede è orario d'ufficio: le notizie della notte si scontano all'apertura.
           </p>
         </div>
       </div>

@@ -1089,9 +1089,9 @@ export function installAgency(game: Game, crowd: ReturnType<typeof installCrowd>
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       for (const id of Object.keys(state.me)) if (!game.agents.has(id)) delete state.me[id];
       game.store.put("agency", "state", state);
+      dirty = false;
     },
     state, view,
     /** Una cosa sentita per telefono: un indizio, se quella persona c'entra con un caso aperto; se no, un segno per lo schedario. */

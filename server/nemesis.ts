@@ -287,8 +287,8 @@ export function installNemesis(game: Game, orgs: Orgs) {
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       game.store.put("nemesis", "state", state);
+      dirty = false;
     },
   };
 }

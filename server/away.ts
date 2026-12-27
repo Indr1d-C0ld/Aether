@@ -159,9 +159,9 @@ export function installAway(game: Game, orgs: Orgs) {
     back,
     save() {
       if (!dirty) return;
-      dirty = false;
       for (const k of ["snap", "report", "push"] as const) for (const id of Object.keys(state[k])) if (!game.agents.has(id)) delete state[k][id];
       game.store.put("away", "state", state);
+      dirty = false;
     },
   };
 }

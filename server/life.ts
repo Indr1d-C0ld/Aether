@@ -546,8 +546,8 @@ export function installLife(game: Game, bbs: BbsApi) {
     },
     save() {
       if (!dirty) return;
-      dirty = false;
       game.store.put("life", "state", state);
+      dirty = false;
     },
     regions: () => Object.keys(REGION_NAME) as Region[],
   };

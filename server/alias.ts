@@ -583,9 +583,9 @@ export function installAlias(game: Game, w: { crowd: ReturnType<typeof installCr
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       for (const id of Object.keys(state.me)) if (!game.agents.has(id)) delete state.me[id];
       game.store.put("alias", "state", state);
+      dirty = false;
     },
     state, view, settle,
   };

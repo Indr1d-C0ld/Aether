@@ -740,9 +740,9 @@ export function installBench(game: Game, crowd: ReturnType<typeof installCrowd>,
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       for (const id of Object.keys(state.me)) if (!game.agents.has(id)) delete state.me[id];
       game.store.put("bench", "state", state);
+      dirty = false;
     },
     state, view, on, lend,
   };

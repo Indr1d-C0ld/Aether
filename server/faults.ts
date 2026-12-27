@@ -82,9 +82,9 @@ export function installFaults(game: Game) {
     },
     save(force = false) {
       if (!dirty && !force) return;
-      dirty = false;
       trim();
       game.store.put("faults", "state", state);
+      dirty = false;
     },
   };
 }

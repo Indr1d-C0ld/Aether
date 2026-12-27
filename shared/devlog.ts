@@ -7,6 +7,39 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.62.1",
+    date: "2026-12-27",
+    title: "Conti in ordine",
+    tags: ["correzioni"],
+    items: [
+      "Bonifici: se il server si riavvia mentre sei collegato in banca, il denaro in transito non resta più fermo per sempre. Quello rimasto indietro si sblocca da sé: si apre l'indagine, e poi arriva o torna indietro.",
+      "Tutto il mondo si salva in un colpo solo: i crediti spesi e quello che hanno comprato non si possono più separare.",
+      "Le poste delle sfide aperte tornano a chi le ha versate, se il server si riavvia.",
+      "I crediti guadagnati si contano una volta sola nelle statistiche e nei traguardi. I traguardi già ottenuti restano.",
+      "Lega della latta: chi torna dopo qualche settimana trova la classifica com'era, con un solo primo posto.",
+      "Robot: prima di accenderlo non si può vendere l'unico pezzo che hai per un posto. Chi l'aveva già venduto lo ritrova nella scatola.",
+      "Borsa: il margine per vendere allo scoperto è uno solo per tutti gli scoperti. Se il conto non li copre più arriva un avviso, e poi li chiude il banco.",
+      "Mercato nero: un file invenduto non torna più in un archivio pieno. L'annuncio resta aperto finché non fai spazio.",
+      "Ringroad: si viene investiti solo dove ci si trova davvero, non nella corsia in cui si sta saltando.",
+      "Quando la linea cade e torna, il deck aspetta i dati freschi prima di accettare ordini.",
+    ],
+    en: {
+      title: "Balanced books",
+      items: [
+        "Transfers: if the server restarts while you're connected to a bank, money in transit no longer gets stuck forever. What was left behind frees itself: an investigation opens, and then it either arrives or goes back.",
+        "The whole world is saved in one go: credits spent and what they bought can no longer come apart.",
+        "Stakes in open duels go back to whoever put them up if the server restarts.",
+        "Credits earned count only once in statistics and achievements. Achievements you already have stay yours.",
+        "Tin League: if you come back after a few weeks, you find the standings as they were, with a single first place.",
+        "Robot: before switching it on you can't sell the only part you have for a slot. If you already sold one, it's back in the box.",
+        "Stock market: there's one margin for all your shorts. If your account no longer covers them you get a warning, and then the house closes them.",
+        "Black market: an unsold file no longer goes back into a full archive. The listing stays open until you make room.",
+        "Ringroad: you only get run over where you actually are, not in the lane you're still jumping to.",
+        "When the line drops and comes back, the deck waits for fresh data before taking orders.",
+      ],
+    },
+  },
+  {
     v: "0.62.0",
     date: "2026-12-27",
     title: "Penombra",

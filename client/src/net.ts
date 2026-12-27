@@ -40,6 +40,8 @@ class Net {
   private listeners = new Set<() => void>();
   private toastSeq = 0;
   private retry = 0;
+  /** Il server sa chi siamo su questa connessione: solo da qui in poi i comandi hanno senso. */
+  private bound = false;
   snap: Snapshot = { status: "connecting", authed: false, authError: null, state: null, receivedAt: 0, toasts: [] };
 
   constructor() {
@@ -65,15 +67,17 @@ class Net {
     this.set({ status: "connecting" });
     ws.onopen = () => {
       this.retry = 0;
-      this.set({ status: "online" });
       const token = readToken();
+      // la linea c'è, ma quello che si vede è di prima: si torna «online» quando arriva lo stato nuovo
       if (token) this.send({ t: "hello", token, lang, delta: true });
+      else this.set({ status: "online" });
     };
     ws.onmessage = (ev) => {
       const msg = JSON.parse(String(ev.data)) as ServerMsg;
       switch (msg.t) {
         case "auth_ok":
           writeToken(msg.token);
+          this.bound = true;
           this.set({ authed: true, authError: null });
           // la rete IRC si aggancia a ogni (ri)collegamento
           void this.do("ircSync", {}, true);
@@ -81,11 +85,11 @@ class Net {
         case "auth_err":
           if (msg.error === "sessione scaduta") writeToken(null);
           // una sessione scaduta (o un token di prima) non è un errore: si torna a chiedere handle e chiave
-          this.set({ authed: false, authError: msg.error === "sessione scaduta" ? "La sessione è scaduta: rientra con handle e chiave." : msg.error });
+          this.set({ status: "online", authed: false, authError: msg.error === "sessione scaduta" ? "La sessione è scaduta: rientra con handle e chiave." : msg.error });
           break;
         case "state":
           // l'elenco dei nodi arriva a intervalli: quando manca si tiene l'ultimo ricevuto
-          this.set({ state: { ...msg.s, nodes: msg.s.nodes ?? this.snap.state?.nodes ?? [] }, receivedAt: performance.now() });
+          this.set({ status: "online", state: { ...msg.s, nodes: msg.s.nodes ?? this.snap.state?.nodes ?? [] }, receivedAt: performance.now() });
           break;
         case "delta": {
           // solo le differenze: quello che non arriva resta lo stesso oggetto, e React non lo ridisegna
@@ -119,6 +123,7 @@ class Net {
       }
     };
     ws.onclose = () => {
+      this.bound = false;
       this.set({ status: "offline" });
       for (const [, r] of this.pending) r({ t: "res", id: 0, ok: false, error: "connessione persa" });
       this.pending.clear();
@@ -155,6 +160,7 @@ class Net {
     return new Promise((resolve) => {
       // senza linea la risposta non arriverebbe mai: si dice subito
       if (this.ws?.readyState !== WebSocket.OPEN) return resolve({ t: "res", id, ok: false, error: "connessione persa" });
+      if (this.snap.authed && !this.bound) return resolve({ t: "res", id, ok: false, error: "riconnessione in corso: un momento" });
       this.pending.set(id, resolve);
       this.send({ t: "do", id, a, p });
     }).then((r) => {

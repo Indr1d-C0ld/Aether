@@ -515,10 +515,14 @@ const ringroad = {
         s.x += l.dir * l.v;
       }
       if (s.x < 24 || s.x > CAB_W * 16 - 24) return die();
-    } else if (l) {
-      for (let i = 0; i < l.n; i += 1) {
-        const x = laneX(l, i, s.t);
-        if (s.x + 56 > x && s.x - 56 < x + l.len * 16) return die();
+    }
+    // sulla strada si urta dove si è disegnati: a metà del salto si passa da una corsia all'altra
+    const at = s.hop > 4 ? s.row - s.hy : s.row;
+    const road = at > 3 ? laneOf(s.level, at) : null;
+    if (road) {
+      for (let i = 0; i < road.n; i += 1) {
+        const x = laneX(road, i, s.t);
+        if (s.x + 56 > x && s.x - 56 < x + road.len * 16) return die();
       }
     }
     s.x = clamp(s.x, 6 * 16, (CAB_W - 6) * 16);

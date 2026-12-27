@@ -777,9 +777,9 @@ export function installOnAir(game: Game, w: { crowd: ReturnType<typeof installCr
   return Object.assign(hub, {
     save() {
       if (!dirty) return;
-      dirty = false;
       for (const id of Object.keys(state.me)) if (!game.agents.has(id)) delete state.me[id];
       game.store.put("onair", "state", state);
+      dirty = false;
     },
     state, view, audience, hourEnds,
     /** Una storia sentita al telefono finisce sul tavolo della redazione. */

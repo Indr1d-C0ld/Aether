@@ -869,7 +869,6 @@ export function installPhoto(game: Game, crowd: ReturnType<typeof installCrowd>,
   return {
     save() {
       if (!dirty) return;
-      dirty = false;
       for (const [id, m] of Object.entries(state.me)) {
         if (!game.agents.has(id)) { delete state.me[id]; continue; }
         const old = now() - 4 * DAY;
@@ -877,6 +876,7 @@ export function installPhoto(game: Game, crowd: ReturnType<typeof installCrowd>,
         for (const k of Object.keys(m.looks)) if (m.looks[k]!.at < old) delete m.looks[k];
       }
       game.store.put("photo", "state", state);
+      dirty = false;
     },
     /** Per le prove e le figure. */
     state, view, posts, gen, makeCase, profile,
