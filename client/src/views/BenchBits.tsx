@@ -1,4 +1,5 @@
 // I pezzi in comune del banco: le figure degli apparecchi, la scena che si muove con i punti toccabili sopra, le stelle.
+import { hush, hushClock, hushLeave } from "../hush.ts";
 import { useEffect, useRef, type ReactNode } from "react";
 import { modelById, type BenchReply, type BenchView, type Client, type Gem, type UnitView } from "../../../shared/bench.ts";
 import { DH, DW, drawGadget, type Look } from "../bench-devices.ts";
@@ -33,7 +34,7 @@ export function Who({ c, note }: { c: Client; note?: ReactNode }) {
 }
 
 /** Una scena che si muove da sola, con i punti toccabili sopra. Si ferma quando non si vede, e rallenta se il telefono fatica. */
-export function Live({ w, h, label, draw, spots = [], className = "", focus }: { /** dove portare la vista, quando la scena è più larga dello schermo */ focus?: number; w: number; h: number; label: string; draw: (g: CanvasRenderingContext2D, t: number) => void; spots?: (HubSpot & { label: string; tone?: string; onClick: () => void })[]; className?: string }) {
+export function Live({ w, h, label, draw, spots = [], className = "", focus, plain = false }: { /** solo il disegno, senza altro sopra */ plain?: boolean } & { /** dove portare la vista, quando la scena è più larga dello schermo */ focus?: number; w: number; h: number; label: string; draw: (g: CanvasRenderingContext2D, t: number) => void; spots?: (HubSpot & { label: string; tone?: string; onClick: () => void })[]; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const paint = useRef(draw);
@@ -53,12 +54,14 @@ export function Live({ w, h, label, draw, spots = [], className = "", focus }: {
       if (!seen || document.hidden || t - last < (still ? 700 : rest)) return;
       last = t;
       const a = performance.now();
-      paint.current(g, still ? 700 : t);
+      paint.current(g, still ? 700 : plain ? t : hushClock(w, h, t));
+      if (!plain) hush(g, w, h, t);
       rest = Math.max(55, Math.min(500, (performance.now() - a) * 2.4));
     };
     raf = requestAnimationFrame(loop);
     return () => (cancelAnimationFrame(raf), eye.disconnect());
   }, []);
+  useEffect(() => hushLeave(w, h), [w, h]);
   useEffect(() => { const b = box.current; if (b && focus !== undefined && b.scrollWidth > b.clientWidth + 4) b.scrollTo({ left: (focus / w) * b.scrollWidth - b.clientWidth / 2, behavior: "smooth" }); }, [focus, w]);
   const pc = (n: number, d: number) => `${((100 * n) / d).toFixed(2)}%`;
   return (

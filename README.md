@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.61.0](https://img.shields.io/badge/versione-0.61.0-39ff88)
+![Versione 0.62.0](https://img.shields.io/badge/versione-0.62.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -103,6 +103,9 @@ scheda Feed, per dispositivo.
 
 Le notifiche passano dal servizio push del browser (Google, Mozilla, Apple o Microsoft), cifrate: il servizio sa che è
 arrivato qualcosa, non cosa. Il testo è comunque generico, perché finisce sulla schermata di blocco.
+
+**Atmosfera.** Alcune cose del mondo possono mettere a disagio: niente sangue e niente spaventi improvvisi. In «Feed», alla
+voce «Atmosfera», si sceglie quanta se ne vuole, «piena» o «lieve», e si cambia quando si vuole.
 
 ## La giornata
 
@@ -1273,6 +1276,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.62.0 | 27 dicembre 2026 | Penombra: il mondo ha un'atmosfera più profonda, e in «Feed» si sceglie quanta |
 | 0.61.0 | 27 dicembre 2026 | La sala d'ascolto: buste, rotolo della notte, mani da riconoscere, sughero, direzioni sulla carta, rapporti con quanto se ne è sicuri e un mondo che poi risponde; catena da montare con 22 pezzi, 12 lezioni, 20 casi veri con le fonti; 312 traguardi e un'impresa nuovi |
 | 0.60.0 | 27 dicembre 2026 | Il traffico nel cielo: una soffitta con lo schermo tondo, aerei da agganciare, riconoscere, fotografare e seguire per anni, indagini in otto letture, luci nel cielo da spiegare, tetti da affittare, 30 casi veri con le fonti; 308 traguardi e un'impresa nuovi |
 | 0.59.0 | 26 dicembre 2026 | Le immagini a scansione lenta: una quarantina di stazioni che trasmettono fotografie con un fischio, da ricevere, raddrizzare e leggere; si risponde con immagini proprie, corrispondenti, trenta serie, 20 casi veri con le fonti; 268 traguardi e un'impresa nuovi; in «Carriera» 77 statistiche hanno finalmente il loro nome |

@@ -128,7 +128,7 @@ function Up({ v, act, says }: P) {
   const next = 60 - Math.floor((v.now / 60_000) % 60);
   return (
     <>
-      {l ? <Live w={DOME_W} h={DOME_H} label={`Il cielo sopra ${l.city}`} draw={(g, t) => drawDome(g, dome, t)}
+      {l ? <Live plain w={DOME_W} h={DOME_H} label={`Il cielo sopra ${l.city}`} draw={(g, t) => drawDome(g, dome, t)}
         spots={l.seen ? [] : Array.from({ length: ZONES }, (_, i) => ({ id: `z${i}`, x: (i % 3) * 160 + 3, y: Math.floor(i / 3) * (H0 / 2) + 3, w: 154, h: H0 / 2 - 6, label: `Guarda ${ZONE[i]}`, onClick: () => void act("spot", { zone: i }).then((q) => q && sfx.sky(q.bad ? "male" : "scoperta")) }))} /> : (
         <div className="sk-shut"><Wx w={v.air.w} night={v.sun < -3} k={3} /><p>{`Sopra ${v.city} c'è un cielo che dura un'ora. Poi cambia.`}</p><button className="btn primary" disabled={!v.looks} onClick={() => void act("look").then((q) => q && sfx.sky("vento"))}>{v.looks ? "Guarda su" : "Basta, per oggi"}</button></div>)}
       {says}

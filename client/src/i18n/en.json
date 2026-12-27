@@ -90,9 +90,12 @@
   "«…il carico arriva giovedì, ma sulla bolla c'è scritto mercoledì, e mercoledì non c'è nessuno.»": "“…the shipment arrives Thursday, but the slip says Wednesday, and there's nobody there on Wednesday.”",
   "«…il pezzo di ricambio costa più della macchina. La macchina costa più di noi.»": "“…the spare part costs more than the machine. The machine costs more than us.”",
   "«…la riunione è finita male. Hanno applaudito.»": "“…the meeting ended badly. They clapped.”",
+  "«...no, la persona di ieri. Quella gentile.» Smettono quando ti avvicini.": "“...no, the one from yesterday. The kind one.” They stop when you come closer.",
   "«…no. Un momento.» Poi, più tardi: «Fatto in un altro modo.»": "“…no. Wait a moment.” Then, later: “We did it another way.”",
   "«…non è un addio, è un arrivederci con la valigia grande.»": "“…it's not goodbye, it's see you later with a big suitcase.”",
+  "«...nove, qui nove. Non serve più che veniate.»": "“...nine, this is nine. There's no longer any need to come.”",
   "«…Scritto! Ti rispondo al prossimo giro. Non barare.»": "“…Written down! I'll answer next time round. No cheating.”",
+  "«...scusa. Scusa. Non sapevo che fossi in casa.»": "“...sorry. Sorry. I didn't know you were home.”",
   "«…se il dottore chiama, io non sono mai salito su quella nave.»": "“…if the doctor calls, I was never on that ship.”",
   "«…sposami. Pronto? È caduta la linea? Pronto?»": "“…marry me. Hello? Did the line drop? Hello?”",
   "«…tremila capre. No: tremila. Sì, vive.»": "“…three thousand goats. No: three thousand. Yes, alive.”",
@@ -131,6 +134,7 @@
   "«Ah. Grazie. Non lo dice mai nessuno.»": "“Oh. Thank you. Nobody ever says so.”",
   "«Ah. Quello. Grazie di non avermi chiesto niente.»": "“Ah. That. Thanks for not asking me anything.”",
   "«Ah. Sei tu. O somigli a qualcuno.»": "\"Oh. It's you. Or you look like someone.\"",
+  "«Ah.» Una pausa. «Scusa. Allora non te la finisco, la parte che so.»": "“Ah.” A pause. “Sorry. Then I won't tell you how it ends, the part I know.”",
   "«Ah», ha detto. Poi: «Ah» di nuovo.": "“Oh,” they said. Then: “Oh” again.",
   "«Ahi. Però hai ragione.»": "“Ouch. You're right, though.”",
   "«Ai colloqui, ormai, le domande le faccio io.»": "“At interviews, by now, I'm the one asking the questions.”",
@@ -141,9 +145,11 @@
   "«Al mercato lascio sempre una cosa sul banco, così devo tornare.»": "“I always leave something behind at the market, so I have to go back.”",
   "«Al sodo, per favore.»": "“The point, please.”",
   "«Al solito posto, con i soliti.»": "“At the usual place, with the usual crowd.”",
+  "«Al telefono era mia zia,» ti raccontano. «Respirava solo quando glielo facevo notare.»": "“It was my aunt on the phone,” they tell you. “She only breathed when I pointed it out.”",
   "«Al telefono era mia zia,» ti raccontano. «Solo che respirava quando se lo ricordava.»": "“It was my aunt on the phone,” somebody tells you. “Only she breathed when she remembered to.”",
   "«Al terzo rintocco saranno le… mi scusi, si è fermato l'orologio. Che ore fa, lei?»": "“At the third stroke it will be… sorry, the clock has stopped. What time do you have?”",
   "«Alfiere in c quattro. Tocca a lei. Ah, non è lei? Be', tocca comunque a lei.»": "“Bishop to c four. Your move. Ah, it's not you? Well, it's your move anyway.”",
+  "«Alla porta. Bussavi.» Aspetta. «Bussavi da dentro.»": "“At the door. You were knocking.” A silence. “You were knocking from inside.”",
   "«Alla sedicesima chiami un'antenna qualunque per raccontarlo.»": "“At the sixteenth you call any antenna at all, just to tell someone.”",
   "«Alla vostra destra.» Si inclinano tutti.": "“On your right.” Everybody leans.",
   "«Alle dieci, se arriva chi ha il contrabbasso.»": "“At ten, if the double bass turns up.”",
@@ -198,13 +204,16 @@
   "«Aspetto il carro attrezzi: non parte più.»": "“I'm waiting for the tow truck: it won't start.”",
   "«Aspetto un pacco da due settimane!»": "“I've been waiting two weeks for a parcel!”",
   "«Aspetto una nave. Grande, grigia, in ritardo.»": "“I'm waiting for a ship. Big, gray, late.”",
+  "«Aspetto.» Non chiede fino a quando.": "“I'll wait.” No question about how long.",
   "«Assistenza della linea. Lo sente anche lei, questo fruscio? Sembra il mare.»": "“Line support. Do you hear that hiss too? It sounds like the sea.”",
   "«Attendere, prego»": "“Please stand by”",
   "«Attento agli occhi.»": "“Mind your eyes.”",
   "«Attenzione, è bagnato»": "“Careful, it's wet”",
+  "«Attenzione. Attenzione.» Poi un gruppo solo: la frase che stavi per scrivere.": "“Attention. Attention.” Then a single group: the sentence you were about to write.",
   "«Autorizzato all'atterraggio, vento calmo.» La persona più tranquilla del mondo ha dodici aerei in coda.": "“Cleared to land, wind calm.” The calmest person in the world has twelve planes waiting in line.",
   "«Avete anche voi una maestra?»": "“Do you have a teacher too?”",
   "«Avete ancora filoni?»": "“Any loaves left?”",
+  "«Avete già ordinato,» ti dicono. Sul tavolo c'è quello che stavi per chiedere.": "“You've both ordered already,” they tell you. On the table is what you were about to ask for.",
   "«Avete la mia giacca grigia?»": "“Do you have my gray jacket?”",
   "«Avete qualcosa su come restituire i libri in ritardo?»": "“Do you have anything on how to return overdue books?”",
   "«Avete stampato il mio necrologio. Potreste stampare che era presto?»": "“You printed my obituary. Could you print that it was early?”",
@@ -330,6 +339,7 @@
   "«Chiedetevi chi aspetta a casa, con la luce accesa.»": "“Ask yourselves who is waiting at home, with the light on.”",
   "«Chiedo che si metta a verbale. Tutto. Anche i silenzi.»": "“I ask that it go on the record. All of it. The silences too.”",
   "«Chiedo soltanto quello che è scritto. Niente di più, niente di meno.»": "“I ask only for what is written. Nothing more, nothing less.”",
+  "«Ci era stato detto che avresti risposto così.»": "“We were told that would be your answer.”",
   "«Ci hanno cercato per anni: pensavano fossimo spie. Uno venne al bar, ordinò un caffè e chiese dei numeri. Gli diedi quelli del lotto. Vinse.»": "“They looked for us for years: they thought we were spies. One of them came to the bar, ordered a coffee and asked about the numbers. I gave him lottery ones. He won.”",
   "«Ci ho lavorato ventisei anni. Il giorno che hanno chiuso me la sono portata via sotto il cappotto.»": "“I worked there for twenty-six years. The day they closed, I walked out with it under my coat.”",
   "«Ci manca una voce per stasera. Si canta per telefono, in vivavoce, in una lavanderia.»": "“We're a voice short tonight. We sing by phone, on speaker, in a laundry.”",
@@ -351,6 +361,7 @@
   "«Come ha cominciato?» Silenzio. Poi, mezz'ora di risposta.": "“How did you get started?” Silence. Then half an hour of answer.",
   "«Come ho detto.» Si gira un bottone, finché il bottone cede.": "“As I said.” Fingers twist a button until the button gives.",
   "«Come si chiamava il nostro canale?»": "“What was our channel called?”",
+  "«Come ti chiami?» chiede il robot. Glielo dici. «Piano,» dice.": "“What's your name?” the robot asks. You tell it. “Slowly,” it says.",
   "«Come ti chiami?» chiede il robot. Lo sa benissimo. «Non è per me,» aggiunge.": "“What's your name?” asks the robot. It knows perfectly well. “It's not for me,” it adds.",
   "«Come una ventola, ma più indecisa.»": "“Like a fan, but less sure of itself.”",
   "«Come vuoi.»": "“As you like.”",
@@ -516,6 +527,7 @@
   "«Ecco, finalmente qualcuno di normale.»": "“There, finally somebody normal.”",
   "«Ecco, qualcuno che guarda davvero.»": "“There, someone who really looks.”",
   "«Ecco. Bastava poco.»": "“There. That's all it took.”",
+  "«Ecco. Ieri hai detto la stessa cosa. Con le stesse dita.»": "“There. That's what you said yesterday. With the same fingers.”",
   "«Eh, già.»": "“Yeah, well.”",
   "«Ehi, tu!»": "“Hey, you!”",
   "«Entra, entra: qui si ride ancora gratis.»": "\"Come in, come in: laughing is still free here.\"",
@@ -917,10 +929,12 @@
   "«La cassetta della posta! Undici anni!»": "“The mailbox! Eleven years!”",
   "«La cercano di là, è urgente»": "“They're looking for you over there, it's urgent”",
   "«La cercavamo da due Natali. Vieni a cena.»": "“We've been looking for it for two Christmases. Come to dinner.”",
+  "«La collina?» Il tassista spegne il tassametro. Non riparte finché non dici un altro indirizzo.": "“The hill?” The taxi driver switches off the meter. They don't set off until you give another address.",
   "«La combinazione è il compleanno di Rosa. Chi è Rosa?»": "“The combination is Rosa's birthday. Who is Rosa?”",
   "«La corrente salta perché è felice.»": "“It cuts out because it's happy.”",
   "«La Corte ha deciso.» E, per una volta, ha deciso bene.": "“The Court has decided.” And, for once, it has decided well.",
   "«La Corte ha deciso.» La sedia, sotto di te, si fa più dura.": "“The Court has decided.” The chair beneath you feels harder.",
+  "«La difesa è pronta?» «Sì,» dice qualcuno seduto dove sei tu.": "“Is the defence ready?” “Yes,” says someone sitting where you are.",
   "«La domanda bonus riguarda le galline.»": "“The bonus question is about chickens.”",
   "«La domenica apparecchio per due. Poi sparecchio, e sto meglio.»": "“On Sundays I set the table for two. Then I clear it, and I feel better.”",
   "«La fai tu, vero?»": "“You're making it, right?”",
@@ -965,6 +979,7 @@
   "«Lasci detto. Se è una cosa brutta, la dica in fretta.»": "“Leave word. If it's bad news, say it quickly.”",
   "«Lasciate un messaggio lungo. Mi fa compagnia mentre stiro.»": "“Leave a long message. It keeps me company while I iron.”",
   "«Lassù è sempre domenica?»": "“Is it always Sunday up there?”",
+  "«Lassù? Ci portavo il latte. Nove bottiglie. Poi mi dissero di continuare a portarle.»": "“Up there? I used to take the milk. Nine bottles. Then they told me to keep on bringing them.”",
   "«Latte, pile, coraggio.»": "“Milk, batteries, courage.”",
   "«Latte, pile, coraggio.» La terza voce è sottolineata due volte.": "“Milk, batteries, courage.” The third item is underlined twice.",
   "«Lavami», col dito": "“Wash Me,” by Finger",
@@ -1022,6 +1037,7 @@
   "«Lo sapevo. Quella perfetta non dice niente.»": "“I knew it. The perfect one doesn't say anything.”",
   "«Lo sapevo», dicono Melvin e Ringo insieme. Non lo sapevano.": "“I knew it,” say Melvin and Ringo together. They did not know it.",
   "«Lo scriverò sulla mia lapide. In piccolo, che costa a lettera.»": "“I'll put it on my gravestone. In small print, they charge by the letter.”",
+  "«Lo so,» risponde, dopo un po'. «Ma è stato gentile lo stesso.»": "“I know,” comes the answer, after a while. “It was kind all the same.”",
   "«Lo so. Qui vicino fanno solo zuppa.»": "“I know. Around here they only do soup.”",
   "«Luminoso» che cosa vuol dire, negli annunci?": "What does “bright” mean, in the listings?",
   "«Ma che ore…» Poi ha visto fuori, e non ha finito la frase.": "“But what time…” Then they saw outside, and never finished the sentence.",
@@ -1056,6 +1072,7 @@
   "«Me lo segno. Accanto alla lattuga.»": "“I'll make a note of that. Next to the lettuce.”",
   "«Meglio non toccarlo.»": "“Better not touch it.”",
   "«Meno male. Nel sogno scappavi.»": "“Thank goodness. In the dream you were running away.”",
+  "«Meno male.» Qualcuno se lo segna.": "“Thank goodness.” Someone writes it down.",
   "«Mento alto, luce da sinistra. Se va male, almeno viene bene la foto.»": "“Chin up, light from the left. If it goes badly, at least the photo will be good.”",
   "«Mercoledì. Correzione di due secondi. Prima di trasmettere batto il tempo sul tavolo, come facevo a scuola con i ragazzi del coro.»": "“Wednesday. A two-second correction. Before transmitting I tap out the beat on the table, the way I did at school with the children in the choir.”",
   "«Mescolo sette mazzi senza guardare. Un giorno ho anche starnutito.»": "“I shuffle seven decks without looking. Once I even sneezed.”",
@@ -1078,6 +1095,7 @@
   "«Mi fa male il ginocchio: volevo confermarvi la pioggia.»": "“My knee hurts: I'm calling to confirm the rain.”",
   "«Mi fermo a dieci centimetri dalla riga. Sempre.»": "“I stop four inches from the line. Every time.”",
   "«Mi fido. Lascia tutto a me.»": "“I trust you. Leave it all to me.”",
+  "«Mi ha chiesto come si fa a ridere,» dice il robot. «Gli ho detto di aspettare che rida tu.»": "“It asked me how you laugh,” the robot says. “I told it to wait until you do.”",
   "«Mi hai cambiato la giornata.»": "“You made my day.”",
   "«Mi hai fatto ridere, e oggi non era facile.»": "“You made me laugh, and that wasn't easy today.”",
   "«Mi hanno chiamato per il guasto»": "“They called me about the fault”",
@@ -1114,6 +1132,7 @@
   "«Mia nonna parlava con mio nonno così, su un altro satellite. Volevo sentire se c'era ancora l'eco.»": "“My grandma used to talk to my grandpa like this, over another satellite. I wanted to hear if the echo was still there.”",
   "«Micio.» «Prego.»": "“Kitty.” “Go ahead.”",
   "«Mio nonno dice che ci andremo in tram. È vero?»": "“My grandpa says we'll go there by tram. Is it true?”",
+  "«Mio nonno faceva i turni sulla collina,» senti dire. «A casa poi non rispondeva mai per primo.»": "“My grandad worked shifts on the hill,” you overhear. “At home, after that, he never answered first.”",
   "«Mio nonno faceva i turni sulla collina,» senti dire. «Ascoltavano. Poi un giorno hanno smesso, tutti, a metà di una tazza.»": "“My grandfather worked shifts on the hill,” you overhear. “They listened. Then one day they stopped, all of them, halfway through a cup.”",
   "«Mio nonno ha ingoiato un bottone. Il bottone sta bene.»": "“My grandfather swallowed a button. The button is fine.”",
   "«Mio zio diceva che era fortuna.»": "“My uncle said it was luck.”",
@@ -1186,6 +1205,7 @@
   "«Non sono basso. È il mondo che è stato montato storto.»": "“I'm not short. The world was put together crooked.”",
   "«Non sono un'IA. Sono una forma di vita nata nel mare dell'informazione.»": "«I am not an AI. I am a life form born in the sea of information.»",
   "«Non ti ho visto. Anzi: non sei mai stato qui, nessuno di noi due.»": "“I didn't see you. Actually, you were never here. Neither of us was.”",
+  "«Non ti offendere,» ti dicono. «Con te, stamattina, è più faticoso.»": "“Don't be offended,” they tell you. “This morning, you're harder work.”",
   "«Non ti ricordi?» Quasi nessuno ha il coraggio di dire di no.": "“Don't you remember me?” Hardly anyone has the nerve to say no.",
   "«Non trovo più la strada in una città che conosco. Mi dice che cosa vede da lì?»": "“I'm lost in a city I know. Can you tell me what you see from there?”",
   "«Non vedo la contraddizione.» Non la vede nessuno.": "“I don't see the contradiction.” Nobody does.",
@@ -1224,6 +1244,7 @@
   "«Pensate a chi vi ha creduto quando non avevate prove.»": "“Think of who believed you when you had no proof.”",
   "«Per curiosità. È un motivo serio.»": "“Out of curiosity. That's a serious reason.”",
   "«Per due ore la tua linea passa da un'altra parte. Non chiedere quale.»": "\"For two hours your line goes another way. Don't ask which.\"",
+  "«Per due, come al solito?» Non ti guardano mentre lo chiedono.": "“For two, as usual?” They don't look at you as they ask.",
   "«Per favore non date da mangiare al piccione del terzo piano.»": "“Please don't feed the third-floor pigeon.”",
   "«Per fortuna c'è chi ha capito almeno il binario.»": "“At least somebody understood the platform.”",
   "«Per gli auguri, premete niente. Bastano gli auguri.»": "“For season's greetings, press nothing. The greetings will do.”",
@@ -1293,6 +1314,7 @@
   "«Pronto? Sono per strada, c'è vento.»": "“Hello? I'm out on the street, it's windy.”",
   "«Pronto?» «Pronto?» «Ah. Ho sbagliato.» Non aveva sbagliato.": "“Hello?” “Hello?” “Ah. Wrong number.” It wasn't the wrong number.",
   "«Pronto?» «Pronto?» Silenzio. Poi ridono insieme, e tu sfili la cuffia.": "“Hello?” “Hello?” Silence. Then they laugh together, and you take off the headset.",
+  "«Pronto?» Era già la tua voce, e tu avevi solo alzato la cornetta.": "“Hello?” It was already your voice, and you had only picked up the receiver.",
   "«Pronto. Chi parla?» E si sente che sorride.": "“Hello. Who's speaking?” And you can hear the smile.",
   "«Pronto. Mi scusi il rumore, è la lavatrice che fa così.»": "“Hello. Sorry about the noise, the washing machine does that.”",
   "«Pronto. Se sente abbaiare non è per lei.»": "“Hello. If you hear barking, it isn't at you.”",
@@ -1356,6 +1378,7 @@
   "«Quella storia dei tombini l'ho tirata fuori io.»": "“That manhole story? I broke it.”",
   "«Quella volta, al telefono, ero io.»": "“That time, on the phone, it was me.”",
   "«Quelle gialle o quelle con le ruote?»": "“The yellow ones, or the ones with wheels?”",
+  "«Quelle non sono in vendita,» dicono delle mani in vetrina. Tolgono l'anello e chiudono.": "“Those aren't for sale,” they say of the hands in the window. They take off the ring and close up.",
   "«Quelli bianchi, sì. Questi sono quelli caldi.»": "“The white ones, yes. These are the warm ones.”",
   "«Quello che non è provato, qui dentro, non esiste.»": "“What isn't proven doesn't exist in here.”",
   "«Quello del nuoto. O una caldaia intonata.»": "“The one who swims. Or a very musical boiler.”",
@@ -1413,6 +1436,7 @@
   "«Riparate anche i vecchi a valvole?»": "“Do you fix the old tube sets too?”",
   "«Ripetete con me: il saldatore scotta. Benissimo.»": "“Repeat after me: the soldering iron is hot. Very good.”",
   "«Ripeti piano. Lo sto scrivendo.»": "“Say it again slowly. I'm writing it down.”",
+  "«Ripeti. Ripeti. No, con la bocca chiusa.»": "“Repeat. Repeat. No, with your mouth closed.”",
   "«Riservato», in rosso, e sotto un elenco di cifre.": "“Confidential,” in red, and below it a list of figures.",
   "«Rispetti le sue scelte.»": "“Respect its choices.”",
   "«RISPETTO!», con un'eco di undici secondi.": "“RESPECT!”, with an eleven-second echo.",
@@ -1511,6 +1535,7 @@
   "«Servizio in camera?» Paghi la notte, il cioccolatino e l'imbarazzo.": "“Room service?” You pay for the night, the chocolate and the embarrassment.",
   "«Sette anni di guai o sette cucchiaini?»": "“Seven years of trouble or seven teaspoons?”",
   "«Sette verticale: furgone.»": "“Seven down: van.”",
+  "«Sette. Sette. Sette. No. Sette.»": "“Seven. Seven. Seven. No. Seven.”",
   "«Si capisce tutto», dicono. È il complimento più raro del mestiere.": "“It all makes sense,” they say. It's the rarest compliment in the trade.",
   "«Si dice una cosa, al mercato. Non l'ha sentita da me.»": "“There's a thing people say, at the market. You didn't hear it from me.”",
   "«Si è fatto tardi, collega»": "“It's getting late, colleague”",
@@ -1543,6 +1568,8 @@
   "«Siamo in cinque, ma uno è un materasso.»": "“There are five of us, but one is a mattress.”",
   "«Siamo parenti! Ce lo dicono sempre, ai matrimoni.»": "“We're related! People always tell us, at weddings.”",
   "«Siamo tre, e tutti molto stanchi.»": "“There are three of us, and we're all very tired.”",
+  "«Siete arrivati,» ti dicono. Non c'era un errore nel verbo.": "“You've both arrived,” they tell you. It wasn't a slip of the tongue.",
+  "«Siete in tanti stasera» ti dicono. Hanno già preso un'altra sedia.": "“There are plenty of you tonight,” they tell you. They have already fetched another chair.",
   "«Signor direttore, mi dimetto da domani. Domani: ci ho ripensato.»": "“Dear Director, I resign as of tomorrow. Tomorrow: I changed my mind.”",
   "«Silenzio, soprattutto.»": "“Silence, mostly.”",
   "«Smarrito guanto sinistro. Il destro non si dà pace.»": "“Lost: left glove. The right one is inconsolable.”",
@@ -1567,6 +1594,7 @@
   "«Sono tre notti che non dormo. Il soffitto lo conosco a memoria.»": "“I haven't slept for three nights. I know the ceiling by heart.”",
   "«Sono via fino a stasera. Qui le finestre sono tutte più grandi.»": "“I'm away until tonight. The windows are all bigger here.”",
   "«Sorrido. Ma prima controllo che non ci sia gente.»": "“I do smile. I check that nobody's around first.”",
+  "«Sottovento,» dice qualcuno, molto chiaramente, e poi non c'è altro.": "“Leeward,” says someone, very clearly, and then there is nothing else.",
   "«Spegnere tutto, tranne quella piccola in fondo.»": "“Switch everything off, except the little one at the back.”",
   "«Spendiamo un patrimonio in serrature. Ci dica se era un patrimonio ben speso.»": "“We spend a fortune on locks. Tell us if it was a fortune well spent.”",
   "«Spero che sia una cosa bella, perché stavo sognando.»": "“This had better be good, because I was dreaming.”",
@@ -1581,6 +1609,7 @@
   "«Stanotte abbiamo incrociato qualcosa che non è nei registri. Piccolo, vecchio, educato. Ha lampeggiato.»": "“Last night we crossed something that isn't in the records. Small, old, polite. It flashed.”",
   "«Stanotte ho camminato undici chilometri senza uscire dal piano.»": "“Last night I walked seven miles without leaving the floor.”",
   "«Stanotte ho messo un segno su un atto. Non so ancora perché, ma serve.»": "“I put a mark on an exhibit last night. I don't know why yet, but it matters.”",
+  "«Stanotte ho tenuto gli occhi chiusi,» dice il robot. «Mi è stato chiesto.»": "“Last night I kept my eyes shut,” says the robot. “I was asked to.”",
   "«Stanotte ne ho visti passare sei. Cinque li ho salutati per nome.»": "“I saw six go by last night. I greeted five of them by name.”",
   "«Stanotte sono rimasto acceso con gli occhi chiusi,» dice il robot. «Per diciannove minuti. Era più educato.»": "“Last night I stayed on with my eyes shut,” says the robot. “For nineteen minutes. It seemed more polite.”",
   "«Stanotte tocca a voi. Tenete chiuse le finestre fino alle sette.»": "“It's your turn tonight. Keep the windows shut till seven.”",
@@ -1589,6 +1618,7 @@
   "«Statisticamente irrilevante», rispondono. Poi alzano il volume.": "“Statistically irrelevant,” they reply. Then they turn up the volume.",
   "«Stava lì, fra due ricevute. Le carte aspettano sempre qualcuno.»": "“It was right there, between two receipts. Papers are always waiting for someone.”",
   "«Stavo cantando in un coro. Con la divisa. Adesso lo sai.»": "“I was singing in a choir. In uniform. Now you know.”",
+  "«Stazione nove.» «Chi parla?» «Come preferisce.»": "“Station nine.” “Who's speaking?” “Whoever you prefer.”",
   "«Stiamo già suonando.»": "“We're already playing.”",
   "«Sto risparmiando per un modem nuovo.»": "\"I'm saving up for a new modem.\"",
   "«Storte vanno benissimo.»": "“Crooked is just fine.”",
@@ -1715,6 +1745,7 @@
   "«Va bene, ma non lo faccio per tutti.»": "“All right, but I don't do this for everyone.”",
   "«Va bene, va bene. Non la trattengo.»": "“All right, all right. I won't keep you.”",
   "«Va bene. Ciao.»": "“Okay. Bye.”",
+  "«Va bene. Comincio da chi non ti ha ancora visto oggi.»": "“All right. I'll start with those who haven't seen you today.”",
   "«Va bene. Ero a lezione di ballo. Se lo dici in giro, nego tutto.»": "“All right. I was at a dancing lesson. If you tell anyone, I'll deny it.”",
   "«Va bene. Ma le domande difficili, prima della pubblicità.»": "“All right. But the hard questions come before the ads.”",
   "«Va bene. Va bene così.»": "“All right. That's all right.”",
@@ -1857,6 +1888,7 @@
   "0-day freschi usati": "Fresh 0-days used",
   "0-day o niente": "0-day or Nothing",
   "0-day sospetto": "Suspicious 0-day",
+  "03:00 ronda. 03:00 ronda. 03:00 ronda. 03:19 ronda, scritto più forte.": "03:00 rounds. 03:00 rounds. 03:00 rounds. 03:19 rounds, pressed harder into the paper.",
   "1 febbraio 2023": "1 February 2023",
   "1 giorno": "1 day",
   "1 infezione": "1 infection",
@@ -2352,6 +2384,7 @@
   "Aggiungi un disco allo scaffale": "Add a record to the shelf",
   "Aggiungi una nota a mano a 1 pagina.": "Add a handwritten note to 1 page.",
   "Aggiungi una nota a mano a una pagina.": "Add a handwritten note to a page.",
+  "Aggiungi una riga": "Add a line",
   "Aggiungi una riga alla ricerca di tutti.": "Add a line to everybody's search.",
   "Aggiungilo al rimbalzo: il bersaglio vedrà il suo indirizzo, non il tuo.": "Add it to the bounce: the target will see its address, not yours.",
   "Aggiusta due pezzi del robot": "Fix two of the robot's parts",
@@ -2400,6 +2433,7 @@
   "Al bar ne preparano ancora uno in più. Stamattina la tazza era vuota.": "The bar still makes one extra. This morning the cup was empty.",
   "Al bar ne preparano sempre uno in più. Nessuno ricorda di chi sia.": "The bar always makes one extra. Nobody remembers whose it is.",
   "al bar sotto casa": "at the bar downstairs",
+  "Al bar: due caffè, tre tazzine da lavare.": "At the bar: two coffees, three cups to wash.",
   "al braccio": "to the cell block",
   "al buio": "dark",
   "Al buio": "In the dark",
@@ -2504,6 +2538,7 @@
   "Album pieno": "Full Album",
   "Album senza commenti": "Album without comments",
   "Alcol e pazienza": "Alcohol and Patience",
+  "Alcune cose del mondo possono mettere a disagio. Niente sangue e niente spaventi improvvisi. Si cambia quando si vuole, e non si perde niente.": "Some things in this world can be unsettling. No blood, no jump scares. Change it whenever you like: nothing is lost.",
   "Alcune erano più lunghe": "Some were longer",
   "Alcuni abitanti notano piccoli aerei che girano in tondo di notte. Un'agenzia di stampa segue tracciati e registri, e risale a società di facciata dell'FBI. L'ente conferma i voli e dice che non sono segreti.": "Some residents notice small planes circling at night. A news agency follows the tracks and the registers back to front companies of the FBI. The bureau confirms the flights and says they are not secret.",
   "Alcuni clienti arrivano con un biglietto senza firma. Quando ne troverai uno, finirà qui.": "Some clients arrive with an unsigned note. When you find one, it will end up here.",
@@ -2621,6 +2656,7 @@
   "Alle undici in punto, silenzio. Dalle scale è arrivato un applauso.": "Eleven on the dot, silence. Applause came up the stairwell.",
   "Allega una prova che regge.": "Attach a piece of evidence that holds.",
   "Allegati compromettenti": "Incriminating attachments",
+  "Allegato B: un bottone. L'allegato A è la descrizione del bottone. Non coincidono.": "Annex B: a button. Annex A is the description of the button. They do not match.",
   "allegato copiato nel tuo archivio: al ricettatore interessa": "attachment copied to your archive: the fence will be interested",
   "Allenati davvero": "Actually work out",
   "allerta": "alert",
@@ -2905,6 +2941,7 @@
   "annuncio non tuo": "not your listing",
   "annuncio ritirato": "listing withdrawn",
   "annuncio sparito": "listing gone",
+  "Annuncio sulle scale: «Cercasi stanza. Anche già abitata».": "Notice on the stairs: “Room wanted. Occupied considered.”",
   "Antenna": "Aerial",
   "Antenna a croce": "Crossed antenna",
   "Antenna a destra": "Aerial right",
@@ -3017,6 +3054,7 @@
   "Appostamenti": "Stakeouts",
   "Appostamenti con tre foto buone": "Stakeouts with three good photos",
   "Appostamenti insieme": "Stakeouts together",
+  "Appostamento, pagina 3: «dormiva». Corretto: «era fermo». Corretto: «dormiva».": "Stakeout, page 3: “was asleep”. Corrected: “was still”. Corrected: “was asleep”.",
   "Appostati": "Stake out",
   "Appostati dall'altra parte della strada": "Watch from across the street",
   "Apprendista": "Apprentice",
@@ -3035,6 +3073,7 @@
   "Appunti presi benissimo, capiti dopo.": "Notes taken beautifully, understood later.",
   "Appunti sul tovagliolo": "Notes on a Napkin",
   "Appunto": "Note to Self",
+  "Appunto del turno prima: «Non sbadigliare in cuffia. Li fa anche dopo».": "Note from the previous shift: “Don't yawn into the headset. It goes on doing them afterwards.”",
   "Apre all'istante il firewall, di qualunque livello.": "Opens the firewall instantly, at any level.",
   "Apre il firewall. Senza, i file restano intoccabili.": "Opens the firewall. Without it, files stay untouchable.",
   "apre l'ultima scatoletta": "opens the last can of cat food",
@@ -3121,6 +3160,7 @@
   "Architetto": "Architect",
   "Architettura del vano": "Cargo-Bay Architecture",
   "archivi universitari": "university archives",
+  "Archivia": "File it",
   "Archiviata senza spiegazione. Ce n'è un cassetto pieno.": "Filed without an explanation. There is a whole drawer of them.",
   "archivio": "archive",
   "Archivio": "Archive",
@@ -3185,6 +3225,7 @@
   "ARISSat-1, il seguito di quell'esperimento, trasmetteva le immagini delle proprie telecamere. Chi riceveva imparò a distinguere quelle dal vivo da quelle registrate prima del lancio.": "ARISSat-1, the sequel to that experiment, transmitted pictures from its own cameras. Those receiving learned to tell the live ones from those recorded before launch.",
   "Armadi neri, aria gelata, e un'etichetta scritta a mano: «Non spegnere MAI».": "Black cabinets, freezing air, and a handwritten label: “NEVER switch off”.",
   "armadietti": "lockers",
+  "Armadietto 19: scarpe della tua misura, appena risuolate.": "Locker 19: shoes in your size, freshly resoled.",
   "Armadietto trentuno. La chiave ha il tuo nome. Quello finto.": "Locker thirty-one. The key has your name on it. The fake one.",
   "armadio": "wardrobe",
   "Armadio": "Wardrobe",
@@ -3317,6 +3358,7 @@
   "Ascoltarla non serve. Restano le persone.": "Listening to it won't help. That leaves the people.",
   "Ascoltati": "Packets heard",
   "Ascoltato da ogni angolo del mondo.": "Heard from every corner of the world.",
+  "Ascoltatori: 1. Dentro lo studio.": "Listeners: 1. Inside the studio.",
   "Ascoltava la radio.": "It was listening to the radio.",
   "Ascoltavo per il paesaggio": "I was listening for the scenery",
   "ascolti a ora": "listeners per hour",
@@ -3407,6 +3449,7 @@
   "Atlante delle antenne": "Atlas of aerials",
   "Atlante delle stanze chiuse": "Atlas of closed rooms",
   "Atlante di cose piccole": "Atlas of small things",
+  "Atmosfera": "Atmosphere",
   "Atrio": "Lobby",
   "Attacca discorso con chi incontri dentro.": "Strike up a conversation with someone you meet inside.",
   "Attacca discorso con chi viaggia con te.": "Strike up a conversation with someone traveling with you.",
@@ -3493,6 +3536,7 @@
   "Autogrill alle tre": "Rest Stop at Three",
   "Autorità di Registro del Reticolo": "Lattice Registry Authority",
   "Autorità di Turing": "Turing Authority",
+  "Autoscatto di gruppo. Sei al centro, ti tengono sulle spalle. Non conosci nessuno e hai gli occhi lucidi di contentezza.": "Group selfie. You're in the middle, their arms around your shoulders. You know nobody, and your eyes are bright with happiness.",
   "Autostrada per nessuno": "Highway for No One",
   "Avanguardia involontaria": "Involuntary avant-garde",
   "avanti": "forward",
@@ -3744,6 +3788,7 @@
   "Batti l'Ufficio meteorologico.": "Beat the Weather Office.",
   "Batti un primato.": "Break a record.",
   "Batti un robot più pesante di almeno 6 chili.": "Beat a robot at least 6 kilos heavier.",
+  "Batti: «Ci sono»": "Key in: “I'm here”",
   "Battuta a verbale": "Joke Entered into the Record",
   "Battute": "Lines",
   "Battute in pieno": "Cues hit dead on",
@@ -3784,6 +3829,7 @@
   "Ben piantato per terra: presa +2": "Feet firmly on the ground: grip +2",
   "ben tenuto": "well kept",
   "Bene": "Good",
+  "Bene, credo": "Fine, I think",
   "Bene, grazie. Pensavo peggio.": "Good, thanks. I expected worse.",
   "Bene, male, così così": "Good, Bad, So-So",
   "Benestante": "Well-Off",
@@ -3836,6 +3882,7 @@
   "Biglietto": "Ticket",
   "Biglietto da visita sonoro": "An Audible Business Card",
   "Biglietto senza firma": "Unsigned Note",
+  "Biglietto trovato nella tasca del sedile: andata, 39 anni fa. Sul retro un elenco: «chiavi, luce, dire che torno».": "Ticket found in the seat pocket: single, 39 years ago. On the back, a list: “keys, light, say I'll be back”.",
   "Bigrigio": "Twotone",
   "bilancia": "scales",
   "Bilancia i carichi": "Balance the loads",
@@ -4082,6 +4129,7 @@
   "busta": "envelope",
   "busta chiusa": "sealed envelope",
   "busta non trovata": "envelope not found",
+  "Busta senza affrancatura. Foglio a quadretti, matita.\ngennaio: non cantare lavando i piatti\nfebbraio: la strada lunga\nmarzo: dormire sul fianco\naprile: il nome del cane\nmaggio: chiedere scusa per primo\ngiugno: chiedere\nluglio: la strada corta\nagosto: sale\nsettembre: specchi\nottobre: voltarsi\nnovembre: sai già\ndicembre, a macchina: Sto benissimo. Venite quando volete.": "Unstamped envelope. Squared paper, pencil.\nJanuary: not singing over the washing-up\nFebruary: the long way round\nMarch: sleeping on one side\nApril: the dog's name\nMay: being first to say sorry\nJune: asking\nJuly: the short way\nAugust: salt\nSeptember: mirrors\nOctober: turning round\nNovember: you know already\nDecember, typewritten: I am very well. Come whenever you like.",
   "Busta senza francobollo. Dentro, un foglio solo.": "An envelope without a stamp. Inside, a single sheet.",
   "Busta senza mittente": "Envelope with no sender",
   "Bustarella al distretto": "Precinct Kickback",
@@ -4423,6 +4471,7 @@
   "Cancellane uno": "Delete one of them",
   "Cancellare le lavagne a fine riunione": "Wiping the boards after every meeting",
   "cancellata (le copie già in giro restano dove sono)": "deleted (copies already out there stay where they are)",
+  "Cancellata. Cancellata. Cancellata. Non era fra quelle che avevi scattato.": "Deleted. Deleted. Deleted. It wasn't one of those you had taken.",
   "cancellato": "deleted",
   "Cancellato dalla lavagna.": "Wiped off the board.",
   "Cancellato prima ancora di finire di leggere.": "Deleted before you even finish reading.",
@@ -4592,6 +4641,7 @@
   "Cartoleria clandestina": "Clandestine stationery",
   "Cartolina": "Postcard",
   "Cartolina al volo": "Postcard on the Fly",
+  "Cartolina della collina. Sul retro: «Il panorama è come ce lo ha descritto». Nove firme, una penna.": "Postcard of the hill. On the back: “The view is just as described to us”. Nine signatures, one pen.",
   "Cartolina di conferma": "Confirmation Card",
   "Cartolina senza mittente": "A Postcard with No Sender",
   "Cartolina vuota": "Blank postcard",
@@ -4709,6 +4759,7 @@
   "Causa da manuale": "Textbook Case",
   "Causa persa": "Case lost",
   "Causa persa in partenza": "A Lost Cause from the Start",
+  "Causa rinviata. Causa rinviata. Causa rinviata per assenza degli assenti.": "Case adjourned. Case adjourned. Case adjourned owing to the absence of the absent.",
   "Causa vinta": "Case won",
   "Cause celebri discusse": "Famous cases argued",
   "Cause da tre stelle": "Three-star cases",
@@ -4982,6 +5033,7 @@
   "Che cosa vuol dire «forse»": "What “maybe” means",
   "Che cosa vuol dire ammortizzare?": "What does it mean to depreciate something?",
   "Che cosa vuol dire?": "What does it mean?",
+  "Che cosa, scusa?": "Tell them what?",
   "Che di solito, in questi casi, non si sa.": "That usually, in these cases, nobody knows.",
   "Che facce.": "Look at those faces.",
   "Che faccende": "What sort of trouble",
@@ -5158,6 +5210,7 @@
   "Chi ha chiamato chi, a che ora, per quanto. Non cosa si sono detti. Quasi mai.": "Who called whom, at what time, for how long. Not what was said. Almost never.",
   "Chi ha chiamato chi, per quanto, da dove.": "Who called whom, for how long, from where.",
   "Chi ha chiamato ci resterà male, e quello che hai trovato va perso.": "Whoever called you will be hurt, and what you found is lost.",
+  "Chi ha chiamato rideva mezzo secondo dopo di te.": "Whoever called laughed half a second after you did.",
   "Chi ha chiamato rideva nei punti giusti. Con mezzo secondo di ritardo.": "Whoever called laughed in all the right places. Half a second late.",
   "Chi ha costruito dove non si poteva.": "Who built where they weren't supposed to.",
   "Chi ha fretta al posto tuo di solito vuole qualcosa. Segnalato.": "People who are in a hurry on your behalf usually want something. Reported.",
@@ -5208,6 +5261,7 @@
   "Chi le scrive?": "Who writes them?",
   "Chi legge": "Who's reading",
   "Chi legge ha fretta di alzarsi.": "Whoever's reading can't wait to get up.",
+  "Chi legge ha tossito. Dopo il segnale di chiusura la tosse viene riletta, a gruppi di cinque.": "Whoever is reading coughed. After the closing signal the cough is read back, in groups of five.",
   "Chi legge non è nato dove dice la lingua.": "The reader wasn't born where the language says.",
   "Chi legge questo deve una pizza a tutti gli altri.": "Whoever is reading this owes everybody else a pizza.",
   "Chi li gestisce?": "Who manages them?",
@@ -5421,6 +5475,7 @@
   "Chiamo da un 2400 preso usato, ci metto un quarto d'ora a leggere la bacheca. Ma ci sono. Cellula rossa, da tre settimane. Ancora nessun arresto, toccando ferro.": "Calling from a secondhand 2400, takes me a quarter of an hour to read the board. But I'm here. Red cell, three weeks now. No arrests yet, knock on wood.",
   "Chiave": "Passkey",
   "Chiave a molla": "Wind-up key",
+  "Chiave clonata. Chiave clonata. Chiave clonata. Tu hai premuto una volta.": "Key cloned. Key cloned. Key cloned. You pressed once.",
   "Chiave d'auto": "Car key",
   "Chiave di": "Key of",
   "Chiave di centrale": "Exchange Key",
@@ -5523,6 +5578,7 @@
   "Chilometri di filo": "Miles of Thread",
   "Chilometri di moquette": "Miles of carpet",
   "Chilometri di nulla ben pronunciato": "Miles of beautifully pronounced nothing",
+  "Chilometri fatti: 0. Moscerini sul parabrezza: freschi.": "Distance covered: 0. Midges on the windscreen: fresh.",
   "Chilometri per furgone": "Kilometers per van",
   "Chilometri per mezzo": "Kilometers by vehicle",
   "Chilometri percorsi": "Kilometers traveled",
@@ -5682,6 +5738,7 @@
   "ci sono le nuvole davanti": "there are clouds in the way",
   "Ci sono righe che non si accendono.": "Some lines don't light up.",
   "ci sta andando qualcuno del Circolo: risposta fra": "somebody from the Circle is on the way: answer in",
+  "Ci sta esattamente.": "It fits exactly.",
   "ci sta già andando qualcuno": "somebody's already on the way",
   "ci sta pensando": "is thinking it over",
   "ci stanno più ricambi, e quelli comprati al volo costano il giusto": "holds more spare parts, and the ones bought on the fly cost a fair price",
@@ -5917,6 +5974,7 @@
   "Codici copiati usati": "Copied codes used",
   "Codici indovinati": "Codes cracked",
   "Coerenza nell'errore": "Consistency in error",
+  "Cognomi sui campanelli, copiati a mano: gli stessi di ieri, più uno cancellato dall'interno del vetro.": "Surnames on the doorbells, copied out by hand: the same as yesterday, plus one scratched out from inside the glass.",
   "Coi tuoni si offendono. Tuona?": "Thunder offends them. Will there be any?",
   "Coincidenze": "Connections",
   "Coinquilini": "Roommates",
@@ -6348,6 +6406,7 @@
   "Con le mani nel sacco": "Hand in the cookie jar",
   "Con lo scotch si aggiusta": "Tape Will Fix It",
   "con lo stato d'emergenza": "with the state of emergency",
+  "Con me ci mise di più.": "With me it took longer.",
   "Con mio fratello non ci parliamo. Però a questo ci giocherebbe.": "My brother and I don't speak. But he'd play this one.",
   "Con nome e cognome": "With full names",
   "Con prudenza": "With care",
@@ -6449,6 +6508,7 @@
   "Confrontata con sé stessa, la riga è identica fino all'ultimo punto. Un polso non ci riesce.": "Compared with itself, the line is identical down to the last dot. No wrist can do that.",
   "confronti finiti male": "comparisons gone wrong",
   "Confronti finiti male": "Comparisons gone wrong",
+  "Confronto delle impronte: 10 su 10. Nota del perito: «Le ho prese da due persone presenti nella stessa stanza».": "Fingerprint comparison: 10 out of 10. Examiner's note: “I took them from two people present in the same room.”",
   "CONFRONTO SCHEDE": "RECORD MATCH",
   "confuso / inattivo": "confused / idle",
   "Congelato": "Frozen",
@@ -6711,6 +6771,7 @@
   "Contratto": "Contract",
   "contratto abbandonato (−20 XP)": "contract abandoned (−20 XP)",
   "contratto accettato": "contract accepted",
+  "Contratto d'affitto, clausola 7: «L'inquilino si impegna a non chiudere a chiave dall'interno».": "Tenancy agreement, clause 7: “The tenant undertakes not to lock the door from the inside.”",
   "contratto dell'altra cellula": "the other cell's contract",
   "contratto non disponibile": "contract not available",
   "contratto personale altrui": "someone else's personal contract",
@@ -6888,6 +6949,7 @@
   "Corre sulle nuvole dentro un cerchio colorato.": "It runs across the clouds inside a ring of colors.",
   "corregge le bozze": "correcting proofs",
   "Correggi il foglio dei turni": "Correct the shift schedule",
+  "Correggi l'ultima riga": "Correct the last line",
   "Correggi un difetto.": "Fix a quirk.",
   "Correggi una bolletta": "Fix a bill",
   "Corrente": "Power",
@@ -7110,6 +7172,7 @@
   "Custode di piccoli segreti": "Keeper of small secrets",
   "custodia": "custody",
   "custodie e cauzioni ridotte del 30%": "custody and bail reduced by 30%",
+  "D: era solo? R: sì. D: chi ha risposto? R:": "Q: were you alone? A: yes. Q: who answered? A:",
   "d'acqua": "water",
   "D'affari": "Business jets",
   "D'astuzia": "By cunning",
@@ -7376,6 +7439,7 @@
   "Dal pubblico, cioè da una cucina, un applauso.": "From the audience, that is, from a kitchen, applause.",
   "Dal quartiere": "From the neighborhood",
   "dal Registro": "from the Registry",
+  "Dal registro degli abitanti: Ermes Valli, interno 9, tuo vicino di casa da undici anni. Ti ha lasciato i saluti sulle scale. Tutti ti chiedono come sta.": "From the register of residents: Ermes Valli, flat 9, your neighbour for eleven years. Left you greetings on the stairs. Everybody asks you how they are.",
   "Dal Reticolo, le loro telecamere guardano la registrazione di ieri.": "From the Lattice, their cameras are watching yesterday's recording.",
   "Dal retro": "Out the back",
   "Dal sistema che hai aperto": "From the system you opened",
@@ -7465,6 +7529,7 @@
   "Dallo a un giornale": "Give it to a newspaper",
   "dallo scatto alla vaschetta in un passo": "from shutter to tray in one step",
   "Dallo Shuttle, dieci immagini": "From the Shuttle, ten pictures",
+  "Dallo spioncino il pianerottolo è vuoto e un po' più lungo.": "Through the peephole the landing is empty, and slightly longer.",
   "Dallo studio arriva un rumore di padella. È vera.": "From the studio comes the sound of a frying pan. It's real.",
   "Dama e chiacchiere al parco": "Checkers and chat in the park",
   "Dammene un altro": "Give me another",
@@ -7473,6 +7538,7 @@
   "danneggiamento, o restauro: si discute": "damage, or restoration: under discussion",
   "Dare e avere, non ho mai capito da che parte stanno.": "Debit and credit, I've never understood which side they're on.",
   "Dargli un nome buffo": "Give it a funny name",
+  "Data dello scatto: 03:00. Data dello scatto: 03:00. Luce del giorno.": "Time taken: 03:00. Time taken: 03:00. Daylight.",
   "Data di oggi, il pezzo, e poi: «sereno, con un po' di vento».": "Today's date, the part, and then: “clear, with a little wind”.",
   "dati": "data",
   "Dati": "Data",
@@ -7588,6 +7654,7 @@
   "Dentro la busta c'è qualcosa per la corrente elettrica. Non ditelo a nessuno, soprattutto in onda.": "Inside the envelope there's something toward the electric bill. Don't tell anyone, especially on the air.",
   "Dentro la folla": "Into the Crowd",
   "Dentro la radio, piegato in quattro, un foglio di turno. Nove nomi. In fondo: «Non rispondere per primi».": "Inside the radio, folded in four, a duty sheet. Nine names. At the bottom: “Do not answer first”.",
+  "Dentro la sveglia, polvere. Solo sulla metà destra del quadrante, fino al 19.": "Dust inside the alarm clock. Only on the right-hand half of the dial, up to 19.",
   "Dentro per niente": "Inside for Nothing",
   "Dentro per sbaglio": "Inside by mistake",
   "Dentro si sente ancora l'odore. Pensa meglio al mattino.": "You can still smell it inside. It thinks better in the morning.",
@@ -7832,6 +7899,7 @@
   "Dicono che provino la ionosfera. La ionosfera non ha mai risposto a voce.": "They say they're testing the ionosphere. The ionosphere has never answered out loud.",
   "Dicono che sotto la giostra ci sia un robot dell'anteguerra. O una lavatrice.": "They say there's a prewar robot under the carousel. Or a washing machine.",
   "Dicono che su IRC, se chiedi al bot giusto, ti dia un numero che non è su nessun elenco.": "They say on IRC, if you ask the right bot, it gives you a number that's in no directory.",
+  "Didascalia del quadro nell'atrio: «Ritratto. Non sostare».": "Caption of the picture in the lobby: “Portrait. Do not linger.”",
   "Dieci almanacchi": "Ten almanacs",
   "Dieci anni di teatro, poi la toga. I verbalizzanti scrivono «applausi» e poi lo cancellano.": "Ten years on stage, then the robe. Stenographers write “applause” and then cross it out.",
   "Dieci anni dopo le prime prove, negli Stati Uniti la scansione lenta fu autorizzata stabilmente sulle onde corte dei radioamatori. Poco dopo arrivarono i primi apparecchi in vendita.": "Ten years after the first tests, slow scan was permanently authorised in the United States on the amateur short-wave bands. Shortly afterwards the first sets went on sale.",
@@ -7883,6 +7951,7 @@
   "Dietro il vetro": "Behind the Glass",
   "Dietro l'angolo non c'è più nessuno.": "There's nobody round the corner any more.",
   "Dietro l'ombra": "Chasing the Shadow",
+  "Dietro la cartolina, a biro: «Quando sorride contare fino a due. Prima è troppo presto».": "On the back of the postcard, in biro: “When smiling, count to two. Any sooner is too soon.”",
   "Dietro la ferrovia arriva un camion al giorno. Si trovano pezzi buoni, e ogni tanto un apparecchio intero.": "Behind the railway, one truck arrives a day. You'll find good parts, and now and then a whole device.",
   "Dietro la scheda c'è un biglietto: «Se lo leggi, vuol dire che non l'ho buttato».": "There's a note behind the board: “If you're reading this, I didn't throw it away.”",
   "Dietro la tenda": "Behind the Curtain",
@@ -7890,6 +7959,7 @@
   "Dietro la terza cabina della stazione c'è una scatola di latta. Dentro, quello che qualcuno ha lasciato per chi ascolta.": "Behind the third phone booth at the station there's a tin box. Inside, what someone left for whoever listens.",
   "dietro la torre dell'acqua": "behind the water tower",
   "Dietro la voce c'è un indirizzo": "Behind the voice there's an address",
+  "Dietro la voce c'era una stanza. Dal quarto gruppo non c'è più.": "There was a room behind the voice. From the fourth group on, there isn't.",
   "Dietro la voce si sente una porta che dà su una valle.": "Behind the voice you can hear a door that opens onto a valley.",
   "Dietro la voce si sente una stanza. Poi la stanza smette, e la voce no.": "You can hear a room behind the voice. Then the room stops, and the voice does not.",
   "Dietro le banche e i laboratori ci sono macchine che da fuori non rispondono. Si entra da admin nella casa madre, si mappa la rete, e per quindici minuti la porta è aperta.\nMetà hanno una barriera biometrica. Il campione è quello dell'amministratore della casa madre: prendetelo prima di mappare.": "Behind the banks and the labs there are machines that don't answer from outside. You get in as admin on the parent company, map the network, and for fifteen minutes the door is open.\nHalf have a biometric barrier. The sample is the parent company administrator's: take it before you map.",
@@ -7941,6 +8011,8 @@
   "Dillo a tutti": "Tell everyone",
   "Dillo in onda": "Say it on the air",
   "Dillo in plancia": "Tell the bridge",
+  "Dillo tu": "You tell them",
+  "Dimensioni: come un aereo. Rumore: come un aereo. Durata del passaggio: come un aereo visto due volte.": "Size: like an aircraft. Noise: like an aircraft. Length of the pass: like an aircraft seen twice.",
   "Dimentica": "Forget",
   "Dimentica una banconota nel passaporto": "Forget a bill inside the passport",
   "Dimmi cosa leggi.": "Tell me what you read.",
@@ -7983,6 +8055,7 @@
   "Direzione": "Direction",
   "Direzione ignota": "Direction Unknown",
   "Direzione, redazione, trasporti": "Editorial and Shipping",
+  "Direzione: su. Direzione: su. Direzione: si è fermato all'altezza del secondo piano.": "Heading: up. Heading: up. Heading: stopped level with the second floor.",
   "Direzioni": "Directions",
   "Direzioni dal furgone": "Bearings from the van",
   "Direzioni prese": "Bearings taken",
@@ -8119,6 +8192,7 @@
   "Documenti letti": "Documents read",
   "Documenti procurati": "Documents obtained",
   "Documenti, prego": "Papers, Please",
+  "Documento perfetto. Alla voce «segni particolari»: «in arrivo».": "Perfect document. Under “distinguishing marks”: “on their way”.",
   "Dodici anni di foto delle vacanze. In fondo, una cartella che si chiama NON_APRIRE.": "Twelve years of vacation photos. At the bottom, a folder called DO_NOT_OPEN.",
   "dodici badge tagliati a metà con le forbici": "twelve badges cut in half with scissors",
   "Dodici bambini, un cuscino, un drago. Fanno più domande della polizia.": "Twelve children, a cushion, a dragon. They ask more questions than the police.",
@@ -8296,6 +8370,7 @@
   "Dove ascolti di più": "Where you listen the most",
   "Dove c'è un numero, ci riprovo": "If there's a number, I try again",
   "Dove è già domani.": "Where it's already tomorrow.",
+  "Dove eravamo rimasti?": "Where were we?",
   "Dove finiscono le cose": "Where Things End Up",
   "Dove guardano, e dove no.": "Where they look, and where they don't.",
   "dove guardare": "where to look",
@@ -8578,6 +8653,7 @@
   "Durante la guerra l'apparecchio che rispondeva ai radar amici aveva un nome in codice: pappagallo. Ancora oggi chi controlla il traffico, per far impostare un codice, dice «squawk»: gracchia.": "During the war the device that answered friendly radars had a code name: Parrot. To this day air traffic controllers asking for a code to be set say “squawk”.",
   "durata": "duration",
   "Durata": "Duration",
+  "Durata: 4 minuti. Parole: nessuna. Nota del turno: «continuava ad annuire».": "Length: 4 minutes. Words: none. Shift note: “kept nodding”.",
   "E «da rivedere»?": "And “needs some work”?",
   "È a casa. Tu hai graffi fino al gomito.": "It's home. You're scratched up to the elbow.",
   "è a incastro: niente saldature": "it just plugs in: no joints",
@@ -8619,6 +8695,7 @@
   "È arrivato alla cassaforte.": "Reached the vault.",
   "È arrivato fino al bordo, si è fermato e ha salutato.": "It walked to the edge, stopped and waved.",
   "È avanzata una molla. Non sapevi che ci fossero molle.": "A spring left over. You didn't know there were springs.",
+  "È buono. C'è una parola che usi sempre. Tu non l'avevi mai notata.": "It's good. There's a word you always use. You had never noticed.",
   "È caduta la linea": "We Got Cut Off",
   "è caduto a un centimetro dallo scivolo": "it dropped half an inch from the chute",
   "È caduto per terra e la luce non funziona. Io non mi chino più.": "It fell on the floor and the light doesn't work. I don't bend down any more.",
@@ -8751,6 +8828,7 @@
   "È partito da solo": "It started by itself",
   "È partito settimane fa da un cortile di scuola.": "It left a school yard weeks ago.",
   "È passato basso e non ha fatto muovere le foglie.": "It flew past low and did not stir the leaves.",
+  "È passato basso. Le foglie no.": "It passed low. The leaves didn't.",
   "È passato un autobus, proprio adesso.": "A bus went by, right then.",
   "È passato!": "There it goes!",
   "È per curiosità della collega.": "My colleague is curious.",
@@ -8915,6 +8993,7 @@
   "ELENCO DEI GIOCHI LABIRINTO DI FALKEN BLACK JACK RAMINO CUORI BRIDGE DAMA SCACCHI POKER COMBATTIMENTO AEREO GUERRIGLIA GUERRA NEL DESERTO GUERRA TATTICA DI TEATRO GUERRA CHIMICA E BIOLOGICA GUERRA TERMONUCLEARE GLOBALE -- Nota di chi ha caricato il file: il sistema si fa trovare solo dal War Dialer. Al LOGON vuole un nome. Il professore che l'ha costruito aveva un figlio.": "LIST OF GAMES FALKEN'S MAZE BLACK JACK GIN RUMMY HEARTS BRIDGE CHECKERS CHESS POKER FIGHTER COMBAT GUERRILLA ENGAGEMENT DESERT WARFARE AIR-TO-GROUND ACTIONS THEATERWIDE TACTICAL WARFARE THEATERWIDE BIOTOXIC AND CHEMICAL WARFARE GLOBAL THERMONUCLEAR WAR -- Note from whoever uploaded the file: the system only lets itself be found by the War Dialer. At LOGON it wants a name. The professor who built it had a son.",
   "Elenco dei mutui in sofferenza, con nomi e indirizzi.": "List of delinquent mortgages, with names and addresses.",
   "Elenco dei passanti": "Directory of Passersby",
+  "elenco di prove: mano, mano, mano, mano (dita 5), mano": "list of attempts: hand, hand, hand, hand (5 fingers), hand",
   "Elenco informatori attivi. Vale una fortuna, o una condanna.": "List of active informants. Worth a fortune, or a sentence.",
   "Elenco parziale, edizione ampliata.": "Partial list, expanded edition.",
   "Elenco telefonico": "Phone Book",
@@ -9675,6 +9754,7 @@
   "Fermalo con un piede": "Stop it with your foot",
   "Fermalo fra due piani": "Stop it between two floors",
   "Fermarsi da soli": "Stop by yourself",
+  "Fermata non prevista. Porte aperte 19 minuti. Saliti: 0. Scesi: 0. I sedili erano caldi.": "Unscheduled stop. Doors open 19 minutes. Boarded: 0. Alighted: 0. The seats were warm.",
   "Fermata_Bus_12": "Bus_Stop_12",
   "Fermateli": "Stop them",
   "Fermati a guardare": "Stop and watch",
@@ -9734,6 +9814,7 @@
   "fiducia normale": "normal trust",
   "Fiducia, a cucchiaini": "Trust, by the Spoonful",
   "fiducia, etica, e un nome in più in rubrica": "trust, ethics, and one more name in your contacts",
+  "Figurati": "Don't mention it",
   "Figure": "Sprites",
   "Figure nascoste trovate": "Hidden figures found",
   "Figurina mancante": "Missing card",
@@ -9817,6 +9898,7 @@
   "Fine della trasmissione. Il silenzio dopo è sempre più forte.": "End of transmission. The silence afterwards is always louder.",
   "Fine delle trasmissioni": "End of Transmission",
   "Fine linea": "End of Line",
+  "Fine trasmissione 03:00. Inizio trasmissione 03:19. Fra le due, il mio foglio è pieno e non è la mia matita.": "End of transmission 03:00. Start of transmission 03:19. Between them my sheet is full, and it isn't my pencil.",
   "Fine turno": "End of shift",
   "Fine turno fra quattro ore. Le conto con affetto.": "Shift ends in four hours. I'm counting them fondly.",
   "Fine. Il tavolo di luce si accende da solo, quasi.": "The end. The light table switches itself on, almost.",
@@ -10016,6 +10098,7 @@
   "Fosfori ambra sul tabellone del comando strategico.": "Amber phosphors on the strategic command's big board.",
   "Fosforo": "Phosphor",
   "Foto": "Photo",
+  "Foto 12: il soggetto entra. Foto 13: il soggetto entra. Foto 14: la porta, da dentro.": "Photo 12: the subject goes in. Photo 13: the subject goes in. Photo 14: the door, from inside.",
   "Foto all'alba": "Photos at dawn",
   "Foto appese": "Photos hung",
   "Foto bruciate": "Burnt photos",
@@ -10077,6 +10160,7 @@
   "Fra i seimila e i settemila kHz, di notte, qualcuno legge cinquanta cifre e saluta. Non si sa chi. Si può cominciare dal come.": "Between six and seven thousand kHz, at night, somebody reads fifty digits and says goodbye. Nobody knows who. You could start with how.",
   "Fra il detto e il contato": "Between the said and the counted",
   "fra l'una e le due è il momento buono. i monitor li guarda la macchinetta del caffè.": "between one and two is the sweet spot. the coffee machine is watching the monitors.",
+  "Fra la prima riga e la seconda, deglutisce.": "Between the first line and the second, it swallows.",
   "Fra le case": "Among the houses",
   "fra le due ciminiere": "between the two chimneys",
   "Fra le due e le tre il rotolo salta. Mancano diciannove minuti, e la carta non è tagliata.": "Between two and three the roll skips. Nineteen minutes are missing, and the paper hasn't been cut.",
@@ -10470,6 +10554,7 @@
   "Giornale": "Newspaper",
   "Giornale con due buchi": "Newspaper with two holes",
   "Giornale di bordo": "Ship's log",
+  "Giornale di bordo, 3:00: «Tutto fermo». 3:19: «Tutto fermo», e un'altra calligrafia.": "Logbook, 3:00: “All still”. 3:19: “All still”, in another hand.",
   "Giornale e piccioni": "Paper and Pigeons",
   "giornale indipendente": "independent paper",
   "giornalista": "journalist",
@@ -10705,6 +10790,7 @@
   "Gradi nello studio": "Grades in the studio",
   "Gradini dai numeri difficili": "Steps from tough numbers",
   "Gradini in tutto": "Steps in all",
+  "Gradini scendendo: 38. Salendo: 39.": "Steps going down: 38. Going up: 39.",
   "Gradino alto": "The Top Step",
   "Grado": "Rarity",
   "Graffette consumate, cento": "A hundred paper clips worn out",
@@ -10756,6 +10842,7 @@
   "Gru, in viaggio. Non hanno codice, ma arrivano puntuali.": "Cranes, on their way. They have no code, but they arrive on time.",
   "Grucce tutte occupate": "No Hangers Left",
   "gruista al porto": "dock crane operator",
+  "Gruppo 1: il tuo nome. Gruppo 2: il tuo nome. Gruppo 3: «pronuncia accettabile».": "Group 1: your name. Group 2: your name. Group 3: “pronunciation acceptable”.",
   "Gruppo per gruppo": "Group by group",
   "Gruppo sanguigno": "Blood type",
   "Gruppo successivo": "Next group",
@@ -11078,6 +11165,7 @@
   "ha sempre la precedenza": "always has priority",
   "ha sempre uno stecchino in bocca": "always has a toothpick in their mouth",
   "Ha sentito più birra che parole.": "It's heard more beer than words.",
+  "Ha smesso di aspettare che arrivino.": "It has stopped waiting for them to arrive.",
   "ha smesso di mandare fiori: adesso li porta": "has stopped sending flowers: now delivers them in person",
   "Ha smesso di parlare": "It has stopped talking",
   "Ha smesso di parlare. Questo è l'ultimo punto che ha detto.": "It has stopped talking. This is the last position it gave.",
@@ -11328,6 +11416,7 @@
   "Hanno passato la notte a guardare l'interno di una nuvola.": "They spent the night looking at the inside of a cloud.",
   "Hanno preso freddo ai piedi.": "Their feet got cold.",
   "Hanno preso tutti lo stesso voto. È stato quello a tradirli.": "They all got the same mark. That's what gave them away.",
+  "Hanno rimesso la sedia al suo posto. Da allora non ci si siede nessuno.": "They put the chair back where it belonged. Nobody has sat in it since.",
   "Hanno riscritto la scena in un garage.": "They rewrote the scene in a garage.",
   "Hanno sciato sull'erba. Con stile.": "They skied on grass. With style.",
   "Hanno scritto per me": "They wrote it for me",
@@ -11667,6 +11756,7 @@
   "I nomi di chi parla ai giornalisti.": "The names of those who talk to reporters.",
   "I nomi di chi, con la sua pigrizia, ha cambiato qualcosa.": "The names of those whose laziness changed something.",
   "I nomi restano, le voci no": "The names stay, the voices don't",
+  "I nove hanno risposto oggi. Otto con lo stesso errore.": "The nine replied today. Eight of them with the same mistake.",
   "I numeri": "The numbers",
   "I numeri che non compaiono negli elenchi.": "The numbers that aren't in the directory.",
   "i numeri che non vogliono stare in fila": "numbers that won't stay in line",
@@ -11997,8 +12087,10 @@
   "Il cartellino è timbrato, ma la giacca non era all'attaccapanni.": "The time card is stamped, but the jacket wasn't on its peg.",
   "Il cartello con un nome": "The sign with a name on it",
   "il cartello non è completo": "the card isn't complete",
+  "Il cartello per la collina è stato girato verso la collina.": "The sign for the hill has been turned to face the hill.",
   "Il Cartografo": "The Mapmaker",
   "Il cartoncino torna nella scatola. Capita.": "The card goes back in the box. It happens.",
+  "Il casellario ha una casella con il tuo nome. È piena di fogli. Li hai scritti tutti tu, su altri.": "The rack has a pigeonhole with your name on it. It is full of sheets. You wrote them all, about other people.",
   "Il caso": "The case",
   "Il caso che nessuno voleva": "The Case Nobody Wanted",
   "Il caso del secolo": "Case of the Century",
@@ -12165,6 +12257,7 @@
   "IL CONTATORE GIRERÀ ALL'INDIETRO, NON SPAVENTARSI": "THE METER WILL RUN BACKWARDS, DON'T PANIC",
   "Il contento fa un rumore strano, nei giornalai.": "Happiness makes a strange noise, at newsstands.",
   "Il contenuto della cassaforte": "The contents of the safe",
+  "Il conto della luce è lo stesso di sempre. Le lampadine durano la metà.": "The electricity bill is the same as ever. The bulbs last half as long.",
   "Il conto è per tutti": "Drinks Are on Me",
   "Il conto economico sorride": "The ledger smiles",
   "Il conto non torna: guarda i bordi delle cose.": "The sum doesn't work: look at the edges of things.",
@@ -12270,6 +12363,7 @@
   "Il falco nell'atrio": "The hawk in the lobby",
   "il faldone che manca, e chi lo chiede ogni anno": "the missing binder, and who asks for it every year",
   "Il faldone delle sconfitte": "The Losing Folder",
+  "Il falsario ha smesso di chiederti che nome vuoi. Te lo dice.": "The forger has stopped asking you what name you want. They tell you.",
   "Il falso E22": "The false E22",
   "Il fantasma del comignolo": "The ghost of the chimney",
   "Il fantasma del terzo atto": "The phantom of the third act",
@@ -12359,6 +12453,7 @@
   "il foglietto è già sudato: non si legge più": "the crib note is sweaty: you can't read it anymore",
   "il foglietto è illeggibile": "the sheet is illegible",
   "Il foglietto lo tengo per ricordo": "The Crib Note Is Just a Keepsake",
+  "Il foglietto non è più nel cassetto. Al suo posto, una ricevuta.": "The slip is no longer in the drawer. In its place, a receipt.",
   "Il foglio con la tua descrizione scivola dietro lo schedario: il calore scende parecchio.": "The sheet with your description slips behind the filing cabinet: the heat drops a lot.",
   "Il foglio dei turni": "The shift schedule",
   "Il foglio dei turni ha una riga corretta a penna.": "The rota has one line corrected in pen.",
@@ -12371,6 +12466,7 @@
   "Il foglio era ancora caldo e la pioggia non era ancora caduta. Poi è caduta, alla riga giusta.": "The sheet was still warm and the rain hadn't fallen yet. Then it fell, on the right line.",
   "Il foglio esce da solo, in piena giornata. Chi è lì lo legge ad alta voce.": "The sheet comes out by itself, in the middle of the day. Whoever's there reads it out loud.",
   "Il foglio nella macchina": "The sheet in the typewriter",
+  "Il foglio resta sul tavolo. Domani, dal tavolo, non c'è più il segno della tua tazza.": "The sheet stays on the table. Tomorrow the ring from your cup is gone from the table.",
   "Il fondatore della città, in piazza, ora porta occhiali da sole larghi un metro. Gli stanno bene.": "The city's founder, in the square, now wears sunglasses three feet wide. They look good.",
   "il formato": "the format",
   "Il formato": "The format",
@@ -12423,6 +12519,7 @@
   "Il gatto approva. Anche tu, adesso, respiri meglio.": "The cat approves. You breathe easier now, too.",
   "Il gatto ci dormiva sopra": "The cat used to sleep on it",
   "Il gatto con due collari": "The Cat with Two Collars",
+  "Il gatto del cortile ha imparato a miagolare anche quando sbadiglia.": "The courtyard cat has learnt to miaow even when it yawns.",
   "Il gatto del quartiere": "The Neighborhood Cat",
   "Il gatto del secondo piano mi si è seduto sopra. Che cosa devo fare?": "The cat from the second floor sat down on me. What should I do?",
   "il gatto delle nevi, quello con i cingoli": "the snowcat, the one with tracks",
@@ -12551,6 +12648,7 @@
   "Il magazzino": "The stockroom",
   "Il Magazzino": "The Warehouse",
   "Il maltempo è un affare": "Bad weather is good business",
+  "Il manichino in vetrina indossa la tua giacca, con la stessa macchia. Gli hanno tolto la testa per farla entrare.": "The mannequin in the window is wearing your jacket, with the same stain. They took off its head to get it on.",
   "Il manico di una tazza": "The handle of a cup",
   "Il manico ha più anni di tutto il resto.": "The handle is older than all the rest.",
   "Il manifesto non ha segreti": "The manifest has no secrets",
@@ -12623,6 +12721,7 @@
   "Il meteo. Alte e basse pressioni girano davvero intorno al mondo, e il tempo che fanno pesa su viaggi, radio, strade e sistemi. Dal tetto si misura, si riconoscono le nuvole, si vendono previsioni, si inseguono temporali. E quando arriva un'allerta, si dà una mano.": "The weather. Highs and lows really do travel around the world, and what they bring weighs on trips, radio, streets and systems. From the roof you measure, name clouds, sell forecasts, chase storms. And when a warning comes in, you lend a hand.",
   "Il Metronomo": "The Metronome",
   "Il microchip di un gatto": "A cat's microchip",
+  "Il microfono è ancora umido.": "The microphone is still damp.",
   "Il microfono è in un'altra stanza.": "The microphone is in another room.",
   "Il microfono è libero": "The microphone is free",
   "Il microfono è rimasto aperto": "The microphone was left open",
@@ -12635,6 +12734,7 @@
   "il mio crimine è la curiosità": "my crime is curiosity",
   "Il mio fuso è il buio": "My time zone is darkness",
   "Il mio gemello è timido": "My Twin Is Shy",
+  "Il mio l'ha imparato in un inverno. Dopo non mi girai più.": "It learnt mine in one winter. After that I stopped turning round.",
   "Il mio nome è il mio passaporto": "My Name Is My Passport",
   "Il mio nome è in lista": "My Name Is on the List",
   "Il mio numero ce l'hai, adesso.": "You have my number now.",
@@ -12660,6 +12760,7 @@
   "Il mondo a memoria": "The World by Heart",
   "Il mondo a volo d'uccello": "A bird's-eye world",
   "Il mondo arriva dall'alto in basso": "The world arrives top to bottom",
+  "Il mondo com'è.": "The world as it is.",
   "Il mondo conosce il mio tetto": "The world knows my roof",
   "Il mondo è piccolo, con le righe": "It's a small world, with lines",
   "Il mondo è un cortile": "The world is a backyard",
@@ -12949,6 +13050,7 @@
   "il posto": "the place",
   "Il posto 14F è riservato dall'inizio dell'anno, su tutti i voli. Qualcuno paga, puntuale.": "Seat 14F has been reserved since the start of the year, on every flight. Somebody pays, on time.",
   "Il posto accanto al finestrino": "The window seat",
+  "Il posto accanto al tuo è vuoto. Il tavolino è abbassato.": "The seat next to yours is empty. The tray table is down.",
   "Il posto accanto al tuo resta vuoto per tutto il viaggio. La cintura è allacciata.": "The seat next to yours stays empty for the whole trip. The belt is fastened.",
   "il posto da cui trasmetti": "the place you're transmitting from",
   "Il posto è più leggero": "The Place Is Lighter Now",
@@ -13173,16 +13275,24 @@
   "Il ritrovo si è sciolto: è passato troppo tempo.": "The meeting broke up: too much time went by.",
   "Il robot": "The robot",
   "IL ROBOT": "THE ROBOT",
+  "Il robot apre la porta, guarda fuori, richiude. «Ancora no,» dice.": "The robot opens the door, looks out, closes it. “Not yet,” it says.",
   "Il robot ascolta la radio spenta. «Sta imparando,» dice. Non dice chi.": "The robot is listening to the radio, which is off. “It is learning,” it says. It does not say what.",
+  "Il robot ascolta la radio spenta. Ogni tanto corregge la pronuncia.": "The robot listens to the radio, switched off. Now and then it corrects the pronunciation.",
   "Il robot è entrato in un posto che non conoscevo, ed è uscito con le tasche piene. Non ha le tasche.": "The robot went into a place I didn't know, and came out with its pockets full. It has no pockets.",
   "Il robot è là fuori, e aspetta te": "The robot is out there, waiting for you",
   "Il robot è tornato a casa": "The robot has come home",
+  "Il robot ha apparecchiato per tre. Tu mangi. Lui guarda il terzo posto e fa di sì con la testa.": "The robot has laid the table for three. You eat. It watches the third place, and nods.",
   "Il robot ha apparecchiato. Tre posti. «Per quando si è pronti,» dice, e raddrizza una forchetta.": "The robot has laid the table. Three places. “For when one is ready,” it says, and straightens a fork.",
+  "Il robot ha fatto l'appello. Dopo il tuo nome ha aspettato, poi ha messo la spunta due volte.": "The robot called the roll. After your name it waited, then ticked the box twice.",
   "Il robot ha portato i panini. Non mangia, ma sa come si fa.": "The robot brought sandwiches. It doesn't eat, but it knows how it's done.",
+  "Il robot ha rimesso tutti gli orologi. «Così non te ne accorgi,» dice. Non sapeva di dirlo ad alta voce.": "The robot has set all the clocks. “So you won't notice,” it says. It didn't know it was speaking aloud.",
+  "Il robot ha spostato la tua sedia di un palmo. Il giorno dopo di un altro palmo. Adesso ce ne sta un'altra.": "The robot moved your chair by a hand's breadth. The next day, by another. Now there's room for a second one.",
   "Il robot ha trovato una zampa uguale alle sue. «Non è mia,» dice. «È un tentativo.»": "The robot found a leg just like its own. “It isn't mine,” it says. “It's an attempt.”",
+  "Il robot ha trovato una zampa uguale alle sue. L'ha seppellita in cortile e non vuole dire perché.": "The robot found a leg just like its own. It buried it in the courtyard and won't say why.",
   "Il robot ha una domanda": "The robot has a question",
   "Il robot ne ha escluse due. Non sa spiegare perché.": "The robot has ruled out two. It can't explain why.",
   "Il robot si siede sul sedile di dietro e si allaccia la cintura. Due volte.": "The robot sits in the back seat and buckles its seat belt. Twice.",
+  "Il robot ti mostra un disegno: la casa, tu, lui. In un angolo un quadrato nero, ripassato fino a strappare il foglio.": "The robot shows you a drawing: the house, you, itself. In one corner a black square, gone over until the paper tore.",
   "Il robot ti mostra un disegno: la casa, tu, lui. In un angolo, un quadrato nero colorato con molta cura.": "The robot shows you a drawing: the house, you, itself. In one corner, a black square, coloured in very carefully.",
   "Il robot tiene d'occhio lo specchietto. Dice che lo specchietto tiene d'occhio lui.": "The robot keeps an eye on the mirror. It says the mirror is keeping an eye on it.",
   "Il robot, com'è adesso": "The robot as it is now",
@@ -13612,6 +13722,7 @@
   "Il Vivaio": "The Nursery",
   "Il vivavoce di un'auto": "A car's hands-free kit",
   "Il volantino di uno spettacolo in strada, mai autorizzato, proprio a quell'ora.": "The flyer for a street show, never authorised, at exactly that time.",
+  "Il volto è venuto mosso. La stanza no. L'esposizione era di un sessantesimo di secondo.": "The face came out blurred. The room didn't. The exposure was a sixtieth of a second.",
   "Il volto, il passo, le scarpe: basta così.": "The face, the walk, the shoes: that'll do.",
   "Il voto": "The vote",
   "Il voto per lunedì": "Monday's vote",
@@ -13726,6 +13837,7 @@
   "in attesa": "pending",
   "in attesa che qualcuno trovi chi è stato davvero": "waiting for someone to find out who really did it",
   "in attesa di carrier": "waiting for carrier",
+  "In attesa: 19 minuti. Musica d'attesa: nessuna. Chi aspettava eri tu, dice il registro, e hai detto «grazie» alla fine.": "On hold: 19 minutes. Hold music: none. The one waiting was you, says the log, and at the end you said “thank you”.",
   "In attivo": "In the Black",
   "In attivo per abitudine": "In the black by habit",
   "in aula hai un richiamo in più da spendere": "you get one more warning to spend in court",
@@ -13798,6 +13910,7 @@
   "in crisi": "in crisis",
   "In cucina ci sono due tazze, e una non è di nessuno.": "There are two cups in the kitchen, and one belongs to nobody.",
   "In cuffia ha soltanto metal norvegese: dice che rilassa.": "There's only Norwegian metal in those headphones: it's relaxing, apparently.",
+  "In cuffia, il rumore di un furgone fermo con dentro qualcuno che ascolta.": "In the headphones, the sound of a parked van with somebody inside, listening.",
   "In cuffia, in solitudine, per ore?": "In the headphones, all alone, for hours?",
   "in cura": "under treatment",
   "in custodia": "in custody",
@@ -13894,6 +14007,7 @@
   "In prestito dal 1961. Era sempre stato qui, nello scaffale sbagliato.": "On loan since 1961. It had been here all along, on the wrong shelf.",
   "In prestito, un orecchio": "An ear on loan",
   "IN PRIMA PAGINA": "FRONT PAGE",
+  "In primo piano una famiglia. Contro il muro, i segni dell'altezza. L'ultimo arriva al soffitto.": "A family in the foreground. Against the wall, marks where somebody was measured. The last one reaches the ceiling.",
   "In prova": "On trial",
   "In punta di piedi": "On Tiptoe",
   "In quale città": "Which city",
@@ -13917,6 +14031,7 @@
   "in questa città c'è già la stazione": "the station is already in this city",
   "in questa città conosci già tutti": "you already know everyone in this city",
   "In questa sala, questa settimana": "This arcade, this week",
+  "In questa vita hai una casa, un lavoro e un compleanno. Alla voce «convivente»: «sì».": "In this life you have a home, a job and a birthday. Under “lives with”: “yes”.",
   "In questa vita hai una casa, un lavoro e un compleanno. In fondo al foglio: «e compagnia».": "In this life you have a home, a job and a birthday. At the bottom of the sheet: “and company”.",
   "In questi giorni non ha appeso niente.": "Nothing hung up in the last few days.",
   "In questo caso non ci sono piste fuori dal quartiere.": "This case has no leads outside the neighborhood.",
@@ -14172,6 +14287,7 @@
   "Ingrandita, ha dei contorni. Un corpo, non una luce sola.": "Enlarged, it has outlines. A body, not just a light.",
   "Ingrandita, la folla sullo sfondo guarda tutta verso di te. Tranne uno, che guarda dietro di te.": "Enlarged, the crowd in the background is all looking at you. Except one, who is looking behind you.",
   "Ingrandita, resta un punto. Più grande, e più punto.": "Enlarged, it is still a dot. Bigger, and even more of a dot.",
+  "Ingrandita: la folla sullo sfondo è di spalle. Tutte le facce sono voltate.": "Enlarged: the crowd in the background has its back to you. All the faces are turned.",
   "Ingressi da dipendente in orario": "Employee logins in office hours",
   "Ingressi dal tetto": "Rooftop entries",
   "ingresso illimitato, mai usato": "unlimited access, never used",
@@ -14247,6 +14363,7 @@
   "interfaccia": "interface",
   "interferenza con il traffico cittadino": "interference with city traffic",
   "Interni": "Interior",
+  "Interno 0: libero. Interno 0: libero. Interno 0: ti sente.": "Extension 0: free. Extension 0: free. Extension 0: can hear you.",
   "Interno 9": "Apartment 9",
   "interprete": "interpreter",
   "interprete in tribunale": "court interpreter",
@@ -14306,6 +14423,7 @@
   "Inventa una storia per tutti e due": "Make up a story for you both",
   "Inventario": "Inventory",
   "inventario dei fondi antichi, con guanti e lampade": "inventory of the rare books, with gloves and lamps",
+  "Inventario, foglio 2: coperte 9 (usate), cuffie 9 (usate), specchi 0 (tolti su richiesta).": "Inventory, sheet 2: blankets 9 (used), headsets 9 (used), mirrors 0 (removed on request).",
   "Inventata lì per lì. Da oggi fa parte di te.": "Made up on the spot. From today it's part of you.",
   "Inventatene di nuovi": "Make up new ones",
   "Investigatore": "Investigator",
@@ -14329,10 +14447,12 @@
   "Invito da": "Invite from",
   "involucro": "wrapper",
   "Involucro": "Wrapper",
+  "Io": "I do",
   "Io aspetterei lunedì mattina. O venerdì sera, a seconda di cosa devi fare.": "I'd wait for Monday morning. Or Friday night, depending on what you need to do.",
   "Io di computer non capisco niente, ma di persone sì.": "I know nothing about computers, but I do know people.",
   "Io fino alle due. Dopo servirebbe qualcuno dall'altra parte del mondo.\nI rossi lavorano dove è buio: seguite l'ombra sulla mappa e saprete dove guardare.": "I'm on until two. After that we'd need someone from the other side of the world.\nThe reds work where it's dark: follow the shadow on the map and you'll know where to look.",
   "Io fino alle due. Dopo servirebbe qualcuno dall'altra parte del mondo. I rossi lavorano dove è buio: seguite l'ombra sulla mappa e saprete dove guardare.": "I'm on until two. After that we'd need someone from the other side of the world. The reds work where it's dark: follow the shadow on the map and you'll know where to look.",
+  "Io ho scelto. Adesso fai la mia parte tu.": "I chose. Now you do my part.",
   "Io qui ci passavo ogni giorno.": "I used to walk past there every day.",
   "Io sbaglio sempre il sesto tono e pago l'interurbana.": "I always get the sixth tone wrong and pay for the long-distance call.",
   "Io so solo che il giorno dopo c'erano le macchine della Guardia.": "All I know is that the Guard's cars were there the next day.",
@@ -14422,6 +14542,7 @@
   "L'alba ha il volume alto": "Dawn Has the Volume Up",
   "l'alba, la quarta di oggi": "dawn, the fourth one today",
   "L'albergo ha una camera già pagata a tuo nome. Il letto è rifatto, e tiepido.": "The hotel has a room already paid for in your name. The bed is made, and faintly warm.",
+  "L'albergo ha una camera già pagata a tuo nome. Il letto è tiepido da una parte.": "The hotel has a room already paid for in your name. One side of the bed is warm.",
   "L'albero genealogico pende": "The Family Tree Is Leaning",
   "L'album dei bisbigli": "The album of whispers",
   "L'album delle bestie": "The animal album",
@@ -14438,6 +14559,7 @@
   "L'altoparlante annuncia il binario. Poi annuncia, con lo stesso tono, che cosa stai pensando di mangiare.": "The loudspeaker announces the platform. Then, in the same tone, it announces what you are thinking of eating.",
   "L'altoparlante annuncia la pausa ogni venti minuti. Non la fa nessuno.": "The loudspeaker announces the break every twenty minutes. Nobody takes it.",
   "L'altoparlante di bordo gracchia solo sulle buone notizie.": "The cabin loudspeaker only crackles on good news.",
+  "L'altoparlante scollegato vibra se gli parli vicino. Non quando finisci: quando stai per cominciare.": "The disconnected speaker hums if you talk near it. Not when you finish: when you are about to start.",
   "L'altra metà di te chiede la rivincita.": "Your other half demands a rematch.",
   "L'altra volta non ho risposto bene. Capita. Ricominciamo?": "I didn't answer very well last time. It happens. Shall we start over?",
   "L'altro capo del filo": "The Other End of the Thread",
@@ -14548,6 +14670,7 @@
   "L'elenco di chi non c'è": "The register of the absent",
   "L'elenco di chi non vuole esserci": "The list of those who would rather not be listed",
   "L'elenco dura undici minuti. Al settimo c'è un sottomarino.": "The list lasts eleven minutes. Number seven is a submarine.",
+  "L'elenco era dall'altra parte del vetro.": "The list was on the other side of the glass.",
   "L'elenco si accorcia da solo": "The List Shortens Itself",
   "L'elicottero della Guardia può girare due ore sopra la tua città: chi ha da nascondere qualcosa dovrà tirare le tende.": "The Guard's helicopter can circle over your city for two hours: anyone with something to hide will have to draw the curtains.",
   "l'elicottero lo chiede chi sta con la Guardia": "only those who side with the Guard can call the helicopter",
@@ -15086,6 +15209,7 @@
   "La F di biologia": "The F in biology",
   "La fabbrica di giocattoli chiusa": "The closed toy factory",
   "La faccia": "The face",
+  "La faccia l'ha già decisa.": "It has already decided on the face.",
   "La faccia nascosta": "The hidden face",
   "La faccia sotto il trucco": "The face under the makeup",
   "La faccia sotto il trucco resta la tua: cambiala abbastanza, o due identità si somiglieranno.": "The face under the makeup is still yours: change it enough, or two identities will look alike.",
@@ -15727,6 +15851,7 @@
   "La scommessa è a buon punto": "The bet is well under way",
   "la scoperta è già in vendita altrove": "the discovery is already for sale elsewhere",
   "La scritta": "The caption",
+  "La scritta sulla fiancata è giusta lettera per lettera. Le lettere sono state messe in ordine di altezza.": "The lettering on the side is right, letter by letter. The letters have been arranged by height.",
   "La scritta sulla fiancata era corretta, lettera per lettera. Solo che era scritta da chi non sa leggere.": "The lettering along the side was correct, letter by letter. But it was written by someone who cannot read.",
   "La scrivania si restringe": "The desk is shrinking",
   "La scrivania: inventa qualcuno": "The desk: invent someone",
@@ -15844,6 +15969,7 @@
   "La stessa mano di": "The same hand as",
   "La stessa neve, altrove": "The same snow, elsewhere",
   "la stessa per tutti, cambia fra": "the same for everyone, changes in",
+  "La stessa risata, sei volte, sempre più corta. Alla sesta non è più una risata ed è quella che somiglia di più.": "The same laugh, six times, shorter each time. By the sixth it isn't a laugh any more, and it's the closest one.",
   "La stessa scatola per tutti": "The Same Box for Everyone",
   "La stessa storia, parola per parola": "The Same Story, Word for Word",
   "La stessa voce, altri numeri. Fra poco saluta e smette.": "The same voice, other numbers. Soon it'll say goodbye and stop.",
@@ -16033,7 +16159,9 @@
   "La voce che conta": "The Voice That Counts",
   "La voce che resta calma": "The voice that stays calm",
   "La voce da elfo ti viene benissimo. È la cosa che ti preoccupa.": "You do a very good elf voice. That's what worries you.",
+  "La voce dei numeri ha ripreso a non respirare.": "The numbers voice has stopped breathing again.",
   "La voce del bar": "The bar rumour",
+  "La voce del bollettino legge «pioggia». Rilegge «pioggia». Alla terza qualcuno, nello studio, chiede chi è entrato.": "The voice on the bulletin reads “rain”. Reads “rain” again. At the third, someone in the studio asks who came in.",
   "La voce del bollettino legge «pioggia». Tace. Rilegge «pioggia», e adesso sembra triste.": "The voice on the bulletin reads “rain”. It stops. It reads “rain” again, and now it sounds sad.",
   "La voce del foro": "The Voice of the Bar",
   "La voce del Presidente": "The President's voice",
@@ -16186,6 +16314,7 @@
   "Lascialo aperto dieci minuti": "Leave it open for ten minutes",
   "Lascialo camminare sul banco": "Let it walk on the bench",
   "Lascialo dormire": "Let it sleep",
+  "Lascialo lì": "Leave it there",
   "Lascialo passare": "Let it go by",
   "Lasciano messaggi a una casella che non è di nessuno.": "They leave messages in a box that belongs to nobody.",
   "Lasciare a piedi un quartiere": "Leaving a neighbourhood on foot",
@@ -16209,6 +16338,7 @@
   "Lassù soffia per tutti nello stesso verso, tranne che per lui. O è rotto lo strumento, o il vento se lo è inventato.": "Up there it blows the same way for everyone except this one. Either the instrument is broken or it has made the wind up.",
   "Lassù soffiava forte. Non si è mosso di niente.": "It was blowing hard up there. It didn't budge.",
   "Lassù ti riconoscono dalla voce.": "Up there they know you by your voice.",
+  "Lastra 7. Riflesso nel lucernario: la soffitta, la sedia, la schiena di chi guarda. Il viso è rivolto all'obiettivo.": "Plate 7. Reflection in the skylight: the attic, the chair, the back of whoever is watching. The face is turned towards the lens.",
   "Lato A: la notte. Lato B: ancora la notte.": "Side A: the night. Side B: still the night.",
   "Lato B, titoli scritti a mano.": "Side B, titles written by hand.",
   "latta": "tin",
@@ -16350,6 +16480,7 @@
   "Le conviene leggermi due volte": "It Pays to Read Me Twice",
   "Le copie": "The copies",
   "Le cose che non finiscono sul giornale": "The things that don't make the paper",
+  "Le cose che rimette a posto non erano fuori posto.": "The things it tidies were not out of place.",
   "Le cose migliori dette al telefono: confidenze, segreterie, chiamate passate alle spine.": "The best things said over the phone: confidences, answering machines, calls passed along at the plugs.",
   "Le crew della scena": "The scene's crews",
   "Le cuffie del volo 714": "The headset from flight 714",
@@ -16391,6 +16522,7 @@
   "Le fotografie": "The photographs",
   "Le fotografie dei ricordi": "The photographs of its memories",
   "Le fotografie tenute per te": "The photographs you kept",
+  "Le fototessere sono quattro, uguali. Nella quarta hai già cambiato idea.": "There are four passport photos, all the same. In the fourth you have already changed your mind.",
   "le frasi che si sentono fra una linea e l'altra": "the things you hear between one line and the next",
   "Le frecce lampeggiano due volte. L'auto è tua, per così dire.": "The turn signals blink twice. The car is yours, in a manner of speaking.",
   "le frenate": "braking",
@@ -16453,6 +16585,7 @@
   "Le macchine sono puntuali, le persone no. Se gli intervalli sono tutti uguali, prima di chiamare qualcuno guarda in cucina.": "Machines are punctual, people aren't. If the intervals are all equal, look in the kitchen before you call anyone.",
   "Le mangi: non lasciano traccia.": "Eat them: they leave no trace.",
   "Le mani della persona ritratta sono giuste. È che sono le tue.": "The hands of the person in the picture are right. It is just that they are yours.",
+  "Le mani della persona ritratta sono le tue. Tutt'e due sinistre.": "The hands of the person in the picture are yours. Both of them left.",
   "le mani di chi sta per perdere": "the hands of someone about to lose",
   "Le mani non le tiene mai ferme: presa +1": "Its hands are never still: grip +1",
   "le medicine": "medicine",
@@ -16876,6 +17009,7 @@
   "Lettera della casa produttrice": "Letter from the manufacturer",
   "Lettera e spirito della legge": "Letter and Spirit of the Law",
   "Lettera mostrata, prova finita": "Letter shown, test over",
+  "Lettera restituita: destinatario sconosciuto. Lettera restituita: destinatario sconosciuto, ma l'ha letta.": "Letter returned: addressee unknown. Letter returned: addressee unknown, but has read it.",
   "Lettere": "Letters",
   "Lettere a cui hai risposto": "Letters answered",
   "Lettere adesive ovunque": "Stick-On Letters Everywhere",
@@ -16936,6 +17070,7 @@
   "Lì c'era un panificio": "There was a bakery there",
   "Li chiamo per nome, sottovoce": "I call them by name, quietly",
   "Li conosco tutti, e nessuno lo sa": "I know them all, and nobody knows",
+  "Li consegnava a qualcuno.": "It was handing them in to somebody.",
   "Li consumo tutti": "I Wear Them All Out",
   "Li distinguo a occhi chiusi": "I can tell them with my eyes shut",
   "Lì è mattina presto.": "It's early morning there.",
@@ -16999,6 +17134,8 @@
   "Liceo Stanton": "Stanton High School",
   "lieto": "happyend",
   "Lieto fine": "Happy Ending",
+  "lieve": "light",
+  "Lieve": "Light",
   "lievito": "yeast",
   "Lilla": "Lilac",
   "Limalo finché torna onesto": "File it down until it's honest",
@@ -17103,6 +17240,7 @@
   "Lo leggono": "They read it",
   "Lo leggono in piedi, tutto. Poi qualcuno dice: «Da domani si cambia.»": "They read it standing up, all of it. Then someone says: “Starting tomorrow, things change.”",
   "Lo manda indietro.": "Pushes the other one back.",
+  "Lo metti nel raccoglitore. C'era già, più vecchio, piegato nello stesso modo.": "You put it in the binder. It was already there, older, folded the same way.",
   "Lo metto accanto all'altro": "I'll put it next to the other one",
   "Lo metto subito dove si vede.": "I'm putting it where people can see it.",
   "Lo metto sulla scrivania": "I'll put it on the desk",
@@ -17142,12 +17280,16 @@
   "Lo schermo tondo": "The round screen",
   "Lo schermo tondo: casa tua è al centro, il nord in alto": "The round screen: your home is in the centre, north is at the top",
   "Lo schianto rimbomba fino al tetto. La porta non era più giovane.": "The crash echoes up to the roof. The door wasn't young anymore.",
+  "Lo schienale di dietro è stato abbassato. Per terra, un cuscino con l'impronta di una nuca.": "The rear seat back has been lowered. On the floor, a cushion with the dent of a head.",
   "Lo scolapasta d'oro": "The Golden Colander",
   "Lo scolapasta ha il suo nome": "The Colander Bears Its Name",
   "Lo scontrino di un ferramenta: un duplicato, fatto in fretta.": "A receipt from a hardware shop: one duplicate, done in a hurry.",
   "Lo scontrino dice «GRAZIE A TE». Nessuno ha capito a chi.": "The receipt says “NO, THANK YOU”. Nobody figured out who it was talking to.",
   "Lo scopo non è mai stato dichiarato.": "Its purpose has never been stated.",
   "Lo scriva come vuole, ma il mio nome no.": "Write it however you like, but leave my name out.",
+  "Lo scrivi. I foglietti con le spiegazioni sono bianchi. Restano le righe a matita.": "You write it. The slips with the explanations are blank. The pencilled lines remain.",
+  "Lo scrivi. Il foglietto si asciuga lentamente. «Va bene,» dice qualcuno con la tua voce, e per la prima volta la sbaglia.": "You write it. The slip dries slowly. “All right,” says someone in your voice, and for the first time gets it wrong.",
+  "Lo scrivi. Le due parole hanno calligrafie diverse.": "You write it. The words are in two different hands.",
   "Lo scrivo sul mio cartoncino, dietro.": "I'll write it on my card, on the back.",
   "Lo scroscio più forte": "The heaviest downpour",
   "Lo segno con la matita, così si può cancellare.": "I'll write that in pencil, so it can be erased.",
@@ -17511,6 +17653,7 @@
   "Mano ferma, orecchio fermo": "Steady hand, steady ear",
   "Mano invisibile (la mia)": "Invisible Hand (Mine)",
   "Mano leggera": "Light Touch",
+  "Mano n. 61: esitazione prima del terzo punto, come te. Polso che scende alla fine, come te. Pressione: nessuna.": "Hand no. 61: hesitation before the third dot, like yours. Wrist dropping at the end, like yours. Pressure: none.",
   "mano non valida": "invalid hand",
   "Mano sicura": "Steady Hand",
   "Mano sui registri": "Hand on the Records",
@@ -17891,7 +18034,9 @@
   "Metti una talpa in un'organizzazione.": "Place a mole in an organization.",
   "Metti una volta qualcuno alla finestra.": "Post someone at the window once.",
   "Metti uno spillo": "Put a pin in",
+  "Metti via il foglio": "Put the sheet away",
   "Mettila in guardia": "Warn her",
+  "Mettila nel cassetto": "Put it in the drawer",
   "Mettila via: non si sa mai": "Put it away: you never know",
   "Mettili sotto il vetro del banco": "Slide them under the glass on your bench",
   "Mettilo in affitto": "Put it up for rent",
@@ -18462,6 +18607,7 @@
   "Nel 2000 il primo gruppo smise, ed ENIGMA 2000 ne ha continuato il lavoro.": "In 2000 the first group stopped, and ENIGMA 2000 carried on its work.",
   "Nel barattolo delle viti": "Into the screw jar",
   "Nel blu": "In the blue",
+  "Nel camerino, sotto la polvere dello specchio, un elenco scritto col dito:\nsopracciglia sì\nmani quasi\ncamminare sì\nstare fermo no": "In the dressing room, in the dust on the mirror, a list written with a fingertip:\neyebrows yes\nhands almost\nwalking yes\nkeeping still no",
   "Nel cassetto": "In the drawer",
   "Nel cassetto dei ricambi": "Into the spare parts drawer",
   "Nel cassetto del cruscotto, sotto le mappe, c'è una rivista ciclostilata. Sulla copertina qualcuno ha scritto a penna: «per chi avrà le chiavi».": "In the glove box, under the maps, there's a mimeographed magazine. On the cover someone has written in pen: “for whoever gets the keys.”",
@@ -18505,6 +18651,7 @@
   "Nel registro manca proprio quel pezzo.": "That's exactly the part missing from the log.",
   "Nel Regno Unito circa millecinquecento volontari, molti radioamatori, ascoltano le onde corte da casa e in segreto. I fogli arrivano a una casella postale di Barnet, più di mille al giorno. La storia diventa pubblica nel 1979.": "In the United Kingdom about fifteen hundred volunteers, many of them radio amateurs, listen to the short waves from home and in secret. The log sheets go to a post office box in Barnet, more than a thousand a day. The story becomes public in 1979.",
   "nel retro di un bar": "in the back of a bar",
+  "Nel riflesso del finestrino chi scatta sta sorridendo.": "In the reflection in the car window, whoever is taking the picture is smiling.",
   "Nel rosso": "In the red",
   "Nel rullino ce n'è una che va bene.": "There's one on the roll that fits.",
   "Nel rullino non c'è ancora.": "Not on the roll yet.",
@@ -18541,6 +18688,7 @@
   "Nella memoria c'è ancora la classifica dell'ultima estate. In cima, tre lettere che nessuno ha saputo spiegare.": "The high scores from its last summer are still in memory. At the top, three letters nobody has ever explained.",
   "Nella memoria di un satellite spento, fra due errori.": "In the memory of a silent satellite, between two errors.",
   "Nella nebbia sbagliano campanile. Verrà?": "In fog they get the wrong steeple. Is it coming?",
+  "Nella polvere il robot ha disegnato una collina con sopra una sedia. L'ha cancellata quando hai aperto la porta. Male.": "In the dust the robot has drawn a hill with a chair on top. It rubbed it out when you came into the room. Badly.",
   "Nella polvere il robot ha disegnato una collina, con sopra una sedia. «È dove si aspetta,» spiega.": "The robot has drawn a hill in the dust, with a chair on top. “It's where you wait,” it explains.",
   "Nella proprietà «autore» c'è scritto «non io».": "The “author” field says “not me”.",
   "Nella prossima stanza fai metà rumore": "Make half the noise in the next room",
@@ -18562,6 +18710,7 @@
   "Nello specchietto li vedi litigare per tutto il tragitto, senza audio. Sul parabrezza ti lasciano una rivista.": "In the mirror you watch them argue the whole way, no sound. They leave a magazine on your windshield.",
   "Nello specchio c'è uno uguale a me, ma con la scritta al contrario.": "There's someone just like me in the mirror, but with the writing backwards.",
   "Nello studio c'è un secondo microfono. È sempre regolato un po' più in basso del tuo. O un po' più in fondo.": "There is a second microphone in the studio. It is always set a little lower than yours. Or a little further back.",
+  "Nello studio c'è un secondo microfono. Il livello si muove quando ti fermi.": "There's a second microphone in the studio. Its level moves when you stop.",
   "Nembo 7": "Nimbo 7",
   "Nembostrati": "Nimbostratus",
   "Nemesi seminate": "Nemeses shaken off",
@@ -18783,6 +18932,7 @@
   "Nessuno ha detto niente per un minuto intero. Poi: «Avevo giurato che l'aveva preso il lavandino».": "Nobody said a word for a full minute. Then: “I swore the sink had taken it.”",
   "Nessuno ha fatto niente, apposta. A volte è la parte più difficile.": "Nobody did anything, on purpose. Sometimes that's the hardest part.",
   "Nessuno ha mai spiegato bene chi lo tenga in ordine.": "Nobody has ever really explained who looks after it.",
+  "Nessuno ha toccato le tue cose. Le controlli una seconda volta.": "Nobody has touched your things. You check them a second time.",
   "Nessuno in casa": "Nobody Home",
   "Nessuno in casa. Un frigorifero che ronza.": "Nobody home. A fridge humming.",
   "Nessuno in linea. Goditelo.": "No one on the line. Enjoy it.",
@@ -18961,6 +19111,7 @@
   "NO CARRIER: non sei collegato a questo BBS": "NO CARRIER: you're not connected to this BBS",
   "NO CARRIER. La linea è caduta.": "NO CARRIER. The line dropped.",
   "No vuol dire no: rendila": "No means no: give it back",
+  "No, davvero": "No, really",
   "No, grazie": "No, thank you",
   "No, lascialo fare": "No, let it be",
   "No, resta": "No, it stays",
@@ -19062,6 +19213,7 @@
   "Non c'è ancora niente da disegnare: torna domani.": "Nothing to draw yet: come back tomorrow.",
   "non c'è ancora una notizia": "there is no news yet",
   "Non c'è angolo da cui non l'abbia sentita": "There's no corner I haven't heard it from",
+  "Non c'è mittente. Scrivi lo stesso, e la busta è già del formato giusto.": "There's no sender. You write anyway, and the envelope is already the right size.",
   "non c'è nessun colpo in programma": "there is no job planned",
   "non c'è nessun turno": "there's no shift",
   "non c'è nessuna diretta": "there's no live show running",
@@ -19132,6 +19284,7 @@
   "non costa niente": "costs nothing",
   "non costa niente, per adesso": "costs nothing, for now",
   "non da qui: sei in viaggio": "not from here: you're travelling",
+  "Non dalle voci. Dai respiri. Li ha tenuti.": "Not with voices. With breaths. It kept them.",
   "Non di domenica. Di domenica non c'è nessuno nemmeno a rispondere al telefono.": "Not on Sunday. On Sunday there's nobody even to answer the phone.",
   "non dice «bzzt»": "it doesn't say “bzzt”",
   "Non dice dove va. Dice che cosa c'è per cena.": "It won't say where it's going. It will say what's for dinner.",
@@ -19235,6 +19388,7 @@
   "Non erano uccelli": "They weren't birds",
   "Non eri nell'invito, ma nelle foto ci sei.": "You weren't on the guest list, but you're in the photos.",
   "Non eri tu. Non era nemmeno una foto.": "It wasn't you. It wasn't even a photo.",
+  "Non ero io": "That wasn't me",
   "Non esce così di fabbrica": "Not from the Factory",
   "Non escono. Se uscissero, saresti nei guai.": "They don't come up. If they did, you'd be in trouble.",
   "non esiste": "it doesn't exist",
@@ -19306,6 +19460,7 @@
   "Non il colpo più grosso: il primo. Il mio è stato il computer della biblioteca. Password: «biblioteca». Non ho toccato niente. Ho guardato per un'ora e sono uscito. Non ho dormito.": "Not the biggest hit: the first. Mine was the library computer. Password: “biblioteca.” I didn't touch anything. I looked around for an hour and left. I didn't sleep.",
   "Non insiste. Si vede che ci aveva pensato.": "No further questions. You can tell it had crossed their mind.",
   "non installato": "not installed",
+  "Non l'abbiamo chiesto noi.": "It wasn't us who asked.",
   "Non l'ha scoperto nessuno. In città adesso si parla a bassa voce.": "Nobody found out. In the city they now talk in low voices.",
   "Non l'hai ancora provato": "You haven't tried these yet",
   "Non l'hai ancora ricevuto": "You haven't received it yet",
@@ -19316,6 +19471,7 @@
   "non lavora più lì: non serve a niente": "no longer works there: it's useless",
   "Non leggi una parola, eppure sai che cosa stanno per fare. Con un po' di pazienza, anche come lo dicono.": "You don't read a word, and yet you know what they're about to do. With a little patience, even how they say it.",
   "non lette": "unread",
+  "Non lo conosco": "I don't know them",
   "non lo dice": "doesn't say",
   "Non lo fa: usa quello degli altri.": "It doesn't: it uses other birds'.",
   "Non lo riparare. Dimmi solo che cos'ha, poi ci penso io.": "Don't repair it. Just tell me what's wrong, and I'll take it from there.",
@@ -19332,6 +19488,7 @@
   "Non mi distraete": "Don't distract me",
   "Non mi è scappato nemmeno uno zero": "Not even a zero got past me",
   "Non mi manca neanche un bottone": "Not One Button Missing",
+  "Non mi ricordo": "I don't remember",
   "Non mi scappa un sette": "No seven gets past me",
   "Non morde. Ma non molla.": "It doesn't bite. But it doesn't let go.",
   "non ne hai": "you have none",
@@ -19377,6 +19534,7 @@
   "Non risponde alle chiamate dall'esterno: ci si arriva solo dalla rete interna.": "It doesn't answer outside calls: you can only reach it from the internal network.",
   "non risponde nessuno": "nobody answers",
   "Non risponde. Resta accanto finché serve.": "It doesn't answer. It stays alongside for as long as it is needed.",
+  "Non rispondere": "Don't answer",
   "Non rispondi, e avvisi chi è nella foto. Dopo un'ora arriva una riga sola: «Grazie. Davvero.»": "You don't answer, and you warn the person in the photo. An hour later a single line arrives: “Thank you. Really.”",
   "Non rispondo": "I won't answer",
   "Non risulta": "Not on record",
@@ -19394,6 +19552,7 @@
   "Non sale mai verso i poli. Si è innamorato dell'equatore e non ha cambiato idea.": "It never climbs towards the poles. It fell in love with the equator and hasn't changed its mind.",
   "Non sanno nemmeno in che quartiere cercare.": "They don't even know which neighborhood to search.",
   "non scrive mai prima di mezzanotte": "never posts before midnight",
+  "Non scrivi. Alle tre e diciannove il foglietto è girato. Dietro c'è la risposta, e l'inchiostro è asciutto da giorni.": "You don't write. At nineteen past three the slip has been turned over. The answer is on the back, and the ink has been dry for days.",
   "Non se ne butta una": "Not One to Throw Out",
   "non segna l'ora": "it doesn't show the time",
   "Non segui ancora nessuno. Basta toccare «Segui» sotto una foto che ti piace.": "You're not following anyone yet. Just tap “Follow” under a photo you like.",
@@ -19497,6 +19656,7 @@
   "non ti crede": "doesn't believe you",
   "non ti ha chiesto niente": "nobody asked you for anything",
   "non ti ha preso nessuno": "nobody has caught you",
+  "Non ti ho raccontato niente": "I never told you anything",
   "Non ti muovere": "Hold Still",
   "non ti resta niente da scoprire": "nothing left for you to discover",
   "non ti sentono": "they can't hear you",
@@ -19536,6 +19696,7 @@
   "Normale": "Normal",
   "Nota": "Note",
   "Nota giusta, canzone sbagliata.": "Right note, wrong song.",
+  "Nota sull'immagine: «Quarta passata. Le persone nella piazza sono le stesse, nello stesso punto. Una ha alzato la testa».": "Note on the image: “Fourth pass. The people in the square are the same, in the same spot. One has looked up.”",
   "Nota tecnica": "Technical note",
   "Nota: ha riconosciuto chi l'osservava. Ha offerto un caffè.": "Note: spotted whoever was watching. Offered them a coffee.",
   "Notaio dei proverbi": "Notary of sayings",
@@ -19608,6 +19769,7 @@
   "Nove minuti in più. I migliori della giornata.": "Nine more minutes. The best ones of the day.",
   "Nove modi di avere ragione": "Nine Ways to Be Right",
   "Nove modi di cominciare": "Nine Ways to Begin",
+  "Nove persone in posa. Nove sorrisi. Il fotografo ha scritto: «sempre lo stesso, si passa».": "Nine people posing. Nine smiles. The photographer wrote: “always the same one, it gets passed along”.",
   "Nove prove a mio favore": "Nine points in my favour",
   "Nove timbri su dieci: manca un caffè.": "Nine stamps out of ten: one coffee to go.",
   "Nove ventilatori in prestito. Li riavrai in autunno, forse.": "Nine fans out on loan. You'll get them back in autumn, maybe.",
@@ -19781,6 +19943,7 @@
   "Oggetti smarriti": "Lost and Found",
   "Oggetti toccati nella stanza": "Objects touched in the room",
   "Oggetti trovati": "Items found",
+  "Oggetto: in orbita da 0 giorni. Usura: da quarant'anni.": "Object: in orbit for 0 days. Wear: forty years.",
   "oggi": "today",
   "Oggi": "Today",
   "Oggi alla porta non c'è più nessuno. Domani qualcuno sale le scale.": "Nobody else at the door today. Tomorrow someone will climb the stairs.",
@@ -20128,6 +20291,7 @@
   "Osserva": "Observe",
   "Osserva ancora": "Watch some more",
   "Osservatorio": "Observatory",
+  "Osservazione: batte le ali. Corretto: non batte le ali. Corretto: aveva smesso.": "Observation: flaps its wings. Corrected: does not flap its wings. Corrected: had stopped.",
   "Ossidato": "Corroded",
   "Osso duro": "Tough Nut",
   "Ottanta colonne sono più che sufficienti.": "Eighty columns are more than enough.",
@@ -20516,6 +20680,7 @@
   "Passava di lì": "Just Passing By",
   "Passavo di qui": "Just Passing Through",
   "Passeggeri comodi": "Comfortable passengers",
+  "Passeggeri: 41. Biglietti: 41. Cinture allacciate: 42.": "Passengers: 41. Tickets: 41. Seat belts fastened: 42.",
   "Passeggero fantasma": "Ghost Passenger",
   "passeggiata": "walk",
   "passeggiate": "walks",
@@ -20650,6 +20815,7 @@
   "per dieci minuti la tua CPU corre una volta e mezza": "for ten minutes your CPU runs one and a half times as fast",
   "Per dieci minuti non è successo niente. Era quello il bello.": "For ten minutes nothing happened. That was the beauty of it.",
   "Per dieci minuti ti chiami in un altro modo. Ti stava anche bene.": "For ten minutes you have a different name. It suited you, too.",
+  "Per dodici secondi, ieri notte, hai detto il tempo in una città dove non trasmetti. Era giusto.": "For twelve seconds last night you read the weather for a city you don't broadcast to. It was right.",
   "Per due fine settimana i radar della capitale mostrano oggetti che nessuno sa spiegare. Partono i caccia: quando arrivano i primi, gli echi spariscono. La notizia finisce in prima pagina ovunque.": "For two weekends the capital's radars show objects nobody can explain. Fighters are sent up, and when the first ones arrive the echoes vanish. The news makes front pages everywhere.",
   "per due ore i trace contro di te corrono più piano": "for two hours the traces against you run slower",
   "per estrarre una firma serve almeno lo Scudo euristico": "extracting a signature takes at least the Heuristic Shield",
@@ -20850,6 +21016,7 @@
   "Perito di quartiere": "Neighborhood Expert",
   "Perizia sulla serratura": "Expert report on the lock",
   "Perizia sulle impronte": "Expert report on the footprints",
+  "Perizia: fotografia autentica. Persona ritratta: autentica. Data: da stabilire. Persona: da stabilire.": "Expert report: photograph authentic. Person shown: authentic. Date: to be established. Person: to be established.",
   "Perla": "Pearl",
   "Perla 3": "Pearl 3",
   "Permesso di farsi vedere": "Permission to be seen",
@@ -20922,6 +21089,7 @@
   "Pesi di una rete neurale. Qualcuno pagherebbe per non doverla riaddestrare.": "Weights of a neural network. Somebody would pay to avoid retraining it.",
   "Pesi, sigilli, destinazioni. Un peso non torna.": "Weights, seals, destinations. One weight doesn't add up.",
   "Peso al collo": "Neck strain",
+  "Peso del furgone vuoto. Peso del furgone con te. La differenza non sei soltanto tu.": "Weight of the empty van. Weight of the van with you. The difference isn't only you.",
   "Peso le buste a mano": "I weigh envelopes by hand",
   "Peso massimo da salotto": "Living-Room Heavyweight",
   "Peso specifico della carta": "The specific weight of paper",
@@ -20998,6 +21166,8 @@
   "piccolo, altissimo, senza scritte": "small, very high, no lettering",
   "Piega una bozza in quattro, la nasconde in un giornale e lo lascia sul davanzale.": "Folds a proof in four, hides it in a newspaper and leaves it on the windowsill.",
   "Piegata con uno scontrino.": "Folded from a receipt.",
+  "piena": "full",
+  "Piena": "Full",
   "piena fra": "full in",
   "pieno": "full",
   "Pieno di foglie": "Full of leaves",
@@ -21204,6 +21374,7 @@
   "Porta a termine una previsione del giorno.": "Complete a daily forecast.",
   "Porta a termine una raffica.": "Complete a spree.",
   "Porta a un vecchio ripetitore, ancora vivo, dimenticato da tutte le mappe.": "It leads to an old relay, still alive, forgotten by every map.",
+  "Porta A. Porta B. Porta (non aprire: non è finita).": "Door A. Door B. Door (do not open: not finished).",
   "Porta altra vernice": "Bring more paint",
   "Porta aperta": "Open Door",
   "Porta aperta, si accomodi fuori": "The Door's Open, After You",
@@ -21491,6 +21662,7 @@
   "Prenotato": "Booked",
   "Prenotato. Il rotore farà il resto.": "Booked. The rotator will do the rest.",
   "Prenotato. L'antenna guarderà in alto e prenderà quello che può.": "Booked. The antenna will look up and catch what it can.",
+  "Prenotazione doppia sullo stesso posto. «Non è un errore,» dice il controllore. «Mi hanno detto che vi stringete.»": "Double booking on the same seat. “It isn't a mistake,” says the ticket inspector. “I was told you'd squeeze up.”",
   "Prenotazione tolta.": "Booking cancelled.",
   "prenotazioni": "bookings",
   "Prenotazioni al buio": "Blind bookings",
@@ -21523,6 +21695,7 @@
   "Presenta il campione": "Present the sample",
   "presenta la prossima": "introduce the next one",
   "Presentazioni": "Introductions",
+  "Presenti: 14. Usciti: 14. Rimasti: 1. Il cancelliere ha firmato lo stesso.": "Present: 14. Left: 14. Remaining: 1. The clerk signed it anyway.",
   "Presenza": "Attendance",
   "Presenza fissa, persona variabile": "Regular Presence, Variable Person",
   "Presenzialista": "Always Around",
@@ -21616,6 +21789,7 @@
   "Prima dei numeri dice buonanotte a otto persone. Per nome.": "Before the numbers, it says goodnight to eight people. By name.",
   "Prima del caffè": "Before Coffee",
   "Prima del secondo squillo": "Before the second ring",
+  "Prima dell'immagine, un secondo di voce: «Così? Così? Così?»": "Before the picture, one second of voice: “Like this? Like this? Like this?”",
   "Prima dell'immagine, un secondo di voce: «Così?»": "Before the picture, one second of voice: “Like this?”",
   "prima deve funzionare": "it has to work first",
   "prima devi esserci stato": "you have to have been there first",
@@ -21703,6 +21877,7 @@
   "Prima vinco. Poi chiedo come sta.": "First I win. Then I ask how they're doing.",
   "PRIMA VOLTA": "FIRST TIME",
   "Prima volta qui: una cartolina in più nell'album.": "First time here: one more postcard in the album.",
+  "Prima volta: porta chiusa. Seconda volta: porta aperta. Terza volta: non c'è la porta.": "First time: door closed. Second time: door open. Third time: no door.",
   "Prima, seconda, via": "First, Second, Gone",
   "Primario di cose spente": "Head physician of dead things",
   "Primati": "Records",
@@ -21920,6 +22095,7 @@
   "pulire e regolare costa la metà del tempo": "cleaning and adjusting take half the time",
   "Pulisci cinque righe di log": "Clean up five log lines",
   "Pulisci i contatti": "Clean the contacts",
+  "Pulisci lo specchio": "Wipe the mirror",
   "Pulisci un contatto ossidato.": "Clean a corroded contact.",
   "Pulite almeno all'80%": "At least 80% clean",
   "pulito": "clean",
@@ -22104,6 +22280,7 @@
   "Qualcuno ha lasciato cadere una cosa nella grata. Si sente ancora tintinnare quando parte l'aria.": "Somebody dropped something down the grate. You can still hear it tinkle when the air starts.",
   "Qualcuno ha lasciato una fotografia sotto il tergicristallo.": "Someone left a photograph under the windscreen wiper.",
   "Qualcuno ha mai risposto a un War Dialer?": "Has anyone ever been answered by a War Dialer?",
+  "Qualcuno ha messo in ordine la dispensa, secondo un criterio che ti sembrava di non avere detto a nessuno.": "Someone has tidied the larder, by a system you didn't think you had told anyone about.",
   "Qualcuno ha messo un cuore alla foto prima che la pubblicassi.": "Somebody liked the photo before you posted it.",
   "Qualcuno ha provato a entrare. Alla porta c'era lui, molto serio.": "Somebody tried to get in. At the door was the robot, looking very serious.",
   "qualcuno ha provato la griglia del firewall a mano su un L3? chiedo per un amico": "has anyone tried the firewall grid by hand on an L3? asking for a friend",
@@ -22121,6 +22298,7 @@
   "Qualcuno ha tirato il freno d'emergenza. Siete fermi in mezzo a niente.": "Someone pulled the emergency brake. You're stopped in the middle of nowhere.",
   "Qualcuno ha trovato la tua sonda": "Somebody found your probe",
   "Qualcuno ha trovato un dischetto con scritto «STIPENDI 1996» e l'ha infilato nel PC dell'ingresso per vedere cos'era. Adesso il PC dell'ingresso suona una canzoncina.": "Someone found a floppy labeled “PAYROLL 1996” and stuck it in the lobby PC to see what it was. Now the lobby PC plays a little tune.",
+  "Qualcuno ha verniciato la maniglia. Solo la maniglia. Dello stesso colore.": "Someone has painted the door handle. Only the handle. The same colour.",
   "qualcuno in bici": "someone on a bike",
   "Qualcuno in cucina": "Someone in the Kitchen",
   "Qualcuno in fondo ha risposto. A quanto pare era una barzelletta.": "Someone at the back answered. Apparently it was a joke.",
@@ -22164,6 +22342,7 @@
   "Qualcuno sta contando": "Somebody's counting",
   "qualcuno sta preparando un blackout su misura": "somebody is preparing a made-to-measure blackout",
   "Qualcuno sta trasmettendo. Aspetta la fine, o spostati di qualche kilohertz.": "Somebody is transmitting. Wait for the end, or move a few kilohertz.",
+  "Qualcuno ti chiama per nome dall'altra parte della strada. Ti volti. Prova di nuovo, con un altro accento.": "Someone calls your name from across the street. You turn round. They try again, in another accent.",
   "Qualcuno ti chiede di telefonare al posto suo. Il compenso arriva appena riagganci, se è andata come voleva.": "Someone asks you to make a call for them. You get paid as soon as you hang up, if it went the way they wanted.",
   "Qualcuno ti deve la domenica": "Somebody Owes You a Sunday",
   "Qualcuno ti ha visto e cerca un telefono.": "Someone saw you and is looking for a phone.",
@@ -22245,6 +22424,7 @@
   "Quando parlano": "When they talk",
   "Quando passa, ne restituisce una voce alla volta.": "When it passes, it gives back one voice at a time.",
   "Quando qualcuno urla.": "Whenever somebody screams.",
+  "Quando rimetti il foglio nella busta, la tua correzione è già stampata.": "When you put the sheet back in the envelope, your correction is already printed.",
   "quando sai che ha mentito": "when you know they lied",
   "quando sei fuori, il fascicolo resta qui": "when you're out, the file stays here",
   "Quando si è sotto giuramento le cose suonano diverse, vero?": "Things sound different under oath, don't they?",
@@ -22424,6 +22604,7 @@
   "Quarantuno gatti, nove persone, un regolamento scritto.": "Forty-one cats, nine people, one set of written rules.",
   "Quarantuno. Ne mancava uno, l'hai trovato tu sotto il sedile.": "Forty-one. One was missing, and you're the one who found it under the seat.",
   "Quarta marcia": "Fourth Gear",
+  "Quarta sedia: altezza regolata. Cuffie: regolate. Il fruscio, in quelle cuffie, è più basso.": "Fourth chair: height adjusted. Headset: adjusted. In that headset the hiss is quieter.",
   "Quartetto Portineria": "Concierge Quartet",
   "Quarti della giornata con i numeri": "Quarters of the day with numbers",
   "Quartiere nostro": "Our Turf",
@@ -22861,6 +23042,7 @@
   "questa identità non c'è più": "this identity is gone",
   "Questa in onda non va": "This One Doesn't Go Out",
   "questa insegna non esiste": "that sign doesn't exist",
+  "Questa l'ha scritta quando mi ero già spostato di un posto.": "It wrote this one when I had already moved up a seat.",
   "questa l'hanno già sentita": "they've already heard this one",
   "questa l'Ufficio ce l'ha già": "the Office already has this one",
   "Questa la conservo": "This one I'm keeping",
@@ -23098,6 +23280,7 @@
   "Raccontala (2 tacche)": "Tell it (2 notches)",
   "Raccontami": "Tell me about it",
   "Raccontano di un robot di nome Tredici, di un laboratorio, e di una bambina che adesso ha sessant'anni e una cartoleria. Che cosa ne fai?": "They tell of a robot named Thirteen, of a workshop, and of a little girl who is now sixty and runs a stationery shop. What will you do with it?",
+  "Raccontano una cosa bella che hai fatto. Aspettano che dica qualcosa. Poi uno: «Va be'».": "They describe something lovely you did. They wait for you to say something. Then one of them: “Never mind.”",
   "Racconti a puntate": "A Serial Novel",
   "Racconti chi ti ha insegnato a giocare.": "You tell them who taught you to play.",
   "Racconti del forno di casa tua, e di cosa gli è successo.": "You tell them about your oven at home, and what happened to it.",
@@ -23294,6 +23477,7 @@
   "Registratore da taschino": "Pocket recorder",
   "Registratore di notte": "Night recorder",
   "Registratore notturno": "Night recorder",
+  "Registrazione notturna, 19 minuti. Respiri: 2.": "Night recording, 19 minutes. Breaths: 2.",
   "Registrazioni": "Recordings",
   "Registrazioni prenotate": "Recordings booked",
   "Registrazioni pulite": "Clean recordings",
@@ -23309,6 +23493,7 @@
   "Regola che mi sono fatto: in orario d'ufficio entro con le credenziali di un impiegato, e nessuno alza la testa. Fuori orario un impiegato che si collega è una notizia: allora tanto vale forzare e correre.": "My rule: during office hours I go in with an employee's credentials, and nobody looks up. After hours an employee logging in is news: so I might as well force it and run.",
   "Regola il sedile all'indietro": "Push the seat all the way back",
   "regola numero uno: scansiona prima di installare. regola numero due: vedi la numero uno.": "rule number one: scan before you install. rule number two: see rule number one.",
+  "Regolamento, articolo 9, riga aggiunta a matita: «Se risponde con la tua mano, posa la tua».": "Regulations, article 9, a line added in pencil: “If it answers in your hand, put yours down.”",
   "regolare": "regular",
   "regolatore": "regulator",
   "Regolatore": "Regulator",
@@ -23357,6 +23542,7 @@
   "Reparto Cinque": "Ward Five",
   "Reparto infettivi": "Infectious Ward",
   "Reparto silenzioso": "Quiet ward",
+  "Reperto 4: fotografia. Reperto 4, retro: la stessa fotografia, da dietro.": "Exhibit 4: photograph. Exhibit 4, reverse: the same photograph, from behind.",
   "Repetita, anche alle quattro": "Once more, even at four a.m.",
   "Replica": "Spread",
   "replicanti («più umano dell'umano»)": "replicants (“more human than human”)",
@@ -23375,8 +23561,10 @@
   "Resistenza di linea": "Line resistor",
   "Resistenza di sinistra": "Left heating element",
   "Respinto: somiglianza": "Rejected: similarity",
+  "Respira": "Breathe",
   "Respira e conta": "Breathe and count",
   "Respira. La prossima arriva fra poco.": "Breathe. The next one is coming soon.",
+  "Respiri. Dall'altra parte, sollievo.": "You breathe. On the other side, relief.",
   "Respiro": "Breather",
   "resta": "left",
   "Resta": "Stay",
@@ -23436,6 +23624,7 @@
   "Restano due quadretti. Per educazione.": "Two squares left. Out of politeness.",
   "Restano in due": "Two Left Standing",
   "Restano poche città": "Few cities left",
+  "Restano solo le cose più miti.": "Only the milder things remain.",
   "Restano sul sughero. Il filo si allunga, e nessuno ha fretta.": "They stay on the corkboard. The string gets longer, and nobody's in a hurry.",
   "Restano tre lettere": "Three letters remain",
   "restare fermi a lungo": "sitting still for a long time",
@@ -23468,6 +23657,7 @@
   "Retate in squadra": "Team raids",
   "rete": "network",
   "Rete": "Network",
+  "Rete a nove stazioni, nessun incarico. Mani: 9, tutte uguali. Testo, per tutta la notte:\n«Ci sei?» «Ci sono.» «Ci sei?» «Ci sono.» «Ci sei?» «Ci sono.»\nFra una domanda e l'altra passano sempre diciannove secondi. Una volta sola la risposta arriva prima della domanda.": "Net of nine stations, no assignment. Hands: 9, all the same. Text, all night long:\n“Are you there?” “I'm here.” “Are you there?” “I'm here.” “Are you there?” “I'm here.”\nThere are always nineteen seconds between one question and the next. Just once, the answer comes before the question.",
   "Rete classificata": "Classified network",
   "Rete d'ascolto": "Listening Net",
   "Rete di contenimento": "Containment Net",
@@ -23548,6 +23738,7 @@
   "Riattacca l'ascensore": "Get the elevator running again",
   "Riattaccano. Il numero finisce in un elenco, e l'elenco è pubblico.": "They hang up. The number goes on a list, and the list is public.",
   "Riattaccare era la cosa giusta": "Hanging up was the right thing",
+  "Riattacchi. La spia resta accesa, e il conto della telefonata va avanti.": "You hang up. The light stays on, and the call timer keeps running.",
   "Riavi una sonda da chi l'ha trovata.": "Get a probe back from whoever found it.",
   "Riavvia il sistema": "Restart system",
   "Riavviarlo una volta alla settimana": "Restart it once a week",
@@ -23566,6 +23757,7 @@
   "ribalta senza sosta": "tipping non-stop",
   "Ricalca un vecchio documento contro il vetro della finestra, e sorride.": "Traces an old document against the window pane, and smiles.",
   "Ricambi caduti da un camion": "Spare parts that fell off a lorry",
+  "Ricambio: compatibile. Etichetta: disegnata a mano, compreso il codice a barre.": "Spare part: compatible. Label: drawn by hand, bar code included.",
   "Ricatta": "Blackmail",
   "Ricatta una persona.": "Blackmail a person.",
   "Ricattatore": "Blackmailer",
@@ -23641,6 +23833,7 @@
   "Richiamalo": "Call it back",
   "Richiamalo a mani vuote": "Call it back empty-handed",
   "Richiesta accolta": "Motion Granted",
+  "Richiesta in sospeso da trentanove anni: «Confermate che siete voi».": "Request pending for thirty-nine years: “Confirm that it is you.”",
   "Richieste accontentate": "Requests satisfied",
   "Richieste esaudite": "Requests fulfilled",
   "richiesto da": "wanted by",
@@ -23786,6 +23979,7 @@
   "rilegge tutto una terza volta": "rereading everything a third time",
   "Rilegge un ritaglio di giornale appeso al muro, e ride con la mano sulla bocca.": "Rereads a newspaper cutting pinned to the wall, and laughs behind a hand.",
   "Rileggi le ultime modifiche": "Review the latest changes",
+  "Rileggilo": "Read it again",
   "rilevamenti finiti: adesso devi scegliere dove cercare": "no bearings left: now you have to choose where to look",
   "rilevamenti finiti: ora indovina": "no bearings left: now guess",
   "Rilevamenti minimi": "Fewest bearings",
@@ -24000,7 +24194,7 @@
   "Risponde, ma vuole prima una parola.": "It answers, but it wants a word first.",
   "risponderebbe": "would pick up",
   "Rispondevano anche con i commenti sotto dei video di calcio.": "They also replied through comments under football videos.",
-  "Rispondi": "Reply",
+  "Rispondi": "Write back",
   "Rispondi a due clienti": "Answer two clients",
   "Rispondi a due domande del robot": "Answer two of the robot's questions",
   "Rispondi a due lettere degli ascoltatori": "Answer two letters from listeners",
@@ -24056,6 +24250,7 @@
   "Risposte vere": "True answers",
   "Risposte vicine": "Close answers",
   "Risulta": "Turns out",
+  "Risultano due firme sul registro. Sono state cancellate con la stessa gomma.": "Two signatures appear in the register. They were rubbed out with the same eraser.",
   "Risultati che il comitato etico non ha mai visto.": "Results the ethics board never saw.",
   "Risultati provvisori di un farmaco non approvato.": "Interim results for an unapproved drug.",
   "Risultato: è ieri, ma dopo cena.": "Result: it's yesterday, but after dinner.",
@@ -24330,6 +24525,7 @@
   "Sali sulla ruota": "Ride the wheel",
   "Sali, c'è posto": "Hop In, There's Room",
   "Salite in soffitta": "Trips up to the attic",
+  "Saliti sul furgone: 4. Scesi: 4. Porta aperta: 5 volte.": "Got into the van: 4. Got out: 4. Door opened: 5 times.",
   "Salotto": "Living room",
   "Salta": "Jump",
   "Salta di canale e ha fretta.": "It hops channels and it's in a hurry.",
@@ -24839,6 +25035,7 @@
   "scrivi, e non esce niente": "you type, and nothing comes out",
   "scrivi, o /aiuto": "type, or /aiuto",
   "Scrivi: «la tua tastiera si sente dalla strada»": "Type: “your keyboard can be heard from the street”",
+  "Scrivi. Sotto, senza fretta, compare un segno di spunta.": "You write. Beneath it, unhurried, a tick appears.",
   "Scrivilo": "Write it",
   "Scrivilo subito": "Write it down right away",
   "Scrivilo sul bollettino": "Write it up in the bulletin",
@@ -24996,6 +25193,7 @@
   "Secondo grado di testardaggine": "Stubborn in the Second Degree",
   "Secondo l'accusa avevano ammesso di usare entrambi.": "According to the prosecution they had admitted using both.",
   "Secondo l'associazione britannica AMSAT-UK, con la stazione di Londra ci fu il primo scambio nei due sensi dallo spazio.": "According to the British association AMSAT-UK, the first two-way exchange from space was with the London station.",
+  "Secondo messaggio: uguale al primo, errori compresi. Terzo messaggio: solo gli errori.": "Second message: same as the first, mistakes included. Third message: just the mistakes.",
   "secondo piano": "second floor",
   "secondo piano, a destra": "second floor, right",
   "secondo piano, a sinistra": "second floor, left",
@@ -25015,8 +25213,10 @@
   "Sedici vite al telefono": "Sixteen Lives on the Phone",
   "Sedici voci": "Sixteen voices",
   "sedie": "chairs",
+  "Sedie in aula: 22. Seduti: 23.": "Chairs in the courtroom: 22. Seated: 23.",
   "Sedie spaiate, una cassa che gracchia, le luci della città sotto.": "Mismatched chairs, a crackling speaker, the city lights below.",
   "Sedile dei racconti": "The Storytelling Seat",
+  "Sedile di mezzo: un'impronta. La mattina dopo, sul sedile di guida.": "Middle seat: a dent. The morning after, on the driver's seat.",
   "segna": "note",
   "segna 0, ma con un'aria poco sincera": "it reads 0, but not very sincerely",
   "Segna il punto sulla carta": "Mark the spot on the map",
@@ -25674,6 +25874,7 @@
   "Si gira. Da come suona, sembra stupito di trovare qualcuno.": "It turns. By the sound of it, it's surprised to find someone.",
   "Si girano, quando le chiamo": "They turn round when I call",
   "Si guarda in uno specchietto che inquadra anche te.": "Looks into a pocket mirror that also frames you.",
+  "Si guardano. «Non fa niente,» ti dicono. «Lui diceva lo stesso di te.»": "They look at each other. “Never mind,” they tell you. “They used to say the same about you.”",
   "Si guida con le mani e si ormeggia con i piedi.": "You fly it with your hands and moor it with your feet.",
   "si ignora se non è per te": "can be ignored if it isn't for you",
   "Si impara di più così": "You Learn More This Way",
@@ -25988,6 +26189,7 @@
   "Smetti di ascoltare": "Stop listening",
   "Smetti di trasmettere e ascoltalo": "Stop transmitting and listen to it",
   "Smettila_Paolo": "Cut_it_out_Paolo",
+  "Smettono tutti e nove. Dopo un minuto, piano: «Quanti siete, adesso?»": "All nine stop. A minute later, softly: “How many of you are there, now?”",
   "Smistatore": "Router",
   "smonta": "take down",
   "Smonta": "Remove",
@@ -26168,6 +26370,7 @@
   "Sono le": "It is",
   "Sono le ore che sono, anche per lui.": "The time is what it is, for it as well.",
   "Sono le persone che pesano di più al ritorno.": "It's the people, they weigh more on the way back.",
+  "Sono le tre passate, e l'ora non va avanti. Sul foglietto in cima al mucchio c'è una domanda sola: «Chi resta?»": "It's past three, and the time isn't moving on. On the slip at the top of the pile there is a single question: “Who stays?”",
   "Sono le tre passate. Nello schermo non c'è nessuno, e la lancetta si è fermata su casa tua.": "It is past three. There is nobody on the screen, and the sweep has stopped on your house.",
   "SONO MATURI. CESTE MORBIDE": "THEY'RE RIPE. SOFT BASKETS",
   "Sono numeri.": "It's numbers.",
@@ -26569,6 +26772,7 @@
   "Stazione completa": "Full Station",
   "Stazione di mezzo": "Halfway Station",
   "Stazione di numeri più lontana (km)": "Farthest numbers station (km)",
+  "Stazione meteo della collina. Stato: smontata. Ultimo dato: undici minuti fa.": "Hill weather station. Status: dismantled. Last reading: eleven minutes ago.",
   "Stazione precedente": "Previous station",
   "Stazione saldante": "Soldering station",
   "stazione sconosciuta": "unknown station",
@@ -26596,6 +26800,7 @@
   "Stelle": "Stars",
   "Stenografia senza sbavature": "Shorthand without a smudge",
   "steppa": "steppe",
+  "Stessa buca, stesso tratto, stessa ora. Il furgone davanti ha frenato un attimo dopo, come chi ha visto fare.": "Same pothole, same stretch, same hour. The van in front braked a moment later, like someone copying.",
   "Stessa calligrafia": "Same Handwriting",
   "Stessa città, stessa voce": "Same City, Same Voice",
   "Stessa cosa per «HR badge record export» e i lettori d'impronte.": "Same goes for “HR badge record export” and fingerprint readers.",
@@ -26791,11 +26996,14 @@
   "Sul banco c'è un lavoro a metà": "There's a half-finished job on the bench",
   "sul banco degli imputati": "in the dock",
   "Sul banco. Adesso vediamo.": "On the bench. Let's see now.",
+  "Sul binario di fronte, la gente aspetta un treno che va nella stessa direzione del tuo. Hanno le valigie leggere, vuote, tenute bene.": "On the opposite platform, people are waiting for a train going the same way as yours. Their suitcases are light, empty, carried properly.",
   "Sul bordo della fotografia qualcuno ha scritto il numero delle persone ritratte. È sbagliato di uno.": "Somebody wrote the number of people in the picture along its edge. It is off by one.",
   "sul calendario ci sono ancora pochi segni": "there are still too few marks on the calendar",
+  "Sul campanello il nome è sbiadito. Il postino suona lo stesso, e lascia il pacco a chi apre.": "The name on the doorbell has faded. The postman rings all the same, and leaves the parcel with whoever answers.",
   "Sul cartone del fondo qualcuno ha scritto tutte le riparazioni dal primo giorno, con data, pezzo e umore.": "On the cardboard base someone wrote down every repair since day one, with date, part and mood.",
   "Sul citofono adesso i nomi uguali sono due. Il postino non sbaglia mai.": "There are two identical names on the intercom now. The postman never gets it wrong.",
   "Sul citofono qualcuno ha scritto il tuo nome sotto il tuo nome. La calligrafia è più curata.": "Somebody has written your name under your name on the intercom. The handwriting is neater.",
+  "Sul citofono, sotto il tuo nome, il tuo nome.": "On the intercom, under your name, your name.",
   "Sul davanzale, così prendono aria.": "On the windowsill, so they get some air.",
   "Sul davanzale, due tazze. Una è tua. L'altra è girata dalla parte da cui si guarda fuori.": "Two cups on the windowsill. One is yours. The other is turned towards the view.",
   "Sul davanzale: un cuore": "On the windowsill: one heart",
@@ -26804,9 +27012,11 @@
   "sul fiume, verso la chiusa": "over the river, towards the lock",
   "sul foglio non c'è niente": "there's nothing on the sheet",
   "Sul foglio resta una costellazione di puntini.": "What's left on the sheet is a constellation of dots.",
+  "Sul fondo della cassa, inciso col cacciavite: «eravamo d'accordo di non dirci buonanotte».": "On the bottom of the case, scratched with a screwdriver: “we agreed not to say goodnight to each other”.",
   "Sul giornale c'è un annuncio nuovo, scritto dalla stessa mano.": "There's a new ad in the paper, written by the same hand.",
   "sul lungofiume": "on the riverside",
   "Sul mio balcone c'è un clima tutto suo.": "My balcony has a climate all its own.",
+  "Sul muretto, con il gesso: SOTTOVENTO.": "Chalked on the low wall: LEEWARD.",
   "Sul muro c'è il posto per tutte le leve. Questa non c'entra da nessuna parte.": "There's a place on the wall for every lever. This one doesn't fit anywhere.",
   "Sul muro c'è scritto «Laboratorio Tarassaco, giocattoli e riparazioni». Il laboratorio è un garage. L'automobile dorme fuori.": "On the wall it says “Tarassaco Workshop, toys and repairs”. The workshop is a garage. The car sleeps outside.",
   "Sul nastro il rombo si allontana. Riascoltato, è una bocca che fa il verso a un rombo.": "On the tape the roar fades away. Played back, it is a mouth imitating a roar.",
@@ -26847,7 +27057,9 @@
   "sul tetto della scuola serale": "above the roof of the evening school",
   "sul tetto di un garage": "on a garage roof",
   "sul traghetto si sta a braccia conserte": "on the ferry you sit with your arms folded",
+  "Sul verbale: «Erano in due. Uno teneva la porta. L'altro teneva la porta».": "From the statement: “There were two of them. One was holding the door. The other was holding the door.”",
   "Sul vetro non c'è niente": "There's nothing on the glass",
+  "Sul vetro spento: riflessa la lampada, riflesso il banco. La tua sedia sì.": "On the dead glass: the lamp reflected, the bench reflected. Your chair, yes.",
   "Sull'etichetta c'è scritto: «Non trasmettere finché sono vivi».": "The label says: “Do not broadcast while I'm alive.”",
   "Sull'ultimo volo del programma Mercury, Gordon Cooper aveva una telecamera a scansione lenta: un quadro ogni due secondi.": "On the last flight of the Mercury programme, Gordon Cooper had a slow-scan camera: one frame every two seconds.",
   "Sulla bolletta c'è una chiamata di quaranta secondi, da un numero pubblico.": "On the bill there's a forty-second call, from a public phone.",
@@ -26855,6 +27067,7 @@
   "Sulla carta, in quel punto, non c'è niente di così brillante.": "On the map there is nothing that bright at that spot.",
   "Sulla carta, lì, c'è soltanto sabbia.": "On the map, there's only sand there.",
   "Sulla cartina, vicino a casa tua, qualcuno ha dato un nome a una nuvola. È il tuo.": "On the chart, near your house, somebody has named a cloud. It has your name.",
+  "Sulla cartina, vicino a casa tua, qualcuno ha segnato una nuvola e una freccia.": "On the map, near your home, someone has marked a cloud and an arrow.",
   "Sulla cascata si riconosce così:": "On the waterfall it looks like this:",
   "Sulla collina hanno chiesto: quanti siete? Nessuno pensava che la domanda sarebbe stata presa sul serio.": "On the hill they asked: how many of you are there? Nobody thought the question would be taken seriously.",
   "Sulla copertina c'è scritto solo un numero.": "There's only a number on the cover.",
@@ -26873,6 +27086,7 @@
   "Sulla scrivania, tre tastiere.": "Three keyboards on the desk.",
   "Sulla tessera ci sono novantanove corse. Sarebbe esagerato usarle tutte.": "There are ninety-nine rides on the card. Using them all would be overdoing it.",
   "Sulla torre si accende una luce, ogni notte. La corrente, lì, l'hanno tagliata da anni.": "A light comes on in the tower, every night. The power there was cut off years ago.",
+  "Sulla tua scrivania un biglietto nella tua grafia: «Siediti pure».": "On your desk, a note in your handwriting: “Do sit down.”",
   "Sulle onde corte c'è sempre qualcuno che conta.": "On shortwave there's always someone counting.",
   "Sulle scale c'era una fila di terra, e un pomodoro dimenticato.": "There was a trail of soil on the stairs, and a forgotten tomato.",
   "Sulle scale hai contato i gradini scendendo. Salendo, uno in più.": "You counted the stairs on the way down. On the way up there was one more.",
@@ -26880,6 +27094,7 @@
   "Sulle scale si vota": "There's a vote on the stairs",
   "sullo schermo non c'è niente": "there's nothing on the screen",
   "Sullo scontrino, già stampato, c'è scritto «a presto».": "The receipt, already printed, says “see you soon.”",
+  "Sullo scontrino, sotto il totale: sottovento.": "On the receipt, below the total: leeward.",
   "sullo sfondo si leggono insegne e numeri: due sistemi nuovi sulla mappa": "signs and numbers show in the background: two new systems on the map",
   "Suole consumate": "Worn-out soles",
   "Suole di gomma": "Rubber soles",
@@ -27046,6 +27261,7 @@
   "tazza": "mug",
   "Tazza": "Mug",
   "Tazza di caffè numero sei": "Coffee number six",
+  "Tazze 4. Sedie 4. Turno di 3. Va bene così, non correggere.": "Cups 4. Chairs 4. Shift of 3. It's fine like this, do not correct.",
   "te": "you",
   "Tè bollente per tutti": "Hot tea for everyone",
   "Tè delle cinque, senza tè": "Five O'Clock Tea, Hold the Tea",
@@ -27173,6 +27389,7 @@
   "Tendi un filo sbagliato.": "Tie a wrong thread.",
   "Tendine": "Curtains",
   "tenere accesi gli strumenti": "keeping the instruments on",
+  "Tenere al buio. Se chiede l'ora, dirgliela sbagliata.": "Keep in the dark. If it asks the time, tell it the wrong one.",
   "Tenerlo aperto sulla pagina di ieri": "Keeping it open on yesterday's page",
   "Tenerlo in tasca": "Keep it in a pocket",
   "tenero": "tender",
@@ -27236,6 +27453,7 @@
   "testardo": "stubborn",
   "Testata": "Press",
   "Testata indipendente. Fonti protette, almeno sulla carta.": "Independent outlet. Sources protected, on paper at least.",
+  "Teste: 7. Ombre: 8. Hanno sviluppato la foto due volte.": "Heads: 7. Shadows: 8. They developed the photo twice.",
   "Tester": "Multimeter",
   "Testi": "Text files",
   "Testi letti sui BBS": "Texts read on BBSs",
@@ -27276,6 +27494,7 @@
   "Ti chiede da che parte della famiglia sei.": "They ask which side of the family you're from.",
   "ti chiede del mestiere": "is asking about your trade",
   "Ti chiede di parlare più piano. Non hai ancora parlato.": "They ask you to lower your voice. You haven't spoken yet.",
+  "Ti chiedono di chi c'era con te. Dici che è via. «Con questo freddo?»": "They ask after the other one. You say they're away. “In this cold?”",
   "Ti chiedono di scattare una foto di gruppo.": "Someone asks you to take a group photo.",
   "Ti conosce: ti presta anche una sedia.": "They know you: they'll lend you a chair too.",
   "ti consigliano": "they recommend you",
@@ -27350,6 +27569,7 @@
   "Ti racconta una cosa che non racconta a tutti.": "You hear something that not everyone gets to hear.",
   "Ti raccontano che cosa si vede da lassù, tetto per tetto.": "They tell you what you can see from up there, roof by roof.",
   "Ti resta in testa": "It Sticks in Your Head",
+  "Ti restituiscono una cosa che non avevi prestato. È tua.": "They give back something you hadn't lent. It's yours.",
   "Ti richiama un'ora dopo: «C'era davvero.»": "A call an hour later: “It was really there.”",
   "Ti riconosce dal modo in cui non la stai guardando. Vi sedete a due panchine di distanza.": "You're recognised by the way you aren't looking. You sit down two benches apart.",
   "Ti riconoscono dal respiro": "They Know You by Your Breath",
@@ -27384,6 +27604,8 @@
   "Ti stava bene addosso": "It fitted you well",
   "ti stima": "respects you",
   "Ti stiri senza far cigolare niente. È un'arte.": "You stretch without making anything creak. It's an art.",
+  "Ti stringono la mano due volte. Alla seconda si rilassano: «Ah, ecco».": "They shake your hand twice. At the second they relax: “Ah, there you are.”",
+  "Ti svegli dalla parte sbagliata del letto. Hai dormito bene.": "You wake up on the wrong side of the bed, well rested.",
   "Ti svegli un'ora dopo, molto meglio di prima.": "You wake up an hour later, much better than before.",
   "ti tengono per un braccio": "they're holding you by the arm",
   "ti torna il fiato": "your breath comes back",
@@ -27649,6 +27871,7 @@
   "Tra le righe, in bianco su bianco: «se leggi questo, siamo in due».": "Between the lines, white on white: “if you're reading this, there are two of us”.",
   "Tracce raccolte": "Traces collected",
   "Traccia": "Trace",
+  "Traccia 1, voce. Traccia 2, voce. Traccia 3, la stessa voce prima che cominci a parlare. Dura nove minuti.": "Track 1, voice. Track 2, voice. Track 3, the same voice before it starts speaking. It runs nine minutes.",
   "Traccialo": "Trace them",
   "Tracciate": "Traced",
   "Tracciati neurali del soggetto. La curva di apprendimento esce dal grafico.": "Neural traces of the subject. The learning curve goes off the chart.",
@@ -27706,6 +27929,7 @@
   "Trappola scattata": "Trap Sprung",
   "trascina per spostarti, rotella o due dita per lo zoom ·": "drag to pan, wheel or two fingers to zoom ·",
   "Trascina, usa le frecce o questi due tasti. La seconda lettura riempie i buchi della prima.": "Drag, use the arrow keys or these two buttons. The second reading fills in the gaps left by the first.",
+  "Trascrizione: «(fruscio) (fruscio) (fruscio, ma verso di noi)».": "Transcript: “(hiss) (hiss) (hiss, but towards us)”.",
   "trasferimento progressivo di arredo urbano": "gradual relocation of street furniture",
   "Trasferisci": "Transfer",
   "trasferito da": "moved from",
@@ -28259,6 +28483,7 @@
   "Tutti dicono il proprio nome": "All of them say their own name",
   "Tutti dritti, che peccato": "All Straight, What a Shame",
   "Tutti e dodici, e non è una posa": "All twelve, and it's not a pose",
+  "Tutti e due": "Both of us",
   "Tutti e otto a memoria": "All Eight by Heart",
   "Tutti e quattro": "All Four",
   "Tutti gli orologi dell'ufficio andavano avanti di un'ora. Per un anno si è usciti alle quattro.": "Every clock in the office ran an hour fast. For a year, everyone went home at four.",
@@ -28295,6 +28520,7 @@
   "tutti i verdi per te, tutti i rossi per loro: un'ora di trace più lenti": "every green for you, every red for them: an hour of slower traces",
   "Tutti in ascolto, stasera": "Everybody's listening tonight",
   "Tutti in fila": "Everybody in Line",
+  "Tutti in fila dalla parte sbagliata della porta.": "Everyone queuing on the wrong side of the door.",
   "Tutti in fila per la foto": "Everybody Line Up for the Photo",
   "tutti in mensa. i terminali restano accesi e loggati. quanta fiducia nel prossimo.": "everyone's in the cafeteria. terminals left on and logged in. such trust in your neighbor.",
   "tutti in ordine": "all in order",
@@ -28308,6 +28534,7 @@
   "Tutti scrivono, tutti aspettano": "Everyone Writes, Everyone Waits",
   "Tutti scuotono la foto. Non serve a niente, e il manuale lo dice in grassetto a pagina due.": "Everyone shakes the photo. It does nothing, and the manual says so in bold on page two.",
   "Tutti sembrano chiamare da una cabina.": "Everyone sounds like they're calling from a booth.",
+  "Tutti sono molto gentili, questa settimana.": "Everyone is very kind this week.",
   "Tutti sono passati di qui": "Everyone Has Come Through Here",
   "TUTTI SU DI DODICI. POI FACCIAMO GLI OFFESI": "EVERYONE UP BY TWELVE. THEN WE ACT OFFENDED",
   "Tutti tranne te": "Everyone but You",
@@ -29623,6 +29850,7 @@
   "un tavolo di cucina": "a kitchen table",
   "Un tavolo per due, a nome suo. E allora con chi ci va?": "A table for two, in their name. So who are they going with?",
   "Un tavolo per due, apparecchiato per tre. «È sempre stato così,» dicono.": "A table for two, laid for three. “It's always been like that,” they say.",
+  "Un tavolo per due, apparecchiato per tre. Il terzo piatto è già stato usato.": "A table for two, laid for three. The third plate has already been used.",
   "Un tavolo per due, e il telefono in tasca. Quasi sempre.": "A table for two, and the phone in my pocket. Most of the time.",
   "Un tavolo vicino alla finestra, e qualcuno che legge oltre la tua spalla.": "A table by the window, and someone reading over your shoulder.",
   "Un tavolo, da vicino": "A table, up close",
@@ -29715,6 +29943,7 @@
   "Un vecchio furgone con tre antenne": "An old van with three antennas",
   "Un vecchio furgone del pane, e le chiavi nel forno. Si allestisce, si vernicia e si guida da una città all'altra; quando si ferma, dal finestrino si vede come vive la gente. In giro c'è anche il furgone di una rivista: quello, se lo incontri, bussa.": "An old bread van, and the keys in the oven. You fit it out, paint it and drive it from city to city; when it stops, the window shows you how people live. There's also a magazine's van going around: if you come across that one, knock.",
   "un vecchio marinaio": "an old sailor",
+  "Un vecchio numero interno risponde ancora: «Stazione nove. Siamo tutti qui.» Dietro non si sente nessuno.": "An old extension still answers: “Station nine. We're all here.” Behind the voice, nobody can be heard.",
   "Un vecchio numero interno risponde ancora: «Stazione nove. Siamo tutti qui.» E riattacca, contento.": "An old extension still answers: “Station nine. We are all here.” And it hangs up, pleased.",
   "Un vecchio quadro telefonico, acceso. Scegli un numero, scegli chi sei stavolta, e parla: chi risponde ha la sua giornata, il suo carattere e una buona memoria. Ogni tanto la spia che si accende è la tua.": "An old telephone switchboard, still live. Choose a number, choose who you are this time, and talk: whoever picks up has their own day, their own temper and a good memory. Now and then the lamp that lights up is yours.",
   "un vecchio ripetitore che canta fuori tono": "an old repeater singing out of tune",
@@ -30053,6 +30282,7 @@
   "Una cosa da fare ogni giorno, sempre uguale. È così che la gente comincia a dire «ah, sì, quella persona».": "One thing to do every day, always the same. That's how people start saying “oh, right, that person”.",
   "Una cosa dal lavoro": "Something from work",
   "una cosa lasciata per te": "something left for you",
+  "Una cosa piccola risulta già fatta. Non riesci a ricordare di non averla fatta.": "Some small thing turns out to be done already. You can't remember not having done it.",
   "Una cosa rotta adesso funziona.": "One broken thing works now.",
   "Una cosa sola con il motore": "One with the Engine",
   "Una costellazione di balconi": "A constellation of balconies",
@@ -30068,6 +30298,7 @@
   "Una crosta verde sui contatti.": "A green crust on the contacts.",
   "Una cuccetta a testa e una regola: chi si sveglia prima porta il caffè.": "A bunk each and one rule: whoever wakes up first brings the coffee.",
   "una cucina senza finestre": "a kitchen with no windows",
+  "Una cucina. La luce viene da sotto il pavimento.": "A kitchen. The light comes from under the floor.",
   "Una culla, un acquario, una civetta.": "A cradle, an aquarium, an owl.",
   "Una cupola, e qualcosa che pendeva piano.": "A dome, and something hanging down, slowly.",
   "Una cupola, e sotto qualcosa che pende.": "A dome, with something hanging underneath.",
@@ -30228,6 +30459,7 @@
   "Una linea del telefono soltanto per il modem.": "A phone line just for the modem.",
   "una linea della metropolitana": "a subway line",
   "Una linea dritta da un orizzonte all'altro, sempre alla stessa velocità.": "A straight line from one horizon to the other, always at the same speed.",
+  "Una linea si apre da sola. Dentro c'è una stanza: la caffettiera, il ventilatore, la tua sedia. Qualcuno, vicino al microfono, tiene il fiato nello stesso momento in cui lo tieni tu.": "A line opens by itself. There is a room in it: the coffee pot, the fan, your chair. Someone, close to the microphone, is holding their breath at the same moment you are.",
   "Una linea, due case. Nessuno ha chiesto niente.": "One line, two homes. Nobody asked any questions.",
   "una lista della spesa": "a shopping list",
   "Una lista della spesa, e sul retro un numero di telefono senza nome.": "A shopping list, and on the back a phone number with no name.",
@@ -30682,7 +30914,9 @@
   "Una stanza dietro la tenda": "A room behind the curtain",
   "Una stanza in silenzio che trasmette lo stesso.": "A silent room that's transmitting all the same.",
   "Una stanza ordinata, una sedia vuota, un cappotto sulla spalliera. Il cappotto è della tua misura.": "A tidy room, an empty chair, a coat over its back. The coat is your size.",
+  "Una stanza ordinata. Sulla sedia un cappotto della tua misura, abbottonato.": "A tidy room. On the chair a coat in your size, buttoned up.",
   "Una stanza piena di altrove": "A room full of elsewhere",
+  "Una stanza, tu di spalle. È la stanza di adesso, con la luce di adesso.": "A room, you from behind. It's the room you're in now, in the light there is now.",
   "Una stanza, un trasmettitore fatto in casa, e qualcuno che una volta rispondeva.": "A room, a home-made transmitter, and somebody who once used to answer.",
   "Una stanza, una macchina fotografica, e la voglia di farti vedere qualcosa.": "A room, a camera, and the wish to show you something.",
   "una stanza, una torcia, una cosa da ritrovare": "a room, a torch, a thing to find",
@@ -30799,6 +31033,7 @@
   "Una vita, a righe": "A life, on ruled paper",
   "Una vite in più": "One Extra Screw",
   "Una vite in più. O ne mancava una prima, o ne manca una adesso.": "One screw too many. Either one was missing before, or one is missing now.",
+  "Una vite nuova in un muro vecchio. Non regge niente. È calda.": "A new screw in an old wall. It holds nothing up. It is warm.",
   "Una vittima installa un tuo trojan.": "A victim installs a trojan of yours.",
   "una vittoria insieme": "one win together",
   "una voce": "a rumor",
@@ -31428,6 +31663,7 @@
   "vento forte": "strong wind",
   "Vento freddo sulla scala": "A Cold Wind in the Stairwell",
   "vento teso": "stiff wind",
+  "Vento: 0. Vento: 0. Vento: 0. La girandola però è finita sull'altro tetto.": "Wind: 0. Wind: 0. Wind: 0. The weathervane, though, ended up on the other roof.",
   "Ventola silenziosa": "Silent fan",
   "Ventole al massimo": "Fans at Max",
   "Ventole al minimo, bolletta al minimo, sorrisi quasi.": "Fans at minimum, bill at minimum, smiles nearly.",
@@ -31699,6 +31935,7 @@
   "Vite complete di documenti": "Fully documented lives",
   "Vite precedenti": "Past lives",
   "Viti avanzate": "Leftover screws",
+  "Viti nella scatola: 12. Messe: 12. Avanzate: 1.": "Screws in the box: 12. Fitted: 12. Left over: 1.",
   "Viti nella tazza": "Screws in the mug",
   "vittim": "victim",
   "Vittima di ottima fattura": "Victim of fine craftsmanship",
@@ -31832,6 +32069,7 @@
   "Volte tracciato": "Times traced",
   "Volte troppo vicino": "Times too close",
   "Volti coperti": "Faces covered",
+  "Volti riconosciuti nella foto: 1. Tu avevi fotografato un corridoio.": "Faces recognised in the photo: 1. You had photographed a corridor.",
   "Volto coperto": "Face Covered",
   "Volto nuovo": "New Face",
   "Volume del traffico": "Traffic volume",
@@ -31895,6 +32133,7 @@
   "Zefiro": "Zephyr",
   "Zenit 40": "Zenith 40",
   "Zenit 40 manda in onda la tua sigla, rallentata quattro volte. Purtroppo è bella.": "Zenith 40 airs your jingle, slowed down four times. Unfortunately, it's good.",
+  "Zerbino nuovo sul pianerottolo, uguale al tuo. La scritta dice «BENVEUNTO». Sotto c'è della terra.": "A new doormat on the landing, the same as yours. It says “WELOCME”. There is soil underneath.",
   "Zero fili persi": "No Lost Wires",
   "Zero giorni": "Zero Days",
   "Zero incidenti. Nessuno lo saprà, tranne chi ha firmato l'assegno.": "Zero accidents. Nobody will know, except whoever signed the cheque.",
@@ -31937,6 +32176,10 @@
   [
    "Motivo dell'arresto: {0}. {1} Custodia: {2} secondi, salvo cauzione. Multa: {3}. Gateway {4} sequestrato, con {5} file{6}. CPU e modem degradati. Nuovo indirizzo assegnato: {7}. Il fascicolo è chiuso: riparti pulito, ma ti ricorderemo. Il sequestro è provvisorio: hai sette giorni per farti processare nella scheda Tribunale. Con un'assoluzione torna tutto.",
    "Reason for arrest: {0}. {1} Custody: {2} seconds, unless bail is posted. Fine: {3}. Gateway {4} seized, with {5} files{6}. CPU and modem degraded. New address assigned: {7}. The dossier is closed: start clean, but we'll remember you. The seizure is provisional: you have seven days to stand trial in the Court tab. With an acquittal, everything comes back."
+  ],
+  [
+   "Rapporto su {0}. Mittente: Casella 19.\nRientra: quasi certo.\nGuarda prima a sinistra: molto probabile.\nRilegge le cose due volte: probabile.\nParla con il robot quando crede che non ci sia nessuno: quasi certo.\nHa chiuso la porta: alla pari.\nIn casa non c'era nessun altro: improbabile.\nSe ne accorgerà: improbabile.",
+   "Report on {0}. Sender: Box 19.\nComes back: almost certain.\nLooks left first: very likely.\nReads things twice: likely.\nTalks to the robot when nobody seems to be around: almost certain.\nClosed the door: even odds.\nNobody else was in: unlikely.\nWill notice: unlikely."
   ],
   [
    "Anche quando portano doni. {0} vuole un cavallo di Troia in circolazione: assemblane uno, chiama un BBS e caricalo in area file travestito da programma pirata. Poi, per non dare nell'occhio, impiantane una copia anche in un sistema qualunque.",
@@ -32033,6 +32276,10 @@
   [
    "Scandalo alla Guardia del Reticolo: fascicoli rubati, sistemi violati, documenti in vendita. Il Parlamento sospende i poteri speciali per {0} ore: indagini più lente, custodie più brevi, cauzioni ridotte.",
    "Scandal at the Lattice Guard: stolen dossiers, breached systems, documents for sale. Parliament suspends special powers for {0} hours: slower investigations, shorter custody, reduced bail."
+  ],
+  [
+   "Dal registro degli abitanti: nessun Ermes Valli. Nessun interno 9. Nessuno ha mai lasciato saluti. {0} ti prende da parte: «Però stanotte la tua porta l'hai lasciata aperta, vero? Come ti aveva chiesto».",
+   "From the register of residents: no Ermes Valli. No flat 9. Nobody ever left any greetings. {0} takes you aside: “But last night you did leave your door open, didn't you? As you were asked.”"
   ],
   [
    "La password della segreteria è scritta su un foglietto nel cassetto: la cambiano ogni due settimane, ma sempre lì la tengono. Entra in {0} scrivendo la password a mano (niente Breaker) e ritocca un voto.",
@@ -32515,6 +32762,10 @@
    "The sabotage at {0} left {1} client(s) without service. Guard the system and reinforce it before someone tries again."
   ],
   [
+   "Telecamera di quartiere, ore {0}: rientri. Ti fermi davanti alla porta. Ci resti diciannove minuti, col viso vicino al legno.",
+   "Neighbourhood camera, {0}: you come home. You stop at the door. You stay there nineteen minutes, your face close to the wood."
+  ],
+  [
    "Il BBS «{0}» è sotto sequestro per {1} ore: troppe segnalazioni e troppo materiale rubato in area file. Gli utenti lo sanno.",
    "The BBS “{0}” is under seizure for {1} hours: too many reports and too much stolen material in the file area. Users know."
   ],
@@ -32529,6 +32780,10 @@
   [
    "{0} sostiene che la vostra voce è registrata. Ci ho scommesso una cena. Dite una parola qualunque: «carciofo», per esempio.",
    "{0} claims your voice is a recording. I've bet a dinner on it. Say any word: “artichoke,” for example."
+  ],
+  [
+   "{0} ti saluta con un calore nuovo. «Grazie per ieri. Non me l'aspettavo, da te. Hai passato tutto il tempo in piedi, però.»",
+   "{0} greets you with new warmth. “Thank you for yesterday. I didn't expect it, from you. You stayed standing the whole time, though.”"
   ],
   [
    "{0} chiede di alzare la sicurezza di {1}. Collegati con le credenziali cliente e lancia il Patch Kit in modalità rinforzo.",
@@ -32547,12 +32802,20 @@
    "If everything goes down while I'm away, the root password starts with “{0}”. The rest I'll tell you in person: not in writing.\n\n{1}"
   ],
   [
+   "{0} apparecchia per te, poi toglie un piatto. Lo fa ancora per abitudine, dice, e resta un momento con il piatto in mano.",
+   "{0} lays a place for you, then takes one plate away. Just habit, comes the explanation, and the plate stays in the air for a moment."
+  ],
+  [
    "{0} deve attraversare {1} senza farsi vedere, e le previsioni danno sole. Le nuvole si comandano da {2}. Cambia il tempo.",
    "{0} has to cross {1} without being seen, and the forecast says sun. The clouds are run from {2}. Change the weather."
   ],
   [
    "{0} ha messo in fila le storie, una accanto all'altra. Poi ha chiamato il numero sul biglietto. Ha risposto una pizzeria.",
    "{0} lined the stories up, one next to the other. Then called the number on the card. A pizzeria answered."
+  ],
+  [
+   "Persone sulla terrazza alle {0}, secondo il sensore del parapetto: 2. Poi 1. Poi il sensore è stato girato verso il muro.",
+   "People on the terrace at {0}, according to the parapet sensor: 2. Then 1. Then the sensor was turned to face the wall."
   ],
   [
    "Se salta tutto mentre sono via, la password di root comincia per «{0}». Il resto te lo dico a voce: non per iscritto. {1}",
@@ -32601,6 +32864,10 @@
   [
    "Foto {0} su {1} · sonde {2} su {3} · ammaccature {4} su {5}. I cerchi arancioni dicono dove andrà, se non cambia idea.",
    "Photos {0} of {1} · probes {2} of {3} · dents {4} of {5}. The orange circles show where it's going, unless it changes its mind."
+  ],
+  [
+   "La pratica di {0} risulta chiusa. Rapporto consegnato alle {1}, a tua firma. Le frasi sono le tue. La paga è arrivata.",
+   "The {0} file is marked closed. Report delivered at {1}, signed by you. The sentences are yours. The pay has arrived."
   ],
   [
    "Retata {0}: moduli del Laboratorio ×{1}, il ricettatore paga exploit, chip e gadget ×{2}. Cala da sola fino a sparire.",
@@ -32657,6 +32924,10 @@
   [
    "Qualcuno racconta tutto alla Guardia: è {0}, {1} o {2}. Chi parla passa ogni sera da un caffè vicino alla questura.",
    "Someone is telling the Guard everything: it is {0}, {1} or {2}. Whoever talks stops every evening at a café near the police station."
+  ],
+  [
+   "«E poi?» ti chiede {0}, come se riprendesse un discorso. «Mi avevi lasciato sul più bello. La storia delle scale.»",
+   "“And then?” {0} asks you, as if picking up where you left off. “You stopped at the best part. The story about the stairs.”"
   ],
   [
    "{0} smentisce l'intrusione di stanotte. «Era manutenzione programmata», dice il portavoce, senza guardare nessuno.",
@@ -32749,6 +33020,10 @@
   [
    "Un BBS di {0} supera i mille utenti. Il sysop: «Ho dovuto mettere una seconda linea. Mia madre non è contenta».",
    "A {0} BBS tops a thousand users. The sysop: “I had to add a second line. My mother isn't happy.”"
+  ],
+  [
+   "Rapporto delle {0}: il soggetto ripete il percorso da solo. Il soggetto si corregge. Il soggetto lo rifà bene.",
+   "Report at {0}: the subject repeats the route alone. The subject corrects themselves. The subject does it again, properly."
   ],
   [
    "Risolto il caso del segnale misterioso di {0}: era {1}. Le scuse ufficiali sono state rivolte all'apparecchio.",
@@ -32897,6 +33172,10 @@
   [
    "{0} ha depositato una memoria d'accusa. In aula ci sarà un testimone in più, o una giuria meno paziente.",
    "{0} has filed a brief for the prosecution. In court there will be one more witness, or a less patient jury."
+  ],
+  [
+   "Il giunto che non ti era mai riuscito. Riuscito, ore {0}. Accanto, i tuoi quattordici tentativi in fila.",
+   "The joint you never managed. Managed, {0}. Beside it, your fourteen attempts laid in a row."
   ],
   [
    "Il nome di {0} è venuto fuori fra {1} e {2}. Hanno detto le stesse cose, e poi hanno cambiato argomento.",
@@ -33055,6 +33334,10 @@
    "At the centre there's “{0}”, seen from above. At the Office they pass the photograph from desk to desk."
   ],
   [
+   "All'arrivo qualcuno regge un cartello: «{0}». Quando ti avvicini lo gira. Dietro c'è scritto uguale.",
+   "At arrivals someone is holding a sign: “{0}”. When you come closer they turn it over. The back says the same."
+  ],
+  [
    "Farina, burro, zucchero, un pizzico di qualcosa. {0} te ne porta una fetta: «Come facevi a saperlo?»",
    "Flour, butter, sugar, a pinch of something. {0} brings you a slice: “How did you know?”"
   ],
@@ -33133,6 +33416,10 @@
   [
    "Una rete grande, a {0} e dintorni. Preparano qualcosa: ci serve sapere chi, dove, che cosa, quando.",
    "A big net, in and around {0}. They're planning something: we need to know who, where, what, when."
+  ],
+  [
+   "{0} abbassa la voce. «Vuoi che agli altri lo dica io, o preferisci aspettare che se ne accorgano?»",
+   "{0} says it quietly. “Shall I be the one to tell the others, or would you rather wait until they notice?”"
   ],
   [
    "{0} chiede se è normale che un cliente paghi con una busta. La centrale dice: dipende dalla busta.",
@@ -33259,6 +33546,10 @@
    "The museum's most famous painting has been upside down for two years. {0} claims to have set it right."
   ],
   [
+   "Dalle {0} alle {1} hai suonato al vicino. Volevi sapere che cosa si dice quando si torna a casa.",
+   "From {0} to {0} you rang the neighbour's bell. You wanted to know what one says on coming home."
+  ],
+  [
    "Fra le pagine di un elenco telefonico c'era un foglietto di sole cifre. In testa, a matita: {0}.",
    "Between the pages of a phone book there was a slip with nothing but digits. At the top, in pencil: {0}."
   ],
@@ -33323,6 +33614,10 @@
    "The access log is complete, from the first line to the last. At {0} it shows the name {1}."
   ],
   [
+   "In segreteria, un messaggio delle {0}. È la tua voce. Dice: «Tutto bene». Poi continua a dirlo.",
+   "On the answering machine, a message from {0}. It's your voice. It says: “All fine”. Then it goes on saying it."
+  ],
+  [
    "Me lo ricordo bene perché c'era la finale in televisione: al gol delle {0} {1} non era in casa.",
    "I remember it well because the final was on TV: at the {0} goal, {1} wasn't home."
   ],
@@ -33353,6 +33648,10 @@
   [
    "Una fonte vuole vedere John a {0}, da solo, senza il furgone. Dice che il furgone si riconosce.",
    "A source wants to see John in {0}, alone, without the van. Says the van is recognizable."
+  ],
+  [
+   "«La deposizione c'è già, delle {0},» dice il cancelliere. «Grande collaborazione. Può andare.»",
+   "“We already have the statement, from {0},” says the clerk. “Very cooperative. You may go.”"
   ],
   [
    "{0} deve pagare quaranta metri di vernice bianca. Ha scelto di darla a mano, molto lentamente.",
@@ -33499,6 +33798,10 @@
    "I put it off for years. Then I thought about {0}, and here I am, with this under my arm."
   ],
   [
+   "Il lavoro lasciato a metà risulta chiuso alle {0}. Gli attrezzi sono in ordine di grandezza.",
+   "The job you'd left half done was closed at {0}. The tools are lined up by size."
+  ],
+  [
    "Il punto {0} viene letto a porte chiuse. Le porte non si chiudono: chiamata la manutenzione.",
    "Item {0} is read behind closed doors. The doors won't close: maintenance called."
   ],
@@ -33521,6 +33824,10 @@
   [
    "Si è scoperto che era un guasto. Nessun colpevole, tranne una valvola. {0} diceva la verità.",
    "It turned out to be a malfunction. Nobody to blame, except a vacuum tube. {0} was telling the truth."
+  ],
+  [
+   "Un autoscatto delle {0}. Sei tu, a casa tua. Dietro, la porta è aperta e ci sei tu che esci.",
+   "A selfie from {0}. It's you, at your place. Behind, the door is open and there you are, leaving."
   ],
   [
    "Un signore molto gentile di {0} ha offerto ad {1} un caffè e un contratto di ottanta pagine.",
@@ -33595,8 +33902,16 @@
    "The register says that aircraft was dismantled in {0}. The screws, at least, don't fly."
   ],
   [
+   "Impronte sulla terrazza, ore {0}: dal parapetto verso la porta. Nessuna in senso contrario.",
+   "Footprints on the terrace, {0}: from the parapet to the door. None the other way."
+  ],
+  [
    "In segreteria, un messaggio delle {0}. La voce è la tua. Dice: «Tutto bene, fai con calma.»",
    "On the answering machine, a message from {0}. The voice is yours. It says: “All fine, take your time.”"
+  ],
+  [
+   "La vicina ti ringrazia per la spesa, alle {0}. «Si figuri se mi sono spaventata,» aggiunge.",
+   "The neighbour thanks you for carrying the shopping, at {0}. “As if I'd have been frightened,” she adds."
   ],
   [
    "Per un guasto, i lampioni della via sono rimasti spenti dalle {0} alle {1}. Ce ne scusiamo.",
@@ -33851,6 +34166,10 @@
    "At {0} I was on the phone with {1}, who called from the landline at home to talk about nothing."
   ],
   [
+   "Alle {0} la tua radio ha trasmesso per diciannove minuti. Nessuno ha cambiato stazione.",
+   "At {0} your radio was on the air for nineteen minutes. Nobody changed station."
+  ],
+  [
    "C'era la neve fresca davanti a casa di {0}, senza un'impronta. Non è uscita anima viva.",
    "There was fresh snow outside {0}'s house, without a single footprint. Not a soul went out."
   ],
@@ -33907,12 +34226,20 @@
    "“Nice try.” {0} doesn't fall for it: the trace jumps ahead and {1} goes on alert."
   ],
   [
+   "«Ti ho fatto entrare alle {0},» dice il robot. Si ferma. «Ti ho fatto entrare adesso.»",
+   "“I let you in at {0},” says the robot. It stops. “I let you in just now.”"
+  ],
+  [
    "{0}, da {1}: «Uso un filo steso fra due balconi. Il vicino crede che sia per i panni».",
    "{0}, from {1}: “I'm using a wire strung between two balconies. The neighbor thinks it's for laundry”."
   ],
   [
    "Alle {0} {1} era in cortile con il mio cane. Gli lanciava la palla, si sentiva ridere.",
    "At {0} {1} was in the courtyard with my dog, throwing the ball. You could hear the laughter."
+  ],
+  [
+   "Alle {0} hai suonato al vicino. Volevi sapere che cosa si dice quando si torna a casa.",
+   "At {0} you rang the neighbour's bell. You wanted to know what one says on coming home."
   ],
   [
    "Alle {0} si spegne la luce. La riunione continua lo stesso, ed è la parte più sincera.",
@@ -33945,6 +34272,10 @@
   [
    "Sul computer di {0} c'era solo la versione {1} di quel programma, comprata in negozio.",
    "{0}'s computer only had version {1} of that program, bought in a store."
+  ],
+  [
+   "«No,» ripeti, e {0} fa di sì con la testa, piano, come si fa con chi ha dormito poco.",
+   "“No,” you repeat, and {0} nods slowly, the way one does with somebody who has had little sleep."
   ],
   [
    "{0} annuncia una scoperta. Alla domanda su come ci siano arrivati, un lungo silenzio.",
@@ -34091,6 +34422,10 @@
    "The record belongs to {0}, but {1} looked at the machine and then at {2}, and said nothing."
   ],
   [
+   "Il titolare ha già ritirato, ore {0}. Firma conforme. Documento richiesto: conforme.",
+   "The holder has already collected it, {0}. Signature matches. Identification requested: matches."
+  ],
+  [
    "In questo momento legge anche {0}: si copia da Orbite, dove stanno i suoi foglietti.",
    "Also reading right now: {0}. You copy it from Orbits, where its slips are kept."
   ],
@@ -34169,6 +34504,10 @@
   [
    "Blackout di sette minuti in un quartiere di {0}. La compagnia elettrica: «Un topo».",
    "Seven-minute blackout in a {0} neighborhood. The power company: “A mouse.”"
+  ],
+  [
+   "Chiamata in uscita, {0}, verso il tuo stesso numero. Risposta. 19 minuti. Allegria.",
+   "Outgoing call, {0}, to your own number. Answered. 19 minutes. Merriment."
   ],
   [
    "Devo riconoscerlo fra altri dieci uguali: {0}, per favore. E già che è aperto: {1}.",
@@ -34253,6 +34592,10 @@
   [
    "Era {0}. Ci sei andato vicino: la risposta serve lo stesso, e viene pagata a metà.",
    "It was {0}. You came close: the answer still helps, and pays half."
+  ],
+  [
+   "Etichetta sul retro: «Proprietà di {0}». Sotto, la vecchia etichetta: «Proprietà».",
+   "Label on the back: “Property of {0}”. Beneath it, the old label: “Property”."
   ],
   [
    "Hanno portato via tutto, anche la lampada. {0} passerà qualche giorno in custodia.",
@@ -34551,6 +34894,10 @@
    "{0} knows you exist, and knows you know where {1} is. They want {2}. They don't ask how."
   ],
   [
+   "All'altoparlante: «Chi viaggia con il nome di {0} è pregato di restare dov'è».",
+   "Over the loudspeaker: “Traveller {0} is requested to remain where they are.”"
+  ],
+  [
    "Alle {0} {1} chiede di mettere a verbale che non è d'accordo. Messo a verbale.",
    "At {0}, {1} asks for their disagreement to be put on record. Put on record."
   ],
@@ -34587,12 +34934,20 @@
    "Heavy rain from {0} to {1}. Storm drains struggling all over the neighborhood."
   ],
   [
+   "Quaderno, ore {0}: disegno di un aereo, ripassato finché la carta si è bucata.",
+   "Notebook, {0}: a drawing of an aircraft, gone over until the paper wore through."
+  ],
+  [
    "So che ti piace {0}. Per un po' ci sto io, davanti allo schermo. Fatti vedere.",
    "I know you like {0}. For a while I'm the one at the screen. Show yourself."
   ],
   [
    "Somiglia troppo a {0}: chi descrive una descrive anche l'altra. Cambia trucco.",
    "Looks too much like {0}: describe one and you've described the other. Change the makeup."
+  ],
+  [
+   "Tabella dei turni: notte, {0}. Riposo, {1}. Le due righe sono la stessa notte.",
+   "Shift rota: night, {0}. Rest, {0}. The two lines are the same night."
   ],
   [
    "Un corridoio, dieci cornici, un argomento: {0}. Ognuno porta un'immagine sola.",
@@ -34833,6 +35188,10 @@
   [
    "Vendere alla Guardia l'indirizzo di {0}? Tutti i blu sapranno dove trovarlo.",
    "Sell the address of {0} to the Guard? All the blues will know where to find it."
+  ],
+  [
+   "«Come hai risposto?» ti chiede {0}. E poi: «No, scusa. Me l'hai già detto».",
+   "“What did you answer?” {0} asks you. And then: “No, sorry. You already told me.”"
   ],
   [
    "«Ho un ombrello di {0} da tre mesi. Quando posso trovare qualcuno in casa?»",
@@ -35271,6 +35630,10 @@
    "{0}: room {1}. Forty phone calls in one night, all one second long."
   ],
   [
+   "A verbale: «{0}, nome d'uso {1}». Tu avevi detto solo la seconda parte.",
+   "On the record: “{0}, known as {1}”. You had only said the second part."
+  ],
+  [
    "Ho ereditato una chiave e un indirizzo a {0}. Nessuno sa che cosa apre.",
    "I inherited a key and an address in {0}. Nobody knows what it opens."
   ],
@@ -35393,6 +35756,10 @@
   [
    "Ho un colloquio a {0}. Se mi chiedono perché mi interessa, improvviso.",
    "I have an interview in {0}. If they ask why I want the job, I'll improvise."
+  ],
+  [
+   "Il postino suona due volte e aspetta. «Due firme,» dice. «{0}, e {1}.»",
+   "The postman rings twice and waits. “Two signatures,” they say. “{0}, and {0}.”"
   ],
   [
    "Il tramonto di {0} l'ho visto solo in cartolina. Le cartoline mentono.",
@@ -35725,6 +36092,10 @@
   [
    "{0} segnala per la terza volta il problema della password. Si ride.",
    "{0} raises the password problem for the third time. Laughter."
+  ],
+  [
+   "{0} ti guarda la bocca, poi gli occhi. «Niente. Niente. Va meglio.»",
+   "{0} looks at your mouth, then at your eyes. “Nothing. Nothing. That's better.”"
   ],
   [
    "{0}: presente a lezione ogni giorno. La foto è di un'altra persona.",
@@ -36235,6 +36606,10 @@
    "“Please warn {0}: they answer everyone, and trust everyone.”"
   ],
   [
+   "«Mi scusi, sto cercando {0}.» Da come lo dice, lo sta leggendo.",
+   "“Excuse me, I'm looking for {0}.” From the way it's said, it is being read out."
+  ],
+  [
    "«Per qualunque cosa, chiedere di {0}. Dite che siete del giro.»",
    "“For anything at all, ask for {0}. Say you're one of us.”"
   ],
@@ -36681,6 +37056,10 @@
   [
    "Reimpacchetta {0} volte una creatura con la firma pubblicata.",
    "Repack a creature whose signature has been published {0} times."
+  ],
+  [
+   "Rete salvata: {0}. Rete salvata: {1}. Rete salvata: {2} (io).",
+   "Saved network: {0}. Saved network: {0}. Saved network: {0} (me)."
   ],
   [
    "Ricevi {0} visite sul tuo BBS (una per visitatore al giorno).",
@@ -37531,6 +37910,10 @@
    "Good evening from {0}. Got everything, even the crooked bit."
   ],
   [
+   "Cartellino della riparazione: «{0}». La grafia è la tua.",
+   "Repair tag: “{0}”. The handwriting is yours."
+  ],
+  [
    "Chiudere «{0}»? Bacheche, utenti e area file spariscono.",
    "Close “{0}”? Boards, users and file area disappear."
   ],
@@ -37791,6 +38174,10 @@
    "Receive {0} pictures well without ever narrowing the filter."
   ],
   [
+   "Richiesta del pubblico: «Rimettete chi c'era alle {0}».",
+   "Listeners' request: “Bring back whoever was on at {0}.”"
+  ],
+  [
    "Riconosci {0} volte la stessa mano dietro due stazioni.",
    "Recognise the same hand behind two stations {0} times."
   ],
@@ -37993,6 +38380,10 @@
   [
    "occhio che gira «{0}». l'ho visto su tre sistemi oggi.",
    "watch out, “{0}” is going around. saw it on three systems today."
+  ],
+  [
+   "Pass visitatore: {0}. Corretto: {1}. Corretto: ospite.",
+   "Visitor pass: {0}. Corrected: {0}. Corrected: guest."
   ],
   [
    "Per {0}. Chi può dà una mano, chi vuole ne approfitta.",
@@ -39025,6 +39416,10 @@
   [
    "Il tuo backdoor su {0} è stato bonificato da {1}.",
    "Your backdoor on {0} was cleaned up by {1}."
+  ],
+  [
+   "La nuvola delle {0} era cucita male da una parte.",
+   "The {0} cloud was badly stitched on one side."
   ],
   [
    "Lava il furgone quando è sporchissimo, {0} volte.",

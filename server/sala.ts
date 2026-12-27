@@ -316,6 +316,12 @@ export function installSala(game: Game, w: { margin: Margin; crowd: ReturnType<t
     return { ok: true, data: { m, net: n, truth: n ? truthOf(n, fateOf(n, x!.aware)) : null, q: x?.q ?? null, roll: x?.roll?.marks.filter((q) => q.own).map((q) => q.id) ?? [], drill: m.drill ? drillOf(m.drill.lesson, m.drill.n, m.drill.salt).right : null, joint: jointOf(weekNow()).src, view: view(a) } };
   }
 
+  /** Una pratica breve già fatta. Non passa dai conti: né la curva, né le serie, né i traguardi. */
+  w.margin.giver((a) => {
+    const m = mine.get(a.id); if (!m?.open) return null; const l = lettersOf(a, m).find((x) => x.size !== "grande"), n = l && netById(l.id); if (!l || !n) return null; const truth = truthOf(n, fateOf(n, 0)), claims = Object.fromEntries(ASK_IDS.map((k) => [k, { opt: truth[k], word: "certo", proof: null }])) as unknown as NonNullable<Practice["sent"]>["claims"], lines = ASK_IDS.map((ask) => ({ ask, claim: claims[ask], right: true, truth: truth[ask], worth: worthOf("certo", true) })) as Scored[];
+    m.past.unshift({ id: l.id, opened: now(), from: l.from, text: l.text, pay: l.pay, rolls: 0, roll: null, heard: [], known: [], cork: null, robotic: false, bears: [], discs: 0, proofs: [], baits: [], aware: 0, ver: 0, dodges: [], bluff: false, mates: {}, sent: { at: now(), to: "cliente", advice: "lascia", claims }, result: { lines, total: Math.round(lines.reduce((s, x) => s + x.worth * ASKS[x.ask].weight, 0)), stars: 5, says: T.STARS[5]!, end: n.noise ? n.noise.end : n.reason!.end, gains: [cash(a, l.pay)] }, seen: true, q: null, miss: 0 }), (m.past.length = Math.min(m.past.length, 14)), touch(a); return n.city;
+  });
+
   let beat = 0; game.onPulse.push(() => { const n = now(); if (n - beat < MIN) return; beat = n; for (const [id, m] of mine) { const a = game.agents.get(id); if (!a) { mine.delete(id); continue; } if (!a.npc && m.open) turn(a, m); } });
   const mailMemo = new Map<string, { at: number; mail: boolean }>();
   game.salaPulse = (a): SalaPulse => { const m = mine.get(a.id) ?? (a.counters["ls:open"] ? meOf(a) : null); if (!m?.open) return null; let c = mailMemo.get(a.id); if (!c || now() - c.at > MIN) mailMemo.set(a.id, (c = { at: now(), mail: lettersOf(a, m).some((l) => !m.seen.includes(l.id)) })); return { mail: c.mail && lettersOf(a, m).some((l) => !m.seen.includes(l.id)), news: m.past.filter((x) => !x.seen).length + Number(Boolean(m.self && !m.self.seen)) }; };

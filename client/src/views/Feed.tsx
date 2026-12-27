@@ -4,6 +4,7 @@ import { net } from "../net.ts";
 import type { DeckCtx } from "./Deck.tsx";
 import { DevLog } from "./DevLog.tsx";
 import { PushPanel } from "./Away.tsx";
+import { MoodPanel } from "./Hush.tsx";
 import { pushHere, pushSupported } from "../push.ts";
 
 const LATER = "aether.push.later";
@@ -72,6 +73,7 @@ export function Feed({ ctx }: { ctx: DeckCtx }) {
         </div>
       </div>
       {top ? null : <PushPanel />}
+      <MoodPanel />
       <DevLog first={0} />
     </div>
   );

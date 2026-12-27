@@ -77,7 +77,7 @@ const gameSrc = readFileSync("server/game.ts", "utf8");
 const inner = gameSrc.slice(gameSrc.indexOf("  actInner("), gameSrc.indexOf("  homeX("));
 const core = [...inner.matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!).filter((x) => x !== "devGrant");
 const soc = [...readFileSync("server/social.ts", "utf8").matchAll(/case "([A-Za-z]+)":/g)].map((m) => m[1]!);
-const mods = ["sala", "sala", "sala", "sala", "sala", "sala", "sala", "traffic", "traffic", "traffic", "traffic", "traffic", "traffic", "traffic", "slow", "slow", "slow", "slow", "slow", "slow", "numbers", "numbers", "numbers", "numbers", "numbers", "numbers", "robot", "robot", "robot", "robot", "robot", "robot", "orbit", "orbit", "orbit", "orbit", "orbit", "sky", "sky", "sky", "sky", "ledger", "ledger", "ledger", "alias", "alias", "alias", "alias", "court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
+const mods = ["air", "air", "sala", "sala", "sala", "sala", "sala", "sala", "sala", "traffic", "traffic", "traffic", "traffic", "traffic", "traffic", "traffic", "slow", "slow", "slow", "slow", "slow", "slow", "numbers", "numbers", "numbers", "numbers", "numbers", "numbers", "robot", "robot", "robot", "robot", "robot", "robot", "orbit", "orbit", "orbit", "orbit", "orbit", "sky", "sky", "sky", "sky", "ledger", "ledger", "ledger", "alias", "alias", "alias", "alias", "court", "court", "court", "court", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "scope", "zone", "den", "crowd", "place", "shop", "block", "travel", "radio", "site", "site", "photo", "photo", "bench", "bench", "bench", "agency", "agency", "agency", "onair", "onair", "onair", "calls", "calls", "calls", "calls", "van", "van", "van", "van", "lone", "lone", "today"];
 const actions = [...core, ...soc, ...mods, ...mods];
 const cmds = [...words];
 const crowdCmds = ["now", "pulse", "street", "node", "who", "talk", "talk", "drink", "intro", "hand", "plan", "go", "story", "story"];
@@ -520,6 +520,10 @@ for (let i = 0; i < steps; i += 1) {
     p.pick = odd() || !n ? pick(nasty) : p.cmd === "rule" && n.ruleOpts.length ? pick(n.ruleOpts) : p.cmd === "hop" && n.hopOpts.length ? pick(n.hopOpts) : pick(NU.FATE_IDS), p.name = odd() ? pick(nasty) : `La voce ${Math.floor(rnd() * 99)}`;
     p.day = odd() ? pick(nasty) : u + Math.floor(rnd() * 8), p.turn = odd() ? pick(nasty) : Math.floor(rnd() * 72), p.khz = odd() ? pick(nasty) : 3000 + Math.floor(rnd() * 3000) * 5, p.way = odd() ? pick(nasty) : pick(NU.WAY_IDS);
     p.ans = odd() ? pick(nasty) : pick([Math.floor(rnd() * 10), "12345678901234567890", [2, 0, 1, 3, 4], "somma"]);
+  }
+  if (act === "air" && rnd() < 0.95) {
+    if (rnd() < 0.5) game.act(a.id, "air", { cmd: "dev", set: JSON.stringify({ since: 0, day: 0, last: 0, near: Math.floor(rnd() * 5), due: pick(["riga", "aria", "fatto"]), had: [], turns: {}, gone: [Date.now() - 9e6, Date.now() - 1e6] }) });
+    const x = game.airPulse?.(a) ?? null, odd = () => rnd() < 0.15; p.cmd = odd() ? pick(nasty) : pick(["", "", "", "view", "mood"]), p.v = odd() ? pick(nasty) : pick(["piena", "piena", "lieve"]), p.i = odd() || !x ? pick(nasty) : x.i, p.o = odd() || !x?.o ? pick(nasty) : pick(x.o)[0];
   }
   if (act === "sala" && rnd() < 0.95) {
     const odd = () => rnd() < 0.05, dev = (q: Record<string, unknown>) => game.act(a.id, "sala", { cmd: "dev", ...q });

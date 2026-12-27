@@ -31,6 +31,13 @@ function apply() {
   sfxBus.gain.setTargetAtTime(settings.sfx ? settings.sfxVol * 0.9 : 0, t, 0.03);
 }
 
+/** La musica tace per un po', poi torna al volume scelto, qualunque sia diventato nel frattempo. */
+export function hushMusic(sec: number) {
+  if (!ctx || !musicBus) return;
+  musicBus.gain.setTargetAtTime(0, ctx.currentTime, 0.4);
+  setTimeout(apply, sec * 1000);
+}
+
 export function getAudioSettings() {
   return settings;
 }

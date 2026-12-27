@@ -358,6 +358,10 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 
 **Lingua.** Circa 1.200 frasi nuove, tutte senza genere. Il traduttore ora sceglie il modello più preciso che traduce davvero qualcosa, e non il primo che va bene: «Clinica Nera di Chiba: tutto un reparto in elenco» prendeva «Clinica {0}» e usciva storto.
 
+## Penombra (0.62.0)
+
+Il mondo ha un'atmosfera più profonda. Chi la vuole più leggera la sceglie in «Feed», alla voce «Atmosfera»: «piena» o «lieve». Regole: niente sangue, niente spaventi improvvisi, niente notifiche, niente che esca dal gioco o usi dati veri di chi gioca, e niente che tocchi crediti già guadagnati, album o quaderni. Il resto non si racconta qui.
+
 ## La sala d'ascolto (0.61.0)
 
 **Perché.** Le altre schede radio chiedono «che cos'è?». Questa chiede «quanto ne sei sicuro?», e poi controlla.
@@ -1263,7 +1267,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 27 dicembre 2026 (0.61.0).
+Aggiornato al 27 dicembre 2026 (0.62.0).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

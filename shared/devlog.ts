@@ -7,6 +7,23 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.62.0",
+    date: "2026-12-27",
+    title: "Penombra",
+    tags: ["mondo"],
+    items: [
+      "Il mondo ha un'atmosfera più profonda.",
+      "Alcune cose possono mettere a disagio: niente sangue e niente spaventi improvvisi. In «Feed», alla voce «Atmosfera», si sceglie fra «piena» e «lieve», quando si vuole e senza perdere niente.",
+    ],
+    en: {
+      title: "Half-light",
+      items: [
+        "The world has a deeper atmosphere.",
+        "Some things can be unsettling: no blood and no jump scares. In the Feed tab, under “Atmosphere”, you can choose “full” or “light” whenever you like, without losing anything.",
+      ],
+    },
+  },
+  {
     v: "0.61.0",
     date: "2026-12-27",
     title: "La sala d'ascolto",

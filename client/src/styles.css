@@ -13733,3 +13733,9 @@ html[lang="en"] .ls-mates q { quotes: "“" "”"; }
 @media (max-width: 760px) { .ls-lines li { grid-template-columns: minmax(0, 1fr) auto; } .ls-lines li b { grid-column: 1 / -1; } .ls-ask { grid-template-columns: minmax(0, 1fr); } .ls-axes div, .ls-log li { grid-template-columns: minmax(0, 1fr); gap: 2px; } .ls-chain ol { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 7px; } .ls-chain canvas { width: 100% !important; height: auto !important; } }
 .ls-mini > span { display: inline-block; white-space: nowrap; }
 .ls-mini i { display: inline; font-style: normal; }
+.tf-slips li.note { flex-direction: column; align-items: flex-start; }
+.tf-slips .note .struck { opacity: 0.6; }
+.tf-slips .note .pen { display: block; margin-top: 6px; font-style: normal; color: #b9ae9c; letter-spacing: 0.02em; transform: rotate(-0.6deg); }
+.hush { margin: 0 0 14px; padding: 12px 14px; border-left: 2px solid #4a5068; background: #0d1020; }
+.hush p { margin: 0; white-space: pre-line; line-height: 1.55; }
+.hush .rg-pills { margin-top: 10px; }

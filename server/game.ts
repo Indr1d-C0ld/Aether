@@ -3002,6 +3002,7 @@ export class Game {
       slow: this.slowPulse?.(a) ?? null,
       traffic: this.trafficPulse?.(a) ?? null,
       sala: this.salaPulse?.(a) ?? null,
+      air: this.airPulse?.(a) ?? null,
       lone: this.lonePulse?.(a) ?? null,
       radio: this.radioPulse?.(a) ?? null,
       cooldowns: a.cooldowns ?? {},
@@ -3481,7 +3482,7 @@ export class Game {
       else if (a === "wardial") this.deed(agent, "wardial", null);
       else if (a === "preside") this.deed(agent, "preside", this.node(String(p.nodeId)));
       else if (a === "deploySensor") this.deed(agent, "sensor", this.node(String(p.nodeId)));
-      if (!["readMail", "dropFile", "take", "abandon", "irc", "ircSync", "guide", "grid", "rotor", "tone", "scope", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "away", "push", "heist", "den", "crowd", "shop"].includes(a)) this.bump(agent, `a:${a}`);
+      if (!["readMail", "dropFile", "take", "abandon", "irc", "ircSync", "guide", "grid", "rotor", "tone", "scope", "bbs", "mw", "life", "world", "cit", "stock", "front", "fenceMarket", "intel", "law", "black", "scars", "surprise", "domino", "nemesis", "turf", "longop", "leak", "away", "push", "heist", "den", "crowd", "shop", "air"].includes(a)) this.bump(agent, `a:${a}`);
       if (a === "sys") this.bump(agent, `sys:${String(p.cmd)}`);
       if (a === "connect") {
         const op = this.ops.get(agent.id);
@@ -3640,6 +3641,7 @@ export class Game {
   slowPulse: ((agent: Agent) => import("../shared/slow.ts").SlowPulse) | null = null;
   /** Dopo un'azione riuscita (server/margin.ts). */
   margin: ((agent: Agent, act: string, p: Record<string, unknown>, r: { ok: boolean; data?: unknown }) => void) | null = null;
+  airPulse: ((agent: Agent) => import("../shared/air-of.ts").Air | null) | null = null;
   trafficPulse: ((agent: Agent) => import("../shared/traffic.ts").TrafficPulse) | null = null;
   salaPulse: ((agent: Agent) => import("../shared/sala.ts").SalaPulse) | null = null;
   /** Le stazioni di numeri (server/numbers.ts). */

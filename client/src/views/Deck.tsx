@@ -7,6 +7,7 @@ import { sfx } from "../audio.ts";
 import { music } from "../music.ts";
 import { tuned, tuneTo } from "../tuner.ts";
 import { AudioToggles } from "./AudioToggles.tsx";
+import { Hush } from "./Hush.tsx";
 import { LangToggle } from "./LangToggle.tsx";
 import { CinemaLayer, Rolling } from "../cinema.tsx";
 import { JailScreen } from "./Dossier.tsx";
@@ -296,6 +297,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
             {state.notice ? <div className={`notice ${state.notice.tone}`}>{state.notice.text}</div> : null}
             {me.jailUntil > serverNow ? <JailScreen ctx={ctx} /> : null}
             {state.intrusions.length && view !== "feed" ? <IntrusionAlert ctx={ctx} /> : null}
+            <Hush air={me.air} view={view} busy={Boolean(op)} />
             <Safe view={view} home={() => setView("today")}>
               {view === "today" && <TodayPanel ctx={ctx} />}
               {view === "map" && <MapView ctx={ctx} trace={trace?.frac ?? null} />}

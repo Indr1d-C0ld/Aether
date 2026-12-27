@@ -188,7 +188,7 @@ function Eye({ v, p, act }: { v: OrbView; p: PassRow; act: Act }) {
       <span className="label">A occhio nudo</span>
       {cloudy ? <p className="dim">Passerebbe proprio adesso, luminoso. Ma ci sono le nuvole davanti.</p> : <>
         <p className="dim">{`${nameIn(v, p.sat)} si vede anche senza radio. Tre luci: una sola non trema, non lampeggia e non sta ferma.`}</p>
-        <Live w={TT_W} h={TT_H} label="Tre luci nel cielo della sera" draw={(g, t) => drawOcchio(g, { dome: domeOf(v), pass: p.id, found: false }, t)} spots={glintsOf(p.id).map((_, i) => ({ id: `l${i}`, x: 4, y: 24 + i * 47, w: TT_W - 8, h: 44, label: WHICH[i]!, onClick: () => void act("eye", { id: p.id, pick: i }).then((r) => r && sfx.orbit(r.bad ? "male" : "bene")) }))} />
+        <Live plain w={TT_W} h={TT_H} label="Tre luci nel cielo della sera" draw={(g, t) => drawOcchio(g, { dome: domeOf(v), pass: p.id, found: false }, t)} spots={glintsOf(p.id).map((_, i) => ({ id: `l${i}`, x: 4, y: 24 + i * 47, w: TT_W - 8, h: 44, label: WHICH[i]!, onClick: () => void act("eye", { id: p.id, pick: i }).then((r) => r && sfx.orbit(r.bad ? "male" : "bene")) }))} />
         <span className="rg-pills">{WHICH.map((w, i) => <button key={w} className="btn" onClick={() => void act("eye", { id: p.id, pick: i }).then((r) => r && sfx.orbit(r.bad ? "male" : "bene"))}>{w}</button>)}</span></>}
     </section>
   );

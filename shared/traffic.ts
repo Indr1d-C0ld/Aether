@@ -338,7 +338,7 @@ export type TrafficView = {
   guard: { bid: string; from: number; until: number; hid: boolean } | null; support: number; lend: boolean; lent: number; hidden: number; cover: number; total: number; week: number; cards: PlaneCard[] | null; count: number; photos: Photo[]; cases: Dossier[]; watch: WatchRow[]; roofs: RoofRow[]; wants: Want[]; sos: Sos | null; meet: Meet | null; keys: string[]; claimed: string[]; arc: CaseCard[]; arcAll: number; towns: { city: string; lat: number; lon: number }[]; sights: Sight[]; lamps: LampId[]; drawer: Drawer | null;
   pts: number; rank: number; rep: number; repRank: number; night: { until: number; ready: boolean } | null; book: Record<string, number>; log: { at: number; text: string }[];
 };
-export type Drawer = { slips: { id: string; at: number; text: string; tie: number }[]; notes: { tie: number; text: string }[]; calling: boolean };
+export type Drawer = { slips: { id: string; at: number; text: string; tie: number }[]; notes: { tie: number; text: string; pen: string | null }[]; calling: boolean; last: { ask: string; o: [string, string][] } | null };
 export type Hook = { seed: string; bid: string; q: number; name: string; had: PieceId[] };
 export type TrafficReply = { view: TrafficView; says: string; gains: string[]; bad?: boolean; hook?: Hook; pass?: Pass; photo?: Photo; quiz?: { id: string; read: ReadId; proof: Proof }; dossier?: string; list?: { name: string; role: string; note: string; pid: string | null }[]; got?: CaseCard | null; pid?: string };
 export type TrafficPulse = { guard: boolean; sos: boolean; news: boolean } | null;
