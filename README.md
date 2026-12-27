@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.60.0](https://img.shields.io/badge/versione-0.60.0-39ff88)
+![Versione 0.61.0](https://img.shields.io/badge/versione-0.61.0-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -45,6 +45,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 - [Le stazioni di numeri](#le-stazioni-di-numeri)
 - [Le immagini a scansione lenta](#le-immagini-a-scansione-lenta)
 - [Il traffico nel cielo](#il-traffico-nel-cielo)
+- [La sala d'ascolto](#la-sala-dascolto)
 - [Sul posto](#sul-posto)
 - [Istantanee](#istantanee)
 - [Cose rotte](#cose-rotte)
@@ -944,6 +945,48 @@ E 308 traguardi, più un'impresa. È tutto inventato: nessun dato di volo reale,
 
 <img src="docs/img/traffico-telefono.jpg" width="640" alt="Dal telefono: la soffitta, l'aggancio, il quaderno">
 
+## La sala d'ascolto
+
+Qui parlano in tanti, fra loro, e non sanno che qualcuno ascolta. Nella scheda **Sala** il gioco non è leggere le parole: è capire chi sono, e poi dirlo a qualcuno sapendo quanto se ne è sicuri.
+
+![La Sala](docs/img/sala-stanza.jpg)
+
+- **La busta.** Qualcuno vuole sapere chi si parla di nascosto in una città, da dove, che cosa prepara e quando. Si può accettare, rifiutare o chiedere perché. Una pratica breve si chiude in dieci minuti, una grande dura giorni.
+- **La catena.** Sei posti e 22 pezzi, fra antenne, cavi, filtri, ricevitori e registratori. La combinazione migliore non esiste: chi sente lontano è sordo da vicino.
+- **La notte.** Un rotolo di carta con una notte intera di segni. Si mettono gli spilli su quelli giusti, confrontandoli con il campione.
+- **Le mani.** Ognuno batte a modo suo: linee lunghe, pause larghe, un inciampo. Cambiano nome, la mano resta.
+- **Il sughero.** Un filo per ogni chiamata, e dalla forma si capisce chi comanda. Sulla carta si incrociano le direzioni prese dai balconi degli amici.
+- **La notizia inutile.** Se ne racconta una innocua a una persona sola e si aspetta di sentirla tornare. Prima o poi, però, se ne accorgono: cambiano nomi, tacciono, recitano.
+- **Il rapporto.** Quattro frasi, e accanto a ognuna una di sette parole, da «quasi certo» a «quasi escluso», con il suo numero. Dopo qualche ora il mondo risponde. Si guadagna di più a essere sicuri quando si ha ragione, e prudenti quando non si può sapere. «Non lo so» vale sempre qualcosa.
+- **La curva.** Quando scrivi «probabile», succede davvero sette volte su dieci? Il gioco se lo ricorda.
+- **Quasi sempre è una storia buffa.** Ventiquattro ragioni per parlarsi di nascosto, dal formaggio di contrabbando alla festa a sorpresa. E a volte non è nessuno: è un forno.
+- **In compagnia.** Tre persone di turno che danno la loro stima, un gatto, una caffettiera, e una ricerca comune ogni settimana. Da soli funziona lo stesso.
+- **Dodici lezioni** in valigetta, **trenta serie** e **venti casi veri** in archivio, ognuno con le sue fonti.
+
+E 312 traguardi, più un'impresa. Le reti e chi le abita sono inventati: il gioco non si collega a nessuna radio vera e non legge mai i messaggi di chi gioca.
+
+![La stanza, in una notte di pioggia](docs/img/sala-notte.png)
+
+![Il rotolo della notte](docs/img/sala-rotolo.jpg)
+
+![Di chi è questa mano?](docs/img/sala-mani.jpg)
+
+![Il sughero: chi chiama chi](docs/img/sala-sughero.jpg)
+
+![Le direzioni sulla carta](docs/img/sala-carta.jpg)
+
+![Il rapporto, con quanto se ne è sicuri](docs/img/sala-rapporto.jpg)
+
+![Com'è andata](docs/img/sala-esito.jpg)
+
+![La catena d'ascolto](docs/img/sala-catena.jpg)
+
+![I ventidue pezzi della catena](docs/img/sala-pezzi.png)
+
+<img src="docs/img/sala-telefono.jpg" width="640" alt="Dal telefono: la Sala, le mani, il sughero">
+
+Alcune idee di questa parte, come la catena da montare e il giro completo dalla richiesta alla risposta, nascono da [Game_SIGINT](https://github.com/YD1RUH/Game_SIGINT) di YD1RUH (licenza MIT): grazie. Codice, testi e disegni sono tutti di AETHER.
+
 ## Sul posto
 
 Dietro ogni nodo c'è un edificio, e adesso ci si può entrare di persona: **384 sedi vere in 73 città**, più 66 sale calcolo sotto terra. Si vedono dall'alto,
@@ -1189,13 +1232,13 @@ Sono loro la materia dei contratti sui profili: rintracciare una persona, cambia
 
 Venti ranghi, livelli da 1 a 99 e sette **specializzazioni** (intrusione, furtività, dati, finanza, sabotaggio, esplorazione,
 difesa) che crescono con quello che fai davvero e danno fino al 10% nel loro campo. La scheda **Carriera** tiene le
-statistiche personali e **4552 traguardi**: 1138 serie in quattro gradi (bronzo, argento, oro, platino), più 24 imprese speciali.
+statistiche personali e **4864 traguardi**: 1216 serie in quattro gradi (bronzo, argento, oro, platino), più 25 imprese speciali.
 
-Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 4576 in tutto e nessuna uguale a un'altra. La forma della cornice dice
+Ogni traguardo e ogni impresa hanno la loro **icona** in pixel art, 4889 in tutto e nessuna uguale a un'altra. La forma della cornice dice
 la categoria, il metallo dice il grado. In Carriera l'icona del prossimo grado si colora dal basso man mano che ti avvicini; quando
 lo ottieni, l'avviso te la mostra.
 
-![Le 4576 icone di traguardi e imprese](docs/img/traguardi.png)
+![Le 4889 icone di traguardi e imprese](docs/img/traguardi.png)
 
 ![Carriera: gli ultimi traguardi, il livello e le specializzazioni](docs/img/carriera.jpg)
 
@@ -1230,6 +1273,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.61.0 | 27 dicembre 2026 | La sala d'ascolto: buste, rotolo della notte, mani da riconoscere, sughero, direzioni sulla carta, rapporti con quanto se ne è sicuri e un mondo che poi risponde; catena da montare con 22 pezzi, 12 lezioni, 20 casi veri con le fonti; 312 traguardi e un'impresa nuovi |
 | 0.60.0 | 27 dicembre 2026 | Il traffico nel cielo: una soffitta con lo schermo tondo, aerei da agganciare, riconoscere, fotografare e seguire per anni, indagini in otto letture, luci nel cielo da spiegare, tetti da affittare, 30 casi veri con le fonti; 308 traguardi e un'impresa nuovi |
 | 0.59.0 | 26 dicembre 2026 | Le immagini a scansione lenta: una quarantina di stazioni che trasmettono fotografie con un fischio, da ricevere, raddrizzare e leggere; si risponde con immagini proprie, corrispondenti, trenta serie, 20 casi veri con le fonti; 268 traguardi e un'impresa nuovi; in «Carriera» 77 statistiche hanno finalmente il loro nome |
 | 0.58.0 | 26 dicembre 2026 | Le stazioni di numeri: quaranta reti generate in onda sulle onde corte, da copiare, schedare, prevedere, localizzare e, qualche volta, capire; Circolo degli ascoltatori, 24 casi veri con le fonti; 264 traguardi e un'impresa nuovi |
@@ -1337,7 +1381,7 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti gli 81 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+scripts/test-all.sh                 # tutti gli 83 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/collaudo.ts 14 1 2 3    # il collaudo del mondo: due settimane simulate per tre semi, con tutte le pagine aperte a ogni ora, in due lingue
 node scripts/smoke-world.ts 7099    # mondo vivo: esplorazione, reazioni dei nodi, comandi di sistema (AETHER_DEV=1 AETHER_FAST=1)
@@ -1450,6 +1494,8 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `client/src/onair-art.ts` | Il disegno della radio: gli otto studi, il banco della diretta, la mappa con il cerchio, le settanta copertine, le figure dei programmi |
 | `shared/orbit.ts`, `server/orbit.ts`, `server/orbit-text.ts` | Le orbite: passaggi, mira e qualità, attrezzi, telemetria, stazioni; azioni e peso sul mondo; tutte le frasi |
 | `client/src/views/Orbit*.tsx`, `client/src/orbit-dome.ts`, `client/src/orbit-pic.ts`, `client/src/orbit-art.ts` | La scheda Orbite: tetto, antenna, ricevuti, numeri, spenti, album; i disegni del tetto e della cupola, le fotografie dall'alto e la carta, i satelliti e le cartoline |
+| `shared/sala.ts`, `server/sala*.ts` | La sala d'ascolto: modi, pezzi, serie, mani e conto dei rapporti; le reti generate dal seme, le azioni, le frasi, le lezioni e i casi veri |
+| `client/src/views/Sala*.tsx`, `client/src/sala-*.ts` | La scheda Sala: buste, catena, notte, sughero, rapporto, archivio; la stanza, i pezzi, le carte |
 | `shared/traffic.ts`, `shared/lamps.ts`, `server/traffic*.ts`, `server/lamps.ts` | Il traffico nel cielo: modelli, compagnie, serie e conto dell'aggancio; le luci e le loro spiegazioni; il cielo generato dal seme, le azioni, i fascicoli, tutte le frasi e i casi veri |
 | `client/src/views/Traffic*.tsx`, `client/src/traffic-*.ts` | La scheda Traffico: schermo, finestra, quaderno, indagini, tetti, archivio; soffitta, aerei, radar, cielo, carte e suoni |
 | `shared/slow.ts`, `server/slow.ts`, `server/slow-gen.ts`, `server/slow-text.ts` | Le immagini a scansione lenta: formati, difetti, cornici, serie e conto della ricezione; azioni, letture, risposte; le stazioni generate dal seme; tutte le frasi e i casi veri |

@@ -6,10 +6,10 @@ import { AFTER, ANSWERS, NOTES, SEEDS, type Reply, type Thread } from "./margin-
 
 const H = 3_600_000, MIN = 60_000, now = () => Date.now(), pick = <T>(l: readonly T[]): T => l[Math.floor(Math.random() * l.length)]!;
 type Slip = { k: string; at: number; ch: string; text: string };
-type Me = { slips: Slip[]; last: number; next: string | null; ties: Record<string, string[]>; reply: Reply | null; out: number; gone: [number, number] | null };
+type Me = { slips: Slip[]; last: number; next: string | null; ties: Record<string, string[]>; reply: Reply | null; out: number; gone: [number, number] | null; echo?: { at: number; text: string; ch: string } | null };
 /** Azione, comandi in cui una frase in più sta bene, posto. */
 const PLACES: Record<string, [string, string]> = {
-  numbers: ["copy solve rule place", "numbers"], slow: ["take read fix place", "slow"], traffic: ["hook shoot name paper verdict list", "traffic"], orbit: ["catch listen read hear", "orbit"], radio: ["rec decode scan net pair", "radio"], sky: ["look map series table deed", "sky"], robot: ["talk tale wake hand", "robot"], travel: ["talk roam look", "travel"], bench: ["close take dump fix", "bench"],
+  numbers: ["copy solve rule place", "numbers"], slow: ["take read fix place", "slow"], traffic: ["hook shoot name paper verdict list", "traffic"], sala: ["pin match cork bear dial mate", "sala"], orbit: ["catch listen read hear", "orbit"], radio: ["rec decode scan net pair", "radio"], sky: ["look map series table deed", "sky"], robot: ["talk tale wake hand", "robot"], travel: ["talk roam look", "travel"], bench: ["close take dump fix", "bench"],
   block: ["rest look help work", "block"], photo: ["post read say", "photo"], calls: ["tap shiftEnd say", "calls"], van: ["driveEnd rest pull", "van"], site: ["act report grab", "site"], agency: ["study stakeEnd tailEnd report", "agency"], onair: ["liveEnd letter guest", "onair"], alias: ["tell note answer", "alias"], court: ["object close appeal", "court"], shop: ["play talk tape", "shops"], crowd: ["talk drink go", "crowd"],
 };
 const HOLD = 3, OPEN_AT = 7, FLOOR: Record<Thread, number> = { C: 0, F: 0, D: 0, H: 0, O: 2, K: 2, N: 5, P: 5, A: 8 };
@@ -31,7 +31,7 @@ export function installMargin(game: Game) {
   /** Dopo ogni azione riuscita: quasi sempre, niente. */
   function after(a: AgentDoc, act: string, p: Record<string, unknown>, r: { ok: boolean; data?: unknown }) {
     const q = PLACES[act]; if (!q || !r.ok || !q[0].split(" ").includes(String(p.cmd ?? (act === "crowd" ? "talk" : "")))) return; const d = r.data as { says?: unknown; bad?: boolean } | undefined; if (!d || typeof d.says !== "string" || !d.says || d.bad) return;
-    const m = meOf(a); if (now() - m.last < 6 * H || Math.random() > 0.05) return; const t = drop(a, m, q[1]); if (t) d.says = `${d.says}\n${t}`;
+    const m = meOf(a), e = m.echo; if (e && e.ch === q[1] && now() > e.at && Math.random() < 0.12) { m.echo = null, (m.last = now()), dirty.add(a.id), (d.says = `${d.says}\n${e.text}`); return; } if (now() - m.last < 6 * H || Math.random() > 0.05) return; const t = drop(a, m, q[1]); if (t) d.says = `${d.says}\n${t}`;
   }
   const leave = (a: AgentDoc) => { meOf(a).out = now(), dirty.add(a.id); }, back = (a: AgentDoc) => { const m = meOf(a); if (m.out && now() - m.out > 3 * H) m.gone = [m.out, now()]; dirty.add(a.id); };
   const holds = (m: Me) => (Object.keys(NOTES) as Thread[]).filter((t) => (m.ties[t]?.length ?? 0) >= HOLD);
@@ -46,7 +46,8 @@ export function installMargin(game: Game) {
     m.ties[t] = [...new Set([...(m.ties[t] ?? []), p.k, q.k])], dirty.add(a.id); return { says: "Lo spago tiene.", bad: false };
   }
   function reply(a: AgentDoc, h: number, k: unknown): string | null { const m = meOf(a); if (!calling(m, h) || typeof k !== "string" || !Object.hasOwn(ANSWERS, k)) return null; m.reply = k as Reply, dirty.add(a.id); return ANSWERS[k as Reply]; }
+  const echo = (a: AgentDoc, text: string, ch: string) => { const m = meOf(a); if (m.echo || Math.random() > 0.2) return; m.echo = { at: now() + (24 + Math.random() * 40) * 24 * H, text, ch }, dirty.add(a.id); };
   game.margin = after;
-  return { after, drawer, tie, reply, leave, back, meOf, force: (a: AgentDoc, ch: string) => drop(a, meOf(a), ch), touch: (a: AgentDoc) => dirty.add(a.id), wire: (h: typeof hourIn, n: number) => ((hourIn = h), (folk = n)), save: () => { for (const id of dirty) if (game.agents.has(id)) game.store.put("margin", id, mine.get(id)); else game.store.remove("margin", id), mine.delete(id); dirty.clear(); } };
+  return { after, echo, drawer, tie, reply, leave, back, meOf, force: (a: AgentDoc, ch: string) => drop(a, meOf(a), ch), touch: (a: AgentDoc) => dirty.add(a.id), wire: (h: typeof hourIn, n: number) => ((hourIn = h), (folk = n)), save: () => { for (const id of dirty) if (game.agents.has(id)) game.store.put("margin", id, mine.get(id)); else game.store.remove("margin", id), mine.delete(id); dirty.clear(); } };
 }
 export type Margin = ReturnType<typeof installMargin>;

@@ -15,7 +15,7 @@ a shared network, where contracts pay, the trace burns and the logs remember eve
 ![License GPL 3](https://img.shields.io/badge/license-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Version 0.60.0](https://img.shields.io/badge/version-0.60.0-39ff88)
+![Version 0.61.0](https://img.shields.io/badge/version-0.61.0-39ff88)
 
 **Play in your browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · pick **EN** at the top of the
 page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk)
@@ -28,7 +28,7 @@ page. There is also an [Android app](https://github.com/Indr1d-C0ld/Aether/relea
 The game is played in **Italian** or **English**, and players who picked either language share the same world at the
 same time. The server writes in Italian; each English client translates what it shows (interface, rules, achievements,
 and everything the world writes: mail, notifications, contracts, the Chronicle, residents, BBSes) with a catalog of
-about 30,400 phrases and 5,400 templates. Only IRC stays as people write it. How it works:
+about 31,900 phrases and 5,600 templates. Only IRC stays as people write it. How it works:
 [DESIGN.md, «Due lingue nello stesso mondo»](DESIGN.md) (in Italian).
 
 ## How it plays
@@ -498,6 +498,38 @@ Every aircraft tells everyone its name, all the time: it really happens, and any
 
 ![The sixty-four models](docs/img/traffico-aerei.png)
 
+### The listening room
+
+Here plenty of people talk to each other, and they don't know anyone is listening. In the **Listening** tab the game isn't reading the words: it is working out who they are, and then telling somebody while knowing how sure you are.
+
+- **The envelope.** Somebody wants to know who is talking in secret in a city, from where, what they are planning and when. Accept, refuse, or ask why. A short file takes ten minutes, a big one takes days.
+- **The chain.** Six slots and 22 parts: aerials, cables, filters, receivers, recorders. There is no best combination: whatever hears far away is deaf up close.
+- **The night.** A paper roll holding a whole night of marks. You pin the right ones, comparing them with the sample.
+- **The hands.** Everyone keys in their own way: long dashes, wide pauses, a stumble. Names change, the hand stays.
+- **The corkboard.** One string for every call, and the shape tells you who is in charge. On the map you cross the bearings taken from friends' balconies.
+- **The useless story.** You tell a harmless one to a single person and wait to hear it come back. Sooner or later, though, they notice: they change names, go quiet, put on an act.
+- **The report.** Four sentences, and next to each one of seven words, from “almost certain” to “almost ruled out”, with its number. A few hours later the world answers. It pays to be sure when you are right, and careful when you couldn't know. “I don't know” is always worth something.
+- **The curve.** When you write “likely”, does it really happen seven times out of ten? The game remembers.
+- **It is nearly always a funny story.** Twenty-four reasons to talk in secret, from smuggled cheese to a surprise party. And sometimes it is nobody at all: it is an oven.
+- **Company.** Three people on duty who give their own estimate, a cat, a coffee pot, and one search a week for everybody. It works just as well alone.
+- **Twelve lessons** in a case, **thirty sets** and **twenty true cases** in the archive, each with its sources.
+
+312 achievements and one feat included. The nets and the people in them are invented: the game connects to no real radio, and never reads players' messages.
+
+![The Listening Room](docs/img/en-listening-room.jpg)
+
+![The room on a rainy night](docs/img/sala-notte.png)
+
+![The corkboard: who calls whom](docs/img/en-listening-corkboard.jpg)
+
+![The report, and how sure you are](docs/img/en-listening-report.jpg)
+
+![The listening chain](docs/img/en-listening-chain.jpg)
+
+![The twenty-two parts](docs/img/sala-pezzi.png)
+
+Some of the ideas here, such as the chain you assemble and the full loop from request to answer, come from [Game_SIGINT](https://github.com/YD1RUH/Game_SIGINT) by YD1RUH (MIT licence): thank you. Code, text and drawings are all AETHER's own.
+
 ### On Site
 
 There's a building behind every node, and now you can walk into it: **384 real buildings in 73 cities**, plus 66 computer halls underground. You see them from
@@ -590,12 +622,12 @@ lock screen.
 ![The phone book, in People: your nemesis, long operations, who you know in the systems](docs/img/en-people.jpg)
 
 Also: dial-up **BBSes** (and your own, as sysop), **LatticeNet** IRC with bots, a virus lab with antivirus and
-signatures, a stock market, crews, duels and trades, a black market and a fence, 4552 achievements in 1138 series.
+signatures, a stock market, crews, duels and trades, a black market and a fence, 4864 achievements in 1216 series.
 
-Every achievement and every feat has its own pixel art **icon**: 4576 in all, no two alike. The frame's shape tells you the category,
+Every achievement and every feat has its own pixel art **icon**: 4889 in all, no two alike. The frame's shape tells you the category,
 its metal the tier, and the next one fills with color from the bottom up as you get closer.
 
-![The 4576 achievement and feat icons](docs/img/traguardi.png)
+![The 4889 achievement and feat icons](docs/img/traguardi.png)
 
 ![Career: each series, with the next tier filling up](docs/img/en-career.jpg)
 
@@ -641,7 +673,7 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (81 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (83 smoke tests,
 each on a fresh world) and `node scripts/collaudo.ts` (simulated weeks of play with every system running). The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

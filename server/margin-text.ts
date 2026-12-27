@@ -173,6 +173,18 @@ export const SEEDS: [Thread, string, string][] = [
   ["A", "orbit", "Un passaggio delle {h} risulta ricevuto da te. Il voto è dieci su dieci. Nelle note: «mano ferma, nessun respiro»."],
   ["A", "radio", "Una telecamera di quartiere ti riprende mentre rientri alle {h}. Ti fermi davanti alla porta, e provi la faccia."],
   ["A", "sky", "Le misure delle {h} sono state prese dal tuo tetto. Sono esatte. Accanto alla temperatura, qualcuno ha scritto: «ti manca una coperta»."],
+  ["C", "sala", "Il registro dei turni ha tre firme. Le tazze nel lavandino sono quattro."],
+  ["C", "sala", "Hai contato le stazioni con il dito. Poi le hai ricontate senza guardare, ed erano di più."],
+  ["F", "sala", "Fra una chiamata e l'altra qualcuno prova a respirare. Non ha ancora capito quando si fa."],
+  ["O", "sala", "Una delle righe del rotolo si interrompe esattamente dove cade l'ombra della tua mano."],
+  ["K", "sala", "Quella mano è perfetta. Copiata da qualcuno che non ha mai tenuto in mano un tasto."],
+  ["K", "sala", "Due cartoncini con la stessa calligrafia. Uno l'hai scritto tu."],
+  ["D", "sala", "Fra le due e le tre il rotolo salta. Mancano diciannove minuti, e la carta non è tagliata."],
+  ["D", "sala", "Le cuffie erano in pausa. Il contagiri del nastro, no."],
+  ["H", "sala", "Una delle direzioni punta fuori dalla carta, verso la collina. Le altre fanno finta di niente."],
+  ["N", "sala", "Un nominativo, a fondo scala, chiama {m}. Si corregge. Richiama."],
+  ["P", "sala", "Una quarta sedia è già regolata. È all'altezza giusta per te."],
+  ["A", "sala", "Alle {h} qualcuno ha appuntato uno spillo sul rotolo. Al posto giusto."],
 ];
 export const NOTES: Record<Thread, string> = {
   C: "Non contano male. Contano anche chi sta per arrivare.",

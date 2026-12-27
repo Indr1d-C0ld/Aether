@@ -42,6 +42,7 @@ import { OrbitPanel } from "./Orbit.tsx";
 import { RobotPanel } from "./Robot.tsx";
 import { NumbersPanel } from "./Numbers.tsx";
 import { SlowPanel } from "./Slow.tsx";
+import { SalaPanel } from "./Sala.tsx";
 import { TrafficPanel } from "./Traffic.tsx";
 import { RecordPanel } from "./Record.tsx";
 import { CourtPanel } from "./Court.tsx";
@@ -55,7 +56,7 @@ import { TodayPanel } from "./Today.tsx";
 import { oops, Safe } from "./Safe.tsx";
 import { ALWAYS, readPins, TAB_NAMES, usePins } from "../tabs.ts";
 
-export type ViewId = "today" | "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "photo" | "agency" | "bench" | "radio" | "onair" | "calls" | "van" | "court" | "alias" | "record" | "sky" | "orbit" | "robot" | "numbers" | "slow" | "traffic" | "site";
+export type ViewId = "today" | "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "photo" | "agency" | "bench" | "radio" | "onair" | "calls" | "van" | "court" | "alias" | "record" | "sky" | "orbit" | "robot" | "numbers" | "slow" | "traffic" | "sala" | "site";
 
 export type DeckCtx = {
   state: GameState;
@@ -194,6 +195,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
     { id: "robot", badge: me.robot?.back ? "!" : me.robot?.run || me.robot?.talk ? "•" : undefined, alert: Boolean(me.robot?.back) },
     { id: "numbers", badge: me.numbers?.book ? "!" : me.numbers?.lead ? "•" : undefined, alert: Boolean(me.numbers?.book) },
     { id: "traffic", badge: me.traffic?.guard || me.traffic?.sos ? "!" : me.traffic?.news ? "•" : undefined, alert: Boolean(me.traffic?.guard || me.traffic?.sos) },
+    { id: "sala", badge: me.sala?.news ? String(me.sala.news) : me.sala?.mail ? "•" : undefined },
     { id: "slow", badge: me.slow?.hot ? "!" : me.slow?.tape || me.slow?.echo ? "•" : undefined, alert: Boolean(me.slow?.hot) },
     { id: "record", badge: me.ledger?.won || (me.ledger?.news ? "•" : undefined) },
     { id: "stocks" },
@@ -324,6 +326,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
               {view === "numbers" && <NumbersPanel ctx={ctx} />}
               {view === "slow" && <SlowPanel ctx={ctx} />}
               {view === "traffic" && <TrafficPanel ctx={ctx} />}
+              {view === "sala" && <SalaPanel ctx={ctx} />}
               {view === "orbit" && <OrbitPanel ctx={ctx} />}
               {view === "record" && <RecordPanel ctx={ctx} />}
               {view === "agency" && <AgencyPanel ctx={ctx} />}

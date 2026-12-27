@@ -929,8 +929,8 @@ export function bus(s: Pix, x: number, y: number, c: C, on: boolean, dir: number
       // chi viaggia: ognuno con la sua testa, e qualcuno legge il giornale
       const z = Math.floor(grain(i, 7, Math.floor(t / 24000)) * 9973);
       const [sk, sd] = [["#e8bc98", "#b88468"], ["#c08a64", "#8c5c40"], ["#8c5a3c", "#5c3826"], ["#f0cca8", "#c49880"]][z % 4]!;
-      const hair = ["#2a1e20", "#6a4028", "#c8a050", "#8a8490", "#a8442c", "#4c6cd8"][(z >> 2) % 6]!;
-      const coat = ["#4a5a7c", "#8a4a54", "#5a7a5c", "#6a5a7c", "#c88a3c"][(z >> 4) % 5]!;
+      const hair = ["#2a1e20", "#6a4028", "#c8a050", "#8a8490", "#a8442c", "#4c6cd8"][(z >>> 2) % 6]!;
+      const coat = ["#4a5a7c", "#8a4a54", "#5a7a5c", "#6a5a7c", "#c88a3c"][(z >>> 4) % 5]!;
       const b = Math.sin(t / 240 + i) > 0.6 ? 1 : 0;
       const q = (a: number, j: number, w: number, h: number, c: C) => s.g(X(6 + i + a, w), y - j - b, w, h, c, on ? 200 : 0);
       if (z % 3) q(-1, 26, 3, z % 3 === 1 ? 7 : 4, hair);

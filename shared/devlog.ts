@@ -7,6 +7,41 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.61.0",
+    date: "2026-12-27",
+    title: "La sala d'ascolto",
+    tags: ["mondo", "minigiochi", "grafica"],
+    items: [
+      "Nella nuova scheda «Sala d'ascolto» arrivano buste: qualcuno, in una città, si parla di nascosto, e altri vogliono sapere chi, da dove, che cosa e quando. Quasi sempre è per una ragione buffa o innocente. Quasi.",
+      "Si legge il rotolo della notte e si mettono gli spilli sui segni giusti. Si riconoscono le mani dal modo di battere, si tirano i fili sul sughero, si incrociano le direzioni sulla carta, si gira il disco dei segni.",
+      "Alla fine si scrive un rapporto: quattro frasi, e accanto a ognuna quanto se ne è sicuri, da «quasi certo» a «quasi escluso». Dirlo bene conta quanto indovinare. «Non lo so» vale sempre qualcosa.",
+      "Dopo qualche ora il mondo risponde: articoli, incontri, una porta sbagliata, un formaggio salvato. Che cosa farne lo si consiglia noi: fermarli, avvisarli, lasciarli fare, andare a conoscerli.",
+      "Chi si accorge di essere ascoltato cambia nomi, tace o recita. Per capire chi parla si può raccontare in giro una notizia inutile, per esempio di uno struzzo, e aspettare che ritorni.",
+      "La catena d'ascolto si monta pezzo per pezzo, 22 in tutto. Ci sono tre persone di turno con cui non essere d'accordo, una caffettiera e un gatto.",
+      "La tua curva dice se quando scrivi «probabile» succede davvero sette volte su dieci.",
+      "Ogni settimana c'è una ricerca di tutti: ognuno tira una riga dalla propria città, e la risposta sta dove si incrociano. Vale anche per chi gioca da solo.",
+      "Dodici lezioni in valigetta, 30 serie e un archivio di 20 casi realmente accaduti, ognuno con le sue fonti.",
+      "I traguardi nuovi sono 312, più un'impresa, ognuno con la sua icona: in tutto sono 4864.",
+      "Grazie a YD1RUH e al suo Game_SIGINT, da cui sono nate alcune di queste idee.",
+    ],
+    en: {
+      title: "The listening room",
+      items: [
+        "Envelopes arrive in the new Listening Room tab: in some city, some people are talking in secret, and others want to know who, from where, what and when. The reason is nearly always funny or innocent. Nearly.",
+        "You read the roll of the night and pin the right marks. You recognise hands by the way they key, run string across the corkboard, cross bearings on the map, turn the disc of signs.",
+        "Then you write a report: four sentences, and next to each one how sure you are, from “almost certain” to “almost ruled out”. Saying that well counts as much as being right. “I don't know” is always worth something.",
+        "A few hours later the world answers: articles, meetings, a wrong door, a rescued cheese. What to do about it is your advice to give: stop them, warn them, let them be, go and meet them.",
+        "People who notice they're being listened to change names, go quiet or put on an act. To find out who's talking you can spread a useless story, about an ostrich for instance, and wait for it to come back.",
+        "The listening chain is built part by part, 22 in all. There are three people on duty to disagree with, a coffee pot and a cat.",
+        "Your own curve tells you whether, when you write “likely”, it really happens seven times out of ten.",
+        "Every week there is a search for everybody: each player draws a line from their own city, and the answer lies where the lines cross. It works for solo players too.",
+        "Twelve lessons in a case, 30 sets and an archive of 20 things that really happened, each with its sources.",
+        "There are 312 new achievements plus one feat, each with its own icon: 4864 in all.",
+        "Thanks to YD1RUH and Game_SIGINT, where some of these ideas come from.",
+      ],
+    },
+  },
+  {
     v: "0.60.0",
     date: "2026-12-27",
     title: "Traffico",

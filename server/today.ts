@@ -2,6 +2,7 @@
 // secondo come giochi, tiene i propositi e scrive il diario. Non aggiunge scadenze: le legge.
 import { SETS } from "../shared/slow.ts";
 import { GRADES, SETS as SKY_SETS } from "../shared/traffic.ts";
+import { SETS as SALA_SETS } from "../shared/sala.ts";
 import type { AgentDoc, Game } from "./game.ts";
 import { TRACKS } from "../shared/achievements.ts";
 import { KINDS, SATS, STATIONS } from "../shared/orbit.ts";
@@ -49,7 +50,7 @@ const EXACT = new Set(KEYS.filter((k) => !k.endsWith("*")));
 const PREFIX = KEYS.filter((k) => k.endsWith("*")).map((k) => k.slice(0, -1));
 const watched = (k: string) => EXACT.has(k) || PREFIX.some((p) => k.startsWith(p));
 
-export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "block" | "travel" | "orgs" | "sky" | "orbit" | "robot" | "numbers" | "slow" | "traffic">) {
+export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "block" | "travel" | "orgs" | "sky" | "orbit" | "robot" | "numbers" | "slow" | "traffic" | "sala">) {
   const people = w.crowd.api;
   const state: State = { me: {}, ...(game.store.get<Partial<State>>("today", "state") ?? {}) };
   let dirty = false;
@@ -381,6 +382,21 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
         if (bet) add({ id: `med:${bet.at}`, area: "cielo", tone: "gusto", spot: "finestra", title: `Che tempo farà domani a ${bet.city}?`, text: "L'Ufficio ha già detto la sua. Si può fare meglio.", go: { view: "sky", tab: "previsioni" }, act: "Fai la previsione", score: 14 });
       }
     }
+    // la Sala: rapporti di cui si sa l'esito, buste che scadono, pratiche sul tavolo
+    {
+      const q = opened(a, "sala") ? w.sala.view(a) : null;
+      if (q) {
+        const fresh = w.sala.news(a), done = q.past.find((x) => fresh.past.includes(x.id)), full = SALA_SETS.find((s) => !q.claimed.includes(s.id) && s.need.every((k) => q.keys.includes(k))), late = q.practices.filter((x) => !x.sent).sort((x, y) => x.until - y.until)[0], big = q.letters.find((l) => l.size === "grande"), small = q.letters[0];
+        if (done?.result) add({ id: `lsr:${done.id}`, area: "sala", tone: "aperto", spot: "radio", title: "Si sa com'è andata", text: `Il rapporto su ${done.city}: ${done.result.says}`, go: { view: "sala", tab: `rapporto:${done.id}` }, act: "Leggi l'esito", score: 52 });
+        if (fresh.self) add({ id: `lsi:${q.self?.at}`, area: "sala", tone: "aperto", spot: "porta", title: "Una busta senza francobollo", text: "Era fra le altre. Non è una richiesta.", go: { view: "sala", tab: "archivio:io" }, act: "Aprila", score: 40 });
+        if (late && late.until - now() < 3 * 3_600_000 && late.rolls) add({ id: `lsu:${late.id}`, area: "sala", tone: "urgente", spot: "radio", title: "Un rapporto da mandare", text: `${late.from} aspetta notizie da ${late.city}.`, go: { view: "sala", tab: `rapporto:${late.id}` }, act: "Scrivilo", until: late.until, pay: late.pay, score: 74 });
+        else if (late) add({ id: `lsp:${late.id}`, area: "sala", tone: "aperto", spot: "radio", title: "Una pratica sul tavolo", text: `${late.city}: il rapporto non è ancora partito.`, go: { view: "sala", tab: `notte:${late.id}` }, act: "Riprendila", until: late.until, score: 30 });
+        if (full) add({ id: `lss:${full.id}`, area: "sala", tone: "aperto", spot: "radio", title: "Una serie della Sala è completa", text: `«${full.label}»: c'è un premio da ritirare.`, go: { view: "sala", tab: "archivio" }, act: "Ritiralo", score: 41 });
+        if (big && q.practices.length < 3) add({ id: `lsb:${big.id}`, area: "sala", tone: "invito", spot: "radio", title: "Una busta grossa", text: `${big.from} chiede di ${big.city}. Ci vorranno giorni.`, go: { view: "sala", tab: "buste" }, act: "Aprila", until: big.until, pay: big.pay, score: 33 });
+        else if (small && !late) add({ id: `lsl:${small.id}`, area: "sala", tone: "invito", spot: "radio", title: "C'è posta in Sala", text: `${small.from} chiede di ${small.city}.`, go: { view: "sala", tab: "buste" }, act: "Leggi la posta", until: small.until, pay: small.pay, score: 24 });
+        if (!q.joint.answer && !q.joint.mine.bear && q.joint.hands >= 4) add({ id: `lsj:${q.joint.week}`, area: "sala", tone: "gusto", spot: "radio", title: "Tutti cercano lo stesso segnale", text: q.joint.what, go: { view: "sala", tab: "archivio:comune" }, act: "Metti la tua riga", until: q.joint.until, score: 17 });
+      }
+    }
     // il traffico: chi chiede aiuto, chi gira sopra casa, chi ha cambiato vernice
     {
       const q = opened(a, "traffic") ? w.traffic.view(a) : null;
@@ -688,8 +704,9 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
 
 const SPOT_IDS: SpotId[] = ["porta", "telefono", "terminale", "radio", "banco", "sughero", "valigia", "finestra", "letto", "borsone", "giornale", "diario"];
 /** Quale oggetto della stanza racconta ogni cosa, e perché vale la pena provarla. */
-const SPOT: Record<AreaId, SpotId> = { numeri: "radio", righe: "radio", rotte: "finestra", cielo: "finestra", orbite: "radio", latta: "banco", rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", nomi: "valigia", misure: "giornale", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
+const SPOT: Record<AreaId, SpotId> = { numeri: "radio", righe: "radio", rotte: "finestra", sala: "radio", cielo: "finestra", orbite: "radio", latta: "banco", rete: "terminale", caccia: "terminale", gente: "finestra", casa: "porta", botteghe: "finestra", viaggi: "valigia", etere: "radio", sedi: "borsone", foto: "telefono", banco: "banco", agenzia: "sughero", onda: "radio", filo: "telefono", ruote: "finestra", toga: "giornale", nomi: "valigia", misure: "giornale", affari: "giornale", virus: "terminale", linea: "terminale", stanze: "terminale", amici: "porta" };
 const TRY: Record<AreaId, string> = {
+  sala: "C'è una stanza dove si ascolta chi si parla di nascosto, e si scrive un rapporto. Ogni frase vuole una probabilità: poi il mondo dice com'è andata.",
   rotte: "Lassù ognuno dice come si chiama, e nessuno controlla. In soffitta c'è uno schermo tondo: basta accenderlo e guardare chi passa.",
   righe: "Quel fischio regolare, sulle onde corte, è una fotografia. Basta tenerla fra due staffe per mezzo minuto, e guardare chi c'è.",
   numeri: "Fra i seimila e i settemila kHz, di notte, qualcuno legge cinquanta cifre e saluta. Non si sa chi. Si può cominciare dal come.",

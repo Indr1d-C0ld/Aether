@@ -49,6 +49,7 @@ import { installNumbers } from "./numbers.ts";
 import { installSlow } from "./slow.ts";
 import { installMargin } from "./margin.ts";
 import { installTraffic } from "./traffic.ts";
+import { installSala } from "./sala.ts";
 import { installLedger } from "./ledger.ts";
 import { installToday } from "./today.ts";
 import { installPlaces } from "./places.ts";
@@ -113,12 +114,13 @@ export function installWorld(game: Game, ircOut: Parameters<typeof installIrc>[2
   const slow = installSlow(game, { crowd, shops, travel, site, block, photo, robot, numbers });
   const margin = installMargin(game);
   const traffic = installTraffic(game, { margin, crowd, shops, travel, site, agency, alias, stocks, sky, orbit, robot, numbers });
+  const sala = installSala(game, { margin, crowd, shops, travel, site, agency, stocks, orgs, radio, onair, van, orbit, robot, traffic });
   const ledger = installLedger(game, { crowd, shops, travel, stocks });
-  const today = installToday(game, { crowd, shops, block, travel, orgs, sky, orbit, robot, numbers, slow, traffic });
+  const today = installToday(game, { crowd, shops, block, travel, orgs, sky, orbit, robot, numbers, slow, traffic, sala });
   const away = installAway(game, orgs);
   { const { leave, back } = away; (away.leave = (a) => (leave(a), margin.leave(a))), (away.back = (a, t) => (back(a, t), margin.back(a))); }
 
   /** i sistemi che tengono uno stato proprio, da salvare */
-  const keep = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away, heist, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, sky, orbit, robot, numbers, slow, traffic, margin, ledger, today };
+  const keep = { irc, bbs, malware, life, orgs, citizens, stocks, fence, intel, law, black, scars, domino, nemesis, turf, longops, startups, away, heist, den, crowd, places, shops, block, travel, radio, site, photo, bench, agency, onair, calls, van, loners, court, alias, sky, orbit, robot, numbers, slow, traffic, sala, margin, ledger, today };
   return { ...keep, social, zones, keep };
 }

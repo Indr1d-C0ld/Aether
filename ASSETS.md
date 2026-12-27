@@ -33,7 +33,7 @@ Palette di riferimento (da `client/src/styles.css`):
 | `npc/nyx.png`, `npc/kite.png`, `npc/moth.png`, `npc/razor.png`, `npc/warden-sable.png`, `npc/iris.png`, `npc/hound.png` | 64×64 (mostrate a 24) | create_image_pixflux | Ritratti a mezzo busto: hacker rossi con occhiali a specchio, cappuccio, impianti; analisti blu con cuffie e visori |
 | `people/p001.png` … `people/p100.png` | 64×64 | create_image_pixflux | Foto tessera dei cento cittadini dello schedario (prompt da `scripts/people-jobs.ts`) |
 | `crowd/c001.png` … `crowd/c365.png` | 64×64 | `scripts/faces/build.py` | Ritratti degli abitanti, ricavati dalle foto tessera: nessuna generazione PixelLab in più |
-| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 4552 traguardi (una riga per serie, una colonna per grado) e delle 18 imprese: disegnate dal codice, senza PixelLab |
+| `ach/<categoria>.png`, `ach/imprese.png` | fogli di 192 punti di larghezza, icone di 48×48 | `scripts/badges/build.py` | Le icone dei 4864 traguardi (una riga per serie, una colonna per grado) e delle 25 imprese: disegnate dal codice, senza PixelLab |
 
 ## I ritratti degli abitanti
 
@@ -101,6 +101,8 @@ Le stazioni di numeri (0.58.0) sono disegnate dal codice: `client/src/numbers-ro
 Le immagini a scansione lenta (0.59.0) sono disegnate dal codice: `client/src/slow-room.ts` (studio, attrezzi, nota), `slow-themes-a.ts` e `slow-themes-b.ts` (48 soggetti), `slow-signs.ts` (cartelli), `slow-pic.ts` e `slow-develop.ts` (cornici, difetti, disturbi); il canto è sintetizzato da `slow-sound.ts`, senza file audio; le icone dei 268 traguardi stanno in `scripts/badges/things21.py`.
 
 Il traffico nel cielo (0.60.0) è disegnato dal codice: `client/src/traffic-room.ts` (soffitta, attrezzi, copertine), `traffic-plane.ts` (64 modelli, di lato e dall'alto), `traffic-sky.ts` (lucernario, fotografie, luci), `traffic-scope.ts` (schermo tondo, aggancio), `traffic-chart.ts` (carte delle letture); i suoni sono sintetizzati da `traffic-sound.ts`, senza file audio; le icone dei 308 traguardi stanno in `scripts/badges/things22.py`.
+
+La sala d'ascolto (0.61.0) è disegnata dal codice: `client/src/sala-room.ts` (stanza, pezzi, lezioni, copertine) e `sala-paper.ts` (rotoli, mani, sughero, carte, curva); i suoni sono sintetizzati da `client/src/audio.ts`, senza file audio; le icone dei 312 traguardi stanno in `scripts/badges/things23.py`.
 
 La stanza della pagina Oggi (0.48.0) è disegnata dal codice: `client/src/home-art.ts` per la stanza e i trentatré arredi, `client/src/today-icons.ts` per le ventiquattro icone di attività e umori. Comandi: `node scripts/scenes.ts home …` e `giorno …`.
 

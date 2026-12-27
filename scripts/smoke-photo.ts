@@ -120,8 +120,9 @@ await A.dev({ reset: 1, credits: 50_000 });
   const by = new Map<string, PostRow[]>();
   for (const r of rows) if (!r.who.agent && !r.who.name) by.set(r.who.id, [...(by.get(r.who.id) ?? []), r]);
   const one = rows.find((r) => !r.who.agent && !r.who.name)!;
+  // intanto anche gli altri mettono cuori: il conto può crescere di più di uno
   const l1 = await A.ph("like", { id: one.id });
-  check("un cuore si mette, si vede, e si toglie", l1.ok && l1.post!.liked && l1.post!.likes === one.likes + 1 && !(await A.ph("like", { id: one.id })).post!.liked);
+  check("un cuore si mette, si vede, e si toglie", l1.ok && l1.post!.liked && l1.post!.likes > one.likes && !(await A.ph("like", { id: one.id })).post!.liked);
   const three = [...by.values()].find((l) => l.length >= WARM);
   if (three) {
     for (const r of three.slice(0, WARM)) await A.ph("like", { id: r.id });

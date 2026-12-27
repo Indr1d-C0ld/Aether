@@ -125,7 +125,7 @@ export function vanSide(s: Pix, x: number, y: number, v: Livery, o: { on?: boole
   // il nome, sotto il finestrino
   if (v.name) { const n = v.name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase(); const [wx, , ww] = b.win.at(-1)!; const X = x + Math.min(b.L - wordW(n) - 14, wx + Math.floor((ww - wordW(n)) / 2)); write(s, X + 1, y - b.belt + 9, n, tone(B, -0.5)), write(s, X, y - b.belt + 8, n, T === B ? "#ffffff" : tone(T, 0.2)); }
   // gli adesivi, uno per città
-  v.stickers.slice(0, 73).forEach((c, i) => { const z = hash(c) >>> 4, X = x + b.stick[0] + (i % 3) * 4 + ((z >> 3) % 2), Y = y - b.stick[1] + Math.floor(i / 3) * 4; if (i >= (v.model === "calabrone" ? 15 : 24)) return; const q = ["#ff5a6a", "#ffd23d", "#4ac8ff", "#7ae07a", "#ff9ad8", "#f4f4f4", "#ff9a3c", "#b08aff"][z % 8]!; s.p(X, Y, 3, 3, q), s.dot(X + (z % 3), Y + ((z >> 4) % 3), "#22242e"); });
+  v.stickers.slice(0, 73).forEach((c, i) => { const z = hash(c) >>> 4, X = x + b.stick[0] + (i % 3) * 4 + ((z >>> 3) % 2), Y = y - b.stick[1] + Math.floor(i / 3) * 4; if (i >= (v.model === "calabrone" ? 15 : 24)) return; const q = ["#ff5a6a", "#ffd23d", "#4ac8ff", "#7ae07a", "#ff9ad8", "#f4f4f4", "#ff9a3c", "#b08aff"][z % 8]!; s.p(X, Y, 3, 3, q), s.dot(X + (z % 3), Y + ((z >>> 4) % 3), "#22242e"); });
   EXTRA[M]?.(s, x, y, b, B, T, on);
   if (o.parabola) { const t = topAt(b, 50); s.p(x + 50, y - t - 8, 2, 8, "#8a92a2"); for (let i = -9; i <= 9; i += 1) { const h = Math.round((i * i) / 13); s.p(x + 51 + i, y - t - 14 + (6 - h) * 0.7, 1, 3, tone("#d8dce6", i * -0.02)); } s.line(x + 51, y - t - 11, x + 55, y - t - 19, "#5a6070"), s.g(x + 55, y - t - 20, 2, 2, "#ff5a5a"); }
   if (o.tent) { const t = topAt(b, 60); for (let j = 0; j < 17; j += 1) for (let i = -j; i <= j; i += 1) s.dot(x + 58 + i * 1.5, y - t - 20 + j, i > j * 0.2 ? "#a8622c" : tone("#e08a3c", -j * 0.01)); s.p(x + 30, y - t - 3, 56, 2, "#5a4a34"); }
@@ -228,7 +228,7 @@ function yard(v: YardView): Pix {
   const s = new Pix(YARD_W, YARD_H);
   const sky = skyAt(v.hour, v.sky), n = sky.night, on = n > 0.3;
   const z = hash(v.city) >>> 4, T = townOf(v.city), r = rnd(z);
-  const st = T.styles[z % T.styles.length]!, wall = (T.walls ?? WALLS[st])[z % (T.walls ?? WALLS[st]).length]!, wall2 = WALLS[T.styles.at(-1)!]![(z >> 3) % 4]!;
+  const st = T.styles[z % T.styles.length]!, wall = (T.walls ?? WALLS[st])[z % (T.walls ?? WALLS[st]).length]!, wall2 = WALLS[T.styles.at(-1)!]![(z >>> 3) % 4]!;
   s.ambient(sky.light, 0.82 * sky.lightK);
   town(s, 0, 0, YARD_W, 112, sky, z % 999, 1.15);
   // il muro in fondo, con il filo dei panni e i vasi
@@ -245,7 +245,7 @@ function yard(v: YardView): Pix {
     if (k !== 1) for (let i = 0; i < 9; i += 1) s.disc(wx + 1 + i * 3, wy + 33 - (i % 3), 2.2, 2.4, ["#4a8a44", "#d8405a", "#5a9a4c", "#ffb03c"][(i + k) % 4]!);
   }
   // la scala di ferro e la porta di servizio
-  s.p(62, 78, 26, 60, "#4a3428"), s.wood(64, 80, 22, 58, ["#6a4a34", "#3c5a6a", "#7a3c34"][(z >> 5) % 3]!, { step: 6 }), s.disc(83, 110, 1.4, 1.4, "#e0b050"), s.p(60, 74, 30, 4, tone(wall, 0.3)), s.cyl(108, 0, 5, 138, "#6a7078");
+  s.p(62, 78, 26, 60, "#4a3428"), s.wood(64, 80, 22, 58, ["#6a4a34", "#3c5a6a", "#7a3c34"][(z >>> 5) % 3]!, { step: 6 }), s.disc(83, 110, 1.4, 1.4, "#e0b050"), s.p(60, 74, 30, 4, tone(wall, 0.3)), s.cyl(108, 0, 5, 138, "#6a7078");
   // il garage a destra, aperto, con la luce dentro
   const gx = 366;
   s.p(gx - 8, 34, 122, 104, tone(wall2, 0.06)), s.bricks(gx - 8, 34, 122, 104, tone(wall2, 0.04), { bw: 8, bh: 4, seed: 5 }), s.p(gx - 14, 28, 128, 6, "#5a5e6a"), s.p(gx - 14, 28, 128, 1, "#a8b0bc");

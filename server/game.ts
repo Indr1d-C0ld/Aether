@@ -3001,6 +3001,7 @@ export class Game {
       numbers: this.numPulse?.(a) ?? null,
       slow: this.slowPulse?.(a) ?? null,
       traffic: this.trafficPulse?.(a) ?? null,
+      sala: this.salaPulse?.(a) ?? null,
       lone: this.lonePulse?.(a) ?? null,
       radio: this.radioPulse?.(a) ?? null,
       cooldowns: a.cooldowns ?? {},
@@ -3640,6 +3641,7 @@ export class Game {
   /** Dopo un'azione riuscita (server/margin.ts). */
   margin: ((agent: Agent, act: string, p: Record<string, unknown>, r: { ok: boolean; data?: unknown }) => void) | null = null;
   trafficPulse: ((agent: Agent) => import("../shared/traffic.ts").TrafficPulse) | null = null;
+  salaPulse: ((agent: Agent) => import("../shared/sala.ts").SalaPulse) | null = null;
   /** Le stazioni di numeri (server/numbers.ts). */
   numPulse: ((agent: Agent) => import("../shared/numbers.ts").NumPulse) | null = null;
   robPulse: ((agent: Agent) => import("../shared/robot.ts").RobPulse) | null = null;
