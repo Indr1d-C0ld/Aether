@@ -1277,7 +1277,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
-| 0.62.6 | 30 dicembre 2026 | Passo svelto: pagine molto più leggere, nessun tocco perso nelle BBS, le schede scelte restano dove le metti, e una crew senza chi la guida può sceglierne un'altra |
+| 0.62.6 | 30 dicembre 2026 | Mano leggera: pagine molto più leggere, nessun tocco perso nelle BBS, le schede scelte restano dove le metti, e una crew senza chi la guida può sceglierne un'altra |
 | 0.62.5 | 29 dicembre 2026 | Chiavi di casa: la chiave si cambia dal gioco, «Esci» chiude la sessione anche sul server, gli altri dispositivi si chiudono con un tocco, e una crew non resta più senza guida |
 | 0.62.4 | 29 dicembre 2026 | Una volta sola: file, nastri, immagini, fascicoli e riscatti pagano una volta; contratti che chiedono il lavoro; un tetto unico per pagamenti e scambi; canali di crew riservati; nomi dei giocatori intatti in inglese |
 | 0.62.3 | 29 dicembre 2026 | Nervi saldi: un guasto in un punto non ferma più il mondo, un account solo non può più rallentare o riempire il server, e ogni salvataggio scrive tutto il mondo insieme |

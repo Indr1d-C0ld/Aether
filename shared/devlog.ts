@@ -9,7 +9,7 @@ export const DEVLOG: DevEntry[] = [
   {
     v: "0.62.6",
     date: "2026-12-30",
-    title: "Passo svelto",
+    title: "Mano leggera",
     tags: ["correzioni"],
     items: [
       "Il deck è molto più leggero: la scheda Carriera teneva occupato il telefono anche da ferma, adesso quasi per niente. Vanno più svelte anche le altre pagine, soprattutto mentre sei dentro un sistema.",
@@ -20,7 +20,7 @@ export const DEVLOG: DevEntry[] = [
       "Il gioco non lascia più sul dispositivo i file delle versioni vecchie.",
     ],
     en: {
-      title: "Quick step",
+      title: "Light touch",
       items: [
         "The deck is much lighter: the Career tab kept your phone busy even when idle, and now it barely does. The other pages are quicker too, especially while you're inside a system.",
         "BBS: the terminal keys always respond. Before, if you pressed slowly, about one tap in four was lost. The same goes for the cards on the agency's board.",
