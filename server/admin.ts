@@ -305,6 +305,7 @@ export function installAdmin(game: Game, net: NetHooks) {
           game.touch("listing", l.id);
         }
       }
+      for (const f of game.onRemove) f(a);
       const gw = game.gatewayId(a);
       game.nodes.delete(gw);
       game.touch("node", gw);

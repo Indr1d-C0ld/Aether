@@ -2183,6 +2183,7 @@
   "accesso abusivo, colto in flagrante": "unauthorized access, caught red-handed",
   "accesso admin": "admin access",
   "Accesso admin immediato, senza password. Lascia comunque la riga di login.": "Instant admin access, no password. Still leaves the login line.",
+  "Accesso chiuso da un altro dispositivo: rientra con handle e chiave.": "Access closed from another device: log back in with handle and passkey.",
   "Accesso in sola lettura.": "Read-only access.",
   "Accesso remoto": "Remote access",
   "Accesso remoto: finché vive, in quel sistema rientri da operatore senza password, come con un badge.": "Remote access: as long as it lives, you get back into that system as an operator with no password, like with a badge.",
@@ -2285,6 +2286,7 @@
   "Adesso sai dove stasera non conviene passare.": "Now you know where not to go tonight.",
   "Adesso sai quando c'è meno gente: una guardia in meno, la prossima volta.": "Now you know when it's quieter: one guard fewer, next time.",
   "Adesso si capisce di chi parlano.": "Now it's clear who they're talking about.",
+  "adesso si entra solo da qui": "now only this device is logged in",
   "Adesso si legge": "Now it reads",
   "adesso si sente solo il disco": "now all you hear is the disk",
   "Adesso si vede. Era una cosa semplice, come quasi tutte.": "Now you can see it. It was a simple thing, like nearly all of them.",
@@ -2987,6 +2989,7 @@
   "aperto": "open",
   "aperto a mano": "opened by hand",
   "aperto al pubblico": "open to the public",
+  "aperto solo qui": "open only here",
   "aperto una volta": "opened once",
   "aperto, ma sono in pausa pranzo": "open, but they're on lunch break",
   "Apertura con gli sconti: la sera la cassa è piena.": "Opening with discounts: by evening the till is full.",
@@ -4359,6 +4362,7 @@
   "Cambia impronta: le firme pubblicate non la riconoscono più": "Changes the fingerprint: published signatures no longer recognize it",
   "Cambia insegna": "Change sign",
   "Cambia la catena": "Change the chain",
+  "Cambia la chiave": "Change passkey",
   "Cambia la musica d'attesa": "Change the hold music",
   "Cambia motto": "Change motto",
   "Cambia nome": "Change its name",
@@ -5253,6 +5257,7 @@
   "Chi l'ha trovato dopo di te ha letto solo l'oroscopo.": "Whoever found it after you only got to read the horoscope.",
   "Chi la conosce": "Who knows this name",
   "Chi la dura la vince in aula": "Persistence Pays in Court",
+  "Chi la guidava non c'è più, e sei nella crew da più tempo: inviti, cassa e motto adesso spettano a te.": "Whoever led it is gone, and you've been in the crew the longest: invitations, treasury and motto are now up to you.",
   "Chi la tiene, e dove la dimentica.": "Who keeps it, and where they forget it.",
   "Chi la troverà dopo di te riderà da solo in una stanza.": "Whoever finds it after you will laugh alone in a room.",
   "Chi lavora lì ha controllato il certificato, ha alzato la testa, e ha guardato proprio dalla tua parte.": "Someone who works there checked the certificate, looked up, and stared straight in your direction.",
@@ -5476,9 +5481,11 @@
   "Chiamo da un 2400 preso usato, ci metto un quarto d'ora a leggere la bacheca. Ma ci sono. Cellula rossa, da tre settimane. Ancora nessun arresto, toccando ferro.": "Calling from a secondhand 2400, takes me a quarter of an hour to read the board. But I'm here. Red cell, three weeks now. No arrests yet, knock on wood.",
   "Chiave": "Passkey",
   "Chiave a molla": "Wind-up key",
+  "chiave cambiata: gli altri dispositivi devono rientrare": "passkey changed: other devices have to log in again",
   "Chiave clonata. Chiave clonata. Chiave clonata. Tu hai premuto una volta.": "Key cloned. Key cloned. Key cloned. You pressed once.",
   "Chiave d'auto": "Car key",
   "Chiave di": "Key of",
+  "Chiave di adesso": "Current passkey",
   "Chiave di centrale": "Exchange Key",
   "Chiave di riserva": "Spare Key",
   "Chiave già girata": "Key Already Turned",
@@ -5493,6 +5500,7 @@
   "Chiave inglese di molte parole": "Wrench of many words",
   "Chiave inglese in ascolto": "Wrench listening in",
   "Chiave inglese, e basta": "Wrench, and nothing else",
+  "Chiave nuova": "New passkey",
   "Chiave pubblica": "Public Key",
   "Chiave ruotata": "Key rotated",
   "Chiave scheletro": "Skeleton Key",
@@ -5613,6 +5621,7 @@
   "Chiudi bene tutte le pratiche di una giornata.": "Close all of a day's odd jobs well.",
   "Chiudi bene una telefonata con il sospetto alle stelle.": "End one call well with suspicion sky-high.",
   "Chiudi bene una telefonata con la tua voce.": "End one call well in your own voice.",
+  "Chiudi gli altri dispositivi": "Close other devices",
   "Chiudi gli occhi per un minuto esatto. Lo sai contare.": "You close your eyes for exactly one minute. You know how to count it.",
   "Chiudi il BBS": "Close the BBS",
   "Chiudi il catalogo": "Close the catalogue",
@@ -15084,12 +15093,14 @@
   "La chiave 219": "Key 219",
   "La chiave che apre tutto è fatta di plastica": "The Key That Opens Everything Is Made of Plastic",
   "La chiave della stanza che non c'è": "The key to the room that isn't there",
+  "la chiave di adesso non è quella": "that isn't the current passkey",
   "la chiave di questo file è stata ruotata: a mano non si riprova": "this file's key has been rotated: no retrying by hand",
   "La chiave di scorta è tornata al gancio sbagliato.": "The spare key has gone back to the wrong hook.",
   "La chiave di un pianoforte": "A piano key",
   "La chiave di un'auto": "A car key",
   "La chiave di una stanza d'albergo": "The key to a hotel room",
   "la chiave giusta è sempre a portata di mano": "the right wrench is always within reach",
+  "la chiave nuova è uguale a quella di adesso": "the new passkey is the same as the current one",
   "LA CHIAVE NUOVA GIRA AL CONTRARIO": "THE NEW KEY TURNS BACKWARDS",
   "La chiavetta del distributore": "A vending machine key",
   "La Chiocciola": "The Snail",
@@ -16097,6 +16108,7 @@
   "la tua borsa è vuota: i regali si comprano nelle botteghe": "your bag is empty: gifts are sold in the shops",
   "la tua bravura": "your skill",
   "la tua causa": "your case",
+  "La tua chiave": "Your passkey",
   "La tua città": "Your city",
   "La tua copertura": "Your front",
   "La tua crew": "Your crew",
@@ -16504,6 +16516,7 @@
   "Le dita ti restano nere per due giorni. È compreso nel prezzo.": "Your fingers stay black for two days. It's included in the price.",
   "Le domande sono il mestiere. Le risposte, un extra.": "Questions are the job. Answers are extra.",
   "Le due auto passano lo stesso. Il pollice, però, te lo sei meritato.": "The two cars get past anyway. But you earned that thumbs-up.",
+  "Le due chiavi nuove non sono uguali.": "The two new passkeys don't match.",
   "Le due persone che ti cercavano adesso cercano il pulsante d'emergenza.": "The two people who were looking for you are now looking for the emergency button.",
   "Le due storie non stanno insieme. Hai trovato il punto dove la vita finta si scuce.": "The two stories don't hold together. You found the spot where the fake life comes apart at the seams.",
   "Le eliche giravano in un verso, e la loro ombra sul muso nell'altro.": "The propellers were turning one way, and their shadow on the nose the other.",
@@ -18753,6 +18766,7 @@
   "Nervi scoperti": "Raw nerves",
   "Nervi tesi": "On edge",
   "nessun accesso": "no access",
+  "nessun account collegato": "no linked account",
   "Nessun amplificatore": "No amplifier",
   "Nessun annuncio, per ora. Gli abitanti ne mettono di nuovi ogni poche ore.": "No listings for now. Residents post new ones every few hours.",
   "Nessun annuncio. Sii il primo a vendere.": "No listings. Be the first to sell.",
@@ -24123,6 +24137,7 @@
   "Ripetere il messaggio di martedì. Non quello: l'altro martedì.": "Repeat Tuesday's message. Not that one: the other Tuesday.",
   "ripeti": "repeat",
   "Ripeti i": "Repeat the",
+  "Ripeti la chiave nuova": "Repeat the new passkey",
   "Ripeti la tua storia allo specchio. Dal corridoio qualcuno muove le labbra insieme a te, a giudicare dal silenzio.": "You rehearse your story in the mirror. Somebody in the corridor is mouthing along with you, judging by the silence.",
   "Ripeti tutti i toni con la Blue Box durante una scansione.": "Replay all the tones with the Blue Box during a scan.",
   "ripeti, non ho capito": "say again, I didn't get that",
@@ -25754,6 +25769,7 @@
   "Sfera di specchi": "Mirrorball",
   "Sfida": "Challenge",
   "SFIDA": "CHALLENGE",
+  "Sfida annullata: posta restituita": "Duel cancelled: stake returned",
   "sfida chiusa": "challenge closed",
   "sfida la prima persona che passa": "challenges the first person who walks by",
   "Sfida un altro handle: stessa posta, un bersaglio a sorte uguale per tutti e due, dieci minuti. Chi buca per primo prende il piatto (meno il 5%).": "Challenge another handle: same stake, a random target the same for both, ten minutes. Whoever breaks in first takes the pot (minus 5%).",
@@ -29434,6 +29450,7 @@
   "un molo di carico": "a loading dock",
   "Un momento": "One moment",
   "un momento: rimetti in ordine le carte": "one moment: put the papers back in order",
+  "un momento: sto ancora controllando": "one moment: still checking",
   "Un momento…": "One moment…",
   "Un monitor spento da settimane: nessuno se n'è accorto": "A monitor that's been off for weeks: nobody noticed",
   "Un monologo in dodici colori": "A monologue in twelve colours",
@@ -32174,7 +32191,8 @@
   "Zucchero": "Sugar",
   "Zucchero e rum": "Sugar and Rum",
   "Zuppa di consonanti": "Consonant soup",
-  "Zuppa, torta, e il camion accanto che racconta dove sono i posti di blocco.": "Soup, pie, and the next truck over telling you where the roadblocks are."
+  "Zuppa, torta, e il camion accanto che racconta dove sono i posti di blocco.": "Soup, pie, and the next truck over telling you where the roadblocks are.",
+  "Se hai lasciato il gioco aperto altrove, chiudilo da qui. Se qualcuno può conoscere la tua chiave, cambiala.": "If you left the game open somewhere else, close it from here. If someone might know your passkey, change it."
  },
  "patterns": [
   [
@@ -46762,6 +46780,10 @@
    "What will the weather be tomorrow in {0}?"
   ],
   [
+   "chiave: almeno {0} caratteri",
+   "passkey: at least {0} characters"
+  ],
+  [
    "Chiedi {0} copie al ritrovo.",
    "Ask for {0} copies at the meeting point."
   ],
@@ -49762,6 +49784,10 @@
    "offer sent to {0}"
   ],
   [
+   "Ora guidi la crew {0}",
+   "You now lead the crew {0}"
+  ],
+  [
    "Ospedale Conti di {0}",
    "Conti Hospital, {0}"
   ],
@@ -50900,6 +50926,10 @@
   [
    "{0} (docente, {1})",
    "{0} (lecturer, {1})"
+  ],
+  [
+   "{0} accessi aperti",
+   "{0} open logins"
   ],
   [
    "{0} caselle libere",

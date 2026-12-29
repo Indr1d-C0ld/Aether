@@ -1,6 +1,7 @@
 // Le sessioni scadono: 30 giorni dopo l'ultimo uso il token non vale più, e ogni uso lo rinnova.
 // Il test sposta indietro nel tempo le righe della tabella dei token, aprendo lo stesso database del server.
 // Uso: scripts/test-all.sh
+import { createHash } from "node:crypto";
 import WebSocket from "ws";
 import { DatabaseSync } from "node:sqlite";
 import type { ServerMsg } from "../shared/types.ts";
@@ -27,8 +28,10 @@ function once(msg: Record<string, unknown>) {
     });
   });
 }
-const used = (token: string) => (db.prepare("select used from tokens where token = ?").get(token) as { used: number } | undefined)?.used ?? null;
-const setUsed = (token: string, at: number) => db.prepare("update tokens set used = ? where token = ?").run(at, token);
+// nel database c'è l'impronta del token, non il token
+const seal = (token: string) => `h1:${createHash("sha256").update(token).digest("hex")}`;
+const used = (token: string) => (db.prepare("select used from tokens where token = ?").get(seal(token)) as { used: number } | undefined)?.used ?? null;
+const setUsed = (token: string, at: number) => db.prepare("update tokens set used = ? where token = ?").run(at, seal(token));
 
 const handle = `sess_${Math.random().toString(36).slice(2, 6)}`;
 const reg = await once({ t: "auth", mode: "register", handle, pass: "segreto123", faction: "red" });

@@ -410,6 +410,18 @@ Si conta il tempo di processore e non quello di orologio, così un computer occu
 
 Prove: `scripts/smoke-integrity.ts` (guasti, salvataggi, conti) e `scripts/smoke-limits.ts` (un server come quello pubblico: raffiche, chi non legge, troppe finestre, la corrente che va via dopo un'iscrizione).
 
+## Account e sessioni (0.62.5)
+
+**Sessioni.** Ogni accesso ha un codice suo, casuale (192 bit), che scade 30 giorni dopo l'ultimo uso. Nel database c'è solo la sua impronta SHA-256, con il prefisso `h1:`: chi legge il file del mondo o una sua copia non ci entra. All'avvio `Store` trasforma le righe in chiaro delle versioni di prima e riscrive il file, così non ne resta traccia nelle pagine libere; chi era dentro resta dentro. Le copie del mondo fatte prima della 0.62.5 contengono ancora i codici in chiaro.
+
+**Uscire.** Il client manda `bye` con il suo codice e il server lo cancella: le altre schede dello stesso browser tornano all'ingresso. Senza linea il codice resta da parte (`aether.bye`) e parte alla riconnessione.
+
+**Chiave e dispositivi.** Azione `access`, trattata in `server/main.ts` e non in `Game.act` perché la verifica è lenta e non deve fermare il mondo: `view` conta gli accessi, `others` chiude tutti gli altri, `key` cambia la chiave. Per cambiarla serve quella di adesso, con lo stesso tetto di tentativi dell'ingresso (`loginFails` in 15 minuti) ma contato per handle. Cambiata la chiave, tutte le sessioni di prima si chiudono e chi l'ha cambiata ne riceve una nuova. Un accesso già in corso con la chiave vecchia non passa: `verify` ricontrolla alla fine.
+
+**Chi viene eliminato.** `Game.onRemove` avvisa i sistemi prima che l'agente sparisca. Oggi lo usa `social.ts`: esce dalla crew (la guida va a chi è dentro da più tempo; se non resta nessuno la crew si scioglie), le sfide si annullano con la posta restituita, offerte e inviti si tolgono. All'avvio si rimettono a posto le crew rimaste con chi non c'è più. Una connessione chiusa dal server lascia il posto subito, senza aspettare la rete.
+
+Prova: `scripts/smoke-account.ts`.
+
 ## Premi che si prendono una volta (0.62.4)
 
 **La regola.** Se quello che si paga si può buttare, richiudere, ricopiare o rifare, il ricordo del premio non può stare nella cosa: sta nell'agente. `game.once(agent, chiave, durata)` è vero la prima volta e falso finché se ne ricorda (al massimo 400 premi per handle, i più lunghi); `game.given` guarda senza segnare. Chi scrive un modulo nuovo parte da qui.
@@ -1342,7 +1354,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 29 dicembre 2026 (0.62.4).
+Aggiornato al 29 dicembre 2026 (0.62.5).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.
@@ -1351,6 +1363,6 @@ Aggiornato al 29 dicembre 2026 (0.62.4).
 5. **Stagioni ed eventi a copione**: messi da parte su richiesta (17 novembre). Al loro posto ci sono eventi che nascono da soglie: guerre commerciali, stato d'emergenza, scandali, retate, aiuto da fuori, allerte virali (0.12-0.21).
 6. ~~Mini-giochi opzionali~~ (fatti: griglia del firewall 0.5, rotori del Decrypter 0.6, toni della Blue Box 0.7, oscilloscopio delle barriere biometriche 0.8).
 7. ~~APK Android~~ (fatto, 0.28: Trusted Web Activity con Bubblewrap, `android/`; APK allegato alle release su GitHub, `assetlinks.json` servito da `aether.conf`; dal 16/12/2026 il file del dominio lo tiene la landing, con le voci di tutte le app).
-8. **Sicurezza di rete**: ~~HTTPS/WSS dietro un proxy~~ (Apache su Balthasar), ~~limite di frequenza~~ (30 messaggi al secondo per connessione, tetti su accessi sbagliati e iscrizioni). ~~Scadenza dei token~~ (0.21.1: 30 giorni dall'ultimo uso, rinnovata a ogni accesso, `AETHER_SESSION_DAYS`; le sessioni scadute si cancellano a ogni nuovo accesso e all'avvio).
+8. **Sicurezza di rete**: ~~HTTPS/WSS dietro un proxy~~ (Apache su Balthasar), ~~limite di frequenza~~ (30 messaggi al secondo per connessione, tetti su accessi sbagliati e iscrizioni). ~~Scadenza dei token~~ (0.21.1: 30 giorni dall'ultimo uso, rinnovata a ogni accesso, `AETHER_SESSION_DAYS`; le sessioni scadute si cancellano a ogni nuovo accesso e all'avvio). ~~Uscita vera, cambio della chiave, codici non leggibili sul disco~~ (0.62.5). Restano i limiti per indirizzo con IPv6.
 9. **Proposta sandbox** del 25 novembre: completa (0.12-0.21). Seconda proposta del 26 novembre (imprevisti, effetto domino, nemesi e favori, territori, bottino con un contenuto, operazioni lunghe): completa (0.22-0.27).
 10. ~~Inglese~~ (fatto, 0.29: interfaccia, regole, traguardi e testi del server, con lo stesso catalogo; resta in italiano l'IRC). Vedi «Due lingue nello stesso mondo».

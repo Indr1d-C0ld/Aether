@@ -419,11 +419,14 @@ export type IrcEvent =
 export type ClientMsg =
   | { t: "hello"; token: string; lang?: "it" | "en"; delta?: boolean }
   | { t: "auth"; mode: "login" | "register"; handle: string; pass: string; faction?: Faction; lang?: "it" | "en"; delta?: boolean }
+  // chi esce: la sessione si chiude anche sul server
+  | { t: "bye"; token: string }
   | { t: "do"; id: number; a: string; p?: Record<string, unknown> };
 
 export type ServerMsg =
   | { t: "auth_ok"; token: string }
   | { t: "auth_err"; error: string }
+  | { t: "bye" }
   // `nodes` arriva a intervalli: quando è null il client tiene l'elenco che ha già
   | { t: "state"; s: Omit<GameState, "nodes"> & { nodes: NodeView[] | null } }
   // solo ciò che è cambiato dall'ultimo invio, per chi l'ha chiesto con `delta`: le voci dello stato in `s`, quelle

@@ -15,19 +15,21 @@ export type Snapshot = {
 };
 
 const TOKEN_KEY = "aether.token";
+/** Una sessione da chiudere: se si esce senza linea, si dice al server appena torna. */
+const BYE_KEY = "aether.bye";
 type Res = Extract<ServerMsg, { t: "res" }>;
 
-function readToken() {
+function readToken(key = TOKEN_KEY) {
   try {
-    return localStorage.getItem(TOKEN_KEY);
+    return localStorage.getItem(key);
   } catch {
     return null;
   }
 }
-function writeToken(token: string | null) {
+function writeToken(token: string | null, key = TOKEN_KEY) {
   try {
-    if (token) localStorage.setItem(TOKEN_KEY, token);
-    else localStorage.removeItem(TOKEN_KEY);
+    if (token) localStorage.setItem(key, token);
+    else localStorage.removeItem(key);
   } catch {
     /* modalità privata: si rientra a ogni visita */
   }
@@ -42,6 +44,8 @@ class Net {
   private retry = 0;
   /** Il server sa chi siamo su questa connessione: solo da qui in poi i comandi hanno senso. */
   private bound = false;
+  /** La sessione di questa scheda: un'altra scheda può averne salvata una più nuova. */
+  private token: string | null = null;
   snap: Snapshot = { status: "connecting", authed: false, authError: null, state: null, receivedAt: 0, toasts: [] };
 
   constructor() {
@@ -67,7 +71,9 @@ class Net {
     this.set({ status: "connecting" });
     ws.onopen = () => {
       this.retry = 0;
-      const token = readToken();
+      const gone = readToken(BYE_KEY);
+      if (gone) this.send({ t: "bye", token: gone });
+      const token = (this.token = readToken());
       // la linea c'è, ma quello che si vede è di prima: si torna «online» quando arriva lo stato nuovo
       if (token) this.send({ t: "hello", token, lang, delta: true });
       else this.set({ status: "online" });
@@ -76,16 +82,21 @@ class Net {
       const msg = JSON.parse(String(ev.data)) as ServerMsg;
       switch (msg.t) {
         case "auth_ok":
-          writeToken(msg.token);
+          writeToken((this.token = msg.token));
           this.bound = true;
           this.set({ authed: true, authError: null });
           // la rete IRC si aggancia a ogni (ri)collegamento
           void this.do("ircSync", {}, true);
           break;
         case "auth_err":
-          if (msg.error === "sessione scaduta") writeToken(null);
+          this.bound = false;
+          // nel frattempo un'altra scheda può essere rientrata: la sua sessione non si tocca
+          if (msg.error === "sessione scaduta" && readToken() === this.token) writeToken(null);
           // una sessione scaduta (o un token di prima) non è un errore: si torna a chiedere handle e chiave
           this.set({ status: "online", authed: false, authError: msg.error === "sessione scaduta" ? "La sessione è scaduta: rientra con handle e chiave." : msg.error });
+          break;
+        case "bye":
+          writeToken(null, BYE_KEY);
           break;
         case "state":
           // l'elenco dei nodi arriva a intervalli: quando manca si tiene l'ultimo ricevuto
@@ -151,10 +162,21 @@ class Net {
   }
 
   logout() {
-    writeToken(null);
+    // la sessione si chiude anche sul server: chi avesse copiato il codice non entra più
+    if (this.token) writeToken(this.token, BYE_KEY), this.send({ t: "bye", token: this.token });
+    if (readToken() === this.token) writeToken(null);
+    this.token = null;
     this.set({ authed: false, state: null });
     ircStore.reset();
     this.ws?.close();
+  }
+
+  /** La chiave e i dispositivi (server/main.ts). Con la chiave cambia anche la sessione: questa scheda tiene la nuova. */
+  async access(p: { cmd: "view" | "others" } | { cmd: "key"; old: string; pass: string }) {
+    const r = await this.do("access", p, p.cmd === "view");
+    const d = r.data as { token?: string; devices?: number } | undefined;
+    if (d?.token) writeToken((this.token = d.token));
+    return { ok: r.ok, devices: d?.devices ?? null };
   }
 
   /** quiet: niente toast per l'esito (la chat risponde nelle sue finestre). */

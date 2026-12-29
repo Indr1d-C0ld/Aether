@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.62.4](https://img.shields.io/badge/versione-0.62.4-39ff88)
+![Versione 0.62.5](https://img.shields.io/badge/versione-0.62.5-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -1276,6 +1276,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.62.5 | 29 dicembre 2026 | Chiavi di casa: la chiave si cambia dal gioco, «Esci» chiude la sessione anche sul server, gli altri dispositivi si chiudono con un tocco, e una crew non resta più senza guida |
 | 0.62.4 | 29 dicembre 2026 | Una volta sola: file, nastri, immagini, fascicoli e riscatti pagano una volta; contratti che chiedono il lavoro; un tetto unico per pagamenti e scambi; canali di crew riservati; nomi dei giocatori intatti in inglese |
 | 0.62.3 | 29 dicembre 2026 | Nervi saldi: un guasto in un punto non ferma più il mondo, un account solo non può più rallentare o riempire il server, e ogni salvataggio scrive tutto il mondo insieme |
 | 0.62.2 | 27 dicembre 2026 | Passo svelto: con 100 giocatori insieme la risposta tipica scende da circa 0,4 s a 0,05 s; `scripts/load.ts` misura il server sotto carico |
@@ -1391,7 +1392,8 @@ node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Di
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-limits.ts 9100   # accende da sé un server come quello pubblico e gli dà addosso: raffiche, chi non legge, troppe finestre
 node scripts/smoke-once.ts           # premi che si prendono una volta sola, tetto agli scambi, canali di ReticoloNet, nomi in inglese (si avvia da solo)
-scripts/test-all.sh                 # tutti gli 86 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+node scripts/smoke-account.ts 7077   # uscita, cambio della chiave, sessioni sul disco, crew rimaste senza guida (serve un server acceso con AETHER_DEV=1, e lo stesso AETHER_DB)
+scripts/test-all.sh                 # tutti gli 87 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/load.ts 25,50,100      # quanto regge il server con tanti giocatori finti insieme: attese, tempi di risposta, traffico, memoria
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/collaudo.ts 14 1 2 3    # il collaudo del mondo: due settimane simulate per tre semi, con tutte le pagine aperte a ogni ora, in due lingue
@@ -1574,7 +1576,7 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `server/worldgen.ts` | Generatore del mondo: circa 550 nodi di 14 tipi su 73 città, datori di lavoro e PC di casa dei cittadini |
 | `server/people.ts` | I 100 cittadini (generati da un seme fisso) che popolano anagrafe, casellario, atenei e banche |
 | `shared/depth.ts` | Rarità, exploit e chip, fama, etica, capi d'accusa e mandati, imprese |
-| `server/db.ts` | Persistenza SQLite (documenti JSON) e account (scrypt + token) |
+| `server/db.ts` | Persistenza SQLite (documenti JSON) e account (chiavi con scrypt, sessioni salvate come impronta) |
 | `server/main.ts` | HTTP statico + WebSocket, tick a 4 Hz |
 | `client/src/pixel.ts` | Pixel art procedurale: mappa 320×180, glifi, rimbalzi, skyline |
 | `client/src/views/` | Accesso, deck, mappa, console d'intrusione, bacheca, mercato, ecc. |

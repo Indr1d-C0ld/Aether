@@ -7,6 +7,31 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.62.5",
+    date: "2026-12-29",
+    title: "Chiavi di casa",
+    tags: ["novità", "correzioni"],
+    items: [
+      "La chiave si può cambiare: il riquadro «La tua chiave» è nella scheda Feed, sotto le notizie. Serve quella di adesso, e gli altri dispositivi devono rientrare con la nuova.",
+      "Nello stesso riquadro vedi quanti accessi hai aperti, e puoi chiudere tutti gli altri con un tocco.",
+      "«Esci» adesso chiude la sessione anche sul server. Se in quel momento manca la linea, lo fa appena torna.",
+      "Chi era già dentro non deve rifare niente.",
+      "Crew: se l'account di chi la guida non c'è più, la guida passa a chi è nella crew da più tempo, con cassa e inviti. Vale anche per le crew rimaste bloccate prima.",
+      "Se l'account di chi hai sfidato viene eliminato, la posta ti torna subito.",
+    ],
+    en: {
+      title: "House keys",
+      items: [
+        "You can change your passkey: the “Your passkey” panel is in the Feed tab, below the news. You need the current one, and your other devices have to log back in with the new one.",
+        "The same panel shows how many logins you have open, and lets you close all the others with one tap.",
+        "“Log out” now closes the session on the server too. If the line is down at that moment, it happens as soon as it's back.",
+        "If you were already logged in, there's nothing you need to do.",
+        "Crews: if the account of whoever leads a crew is gone, the lead passes to the person who has been in it the longest, along with treasury and invitations. This also goes for crews that got stuck earlier.",
+        "If the account of someone you're duelling is deleted, your stake comes back right away.",
+      ],
+    },
+  },
+  {
     v: "0.62.4",
     date: "2026-12-29",
     title: "Una volta sola",

@@ -40,6 +40,14 @@ export function installSocial(game: Game) {
   game.crewOf = (a) => crewOfAgent(a)?.tag ?? null;
 
   // ---------------------------------------------------------------- crew
+  /** La guida passa a chi è nella crew da più tempo, che lo trova anche nella posta. */
+  function handOver(c: Crew) {
+    c.leader = c.members[0]!;
+    const nl = game.agents.get(c.leader);
+    if (!nl) return;
+    say(nl.id, `Ora guidi la crew [${c.tag}]`, "ok");
+    game.mail(nl, `CREW ${c.tag}`, `Ora guidi la crew ${c.name}`, "Chi la guidava non c'è più, e sei nella crew da più tempo: inviti, cassa e motto adesso spettano a te.");
+  }
   const crew = {
     create(a: AgentDoc, tagRaw: string, nameRaw: string): R {
       const tag = tagRaw.trim().toUpperCase();
@@ -101,9 +109,7 @@ export function installSocial(game: Game) {
         game.feed(`La crew [${c.tag}] ${c.name} si è sciolta.`, c.faction);
         game.touch("agent", a.id);
       } else if (c.leader === a.id) {
-        c.leader = c.members[0]!;
-        const nl = game.agents.get(c.leader);
-        if (nl) say(nl.id, `Ora guidi la crew [${c.tag}]`, "ok");
+        handOver(c);
       }
       save();
       ping(a.id, ...c.members);
@@ -298,6 +304,24 @@ export function installSocial(game: Game) {
     if (a) (a.credits += d.stake), game.touch("agent", a.id), say(a.id, `Sfida ${why}: posta restituita`, "info");
     if (b && d.state === "live") (b.credits += d.stake), game.touch("agent", b.id), say(b.id, `Sfida ${why}: posta restituita`, "info");
     ping(d.a, d.b);
+  }
+  /** Un account eliminato: esce dalla crew, le sue sfide si annullano e le sue offerte si ritirano. */
+  game.onRemove.push((a) => {
+    for (const d of [...duels.values()]) if (d.a === a.id || d.b === a.id) refund(d, "annullata");
+    for (const t of [...trades.values()]) if (t.from === a.id || t.to === a.id) (trades.delete(t.id), ping(t.from, t.to));
+    crew.leave(a);
+    for (const c of Object.values(crews())) c.invites = c.invites.filter((x) => x !== a.id);
+    save();
+  });
+  // le crew rimaste con chi non c'è più (gli account eliminati prima della 0.62.5): via i posti vuoti, e la guida a chi resta
+  for (const c of Object.values(crews())) {
+    const here = (id: string) => game.agents.has(id);
+    if (c.members.every(here) && c.invites.every(here) && c.members.includes(c.leader)) continue;
+    c.members = c.members.filter(here);
+    c.invites = c.invites.filter(here);
+    if (!c.members.length) delete crews()[c.tag];
+    else if (!c.members.includes(c.leader)) handOver(c);
+    save();
   }
   // quelle rimaste aperte quando il server si è spento: ognuno riprende la sua posta
   for (const d of game.meta.duels ?? []) refund(d, "interrotta da un riavvio");

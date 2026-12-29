@@ -189,6 +189,8 @@ const DEV = process.env.AETHER_DEV === "1";
 const LIMITS = !DEV || process.env.AETHER_LIMITS === "1";
 // i limiti si regolano dal pannello dell'amministratore
 const badLogins = new Limiter(() => (DEV ? 1e6 : game.num("loginFails")), 15 * 60_000);
+// la chiave di adesso, chiesta per cambiarla: chi trova una finestra aperta non può provarle tutte
+const keyTries = new Limiter(() => game.num("loginFails"), 15 * 60_000);
 const oopsAll = new Limiter(() => 30, 60 * 60_000);
 const signups = new Limiter(() => (DEV ? 1e6 : game.num("signupsPerHour")), 60 * 60_000);
 
@@ -199,6 +201,8 @@ type Conn = {
   since: number;
   msgs: number;
   agentId: string | null;
+  token: string | null; // la sessione con cui è entrata
+  leave: () => void; // lascia il posto subito, senza aspettare che la linea si chiuda
   alive: boolean; // ha risposto all'ultimo ping
   delta: boolean; // vuole solo le differenze
   sent: Map<string, string> | null; // l'ultimo stato mandato, voce per voce (null: ancora niente)
@@ -231,6 +235,7 @@ function ipBanned(ip: string) {
 }
 
 function closeConn(c: Conn, reason: string) {
+  c.leave();
   send(c.ws, { t: "toast", text: reason, tone: "bad" });
   send(c.ws, { t: "auth_err", error: reason });
   setTimeout(() => c.ws.close(4001, "chiuso"), 150);
@@ -309,7 +314,7 @@ installAdmin(game, {
   };
 }
 setInterval(() => {
-  for (const l of [badLogins, signups]) for (const k of [...l.hits.keys()]) l.recent(k);
+  for (const l of [badLogins, signups, keyTries]) for (const k of [...l.hits.keys()]) l.recent(k);
   pushes.sweep();
   work.sweep();
 }, 10 * 60_000).unref();
@@ -317,7 +322,7 @@ setInterval(() => {
 wss.on("connection", (ws, req) => {
   let agentId: string | null = null;
   const ip = clientIp(req);
-  const conn: Conn = { ws, ip, since: Date.now(), msgs: 0, agentId: null, alive: true, delta: false, sent: null, sentNodes: new Map() };
+  const conn: Conn = { ws, ip, since: Date.now(), msgs: 0, agentId: null, token: null, leave: () => undefined, alive: true, delta: false, sent: null, sentNodes: new Map() };
   ws.on("pong", () => (conn.alive = true));
   ws.on("error", () => ws.terminate());
   if (ipBanned(ip)) {
@@ -350,7 +355,9 @@ wss.on("connection", (ws, req) => {
     }
     agentId = null;
     conn.agentId = null;
+    conn.token = null;
   };
+  conn.leave = unbind;
 
   const bind = (id: string, lang?: unknown, delta?: unknown) => {
     // chi rientra con un altro handle dalla stessa connessione lascia quello di prima
@@ -383,11 +390,48 @@ wss.on("connection", (ws, req) => {
   const enter = (id: string, token: string, m: { lang?: unknown; delta?: unknown }) =>
     billed(id, ip, () => {
       bind(id, m.lang, m.delta);
+      conn.token = token;
       send(ws, { t: "auth_ok", token });
       pushAfter(id, ip);
     });
 
   let oops = 0; // pagine rotte raccontate da questa connessione
+  /** La chiave e i dispositivi: li cambia solo chi conosce la chiave di adesso (la verifica è lenta, e non blocca il mondo). */
+  const access = async (id: string, p: Record<string, unknown>): Promise<{ ok: boolean; error?: string; note?: string; data?: unknown }> => {
+    const me = game.agents.get(id);
+    if (!me) return { ok: false, error: "non autenticato" };
+    const others = (all: boolean) => conns.forEach((c) => c !== conn && c.agentId === id && (all || c.token !== conn.token) && closeConn(c, "Accesso chiuso da un altro dispositivo: rientra con handle e chiave."));
+    if (p.cmd === "view") return { ok: true, data: { devices: store.tokenCount(id) } };
+    if (p.cmd === "others") {
+      store.revokeTokens(id, conn.token ?? undefined);
+      others(false); // le schede dello stesso browser hanno la stessa sessione, e restano
+      return { ok: true, note: "adesso si entra solo da qui", data: { devices: store.tokenCount(id) } };
+    }
+    if (p.cmd !== "key") return { ok: false, error: "comando sconosciuto" };
+    const least = me.staff ? 8 : 6;
+    const old = typeof p.old === "string" ? p.old.slice(0, 200) : "", pass = typeof p.pass === "string" ? p.pass.slice(0, 200) : "";
+    if (pass.length < least) return { ok: false, error: `chiave: almeno ${least} caratteri` };
+    if (pass === old) return { ok: false, error: "la chiave nuova è uguale a quella di adesso" };
+    if (authing) return { ok: false, error: "un momento: sto ancora controllando" };
+    if (keyTries.blocked(id)) return { ok: false, error: `troppi tentativi sbagliati: riprova fra ${keyTries.wait(id)} min` };
+    keyTries.add(id);
+    work.auth(ip);
+    authing = true;
+    try {
+      if ((await store.verify(me.handle, old)) !== id) return { ok: false, error: "la chiave di adesso non è quella" };
+      keyTries.forgive(id);
+      const hashed = await hashPass(pass);
+      // intanto la finestra può essersi chiusa: senza nessuno che riceva la risposta non si cambia niente
+      if (ws.readyState !== ws.OPEN || agentId !== id) return { ok: false, error: "non autenticato" };
+      if (!store.setPasswordHashed(id, hashed)) return { ok: false, error: "nessun account collegato" };
+    } finally {
+      authing = false;
+    }
+    others(true);
+    conn.token = store.issueToken(id);
+    return { ok: true, note: "chiave cambiata: gli altri dispositivi devono rientrare", data: { token: conn.token, devices: 1 } };
+  };
+
   let authing = false; // un accesso alla volta: la verifica della chiave non blocca il server
   ws.on("message", (raw) => {
     const now = Date.now();
@@ -418,6 +462,20 @@ wss.on("connection", (ws, req) => {
       const why = refused(id);
       if (why) return send(ws, { t: "auth_err", error: why });
       return enter(id, msg.token, msg);
+    }
+    if (msg.t === "bye") {
+      if (tired(null, ip)) return ws.close(1013, "troppe richieste");
+      if (typeof msg.token === "string" && msg.token) {
+        const token = msg.token;
+        store.revokeToken(token);
+        for (const c of conns) {
+          if (c.token !== token) continue;
+          c.leave();
+          // le altre schede dello stesso browser tornano all'ingresso
+          if (c !== conn) send(c.ws, { t: "auth_err", error: "sessione scaduta" });
+        }
+      }
+      return send(ws, { t: "bye" });
     }
     if (msg.t === "auth") {
       if (authing) return;
@@ -491,6 +549,7 @@ wss.on("connection", (ws, req) => {
       if (tired(agentId, ip)) return send(ws, { t: "res", id: msg.id, ok: false, error: "troppe richieste tutte insieme: aspetta qualche secondo" });
       const id = agentId;
       const { a, p } = msg;
+      if (a === "access") return send(ws, { t: "res", id: msg.id, ...(await access(id, p && typeof p === "object" ? p : {})) });
       billed(id, ip, () => {
         const r = game.act(id, a, p ?? {});
         send(ws, { t: "res", id: msg.id, ...r });

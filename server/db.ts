@@ -2,7 +2,7 @@
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
-import { randomBytes, scrypt, scryptSync, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, scrypt, scryptSync, timingSafeEqual } from "node:crypto";
 import { promisify } from "node:util";
 
 const scryptAsync = promisify(scrypt) as (pass: string, salt: string, len: number) => Promise<Buffer>;
@@ -15,6 +15,13 @@ export async function hashPass(pass: string): Promise<PassHash> {
 
 /** Una sessione scade dopo tanto tempo senza usarla (variabile AETHER_SESSION_DAYS, predefinita 30 giorni). */
 export const TOKEN_TTL_MS = Math.max(1, Number(process.env.AETHER_SESSION_DAYS) || 30) * 86400_000;
+
+/**
+ * Una sessione si salva come impronta: chi legge il file del mondo (o una sua copia) non ci entra. Il codice è di 192 bit a
+ * caso, quindi basta un'impronta veloce. Il prefisso distingue le righe già a posto da quelle in chiaro, di prima della 0.62.5.
+ */
+const MARK = "h1:";
+const seal = (token: string) => MARK + createHash("sha256").update(token).digest("hex");
 
 /** Un documento da scrivere (o da togliere, se `data` è nullo). */
 type Doc = { kind: string; id: string; data: string | null };
@@ -36,6 +43,28 @@ export class Store {
     const cols = this.db.prepare("pragma table_info(tokens)").all() as { name: string }[];
     if (!cols.some((c) => c.name === "used")) this.db.exec("alter table tokens add column used integer");
     this.purgeTokens();
+    this.sealTokens();
+  }
+
+  /** I codici salvati in chiaro diventano impronte: chi era dentro resta dentro, e nel file non ne resta traccia. */
+  private sealTokens() {
+    const open = this.db.prepare("select token from tokens where token not like ?").all(`${MARK}%`) as { token: string }[];
+    if (!open.length) return;
+    const put = this.db.prepare("update tokens set token = ? where token = ?");
+    this.db.exec("begin immediate");
+    try {
+      for (const { token } of open) put.run(seal(token), token);
+      this.db.exec("commit");
+    } catch (err) {
+      try { this.db.exec("rollback"); } catch { /* niente da annullare */ }
+      throw err;
+    }
+    // le righe vecchie resterebbero leggibili nelle pagine libere e nel registro: si riscrive il file. Se non riesce si gioca lo stesso
+    try {
+      this.db.exec("vacuum; pragma wal_checkpoint(truncate)");
+    } catch (err) {
+      console.warn("AETHER · il file del mondo non si è potuto ricompattare:", err instanceof Error ? err.message : err);
+    }
   }
 
   /** Scritture preparate ma non ancora su disco: se la scrittura fallisce restano qui, e si riprova al giro dopo. */
@@ -141,13 +170,19 @@ export class Store {
     if (!row) return null;
     const got = await scryptAsync(pass, row.salt, 32);
     const want = Buffer.from(row.hash, "hex");
+    // la chiave può essere cambiata mentre si controllava quella vecchia
+    const still = this.db.prepare("select hash from accounts where handle_key = ?").get(handle.toLowerCase()) as { hash: string } | undefined;
+    if (still?.hash !== row.hash) return null;
     return got.length === want.length && timingSafeEqual(got, want) ? row.agent_id : null;
   }
 
   /** Nuova chiave per un account esistente (chi la cambia, chiude anche le sessioni aperte). */
   setPassword(agentId: string, pass: string) {
     const salt = randomBytes(16).toString("hex");
-    const hash = scryptSync(pass, salt, 32).toString("hex");
+    return this.setPasswordHashed(agentId, { salt, hash: scryptSync(pass, salt, 32).toString("hex") });
+  }
+
+  setPasswordHashed(agentId: string, { salt, hash }: PassHash) {
     const r = this.db.prepare("update accounts set salt = ?, hash = ? where agent_id = ?").run(salt, hash, agentId);
     this.revokeTokens(agentId);
     return Number(r.changes) > 0;
@@ -167,8 +202,19 @@ export class Store {
     this.revokeTokens(agentId);
   }
 
-  revokeTokens(agentId: string) {
-    this.db.prepare("delete from tokens where agent_id = ?").run(agentId);
+  /** Chiude le sessioni di un account: tutte, o tutte tranne una. */
+  revokeTokens(agentId: string, keep?: string) {
+    this.db.prepare("delete from tokens where agent_id = ? and token <> ?").run(agentId, keep ? seal(keep) : "");
+  }
+
+  /** Chi esce: la sua sessione non vale più. */
+  revokeToken(token: string) {
+    this.db.prepare("delete from tokens where token = ?").run(seal(token));
+  }
+
+  /** Da quanti posti si può rientrare senza chiave. */
+  tokenCount(agentId: string) {
+    return (this.db.prepare("select count(*) as n from tokens where agent_id = ?").get(agentId) as { n: number }).n;
   }
 
   /** Copia coerente del database (VACUUM INTO): per le copie a mano dal pannello. */
@@ -179,21 +225,22 @@ export class Store {
   issueToken(agentId: string) {
     const token = randomBytes(24).toString("base64url");
     const t = Date.now();
-    this.db.prepare("insert into tokens (token, agent_id, created, used) values (?, ?, ?, ?)").run(token, agentId, t, t);
+    this.db.prepare("insert into tokens (token, agent_id, created, used) values (?, ?, ?, ?)").run(seal(token), agentId, t, t);
     this.purgeTokens();
     return token;
   }
 
   /** L'agente di una sessione, se non è scaduta. Ogni uso la rinnova (al più una scrittura l'ora). */
   agentForToken(token: string): string | null {
-    const row = this.db.prepare("select agent_id, coalesce(used, created) as used from tokens where token = ?").get(token) as { agent_id: string; used: number } | undefined;
+    const key = seal(token);
+    const row = this.db.prepare("select agent_id, coalesce(used, created) as used from tokens where token = ?").get(key) as { agent_id: string; used: number } | undefined;
     if (!row) return null;
     const t = Date.now();
     if (t - row.used > TOKEN_TTL_MS) {
-      this.db.prepare("delete from tokens where token = ?").run(token);
+      this.db.prepare("delete from tokens where token = ?").run(key);
       return null;
     }
-    if (t - row.used > 3600_000) this.db.prepare("update tokens set used = ? where token = ?").run(t, token);
+    if (t - row.used > 3600_000) this.db.prepare("update tokens set used = ? where token = ?").run(t, key);
     return row.agent_id;
   }
 

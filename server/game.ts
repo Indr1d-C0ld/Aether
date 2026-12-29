@@ -3806,6 +3806,8 @@ export class Game {
   skyPulse: ((agent: Agent) => import("../shared/sky.ts").SkyPulse) | null = null;
   ledgerPulse: ((agent: Agent) => import("../shared/ledger.ts").LedgerPulse) | null = null;
   onPulse: (() => void)[] = [];
+  /** Un account sta per essere eliminato: chi lo aveva fra i suoi lo lascia andare. */
+  onRemove: ((a: AgentDoc) => void)[] = [];
   /** Un pezzo del mondo che si rompe non deve fermare gli altri: il server lo scrive nel registro, le prove invece si fermano. */
   onFault: (where: string, err: unknown) => void = (_where, err) => {
     throw err;
