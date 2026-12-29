@@ -441,7 +441,7 @@ Prova: `scripts/smoke-account.ts`.
 
 **ReticoloNet.** Il canale di una crew appartiene alla crew: se qualcuno aveva aperto prima un canale con quel nome, si chiude e se ne apre uno nuovo. Le sigle uguali a un canale di tutti sono riservate; le crew nate prima del divieto usano `#sigla-crew`. Un canale aperto da un giocatore vive finché non ne escono tutti, non si salva, e resta di chi l'ha aperto anche quando ricarica la pagina. Limiti: chi è già in 12 canali non ne apre di nuovi, se ne seguono al massimo 24, 400 canali in tutto, 100 nick ignorati, 500 caratteri a messaggio.
 
-**Nomi.** In inglese un nome non si traduce, nemmeno se è una parola italiana. Da solo si scrive con `<Handle>` o con `{...RAW}`; dentro le frasi del server lo riconosce `knowNames`, che si riempie con la classifica e la chat e vale solo per le parti variabili: un giocatore che si chiama «Banca» non tocca il resto dell'interfaccia.
+**Nomi.** In inglese un nome non si traduce, nemmeno se è una parola italiana. Da solo si scrive con `<Handle>` o con `{...RAW}` (dalla 0.62.5 anche nome e motto delle crew); dentro le frasi del server lo riconosce `knowNames`, che si riempie con la classifica e la chat e vale solo per le parti variabili: un giocatore che si chiama «Banca» non tocca il resto dell'interfaccia.
 
 Prova: `scripts/smoke-once.ts`, un controllo per ogni punto, con un orologio suo.
 

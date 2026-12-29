@@ -18,6 +18,7 @@ export const DEVLOG: DevEntry[] = [
       "Chi era già dentro non deve rifare niente.",
       "Crew: se l'account di chi la guida non c'è più, la guida passa a chi è nella crew da più tempo, con cassa e inviti. Vale anche per le crew rimaste bloccate prima.",
       "Se l'account di chi hai sfidato viene eliminato, la posta ti torna subito.",
+      "In inglese il nome e il motto di una crew restano come sono scritti.",
     ],
     en: {
       title: "House keys",
@@ -28,6 +29,7 @@ export const DEVLOG: DevEntry[] = [
         "If you were already logged in, there's nothing you need to do.",
         "Crews: if the account of whoever leads a crew is gone, the lead passes to the person who has been in it the longest, along with treasury and invitations. This also goes for crews that got stuck earlier.",
         "If the account of someone you're duelling is deleted, your stake comes back right away.",
+        "In English, a crew's name and motto stay the way they're written.",
       ],
     },
   },

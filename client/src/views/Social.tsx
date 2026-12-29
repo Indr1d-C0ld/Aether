@@ -59,8 +59,8 @@ export function SocialView({ ctx }: { ctx: DeckCtx }) {
                         {i + 1}
                       </td>
                       <td>
-                        <span className={c.faction === "red" ? "t-mag" : "t-cyan"}>[{c.tag}]</span> {c.name}
-                        {c.motto ? <div className="faint" style={{ fontSize: 12 }}>«{c.motto}»</div> : null}
+                        <span className={c.faction === "red" ? "t-mag" : "t-cyan"}>[{c.tag}]</span> <span {...RAW}>{c.name}</span>
+                        {c.motto ? <div className="faint" style={{ fontSize: 12 }} {...RAW}>«{c.motto}»</div> : null}
                       </td>
                       <td className="dim" {...RAW}>{c.leader}</td>
                       <td>
@@ -101,7 +101,7 @@ function NoCrew({ ctx, invites }: { ctx: DeckCtx; invites: CrewView[] }) {
         {invites.map((c) => (
           <div key={c.tag} className="spread">
             <span>
-              Invito da <b>[{c.tag}]</b> {c.name} <span className="faint">· {c.members.length} membri</span>
+              Invito da <b>[{c.tag}]</b> <span {...RAW}>{c.name}</span> <span className="faint">· {c.members.length} membri</span>
             </span>
             <button className="btn primary" onClick={() => void net.do("crewJoin", { tag: c.tag })}>
               Entra
@@ -135,14 +135,14 @@ function MyCrew({ c }: { c: CrewView }) {
           <span className={`px ${c.faction === "red" ? "t-mag" : "t-cyan"}`} style={{ fontSize: 24 }}>
             [{c.tag}]
           </span>{" "}
-          {c.name}
+          <span {...RAW}>{c.name}</span>
         </span>
         <span className="t-amber px" style={{ fontSize: 22 }}>
           {fmtCr(c.bank)}
         </span>
       </div>
       <div className="panel-body list">
-        {c.motto ? <div className="dim">«{c.motto}»</div> : null}
+        {c.motto ? <div className="dim" {...RAW}>«{c.motto}»</div> : null}
         {c.members.map((m) => (
           <div key={m.handle} className="spread stat-row">
             <span>
