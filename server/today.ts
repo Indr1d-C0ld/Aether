@@ -38,6 +38,8 @@ const DAY = 86400_000;
 const HOUR = 3600_000;
 const today = () => Math.floor(now() / DAY);
 const FRESH = 12_000;
+/** Raccogliere le carte costa (fino a un decimo di secondo): dopo un'azione si rifanno, ma ci si riposa dieci volte il tempo che ci è voluto. */
+const REST = 10;
 
 type DayDoc = { d: number; c0: Record<string, number>; cr0: number; xp0: number; feats0: number; aims: string[]; offer: string[]; swapped: boolean; paid: string[]; full: boolean; min: number; hours: Record<number, number>; cities: Record<string, number>; mood: MoodId | null; note: string; noted?: boolean; felt?: boolean };
 type Me = { day: DayDoc; pages: Page[]; hours: number[]; week: number[]; min: number; days: number; full: number; kept: number; /** gli oggetti della stanza già toccati */ spots?: SpotId[] };
@@ -54,7 +56,9 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
   const people = w.crowd.api;
   const state: State = { me: {}, ...(game.store.get<Partial<State>>("today", "state") ?? {}) };
   let dirty = false;
-  const cache = new Map<string, { at: number; cards: Card[]; slots: Slot[]; news: News[] }>();
+  const cache = new Map<string, { at: number; ms: number; old: boolean; cards: Card[]; slots: Slot[]; news: News[] }>();
+  /** È successo qualcosa: le carte raccolte sono da rifare. */
+  const stale = (id: string) => { const hit = cache.get(id); if (hit) hit.old = true; };
 
   const shot = (a: AgentDoc) => Object.fromEntries(Object.entries(a.counters).filter(([k]) => watched(k)));
   const blankDay = (a: AgentDoc): DayDoc => ({ d: today(), c0: shot(a), cr0: a.credits, xp0: a.xp, feats0: a.feats.length, aims: [], offer: [], swapped: false, paid: [], full: false, min: 0, hours: {}, cities: {}, mood: null, note: "" });
@@ -166,7 +170,7 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
   game.bump = (a, k, n = 1) => {
     const r = bump0(a, k, n);
     if (!a.npc && !k.startsWith("td:") && watched(k)) {
-      cache.delete(a.id), check(a, k);
+      stale(a.id), check(a, k);
       if (a.counters[k] === n) tried(a); // la prima volta di qualcosa
     }
     return r;
@@ -226,7 +230,8 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
   };
   function gather(a: AgentDoc) {
     const hit = cache.get(a.id);
-    if (hit && now() - hit.at < FRESH) return hit;
+    if (hit && now() - hit.at < (hit.old ? Math.min(FRESH, hit.ms * REST) : FRESH)) return hit;
+    const began = performance.now();
     const cards: (Card & { score: number })[] = [];
     const slots: Slot[] = [];
     const news: News[] = [];
@@ -534,7 +539,7 @@ export function installToday(game: Game, w: Pick<World, "crowd" | "shops" | "blo
     news.sort((x, y) => (y.at ?? 0) - (x.at ?? 0));
     const mix: News[] = [];
     for (const k of ["mondo", "gente", "posto"] as const) mix.push(...news.filter((n, i) => n.k === k && news.findIndex((q) => q.text === n.text && q.from === n.from) === i).slice(0, 3));
-    const res = { at: t0, cards: out, slots: slots.filter((x) => x.from < 24 && (x.to ?? x.from) > 0).slice(0, 14), news: mix, lit: [...new Set(lit)] };
+    const res = { at: t0, ms: performance.now() - began, old: false, cards: out, slots: slots.filter((x) => x.from < 24 && (x.to ?? x.from) > 0).slice(0, 14), news: mix, lit: [...new Set(lit)] };
     if (cache.size > 200) cache.clear();
     cache.set(a.id, res);
     return res;

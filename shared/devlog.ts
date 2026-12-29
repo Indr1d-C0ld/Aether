@@ -7,6 +7,25 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.62.3",
+    date: "2026-12-29",
+    title: "Nervi saldi",
+    tags: ["correzioni"],
+    items: [
+      "Se qualcosa si rompe in un angolo del Reticolo, il resto del mondo va avanti. Prima poteva fermarsi per tutti; adesso, al massimo, cade una linea, e chi la usava lo sa.",
+      "Chi tempesta il server di richieste non rallenta più gli altri. Con lo stesso handle si tengono aperte fino a otto finestre.",
+      "I crediti spesi e quello che hanno comprato arrivano su disco insieme anche quando si iscrive qualcuno: era rimasto un caso scoperto.",
+    ],
+    en: {
+      title: "Steady nerves",
+      items: [
+        "If something breaks in one corner of the Lattice, the rest of the world carries on. It used to be able to stop for everyone; now, at worst, one line drops, and whoever was using it is told.",
+        "Anyone flooding the server with requests no longer slows everyone else down. You can keep up to eight windows open with the same handle.",
+        "Credits spent and what they bought reach the disk together even when somebody new signs up: one case had been left uncovered.",
+      ],
+    },
+  },
+  {
     v: "0.62.2",
     date: "2026-12-27",
     title: "Passo svelto",

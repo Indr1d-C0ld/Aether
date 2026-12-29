@@ -9,6 +9,7 @@ import { Game, type AgentDoc } from "./game.ts";
 import { installAdmin } from "./admin.ts";
 import { installWorld, saveWorld } from "./world.ts";
 import { installFaults, VERSION } from "./faults.ts";
+import { Bucket, CONNS_PER_AGENT, CONNS_PER_IP, cpuMs, DEAD_BYTES, Lanes, PUSH_BEAT_MS, PUSHES, SLOW_BYTES, Work } from "./limits.ts";
 import { isResidentHandle } from "./crowd-gen.ts";
 import type { AdminSession } from "../shared/admin.ts";
 import type { ClientMsg, Faction, NodeView, ServerMsg } from "../shared/types.ts";
@@ -35,7 +36,10 @@ const STARTED_AT = Date.now();
 const sockets = new Map<string, Set<WebSocket>>();
 
 function send(ws: WebSocket, msg: ServerMsg) {
-  if (ws.readyState === ws.OPEN) ws.send(JSON.stringify(msg));
+  if (ws.readyState !== ws.OPEN) return;
+  // chiede e non legge: le risposte si ammucchierebbero in memoria senza fine
+  if (ws.bufferedAmount > DEAD_BYTES) return ws.terminate();
+  ws.send(JSON.stringify(msg));
 }
 
 const game = new Game(store, {
@@ -181,6 +185,8 @@ class Limiter {
 }
 // In sviluppo e nei test (AETHER_DEV=1) i limiti sono larghissimi: i test registrano decine di handle da 127.0.0.1.
 const DEV = process.env.AETHER_DEV === "1";
+// quanto può chiedere una persona sola (server/limits.ts); AETHER_LIMITS=1 li accende anche in sviluppo, per provarli
+const LIMITS = !DEV || process.env.AETHER_LIMITS === "1";
 // i limiti si regolano dal pannello dell'amministratore
 const badLogins = new Limiter(() => (DEV ? 1e6 : game.num("loginFails")), 15 * 60_000);
 const oopsAll = new Limiter(() => 30, 60 * 60_000);
@@ -199,8 +205,14 @@ type Conn = {
   sentNodes: Map<string, string>;
 };
 const conns = new Set<Conn>();
-/** Connessioni contemporanee da uno stesso indirizzo (una casa, un'aula). */
-const CONNS_PER_IP = 24;
+
+const pushes = new Bucket(PUSHES);
+const work = new Work();
+const lanes = new Lanes();
+// l'amministrazione non ha limiti: una copia del database costa più di tutto quello che può chiedere chi gioca
+const staff = (id: string | null) => Boolean(id && game.agents.get(id)?.staff);
+const tired = (id: string | null, ip: string) => LIMITS && !staff(id) && work.tired(id, ip);
+const billed = (id: string, ip: string, job: () => void) => (staff(id) ? job() : work.bill(id, ip, job));
 // Un telefono che perde il segnale non chiude la connessione: senza un ping resterebbe «in linea» per sempre.
 setInterval(() => {
   for (const c of conns) {
@@ -256,6 +268,7 @@ const bbsAdminAct = bbs.adminAct;
 installAdmin(game, {
   dbPath: DB_PATH,
   startedAt: STARTED_AT,
+  save: saveAll,
   adminHandles: ADMIN_HANDLES,
   faults,
   sessions(): AdminSession[] {
@@ -297,6 +310,8 @@ installAdmin(game, {
 }
 setInterval(() => {
   for (const l of [badLogins, signups]) for (const k of [...l.hits.keys()]) l.recent(k);
+  pushes.sweep();
+  work.sweep();
 }, 10 * 60_000).unref();
 
 wss.on("connection", (ws, req) => {
@@ -310,7 +325,7 @@ wss.on("connection", (ws, req) => {
     ws.close(4003, "bloccato");
     return;
   }
-  if (!DEV && [...conns].filter((c) => c.ip === ip).length >= CONNS_PER_IP) {
+  if (LIMITS && ([...conns].filter((c) => c.ip === ip).length >= CONNS_PER_IP || tired(null, ip))) {
     ws.close(1013, "troppe connessioni");
     return;
   }
@@ -329,6 +344,7 @@ wss.on("connection", (ws, req) => {
     if (!set?.size) {
       sockets.delete(agentId);
       nodesSentAt.delete(agentId);
+      owed.delete(agentId);
       game.online.delete(agentId);
       if (me) irc.disconnected(me), bbs.hangup(me), away.leave(me);
     }
@@ -361,13 +377,19 @@ wss.on("connection", (ws, req) => {
     game.dirty.add(id);
   };
 
+  /** Chi non può entrare da qui, e perché: le regole del server, o troppe finestre con lo stesso handle. */
+  const refused = (id: string) => gate(game.agents.get(id)!) ?? (LIMITS && connsOf(id).filter((c) => c !== conn).length >= CONNS_PER_AGENT ? "troppe finestre aperte con questo handle: chiudine una e riprova" : null);
+  /** Entra, e riceve lo stato intero. */
+  const enter = (id: string, token: string, m: { lang?: unknown; delta?: unknown }) =>
+    billed(id, ip, () => {
+      bind(id, m.lang, m.delta);
+      send(ws, { t: "auth_ok", token });
+      pushAfter(id, ip);
+    });
+
   let oops = 0; // pagine rotte raccontate da questa connessione
   let authing = false; // un accesso alla volta: la verifica della chiave non blocca il server
   ws.on("message", (raw) => {
-    // qualunque cosa arrivi dalla rete, al peggio si perde quel messaggio
-    onMessage(raw).catch((err: unknown) => console.error("AETHER · messaggio scartato:", err));
-  });
-  const onMessage = async (raw: unknown) => {
     const now = Date.now();
     if (now - burstAt > 1000) {
       burst = 0;
@@ -375,6 +397,12 @@ wss.on("connection", (ws, req) => {
     }
     if (++burst > 30) return ws.close(1008, "troppi messaggi");
     conn.msgs += 1;
+    // qualunque cosa arrivi dalla rete, al peggio si perde quel messaggio
+    lanes.add(ip, () => void onMessage(raw).catch((err: unknown) => console.error("AETHER · messaggio scartato:", err)));
+  });
+  const onMessage = async (raw: unknown) => {
+    // mentre era in fila la connessione può essersi chiusa
+    if (ws.readyState !== ws.OPEN) return;
     let msg: ClientMsg;
     try {
       msg = JSON.parse(String(raw)) as ClientMsg;
@@ -384,16 +412,16 @@ wss.on("connection", (ws, req) => {
     if (!msg || typeof msg !== "object" || typeof msg.t !== "string") return;
     if (msg.t === "hello") {
       if (typeof msg.token !== "string") return send(ws, { t: "auth_err", error: "sessione scaduta" });
+      if (tired(null, ip)) return ws.close(1013, "troppe richieste");
       const id = store.agentForToken(msg.token);
       if (!id || !game.agents.has(id)) return send(ws, { t: "auth_err", error: "sessione scaduta" });
-      const why = gate(game.agents.get(id)!);
+      const why = refused(id);
       if (why) return send(ws, { t: "auth_err", error: why });
-      bind(id, msg.lang, msg.delta);
-      send(ws, { t: "auth_ok", token: msg.token });
-      return pushState(id, true);
+      return enter(id, msg.token, msg);
     }
     if (msg.t === "auth") {
       if (authing) return;
+      if (tired(null, ip)) return ws.close(1013, "troppe richieste");
       const handle = typeof msg.handle === "string" ? msg.handle.trim() : "";
       const pass = typeof msg.pass === "string" ? msg.pass.slice(0, 200) : "";
       if (msg.mode === "register") {
@@ -408,6 +436,7 @@ wss.on("connection", (ws, req) => {
         const taken = () => isResidentHandle(handle) || store.handleTaken(handle) || [...game.agents.values()].some((a) => a.handle.toLowerCase() === handle.toLowerCase());
         if (taken()) return send(ws, { t: "auth_err", error: "handle già in uso" });
         signups.add(ip);
+        work.auth(ip);
         authing = true;
         const hashed = await hashPass(pass).finally(() => (authing = false));
         // nel frattempo qualcun altro può aver preso lo stesso handle, o la connessione essersi chiusa
@@ -423,18 +452,16 @@ wss.on("connection", (ws, req) => {
           game.touch("agent", agent.id);
           game.gstat("signup");
           for (const id of game.online) if (game.agents.get(id)?.staff) game.out.toast(id, `Iscrizione da approvare: ${handle}`, "info");
-          game.flush();
+          saveSoon();
           return send(ws, { t: "auth_err", error: "iscrizione ricevuta: l'amministratore deve approvarla prima che tu possa entrare" });
         }
-        game.flush();
-        const token = store.issueToken(agent.id);
-        bind(agent.id, msg.lang, msg.delta);
-        send(ws, { t: "auth_ok", token });
-        return pushState(agent.id, true);
+        saveSoon();
+        return enter(agent.id, store.issueToken(agent.id), msg);
       }
       if (badLogins.blocked(ip)) return send(ws, { t: "auth_err", error: `troppi tentativi sbagliati: riprova fra ${badLogins.wait(ip)} min` });
       // il tentativo si conta prima della verifica: tanti insieme non aggirano il limite
       badLogins.add(ip);
+      work.auth(ip);
       authing = true;
       const id = await store.verify(handle, pass).finally(() => (authing = false));
       if (ws.readyState !== ws.OPEN) return;
@@ -449,12 +476,9 @@ wss.on("connection", (ws, req) => {
         return send(ws, { t: "auth_err", error: "handle o chiave errati" });
       }
       badLogins.forgive(ip);
-      const why = gate(game.agents.get(id)!);
+      const why = refused(id);
       if (why) return send(ws, { t: "auth_err", error: why });
-      const token = store.issueToken(id);
-      bind(id, msg.lang, msg.delta);
-      send(ws, { t: "auth_ok", token });
-      return pushState(id, true);
+      return enter(id, store.issueToken(id), msg);
     }
     if (msg.t === "do") {
       if (!agentId) return send(ws, { t: "res", id: msg.id, ok: false, error: "non autenticato" });
@@ -464,9 +488,14 @@ wss.on("connection", (ws, req) => {
         if (oops++ < 5 && !oopsAll.blocked("*")) oopsAll.add("*"), faults.client(msg.p?.view, msg.p?.text);
         return send(ws, { t: "res", id: msg.id, ok: true });
       }
-      const r = game.act(agentId, msg.a, msg.p ?? {});
-      send(ws, { t: "res", id: msg.id, ...r });
-      pushState(agentId, true);
+      if (tired(agentId, ip)) return send(ws, { t: "res", id: msg.id, ok: false, error: "troppe richieste tutte insieme: aspetta qualche secondo" });
+      const id = agentId;
+      const { a, p } = msg;
+      billed(id, ip, () => {
+        const r = game.act(id, a, p ?? {});
+        send(ws, { t: "res", id: msg.id, ...r });
+        pushAfter(id, ip);
+      });
     }
   };
 
@@ -482,9 +511,21 @@ const nodesSentAt = new Map<string, number>();
 
 const connsOf = (agentId: string) => [...conns].filter((c) => c.agentId === agentId);
 
+/** Chi ha fatto tante azioni di fila e aspetta lo stato: parte al battito dopo, una volta sola per tutte (handle → indirizzo). */
+const owed = new Map<string, string>();
+/** Lo stato dopo un'azione: subito, se non sono troppe in fila. */
+function pushAfter(agentId: string, ip: string) {
+  if (LIMITS && (owed.has(agentId) || !pushes.take(agentId))) owed.set(agentId, ip);
+  else pushState(agentId, true);
+}
+
 /** Lo stato a chi gioca con quell'handle: intero la prima volta, poi solo le voci e i nodi cambiati. */
 function pushState(agentId: string, full = false) {
   if (!sockets.get(agentId)?.size) return;
+  // chi è indietro a leggere aspetta: resta fra quelli da aggiornare, e quando si libera gli arrivano le differenze
+  const open = connsOf(agentId).filter((c) => c.ws.readyState === c.ws.OPEN);
+  const ready = open.filter((c) => c.ws.bufferedAmount < SLOW_BYTES);
+  if (!ready.length) return void game.dirty.add(agentId);
   const withNodes = full || Date.now() - (nodesSentAt.get(agentId) ?? 0) > 3000;
   const s = game.stateFor(agentId, withNodes);
   if (!s) return;
@@ -492,8 +533,7 @@ function pushState(agentId: string, full = false) {
   let whole: string | null = null;
   let parts: Map<string, string> | null = null;
   let nodeParts: Map<string, string> | null = null;
-  for (const c of connsOf(agentId)) {
-    if (c.ws.readyState !== c.ws.OPEN) continue;
+  for (const c of ready) {
     // la prima volta (o a chi non vuole le differenze) va tutto
     if (!c.delta || (!c.sent && !s.nodes)) {
       c.ws.send((whole ??= JSON.stringify({ t: "state", s } satisfies ServerMsg)));
@@ -518,45 +558,40 @@ function pushState(agentId: string, full = false) {
     c.sent = parts;
     if (nodeParts) c.sentNodes = nodeParts;
   }
-  game.dirty.delete(agentId);
+  if (ready.length < open.length) game.dirty.add(agentId);
+  else game.dirty.delete(agentId);
 }
 
 function saveAll() {
-  saveWorld(game, world.keep, faults);
+  return saveWorld(game, world.keep, faults);
+}
+/** Salva senza fermare chi l'ha chiesto: se il disco protesta va nel registro, e ci riprova il giro dopo. */
+function saveSoon() {
+  game.safely("salvataggio", saveAll);
 }
 
 let last = Date.now();
 let tickN = 0;
 setInterval(() => {
   const t = Date.now();
-  // un difetto in un angolo del mondo non deve spegnerlo tutto
-  try {
-    game.tick(t - last);
-    if (tickN % 4 === 0) travel.tick();
-  } catch (err) {
-    faults.server("battito", err);
-  }
+  // un difetto in un angolo del mondo non deve spegnerlo tutto: dentro il battito ogni pezzo è già isolato, qui c'è l'ultima rete
+  game.safely("battito", () => game.tick(t - last));
+  if (tickN % 4 === 0) game.safely("battito: viaggi", () => travel.tick());
   last = t;
   tickN += 1;
-  // stato ai client: chi ha un'operazione aperta a ogni tick, gli altri al massimo una volta al secondo
-  for (const id of [...game.dirty]) {
-    if (!sockets.has(id)) {
-      game.dirty.delete(id);
-      continue;
-    }
-    if (game.ops.has(id) || heist.live(id) || tickN % 4 === 0)
-      try {
-        pushState(id);
-      } catch (err) {
-        faults.server("stato", err);
-      }
+  // stato ai client: prima chi lo aspetta dopo tante azioni in fila…
+  const t0 = cpuMs();
+  for (const [id, ip] of owed) {
+    if (cpuMs() - t0 > PUSH_BEAT_MS) break; // gli altri al battito dopo: chi aspetta da più tempo è il primo
+    owed.delete(id);
+    game.safely("stato", () => billed(id, ip, () => pushState(id, true)));
   }
-  if (tickN % FLUSH_TICKS === 0)
-    try {
-      saveAll();
-    } catch (err) {
-      faults.server("salvataggio", err);
-    }
+  // …poi chi ha un'operazione aperta a ogni tick, gli altri al massimo una volta al secondo
+  game.eachSafely("stato", [...game.dirty], (id) => {
+    if (!sockets.has(id)) game.dirty.delete(id);
+    else if (game.ops.has(id) || heist.live(id) || tickN % 4 === 0) pushState(id);
+  });
+  if (tickN % FLUSH_TICKS === 0) saveSoon();
 }, 250);
 
 for (const sig of ["SIGINT", "SIGTERM"] as const)

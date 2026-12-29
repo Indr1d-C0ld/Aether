@@ -368,6 +368,7 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 - **Borsa**: margine su tutti gli scoperti (50%), avviso sotto il 35%, chiusura d'ufficio sotto il 20%.
 - **Lega della latta**: `past` tiene i punti delle ultime 30 settimane di ciascuno, così una settimana chiusa non cambia più.
 - Prova: `scripts/smoke-integrity.ts` (errori del disco, riavvii, storni, settimane, archivi pieni).
+- **Una strada sola** (0.62.3): anche l'iscrizione e i comandi «salva», «copia» e «cancella» del pannello passano da `saveWorld`. `Game.flush` da solo scriverebbe i crediti spesi senza quello che hanno comprato. Se un modulo non si salva, il pannello lo dice e la copia non si fa.
 
 ## Quanti giocatori insieme (0.62.2)
 
@@ -377,6 +378,37 @@ Taratura (20.000 partite simulate di un giocatore che sonda solo caselle compati
 - chi presidia i nodi si raccoglie una volta per aggiornamento (`wardensByNode`), non nodo per nodo.
 
 Prossimi passi, se i giocatori aumentano: la parte fissa di `nodeView`, e non rimandare la mappa dopo le azioni che leggono soltanto.
+
+## Quando qualcosa si rompe, e quando qualcuno esagera (0.62.3)
+
+**Un guasto resta dov'è.** Il battito passa da `Game.safely` e `Game.eachSafely`: ogni operazione, agente, nodo, indagine, contratto, annuncio, colpo in squadra, imprevisto e viaggio ha la sua rete, e così ogni pezzo del battito lento. Il guasto va nel registro dei difetti (`server/faults.ts`), gli altri vanno avanti.
+
+- Un'operazione o una squadra che si rompe **si chiude al primo guasto**: lasciata aperta rifarebbe a ogni battito quello che viene prima del guasto, una multa o un pagamento compresi. Chi c'era dentro riceve un avviso.
+- Nelle prove `onFault` rilancia l'errore, così un difetto non si nasconde.
+- Un modulo nuovo che aggiunge lavoro al battito usa `game.onPulse`, oppure `game.safely` se avvolge `game.tick`.
+
+**Quanto può chiedere una persona sola** (`server/limits.ts`). Code e file valgono sempre; gli altri limiti sono spenti con `AETHER_DEV=1`, e `AETHER_LIMITS=1` li riaccende per provarli:
+
+| Che cosa | Limite | Oltre |
+|---|---|---|
+| Coda verso un client | 256 KB | lo stato nuovo aspetta, e poi arrivano le differenze |
+| Coda verso un client | 4 MB | la connessione si chiude: dall'altra parte non legge nessuno |
+| Stati dopo le azioni | 12 di fila, poi 5 al secondo | si raggruppano al battito dopo (un quarto di secondo) |
+| Messaggi in arrivo | una fila per indirizzo, uno a testa per giro | chi ne manda tanti aspetta le proprie code, non gli altri |
+| Finestre con lo stesso handle | 8 | la nona non entra, e sa perché |
+| Connessioni da un indirizzo | 24 | chiusura 1013, il client riprova dopo 5 s |
+| Processore usato da un handle | 1 s di scorta, 200 ms al secondo | l'azione si rifiuta con un avviso |
+| Processore usato da un indirizzo | 1,5 s di scorta, 400 ms al secondo | come sopra; gli accessi nuovi aspettano |
+
+Si conta il tempo di processore e non quello di orologio, così un computer occupato in altro non penalizza nessuno, e una sola azione non pesa più di 200 ms. L'amministrazione non ha limiti. Aprire diciotto schede di fila costa circa 0,2 s.
+
+| 21 connessioni ostili da un indirizzo, PC carico | 0.62.2 | 0.62.3 |
+|---|---|---|
+| Attesa di un altro giocatore, assalto con azioni leggere | 32,6 s (una sola risposta in tutta la prova) | 1 ms di solito, 22 ms al massimo |
+| Lo stesso, con azioni pesanti | 14,4 s (una sola risposta) | 1 ms di solito, 0,43 s al massimo |
+| Memoria con 21 connessioni che non leggono | 485 MB dopo 30 s, e saliva | 290 MB al massimo in 75 s |
+
+Prove: `scripts/smoke-integrity.ts` (guasti, salvataggi, conti) e `scripts/smoke-limits.ts` (un server come quello pubblico: raffiche, chi non legge, troppe finestre, la corrente che va via dopo un'iscrizione).
 
 ## Penombra (0.62.0)
 
@@ -951,7 +983,7 @@ I crediti sono a testa, in media, contando le sconfitte. Un colpo dura uno o due
 | 50 iscrizioni insieme | 5,9 s, a mondo fermo | 1,8 s, a mondo in moto |
 | Memoria del server | 163 MB | 279 MB |
 
-**Tenuta.** Fino alla 0.29.0 un messaggio `null`, un token che non era testo o un indirizzo come `/%ff` spegnevano il server, anche senza un account. Ora ogni messaggio e ogni richiesta hanno la loro rete; un errore nel battito o in un salvataggio si registra (al più una volta al minuto) e il mondo continua; un'eccezione sfuggita salva prima di chiudere. I parametri passano da `cleanParams` in `Game.act`. L'hash delle chiavi si calcola fuori dal filo principale. Un ping ogni 30 secondi toglie le connessioni morte; al più 24 connessioni per indirizzo.
+**Tenuta.** Fino alla 0.29.0 un messaggio `null`, un token che non era testo o un indirizzo come `/%ff` spegnevano il server, anche senza un account. Ora ogni messaggio e ogni richiesta hanno la loro rete; un errore nel battito o in un salvataggio si registra (al più una volta al minuto) e il mondo continua; un'eccezione sfuggita salva prima di chiudere. I parametri passano da `cleanParams` in `Game.act`. L'hash delle chiavi si calcola fuori dal filo principale. Un ping ogni 30 secondi toglie le connessioni morte; gli altri limiti sono in «Quando qualcosa si rompe, e quando qualcuno esagera».
 
 **Prove.** `scripts/smoke-robust.ts` (rete) e `scripts/fuzz.ts` (motore: azioni lette dal codice, parametri veri e ostili, crediti mai negativi né frazionari).
 
@@ -1287,7 +1319,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 27 dicembre 2026 (0.62.2).
+Aggiornato al 29 dicembre 2026 (0.62.3).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.62.2](https://img.shields.io/badge/versione-0.62.2-39ff88)
+![Versione 0.62.3](https://img.shields.io/badge/versione-0.62.3-39ff88)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -1276,6 +1276,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.62.3 | 29 dicembre 2026 | Nervi saldi: un guasto in un punto non ferma più il mondo, un account solo non può più rallentare o riempire il server, e ogni salvataggio scrive tutto il mondo insieme |
 | 0.62.2 | 27 dicembre 2026 | Passo svelto: con 100 giocatori insieme la risposta tipica scende da circa 0,4 s a 0,05 s; `scripts/load.ts` misura il server sotto carico |
 | 0.62.1 | 27 dicembre 2026 | Conti in ordine: salvataggio del mondo in una transazione sola, bonifici e sfide che sopravvivono a un riavvio, guadagni contati una volta, margine unico in Borsa, Lega dei robot, archivi pieni, Ringroad |
 | 0.62.0 | 27 dicembre 2026 | Penombra: il mondo ha un'atmosfera più profonda, e in «Feed» si sceglie quanta |
@@ -1387,7 +1388,8 @@ node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-scripts/test-all.sh                 # tutti gli 84 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
+node scripts/smoke-limits.ts 9100   # accende da sé un server come quello pubblico e gli dà addosso: raffiche, chi non legge, troppe finestre
+scripts/test-all.sh                 # tutti gli 85 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti
 node scripts/load.ts 25,50,100      # quanto regge il server con tanti giocatori finti insieme: attese, tempi di risposta, traffico, memoria
 node scripts/fuzz.ts 1 8000          # azioni a caso con parametri ostili, in memoria: crediti, stato e motore devono restare sani
 node scripts/collaudo.ts 14 1 2 3    # il collaudo del mondo: due settimane simulate per tre semi, con tutte le pagine aperte a ogni ora, in due lingue
@@ -1530,6 +1532,7 @@ Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESI
 | `client/src/calls-art.ts` | Il disegno del centralino: la stanza, i nove posti dove squilla un telefono, il quadro del turno, le figurine di voci, motivi e destinazioni |
 | `server/world.ts` | Tutti i sistemi, montati nell'ordine giusto: lo usano il server e ogni simulazione, così nessuno resta fuori dalle prove |
 | `server/faults.ts`, `shared/faults.ts`, `client/src/views/Safe.tsx` | Il registro dei difetti; la rete sotto ogni pagina, che la isola se si rompe e lo dice al server |
+| `server/limits.ts` | Quanto può chiedere al server una persona sola: code, finestre, stati raggruppati, tempo di processore |
 | `scripts/collaudo.ts`, `scripts/giro.ts` | Il collaudo del mondo, e l'elenco delle pagine che devono aprirsi sempre |
 | `scripts/agency-looks.ts` → `shared/agency-looks.ts` | Che cosa si vede in ogni ritratto (capelli, occhiali, vestito), perché le descrizioni dicano il vero |
 | `scripts/agency-bot.ts` | Un automa che risolve casi con più o meno attenzione e conta giorni, stelle e nomi giusti |

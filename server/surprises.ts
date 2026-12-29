@@ -418,41 +418,44 @@ export function installSurprises(game: Game, orgs: Orgs) {
     const t = now();
     if (t - lastRun < 1000) return;
     lastRun = t;
-    for (const [opId, L] of live) {
-      const op = game.ops.get(L.agentId);
-      if (!op || op.id !== opId) {
-        if (L.resultUntil < t) live.delete(opId);
-        continue;
-      }
-      if (!L.resolved && L.view.until < t && L.kind !== "reboot") resolve(L, null);
-      if (L.kind === "reboot" && L.view.deadline && L.view.deadline < t && !L.resolved) {
-        game.endOp(op, "clean");
-        finish(L, "Il sistema si è riavviato. NO CARRIER.", "warn");
-      }
-      if (L.kind === "reboot" && !L.resolved && L.view.until < t && L.view.choices.length > 1) {
-        L.view.choices = L.view.choices.filter((x) => x.id === "drop");
-        game.dirty.add(L.agentId);
-      }
-    }
+    for (const [opId, L] of live) if (!game.safely("battito: imprevisto", () => follow(opId, L, t))) live.delete(opId);
     for (const id of [...fx.keys()]) if (![...game.ops.values()].some((o) => o.id === id)) fx.delete(id);
     for (const id of [...seen.keys()]) if (![...game.ops.values()].some((o) => o.id === id)) seen.delete(id);
-    for (const op of auto ? game.ops.values() : []) {
-      const a = game.agents.get(op.agentId);
-      if (!a || a.npc || live.has(op.id) || game.inSchool(a, op.chain.at(-1)!)) continue;
-      const s = seen.get(op.id) ?? { last: t, had: false };
-      seen.set(op.id, s);
-      if (s.had || t - op.connectedAt < SURPRISE_GRACE_S * S || t - s.last < SURPRISE_CHECK_S * S) continue;
-      s.last = t;
-      if (Math.random() >= chance) continue;
-      const n = target(op);
-      if (!n) continue;
-      const opts = possible(op, a, n);
-      if (!opts.length) continue;
-      let w = Math.random() * opts.reduce((q, o) => q + o[1], 0);
-      const kind = opts.find((o) => (w -= o[1]) < 0)?.[0] ?? opts[0]![0];
-      start(op, a, n, kind);
-    }
+    if (auto) game.eachSafely("battito: imprevisto nuovo", game.ops.values(), (op) => happen(op, t));
   };
+  function follow(opId: string, L: Live, t: number) {
+    const op = game.ops.get(L.agentId);
+    if (!op || op.id !== opId) {
+      if (L.resultUntil < t) live.delete(opId);
+      return;
+    }
+    if (!L.resolved && L.view.until < t && L.kind !== "reboot") resolve(L, null);
+    if (L.kind === "reboot" && L.view.deadline && L.view.deadline < t && !L.resolved) {
+      game.endOp(op, "clean");
+      finish(L, "Il sistema si è riavviato. NO CARRIER.", "warn");
+    }
+    if (L.kind === "reboot" && !L.resolved && L.view.until < t && L.view.choices.length > 1) {
+      L.view.choices = L.view.choices.filter((x) => x.id === "drop");
+      game.dirty.add(L.agentId);
+    }
+  }
+  /** Un imprevisto può capitare a chi è collegato da un po'. */
+  function happen(op: OpDoc, t: number) {
+    const a = game.agents.get(op.agentId);
+    if (!a || a.npc || live.has(op.id) || game.inSchool(a, op.chain.at(-1)!)) return;
+    const s = seen.get(op.id) ?? { last: t, had: false };
+    seen.set(op.id, s);
+    if (s.had || t - op.connectedAt < SURPRISE_GRACE_S * S || t - s.last < SURPRISE_CHECK_S * S) return;
+    s.last = t;
+    if (Math.random() >= chance) return;
+    const n = target(op);
+    if (!n) return;
+    const opts = possible(op, a, n);
+    if (!opts.length) return;
+    let w = Math.random() * opts.reduce((q, o) => q + o[1], 0);
+    const kind = opts.find((o) => (w -= o[1]) < 0)?.[0] ?? opts[0]![0];
+    start(op, a, n, kind);
+  }
 
   // il segnalatore: dipende da un file copiato, non dal caso
   const prevDeed = game.deed.bind(game);

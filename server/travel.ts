@@ -523,11 +523,11 @@ export function installTravel(game: Game, crowd: ReturnType<typeof installCrowd>
   }
   /** Ogni secondo: chi è arrivato, chi ha un controllo addosso, chi non ha risposto. */
   function tick() {
-    for (const [id, t] of Object.entries(state.trip)) {
+    game.eachSafely("battito: viaggio", Object.entries(state.trip), ([id, t]) => {
       const a = game.agents.get(id);
       if (!a) {
         delete state.trip[id];
-        continue;
+        return;
       }
       const on = game.online.has(id);
       for (const s of t.slots) {
@@ -542,7 +542,7 @@ export function installTravel(game: Game, crowd: ReturnType<typeof installCrowd>
         }
       }
       if (now() >= endOf(t)) arrive(a, t);
-    }
+    });
   }
   function expire() {
     for (const [id, j] of Object.entries(state.job)) {

@@ -94,7 +94,7 @@ const B = await bot("LENTE", "red");
     }
   check(`qualunque impegno capiti a chiunque, la sua foto ha una frase (${shot} foto)`, !mute.size && shot > 5000, [...mute].map(([a, n]) => `${a} ${n}`).join(" "));
   const heard: string[] = [];
-  Game.prototype.beat.call({ onPulse: [() => { throw new Error("rotto"); }, () => heard.push("dopo")], onFault: (w: string, e: unknown) => heard.push(`${w}: ${(e as Error).message}`) } as unknown as Game);
+  Game.prototype.beat.call(Object.assign(Object.create(Game.prototype), { onPulse: [() => { throw new Error("rotto"); }, () => heard.push("dopo")], onFault: (w: string, e: unknown) => heard.push(`${w}: ${(e as Error).message}`) }) as Game);
   check("un pezzo del mondo che si rompe non ferma quelli dopo", heard.join(" | ") === "battito: rotto | dopo", heard.join(" | "));
 }
 

@@ -138,6 +138,145 @@ const wire = (game: any, who: any, bank: any, to: string, amount: number, opId: 
   check("riprendersi il capitale in Borsa non è un guadagno", a.counters.earned === e1, a.counters.earned - e1);
 }
 
+// ---- ogni salvataggio salva tutto: anche «salva», «copia» e «cancella» dal pannello, mai i crediti senza quello che hanno comprato
+{
+  const { installAdmin } = (await import("../server/admin.ts")) as Record<string, any>;
+  const { installFaults } = (await import("../server/faults.ts")) as Record<string, any>;
+  const g = w.game, faults = installFaults(g);
+  installAdmin(g, { sessions: () => [], kick: () => 0, kickIp: () => 0, kickAll: () => 0, save: () => saveWorld(g, w.world.keep, faults), dbPath: join(dir, "mondo.db"), startedAt: 0, adminHandles: new Set(["capo"]), faults });
+  const boss: any = g.createStaff("Capo", "staff-1");
+  w.save();
+  const robot = w.world.keep.robot, save = robot.save, seen: string[] = [];
+  for (const cmd of ["save", "snapshot", "remove"] as const) {
+    // i soldi stanno in un documento del motore, i pezzi del robot in quello di un modulo
+    a.credits -= 7, g.touch("agent", a.id), (robot.save = () => (seen.push(cmd), save()));
+    const r = g.act(boss.id, `admin.${cmd}`, cmd === "remove" ? { id: g.createAgent("Via", "red").id, confirm: "Via" } : {});
+    const file = cmd === "snapshot" ? String(r.note).replace("copia in ", "") : join(dir, "mondo.db");
+    const cr = new Store(file).all("agent").find((x: any) => x.id === a.id) as any;
+    check(`«${cmd}» dal pannello scrive anche i moduli`, r.ok && seen.at(-1) === cmd && cr.credits === a.credits, [r, seen, cr?.credits, a.credits]);
+  }
+  const quiet = console.error;
+  console.error = () => {};
+  robot.save = () => { throw new Error("rotto"); };
+  const bad = g.act(boss.id, "admin.save", {}), copy = g.act(boss.id, "admin.snapshot", {});
+  console.error = quiet, robot.save = save;
+  check("se un modulo non si salva il pannello lo dice, e non fa una copia a metà", !bad.ok && /robot/.test(bad.error) && !copy.ok && /robot/.test(copy.error), [bad, copy]);
+  g.agents.delete(boss.id), g.touch("agent", boss.id), w.save();
+}
+
+// ---- un guasto in un angolo del mondo resta in quell'angolo
+{
+  const g = w.game, seen: string[] = [], strict = g.onFault, said: string[] = [], toast = g.out.toast;
+  g.onFault = (where: string) => void seen.push(where);
+  g.out.toast = (id: string, text: string) => void said.push(`${id} ${text}`);
+  const at = (x: any, node: any, id: string) => { const o: any = { id, agentId: x.id, chain: ["r-sable", node.id], access: "user", tasks: [], bypass: {}, touched: false, grave: false, stolen: 0, hist: [], connectedAt: Date.now(), frozenUntil: 0, boostUntil: 0, guard: 1, trace: { active: true, hopTimes: [9e8, 9e8], progressMs: 0 } }; g.ops.set(x.id, o); return o; };
+  const sick = at(a, banks[0], "op-malata"), well = at(b, banks[1], "op-sana");
+  const rate = g.traceRate, due = a.credits;
+  // com'è successo davvero: una multa già presa, e il guasto subito dopo
+  g.traceRate = function (op: any, x: any) { if (op === sick) { x.credits -= 100; throw new Error("rotto"); } return rate.call(this, op, x); };
+  g.meta.lastPulse = 0;
+  for (let i = 0; i < 20; i += 1) ahead += 250, g.tick(250);
+  g.traceRate = rate;
+  check("un'operazione rotta si chiude al primo guasto, e quello che fa prima di rompersi non si ripete", seen.length === 1 && !g.ops.has(a.id) && due - a.credits === 100, [seen, due - a.credits]);
+  check("chi la stava usando lo sa", said.some((x) => x.startsWith(a.id) && /guasto del Reticolo/.test(x)), said);
+  check("le operazioni degli altri vanno avanti", g.ops.get(b.id) === well && well.trace.progressMs > 0, well.trace);
+  check("e il battito del mondo anche", g.meta.lastPulse > 0, g.meta.lastPulse);
+  g.ops.clear();
+
+  // anche se si rompe la chiusura stessa
+  seen.length = 0;
+  const again = at(a, banks[0], "op-peggio"), end = g.endOp;
+  g.traceRate = () => { throw new Error("rotto"); };
+  g.endOp = () => { throw new Error("rotto anche qui"); };
+  g.tick(250), g.tick(250);
+  g.traceRate = rate, g.endOp = end;
+  check("un'operazione che non si riesce nemmeno a chiudere si toglie lo stesso", seen.length === 2 && g.ops.get(a.id) !== again && !g.ops.has(a.id), seen);
+
+  // un nodo e un contratto guasti, e quelli dopo
+  seen.length = 0;
+  const [bad, good] = [...g.nodes.values()].filter((n: any) => n.kind !== "gateway").slice(0, 2) as any[], logs = bad.logs;
+  bad.logs = null, good.offlineUntil = 1, g.meta.lastDecay = 0;
+  g.tick(250);
+  bad.logs = logs;
+  check("un nodo guasto non ferma quelli dopo", seen.length === 1 && good.offlineUntil === 0, [seen, good.offlineUntil]);
+  seen.length = 0;
+  const pulse = g.pulse, board = g.fillBoard;
+  let filled = 0;
+  g.pulse = () => { throw new Error("rotto"); }, g.fillBoard = () => void (filled += 1), g.meta.lastPulse = 0;
+  g.tick(250);
+  g.pulse = pulse, g.fillBoard = board;
+  check("un pezzo del battito che si rompe non ferma i seguenti", seen.length === 1 && filled === 1, [seen, filled]);
+
+  // il colpo in squadra: si paga una volta sola anche se si rompe mentre paga
+  seen.length = 0;
+  g.online.add(a.id), g.online.add(b.id);
+  a.xp = Math.max(a.xp, 5000);
+  const made = g.act(a.id, "heist", { cmd: "open", tier: 0 }), go = g.act(a.id, "heist", { cmd: "start" });
+  const heat = g.addHeat;
+  let ends = 0;
+  // il calore arriva subito dopo i soldi: rompersi lì vuol dire aver già pagato
+  g.addHeat = function (x: any, n: number, why: string) { if (!/^un colpo/.test(why)) return heat.call(this, x, n, why); ends += 1; throw new Error("rotto"); };
+  // chi non sceglie mai viene sostituito, e a fine lavoro non è pagato: qui sceglie sempre
+  for (let i = 0; i < 4 * 60 * 20 && w.world.heist.live(a.id); i += 1) g.act(a.id, "heist", { cmd: "pick", path: 0 }), (ahead += 250), g.tick(250);
+  for (let i = 0; i < 8; i += 1) ahead += 250, g.tick(250);
+  g.addHeat = heat;
+  check("un colpo in squadra che si rompe mentre paga si scioglie, e non paga due volte", made.ok && go.ok && ends === 1 && !w.world.heist.live(a.id) && seen.length === 1, [made, go, ends, seen]);
+  g.online.delete(a.id), g.online.delete(b.id);
+
+  // un viaggio guasto non lascia per strada gli altri
+  seen.length = 0;
+  const { state: road } = w.world.travel, past = Date.now() - 1000;
+  const trip = (slots: unknown) => ({ line: "x", kind: "treno", style: "rapido", name: "Prova", cls: "seconda", paid: 0, seed: 1, start: past - 1000, legs: [{ from: "Milano", to: "Roma", dep: past - 1000, arr: past }], pax: [], slots, sights: [], log: [], did: [], hailed: [], dist: 4 });
+  road.trip[a.id] = trip(null), road.trip[b.id] = trip([]);
+  w.world.travel.tick();
+  check("un viaggio guasto non lascia per strada gli altri", seen.length === 1 && Boolean(road.trip[a.id]) && !road.trip[b.id] && road.at[b.id] === "Roma", [seen, Object.keys(road.trip), road.at[b.id]]);
+  delete road.trip[a.id];
+  g.onFault = strict, g.out.toast = toast;
+}
+
+// ---- quanto può chiedere una persona sola
+{
+  const { Bucket, Lanes, Work } = (await import("../server/limits.ts")) as Record<string, any>;
+  let t = 0;
+  const k = new Bucket({ max: 10, perSec: 2 }, () => t);
+  let n = 0;
+  while (k.take("x")) n += 1;
+  check("la scorta finisce, e ognuno ha la sua", n === 10 && !k.take("x") && k.take("y"), n);
+  t = 1000;
+  check("si riforma col tempo", k.take("x") && k.take("x") && !k.take("x"));
+  k.spend("x", 500), (t += 5000);
+  const debt = k.left("x");
+  t += 60_000;
+  check("un debito ha un fondo, e chi ha di nuovo tutto si dimentica", debt === 0 && k.left("x") === 10 && (k.sweep(), k.size === 0), [debt, k.left("x"), k.size]);
+  // le file: uno a testa per giro, nell'ordine in cui sono arrivati, e una che si rompe non ferma le altre
+  const later: (() => void)[] = [], did: string[] = [], lanes = new Lanes((f: () => void) => void later.push(f)), oops = console.error;
+  console.error = () => {};
+  for (let i = 0; i < 4; i += 1) lanes.add("casa", () => { did.push(`casa${i}`); if (i === 1) throw new Error("rotto"); });
+  lanes.add("altrove", () => did.push("altrove"));
+  const once = later.length;
+  later.shift()!();
+  const first = did.join(" ");
+  while (later.length) later.shift()!();
+  lanes.add("casa", () => did.push("dopo")), later.shift()!();
+  console.error = oops;
+  check("chi ha una fila lunga non fa aspettare gli altri, e niente si perde", once === 1 && first === "casa0 altrove" && did.join(" ") === "casa0 altrove casa1 casa2 casa3 dopo", [once, first, did]);
+  // il conto del processore: per handle e per indirizzo, con un tetto a quanto pesa una volta sola
+  let cpu = 0;
+  const work = new Work(() => cpu, () => t), bill = (id: string, ip: string, ms: number) => work.bill(id, ip, () => void (cpu += ms));
+  bill("tizio", "casa", 5000);
+  check("una sola azione lentissima non lascia fuori nessuno", !work.tired("tizio", "casa"));
+  let turns = 1;
+  while (!work.tired("tizio", "casa") && turns < 1000) bill("tizio", "casa", 20), (turns += 1);
+  check("tante azioni pesanti sì: si ferma chi le chiede, non chi gli sta accanto", turns > 20 && turns < 100 && !work.tired("caio", "casa") && !work.tired("caio", "altrove"), turns);
+  for (let i = 0; i < 60; i += 1) bill(`conto${i % 6}`, "casa", 20);
+  check("con tanti handle dallo stesso indirizzo si ferma l'indirizzo, e gli altri giocano", work.tired("caio", "casa") && work.tired(null, "casa") && !work.tired("caio", "altrove"));
+  t += 4000;
+  check("dopo qualche secondo si rientra", !work.tired("tizio", "casa") && !work.tired("caio", "casa"));
+  try { work.bill("rotto", "x", () => { cpu += 100; throw new Error("rotto"); }); } catch { /* atteso */ }
+  for (let i = 0; i < 9; i += 1) bill("rotto", "x", 100);
+  check("si conta anche un'azione che si rompe", work.tired("rotto", "x"));
+}
+
 // ---- il robot prima di accenderlo
 {
   const m = w.world.keep.robot.meOf(b);

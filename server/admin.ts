@@ -19,6 +19,8 @@ export type NetHooks = {
   kick(agentId: string, reason: string): number;
   kickIp(ip: string, reason: string): number;
   kickAll(reason: string): number;
+  /** scrive su disco tutto il mondo, moduli compresi; restituisce quelli che non ci sono riusciti */
+  save(): string[];
   dbPath: string;
   startedAt: number;
   adminHandles: Set<string>;
@@ -309,7 +311,7 @@ export function installAdmin(game: Game, net: NetHooks) {
       game.agents.delete(a.id);
       game.touch("agent", a.id);
       game.store.deleteAccount(a.id);
-      game.flush();
+      net.save();
       audit(admin, p.reject ? "iscrizione respinta" : "account cancellato", a.handle);
       return { ok: true, note: `${a.handle} cancellato` };
     },
@@ -490,12 +492,13 @@ export function installAdmin(game: Game, net: NetHooks) {
 
     // ---------------------------------------------------------------- manutenzione
     save(admin) {
-      game.flush();
-      audit(admin, "salvataggio", "mondo scritto su disco");
-      return { ok: true, note: "mondo salvato" };
+      const broken = net.save();
+      audit(admin, "salvataggio", broken.length ? `mondo scritto su disco, tranne: ${broken.join(", ")}` : "mondo scritto su disco");
+      return broken.length ? { ok: false, error: `salvato tutto tranne: ${broken.join(", ")}. Guarda il registro dei difetti` } : { ok: true, note: "mondo salvato" };
     },
     snapshot(admin) {
-      game.flush();
+      const broken = net.save();
+      if (broken.length) return { ok: false, error: `copia non fatta: non si salvano ${broken.join(", ")}. Guarda il registro dei difetti` };
       const name = `copia-${new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19)}.db`;
       const path = join(dirname(net.dbPath), name);
       game.store.snapshot(path);

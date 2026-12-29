@@ -592,6 +592,7 @@ export class Game {
     this.persistDirty.add(`${kind}:${id}`);
   }
 
+  /** Prepara i documenti del motore (agenti, nodi, contratti…). Solo un pezzo del salvataggio: per salvare c'è saveWorld (server/world.ts). */
   flush() {
     if (!this.persistDirty.size) return;
     const keys = [...this.persistDirty];
@@ -3299,44 +3300,72 @@ export class Game {
     return ((cpuPower(agent.hw.cpu) * (1 + this.chip(agent, "cpu") / 100) * (agent.overloadUntil > t ? 0.5 : 1) * ((agent.buffs?.cpu ?? 0) > t ? 1.5 : 1) * (1 + this.spec(agent, "intrusione") * 0.01)) / cpuTasks) * this.num("toolSpeed") * (this.mwSpeed?.(agent) ?? 1) * twist;
   }
 
+  /** Fa un pezzo di lavoro del mondo: se si rompe finisce nel registro dei difetti e chi viene dopo va avanti. Falso se si è rotto. */
+  safely(where: string, work: () => unknown): boolean {
+    try {
+      work();
+      return true;
+    } catch (err) {
+      this.onFault(where, err);
+      return false;
+    }
+  }
+  /** Lo stesso, una voce alla volta: quella rotta si salta, le altre no. */
+  eachSafely<T>(where: string, list: Iterable<T>, work: (x: T) => unknown) {
+    for (const x of list) this.safely(where, () => work(x));
+  }
+  /**
+   * Un'operazione che si rompe si chiude. Lasciata aperta si romperebbe a ogni battito, rifacendo ogni volta
+   * quello che viene prima del guasto (una multa, per esempio).
+   */
+  private dropOp(op: Op) {
+    if (this.ops.get(op.agentId) !== op) return; // si era già chiusa prima di rompersi
+    this.safely("battito: chiusura dell'operazione rotta", () => this.endOp(op, "clean"));
+    this.ops.delete(op.agentId);
+    this.dirty.add(op.agentId);
+    if (!this.agents.get(op.agentId)?.npc) this.out.toast(op.agentId, "La linea è caduta per un guasto del Reticolo. Non è colpa tua.", "warn");
+  }
+
+  private tickOp(op: Op, dtMs: number, t: number) {
+    const agent = this.agents.get(op.agentId);
+    if (!agent) return;
+    // task
+    for (const task of op.tasks) {
+      if (task.state !== "run") continue;
+      task.done += (this.taskRate(op, agent, task) * dtMs) / 1000;
+      if (task.tool === "breaker") {
+        const target = this.node(op.chain.at(-1)!)!;
+        op.cracked = Math.min(target.password.length, Math.floor((task.done / task.work) * target.password.length));
+      }
+      if (task.done >= task.work) {
+        task.done = task.work;
+        task.state = "done";
+        task.finishedAt = t;
+        this.completeTask(op, agent, task);
+        if (!this.ops.has(agent.id)) break;
+      }
+    }
+    if (!this.ops.has(agent.id)) return;
+    // l'analista di turno lancia il contro-trace al posto di chi presidia ma è scollegato
+    if (agent.faction === "red" && op.boostUntil < t && t - op.connectedAt > 6000) {
+      const target = op.chain.at(-1)!;
+      const w = this.wardensOf(target).find((a) => a.analystUntil > t && !this.online.has(a.id) && a.counterReadyAt < t);
+      if (w) this.counter(w, op.id);
+    }
+    // trace
+    if (op.trace.active && op.frozenUntil < t) {
+      op.trace.progressMs += dtMs * this.traceRate(op, agent);
+      const total = op.trace.hopTimes.reduce((s, v) => s + v, 0);
+      if (op.trace.progressMs >= total) this.caught(op, agent);
+    }
+    if (!agent.npc && this.ops.has(agent.id)) this.meter?.op(op, agent);
+    this.dirty.add(agent.id);
+  }
+
   tick(dtMs: number) {
     const t = now();
-    for (const op of [...this.ops.values()]) {
-      const agent = this.agents.get(op.agentId);
-      if (!agent) continue;
-      // task
-      for (const task of op.tasks) {
-        if (task.state !== "run") continue;
-        task.done += (this.taskRate(op, agent, task) * dtMs) / 1000;
-        if (task.tool === "breaker") {
-          const target = this.node(op.chain.at(-1)!)!;
-          op.cracked = Math.min(target.password.length, Math.floor((task.done / task.work) * target.password.length));
-        }
-        if (task.done >= task.work) {
-          task.done = task.work;
-          task.state = "done";
-          task.finishedAt = t;
-          this.completeTask(op, agent, task);
-          if (!this.ops.has(agent.id)) break;
-        }
-      }
-      if (!this.ops.has(agent.id)) continue;
-      // l'analista di turno lancia il contro-trace al posto di chi presidia ma è scollegato
-      if (agent.faction === "red" && op.boostUntil < t && t - op.connectedAt > 6000) {
-        const target = op.chain.at(-1)!;
-        const w = this.wardensOf(target).find((a) => a.analystUntil > t && !this.online.has(a.id) && a.counterReadyAt < t);
-        if (w) this.counter(w, op.id);
-      }
-      // trace
-      if (op.trace.active && op.frozenUntil < t) {
-        op.trace.progressMs += dtMs * this.traceRate(op, agent);
-        const total = op.trace.hopTimes.reduce((s, v) => s + v, 0);
-        if (op.trace.progressMs >= total) this.caught(op, agent);
-      }
-      if (!agent.npc && this.ops.has(agent.id)) this.meter?.op(op, agent);
-      this.dirty.add(agent.id);
-    }
-    for (const a of this.agents.values()) {
+    for (const op of [...this.ops.values()]) if (!this.safely("battito: operazione", () => this.tickOp(op, dtMs, t))) this.dropOp(op);
+    this.eachSafely("battito: agente", this.agents.values(), (a) => {
       const tg = this.tones.get(a.id);
       if (tg && tg.until < t && (tg.state !== "open" || !a.scanUntil)) this.tones.delete(a.id), this.dirty.add(a.id);
       // finché stai componendo i toni, il centralino tiene la linea aperta
@@ -3347,12 +3376,12 @@ export class Game {
         this.dirty.add(a.id);
         if (!a.npc) this.out.toast(a.id, "Sei fuori. Il fascicolo è chiuso, il gateway è nuovo.", "info");
       }
-    }
+    });
     // eventi di mondo
     if (t - this.meta.lastDecay > 30_000) {
       this.meta.lastDecay = t;
-      this.adoptPending();
-      for (const a of this.agents.values()) {
+      this.safely("battito: bonifici in transito", () => this.adoptPending());
+      this.eachSafely("battito: calore e carichi", this.agents.values(), (a) => {
         if (a.heat > 0 && this.num("heatDecay") > 0) {
           a.heat = Math.max(0, a.heat - this.num("heatDecay"));
           this.touch("agent", a.id);
@@ -3366,8 +3395,8 @@ export class Game {
           this.touch("agent", a.id);
           if (!a.npc) this.out.toast(a.id, "Un carico si è corrotto ed è andato perso.", "warn");
         }
-      }
-      for (const n of this.nodes.values()) {
+      });
+      this.eachSafely("battito: nodo", this.nodes.values(), (n) => {
         n.activity *= 0.8;
         if (Math.random() < 0.3) this.noise(n);
         const ttl = n.kind === "relay" ? RELAY_CLASS[n.cls ?? "public"].logMin * 60_000 : LOG_TTL_NODE;
@@ -3392,17 +3421,17 @@ export class Game {
           n.alertUntil = t + ALERT_MINUTES * 60_000;
           this.touch("node", n.id);
         }
-      }
+      });
       for (const id of this.online) this.dirty.add(id);
     }
-    for (const inc of this.incidents.values()) {
+    this.eachSafely("battito: indagine", this.incidents.values(), (inc) => {
       if (!inc.resolved && inc.sweepAt < t) this.sweep(inc);
       if (inc.resolved && t - inc.at > 2 * 3600_000) {
         this.incidents.delete(inc.opId);
         this.touch("incident", inc.opId);
       }
-    }
-    for (const m of this.missions.values()) {
+    });
+    this.eachSafely("battito: contratto", this.missions.values(), (m) => {
       if ((m.status === "open" || m.status === "taken") && m.expiresAt < t) {
         m.status = "expired";
         this.touch("mission", m.id);
@@ -3423,16 +3452,16 @@ export class Game {
         this.missions.delete(m.id);
         this.touch("mission", m.id);
       }
-    }
-    for (const l of [...this.listings.values()]) {
-      if (l.expiresAt > t) continue;
+    });
+    this.eachSafely("battito: annuncio", [...this.listings.values()], (l) => {
+      if (l.expiresAt > t) return;
       const owner = this.agents.get(l.sellerId);
       if (owner && !owner.npc && !this.fits(owner, l.file)) {
         // non c'è dove rimetterlo: l'annuncio resta aperto, invece di sfondare l'archivio
         l.expiresAt = t + LISTING_HOURS * 3600_000;
         this.touch("listing", l.id);
         this.mail(owner, "MERCATO NERO", `Invenduto: ${l.file.name}`, "Nessuno l'ha comprato in tempo, e nel tuo archivio non c'è posto: l'annuncio resta aperto allo stesso prezzo. Per ritirarlo, libera spazio.");
-        continue;
+        return;
       }
       this.listings.delete(l.id);
       this.touch("listing", l.id);
@@ -3442,14 +3471,14 @@ export class Game {
         this.touch("agent", seller.id);
         if (!seller.npc) this.mail(seller, "MERCATO NERO", `Invenduto: ${l.file.name}`, "Nessuno l'ha comprato in tempo: il file è tornato nel tuo archivio.");
       }
-    }
+    });
     if (t - this.meta.lastPulse > 45_000) {
       this.meta.lastPulse = t;
-      this.wormTick();
+      this.safely("battito: worm", () => this.wormTick());
       this.beat();
-      this.pulse();
-      this.dropLoot();
-      this.fillBoard();
+      this.safely("battito: residenti", () => this.pulse());
+      this.safely("battito: bottino", () => this.dropLoot());
+      this.safely("battito: bacheca", () => this.fillBoard());
       for (const id of this.online) this.dirty.add(id);
     }
   }
@@ -3740,12 +3769,7 @@ export class Game {
   onActFault: (what: string, err: unknown) => void = (_what, err) => console.error(err);
   /** Il battito: ognuno il suo, e se uno inciampa gli altri vanno avanti. */
   beat() {
-    for (const f of this.onPulse)
-      try {
-        f();
-      } catch (err) {
-        this.onFault("battito", err);
-      }
+    this.eachSafely("battito", this.onPulse, (f) => f());
   }
   // barriere biometriche (server/bio.ts)
   bioKind: ((n: WNode) => string | null) | null = null;

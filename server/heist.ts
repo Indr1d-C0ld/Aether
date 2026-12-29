@@ -199,24 +199,34 @@ export function installHeist(game: Game, orgs: Orgs) {
   game.tick = (dt) => {
     prevTick(dt);
     const t = now();
-    for (const r of rooms.values()) {
-      if (r.phase !== "play") {
-        if (r.until < t) {
-          rooms.delete(r.id);
-          for (const a of humans(r)) if (r.phase === "lobby") game.out.toast(a.id, "Il ritrovo si è sciolto: è passato troppo tempo.", "info");
-          ping(r);
-          pingAll(r.faction);
-        }
-        continue;
-      }
-      think(r);
-      const all = ROLES.every((x) => r.seats[x]!.pick.path !== null);
-      // tutti hanno scelto: tre secondi per ripensarci
-      if (all && !r.readyAt) (r.readyAt = t + 3 * S), ping(r);
-      if (!all) r.readyAt = 0;
-      if (t >= r.until || (r.readyAt && t >= r.readyAt)) play(r);
-    }
+    for (const r of rooms.values()) if (!game.safely("battito: colpo in squadra", () => step(r, t))) broke(r);
   };
+  /** Una squadra che si rompe si scioglie: al battito dopo rifarebbe tutto, pagamenti compresi. */
+  function broke(r: Room) {
+    rooms.delete(r.id);
+    game.safely("battito: scioglimento della squadra rotta", () => {
+      for (const a of humans(r)) game.out.toast(a.id, "Il lavoro in squadra si è interrotto per un guasto del Reticolo. Non è colpa vostra.", "warn");
+      ping(r);
+      pingAll(r.faction);
+    });
+  }
+  function step(r: Room, t: number) {
+    if (r.phase !== "play") {
+      if (r.until < t) {
+        rooms.delete(r.id);
+        for (const a of humans(r)) if (r.phase === "lobby") game.out.toast(a.id, "Il ritrovo si è sciolto: è passato troppo tempo.", "info");
+        ping(r);
+        pingAll(r.faction);
+      }
+      return;
+    }
+    think(r);
+    const all = ROLES.every((x) => r.seats[x]!.pick.path !== null);
+    // tutti hanno scelto: tre secondi per ripensarci
+    if (all && !r.readyAt) (r.readyAt = t + 3 * S), ping(r);
+    if (!all) r.readyAt = 0;
+    if (t >= r.until || (r.readyAt && t >= r.readyAt)) play(r);
+  }
 
   // chi è dentro un colpo non può collegarsi altrove
   const prevReach = game.canReach;

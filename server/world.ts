@@ -128,16 +128,21 @@ export function installWorld(game: Game, ircOut: Parameters<typeof installIrc>[2
 /**
  * Tutto il mondo in una transazione sola: i crediti spesi e quello che hanno comprato arrivano su disco insieme, o nessuno dei due.
  * Un modulo che si rompe non impedisce agli altri di salvare; se è il disco a protestare non si perde niente, e ci riprova il giro dopo.
+ * È l'unica strada per salvare: `game.flush()` da solo scrive i crediti spesi senza quello che hanno comprato.
+ * Restituisce i moduli che non sono riusciti a salvare.
  */
-export function saveWorld(game: Game, keep: Record<string, { save: () => void }>, faults?: { server: (where: string, err: unknown) => void; save: () => void }) {
+export function saveWorld(game: Game, keep: Record<string, { save: () => void }>, faults?: { server: (where: string, err: unknown) => void; save: () => void }): string[] {
+  const broken: string[] = [];
   game.store.transaction(() => {
     for (const [name, m] of Object.entries(keep))
       try {
         game.store.transaction(() => m.save());
       } catch (err) {
+        broken.push(name);
         faults?.server(`salvataggio di ${name}`, err);
       }
     faults?.save();
     game.flush();
   });
+  return broken;
 }

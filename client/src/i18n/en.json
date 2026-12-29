@@ -32160,7 +32160,11 @@
   "Zucchero": "Sugar",
   "Zucchero e rum": "Sugar and Rum",
   "Zuppa di consonanti": "Consonant soup",
-  "Zuppa, torta, e il camion accanto che racconta dove sono i posti di blocco.": "Soup, pie, and the next truck over telling you where the roadblocks are."
+  "Zuppa, torta, e il camion accanto che racconta dove sono i posti di blocco.": "Soup, pie, and the next truck over telling you where the roadblocks are.",
+  "La linea è caduta per un guasto del Reticolo. Non è colpa tua.": "The line dropped because of a fault in the Lattice. It's not your fault.",
+  "Il lavoro in squadra si è interrotto per un guasto del Reticolo. Non è colpa vostra.": "The crew job was cut short by a fault in the Lattice. It's not your fault.",
+  "troppe finestre aperte con questo handle: chiudine una e riprova": "too many windows open with this handle: close one and try again",
+  "troppe richieste tutte insieme: aspetta qualche secondo": "too many requests at once: wait a few seconds"
  },
  "patterns": [
   [
@@ -54802,6 +54806,14 @@
   [
    "{0}_2",
    "{0}_2"
+  ],
+  [
+   "salvato tutto tranne: {0}. Guarda il registro dei difetti",
+   "saved everything except: {0}. Check the fault log"
+  ],
+  [
+   "copia non fatta: non si salvano {0}. Guarda il registro dei difetti",
+   "copy not made: {0} can't be saved. Check the fault log"
   ]
  ]
 }

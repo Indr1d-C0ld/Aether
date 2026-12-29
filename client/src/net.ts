@@ -122,12 +122,13 @@ class Net {
           break;
       }
     };
-    ws.onclose = () => {
+    ws.onclose = (ev) => {
       this.bound = false;
       this.set({ status: "offline" });
       for (const [, r] of this.pending) r({ t: "res", id: 0, ok: false, error: "connessione persa" });
       this.pending.clear();
-      const delay = Math.min(8000, 500 * 2 ** this.retry++);
+      // 1013: il server chiede di aspettare. Riprovare subito allungherebbe l'attesa
+      const delay = ev.code === 1013 ? 5000 : Math.min(8000, 500 * 2 ** this.retry++);
       setTimeout(() => this.open(), delay);
     };
   }
