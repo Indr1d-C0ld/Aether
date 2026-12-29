@@ -399,6 +399,8 @@ export type CrewView = {
   bank: number;
   mine: boolean;
   lead: boolean;
+  /** chi la guida è sospeso per sempre, o manca da troppo: un membro può prendere il suo posto */
+  adrift: boolean;
   invited: boolean;
 };
 export type DuelView = { id: string; foe: string; stake: number; state: "offered" | "live"; incoming: boolean; node: string | null; nodeId: string | null; expiresAt: number };

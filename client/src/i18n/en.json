@@ -5208,6 +5208,8 @@
   "chi guarda passare gli aerei": "people who watch the planes go by",
   "chi guarda prima di uscire": "those who look before going out",
   "chi guida di notte": "someone who drives at night",
+  "chi guida la crew c'è ancora": "the crew's leader is still around",
+  "Chi guida la crew non torna da tempo: può farlo un altro membro.": "The crew's leader hasn't been back in a while: another member can take over.",
   "Chi ha avuto ragione più spesso?": "Who has been right most often?",
   "Chi ha bisogno del Decrypter?": "Who Needs the Decrypter?",
   "Chi ha bisogno della v3?": "Who Needs v3?",
@@ -12309,6 +12311,7 @@
   "Il davanzale più alto": "The Highest Windowsill",
   "Il debito": "The debt",
   "il deck è pulito": "the deck is clean",
+  "Il deck si è inceppato. La tua partita è al sicuro sul server, e il difetto è già stato segnalato.": "The deck has jammed. Your game is safe on the server, and the fault has already been reported.",
   "il deposito": "the storeroom",
   "Il deposito del codice": "The code repository",
   "Il deposito giudiziario si svuota": "The Evidence Room Empties",
@@ -15374,6 +15377,7 @@
   "La Guardia si è messa in ascolto sulla tua linea.": "The Guard has started listening in on your line.",
   "la guardiola": "the guardroom",
   "La guida mi chiede conferma": "The Guide Asks Me to Confirm",
+  "la guidi già": "you already lead it",
   "La lampada": "The lamp",
   "La lampada della cucina, vista dalla cucina.": "The kitchen lamp, seen from the kitchen.",
   "La lampada grande è ancora calda: è successo a luci accese, con la gente intorno.": "The big lamp is still warm: it happened with the lights on, and people around.",
@@ -21639,6 +21643,7 @@
   "Prendi l'ordine e giralo": "Take the order and pass it on",
   "Prendi la cornetta": "Pick up the handset",
   "Prendi la direzione": "Take a bearing",
+  "Prendi la guida": "Take the lead",
   "Prendi la macchina": "Grab the camera",
   "Prendi la macchina fotografica": "Pick up the camera",
   "Prendi la matita": "Pick up the pencil",
@@ -23740,6 +23745,7 @@
   "Ri-registra il personale": "Re-enroll the staff",
   "Ri-registra il personale di un sistema.": "Re-enroll a system's staff.",
   "Ri-registrare il personale": "Re-enroll the staff",
+  "Riaccendi il deck": "Restart the deck",
   "Riaccendilo, e avvisa chi ci lavora": "Switch it back on, and warn the people who work there",
   "Riad": "Riyadh",
   "Riaggancia": "Hang up",
@@ -25124,6 +25130,7 @@
   "Se fuma, non è in garanzia.": "If it smokes, it's not under warranty.",
   "Se glielo chiedi te li racconta": "Ask, and they'll tell you all about them",
   "Se ha perso l'ultimo scambio, spinge.": "After losing an exchange, it shoves.",
+  "Se hai lasciato il gioco aperto altrove, chiudilo da qui. Se qualcuno può conoscere la tua chiave, cambiala.": "If you left the game open somewhere else, close it from here. If someone might know your passkey, change it.",
   "Se i tentativi dei radioamatori di disturbarlo a loro volta abbiano dato davvero fastidio.": "Whether the radio amateurs' attempts to jam it back were ever a real nuisance.",
   "Se il consiglio scopre da dove vengono quei soldi, siamo finiti tutti e due. Le ricevute sono nell'allegato: tienile tu.": "If the board finds out where that money came from, we're both finished. The receipts are in the attachment: you keep them.",
   "Se il cucchiaio non esce più.": "If you can't get the spoon out.",
@@ -32191,8 +32198,7 @@
   "Zucchero": "Sugar",
   "Zucchero e rum": "Sugar and Rum",
   "Zuppa di consonanti": "Consonant soup",
-  "Zuppa, torta, e il camion accanto che racconta dove sono i posti di blocco.": "Soup, pie, and the next truck over telling you where the roadblocks are.",
-  "Se hai lasciato il gioco aperto altrove, chiudilo da qui. Se qualcuno può conoscere la tua chiave, cambiala.": "If you left the game open somewhere else, close it from here. If someone might know your passkey, change it."
+  "Zuppa, torta, e il camion accanto che racconta dove sono i posti di blocco.": "Soup, pie, and the next truck over telling you where the roadblocks are."
  },
  "patterns": [
   [
@@ -35202,6 +35208,10 @@
   [
    "Il telefono suggerisce di aggiungere un contatto: «{0}». Il numero è il tuo.",
    "The phone suggests adding a contact: “{0}”. The number is yours."
+  ],
+  [
+   "Mancavi da tempo, e adesso la guida {0}. Il tuo posto nella crew c'è ancora.",
+   "You'd been away a while, and {0} leads it now. Your place in the crew is still there."
   ],
   [
    "Multa: {0}. Gateway {1} sequestrato, con {2} file{3}. CPU e modem degradati.",
@@ -46496,6 +46506,10 @@
    "the phone bill is {0} per scan"
   ],
   [
+   "La crew {0} ha un'altra guida",
+   "The crew {0} has a new leader"
+  ],
+  [
    "La prima è di {0}, sopra {1}.",
    "The first is from {0}, over {1}."
   ],
@@ -47572,6 +47586,10 @@
    "turns on the terminal at {0}"
   ],
   [
+   "adesso guidi la crew [{0}]",
+   "you now lead the crew [{0}]"
+  ],
+  [
    "Aiuto raccolto: {0} su {1}",
    "Help gathered: {0} of {1}"
   ],
@@ -48290,6 +48308,10 @@
   [
    "{0} + {1} di commissione",
    "{0} + {1} fee"
+  ],
+  [
+   "{0} adesso guida la crew",
+   "{0} now leads the crew"
   ],
   [
    "{0} è entrato nella crew",

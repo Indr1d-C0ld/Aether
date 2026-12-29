@@ -496,7 +496,7 @@ const parts: Record<string, (a: Bot, go: (city: string) => Promise<RadioView>) =
   },
   // la licenza, i collegamenti, i numeri, il dossier, il furgone
   async licenza(a, go) {
-    let v: RadioView;
+    let v = await a.see();
     await a.dev({ reset: true, credits: 90_000 });
     await go("Tokyo");
     let r = await a.rf("cq");

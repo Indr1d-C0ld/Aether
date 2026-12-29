@@ -127,11 +127,12 @@ export function GuideResume({ ctx, missionId }: { ctx: DeckCtx; missionId: strin
 }
 
 // ---------------------------------------------------------------- schede che si aprono man mano
-const key = (id: string) => `aether.tabs.${id}`;
+// una voce sua: «aether.tabs» è delle schede scelte (tabs.ts), e fino alla 0.62.5 ognuna cancellava l'altra
+const key = (id: string) => `aether.seen.${id}`;
 type Seen = { all: boolean; seen: string[] };
 const read = (id: string): Seen => {
   try {
-    return { all: false, seen: [], ...(JSON.parse(localStorage.getItem(key(id)) ?? "{}") as Partial<Seen>) };
+    return { all: false, seen: [], ...(JSON.parse(localStorage.getItem(key(id)) ?? localStorage.getItem(`aether.tabs.${id}`) ?? "{}") as Partial<Seen>) };
   } catch {
     return { all: false, seen: [] };
   }

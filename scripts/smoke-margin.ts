@@ -7,7 +7,9 @@ let bad = 0; const check = (what: string, ok: boolean, more: unknown = "") => { 
 const store = new Map<string, unknown>(), game: any = { store: { get: (_: string, k: string) => store.get(k) ?? null, put: (_: string, k: string, v: unknown) => store.set(k, v), remove: (_: string, k: string) => store.delete(k) }, agents: new Map(), margin: null }, a: any = { id: "a1", handle: "Marlowe" }; game.agents.set("a1", a);
 const M = installMargin(game), CH = [...new Set(SEEDS.flatMap((s) => s[1].split(",")))]; M.wire(() => 3.1, 365);
 check(`tante e diverse (${SEEDS.length})`, SEEDS.length >= 160 && new Set(SEEDS.map((s) => s[2])).size === SEEDS.length); check(`sparse in tanti posti (${CH.length})`, CH.length >= 18);
-const real = Date.now; let t = real(); Date.now = () => t;
+// sorte e data fisse, così la prova dà sempre lo stesso risultato (SEME=n per provarne altri)
+let z = Number(process.env.SEME ?? 1) >>> 0; Math.random = () => { z = (z + 0x6d2b79f5) >>> 0; let q = Math.imul(z ^ (z >>> 15), 1 | z); q = (q + Math.imul(q ^ (q >>> 7), 61 | q)) ^ q; return ((q ^ (q >>> 14)) >>> 0) / 4294967296; };
+const real = () => Date.UTC(2026, 11, 1, 12); let t = real(); Date.now = () => t;
 const ask = () => { const r = { ok: true, data: { says: "Fatto." } }; M.after(a, "traffic", { cmd: "hook" }, r); return r.data.says !== "Fatto."; };
 M.meOf(a); let n = 0; for (let i = 0; i < 3000; i += 1) if (ask()) n += 1; check("appena arrivati, niente", n === 0, n);
 t += 7 * 3_600_000; M.meOf(a).since = 0; for (let g = 0; g < 60 && !n; g += 1, t += 24 * 3_600_000) for (let i = 0; i < 3000; i += 1) if (ask()) n += 1; check("una sola per volta, poi una lunga pausa", n === 1, n);

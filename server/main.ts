@@ -9,7 +9,7 @@ import { Game, type AgentDoc } from "./game.ts";
 import { installAdmin } from "./admin.ts";
 import { installWorld, saveWorld } from "./world.ts";
 import { installFaults, VERSION } from "./faults.ts";
-import { Bucket, CONNS_PER_AGENT, CONNS_PER_IP, cpuMs, DEAD_BYTES, Lanes, PUSH_BEAT_MS, PUSHES, SLOW_BYTES, Work } from "./limits.ts";
+import { netOf, Bucket, CONNS_PER_AGENT, CONNS_PER_IP, cpuMs, DEAD_BYTES, Lanes, PUSH_BEAT_MS, PUSHES, SLOW_BYTES, Work } from "./limits.ts";
 import { isResidentHandle } from "./crowd-gen.ts";
 import type { AdminSession } from "../shared/admin.ts";
 import type { ClientMsg, Faction, NodeView, ServerMsg } from "../shared/types.ts";
@@ -116,6 +116,8 @@ const http = createServer(async (req, res) => {
     const s = await stat(file);
     if (s.isDirectory()) file = join(file, "index.html");
   } catch {
+    // una pagina del gioco è sempre la stessa; un file che non c'è (una versione vecchia aperta da ieri) è un 404
+    if (extname(path)) return void res.writeHead(404, { "content-type": "text/plain", "cache-control": "no-store" }).end("Non c'è.");
     file = join(DIST, "index.html");
   }
   try {
@@ -198,6 +200,7 @@ const signups = new Limiter(() => (DEV ? 1e6 : game.num("signupsPerHour")), 60 *
 type Conn = {
   ws: WebSocket;
   ip: string;
+  net: string; // la rete da cui arriva: è quella che si conta (server/limits.ts)
   since: number;
   msgs: number;
   agentId: string | null;
@@ -231,7 +234,7 @@ setInterval(() => {
 
 function ipBanned(ip: string) {
   const t = Date.now();
-  return (game.meta.ipBans ?? []).some((b) => b.ip === ip && (!b.until || b.until > t));
+  return (game.meta.ipBans ?? []).some((b) => netOf(b.ip) === netOf(ip) && (!b.until || b.until > t));
 }
 
 function closeConn(c: Conn, reason: string) {
@@ -290,7 +293,7 @@ installAdmin(game, {
   },
   kickIp(ip, reason) {
     let n = 0;
-    for (const c of conns) if (c.ip === ip) (closeConn(c, reason), (n += 1));
+    for (const c of conns) if (c.net === netOf(ip)) (closeConn(c, reason), (n += 1));
     return n;
   },
   kickAll(reason) {
@@ -321,8 +324,8 @@ setInterval(() => {
 
 wss.on("connection", (ws, req) => {
   let agentId: string | null = null;
-  const ip = clientIp(req);
-  const conn: Conn = { ws, ip, since: Date.now(), msgs: 0, agentId: null, token: null, leave: () => undefined, alive: true, delta: false, sent: null, sentNodes: new Map() };
+  const ip = clientIp(req), net = netOf(ip);
+  const conn: Conn = { ws, ip, net, since: Date.now(), msgs: 0, agentId: null, token: null, leave: () => undefined, alive: true, delta: false, sent: null, sentNodes: new Map() };
   ws.on("pong", () => (conn.alive = true));
   ws.on("error", () => ws.terminate());
   if (ipBanned(ip)) {
@@ -330,7 +333,7 @@ wss.on("connection", (ws, req) => {
     ws.close(4003, "bloccato");
     return;
   }
-  if (LIMITS && ([...conns].filter((c) => c.ip === ip).length >= CONNS_PER_IP || tired(null, ip))) {
+  if (LIMITS && ([...conns].filter((c) => c.net === net).length >= CONNS_PER_IP || tired(null, net))) {
     ws.close(1013, "troppe connessioni");
     return;
   }
@@ -388,11 +391,11 @@ wss.on("connection", (ws, req) => {
   const refused = (id: string) => gate(game.agents.get(id)!) ?? (LIMITS && connsOf(id).filter((c) => c !== conn).length >= CONNS_PER_AGENT ? "troppe finestre aperte con questo handle: chiudine una e riprova" : null);
   /** Entra, e riceve lo stato intero. */
   const enter = (id: string, token: string, m: { lang?: unknown; delta?: unknown }) =>
-    billed(id, ip, () => {
+    billed(id, net, () => {
       bind(id, m.lang, m.delta);
       conn.token = token;
       send(ws, { t: "auth_ok", token });
-      pushAfter(id, ip);
+      pushAfter(id, net);
     });
 
   let oops = 0; // pagine rotte raccontate da questa connessione
@@ -415,7 +418,7 @@ wss.on("connection", (ws, req) => {
     if (authing) return { ok: false, error: "un momento: sto ancora controllando" };
     if (keyTries.blocked(id)) return { ok: false, error: `troppi tentativi sbagliati: riprova fra ${keyTries.wait(id)} min` };
     keyTries.add(id);
-    work.auth(ip);
+    work.auth(net);
     authing = true;
     try {
       if ((await store.verify(me.handle, old)) !== id) return { ok: false, error: "la chiave di adesso non è quella" };
@@ -442,7 +445,7 @@ wss.on("connection", (ws, req) => {
     if (++burst > 30) return ws.close(1008, "troppi messaggi");
     conn.msgs += 1;
     // qualunque cosa arrivi dalla rete, al peggio si perde quel messaggio
-    lanes.add(ip, () => void onMessage(raw).catch((err: unknown) => console.error("AETHER · messaggio scartato:", err)));
+    lanes.add(net, () => void onMessage(raw).catch((err: unknown) => console.error("AETHER · messaggio scartato:", err)));
   });
   const onMessage = async (raw: unknown) => {
     // mentre era in fila la connessione può essersi chiusa
@@ -456,7 +459,7 @@ wss.on("connection", (ws, req) => {
     if (!msg || typeof msg !== "object" || typeof msg.t !== "string") return;
     if (msg.t === "hello") {
       if (typeof msg.token !== "string") return send(ws, { t: "auth_err", error: "sessione scaduta" });
-      if (tired(null, ip)) return ws.close(1013, "troppe richieste");
+      if (tired(null, net)) return ws.close(1013, "troppe richieste");
       const id = store.agentForToken(msg.token);
       if (!id || !game.agents.has(id)) return send(ws, { t: "auth_err", error: "sessione scaduta" });
       const why = refused(id);
@@ -464,7 +467,7 @@ wss.on("connection", (ws, req) => {
       return enter(id, msg.token, msg);
     }
     if (msg.t === "bye") {
-      if (tired(null, ip)) return ws.close(1013, "troppe richieste");
+      if (tired(null, net)) return ws.close(1013, "troppe richieste");
       if (typeof msg.token === "string" && msg.token) {
         const token = msg.token;
         store.revokeToken(token);
@@ -479,7 +482,7 @@ wss.on("connection", (ws, req) => {
     }
     if (msg.t === "auth") {
       if (authing) return;
-      if (tired(null, ip)) return ws.close(1013, "troppe richieste");
+      if (tired(null, net)) return ws.close(1013, "troppe richieste");
       const handle = typeof msg.handle === "string" ? msg.handle.trim() : "";
       const pass = typeof msg.pass === "string" ? msg.pass.slice(0, 200) : "";
       if (msg.mode === "register") {
@@ -487,14 +490,14 @@ wss.on("connection", (ws, req) => {
         if (reg === "closed") return send(ws, { t: "auth_err", error: "iscrizioni chiuse: riprova più avanti" });
         if (game.on("maintenance")) return send(ws, { t: "auth_err", error: String(game.cfg("maintenanceMsg")) });
         if (ADMIN_HANDLES.has(handle.toLowerCase())) return send(ws, { t: "auth_err", error: "handle riservato" });
-        if (signups.blocked(ip)) return send(ws, { t: "auth_err", error: `troppi handle nuovi da questo indirizzo: riprova fra ${signups.wait(ip)} min` });
+        if (signups.blocked(net)) return send(ws, { t: "auth_err", error: `troppi handle nuovi da questo indirizzo: riprova fra ${signups.wait(net)} min` });
         if (!HANDLE_RE.test(handle)) return send(ws, { t: "auth_err", error: "handle: 3-16 caratteri, lettere, numeri, - e _" });
         if (pass.length < 6) return send(ws, { t: "auth_err", error: "chiave: almeno 6 caratteri" });
         const faction: Faction = msg.faction === "blue" ? "blue" : "red";
         const taken = () => isResidentHandle(handle) || store.handleTaken(handle) || [...game.agents.values()].some((a) => a.handle.toLowerCase() === handle.toLowerCase());
         if (taken()) return send(ws, { t: "auth_err", error: "handle già in uso" });
-        signups.add(ip);
-        work.auth(ip);
+        signups.add(net);
+        work.auth(net);
         authing = true;
         const hashed = await hashPass(pass).finally(() => (authing = false));
         // nel frattempo qualcun altro può aver preso lo stesso handle, o la connessione essersi chiusa
@@ -516,10 +519,10 @@ wss.on("connection", (ws, req) => {
         saveSoon();
         return enter(agent.id, store.issueToken(agent.id), msg);
       }
-      if (badLogins.blocked(ip)) return send(ws, { t: "auth_err", error: `troppi tentativi sbagliati: riprova fra ${badLogins.wait(ip)} min` });
+      if (badLogins.blocked(net)) return send(ws, { t: "auth_err", error: `troppi tentativi sbagliati: riprova fra ${badLogins.wait(net)} min` });
       // il tentativo si conta prima della verifica: tanti insieme non aggirano il limite
-      badLogins.add(ip);
-      work.auth(ip);
+      badLogins.add(net);
+      work.auth(net);
       authing = true;
       const id = await store.verify(handle, pass).finally(() => (authing = false));
       if (ws.readyState !== ws.OPEN) return;
@@ -533,7 +536,7 @@ wss.on("connection", (ws, req) => {
         console.warn(`AETHER · accesso rifiutato per «${handle.slice(0, 16)}» da ${ip}`);
         return send(ws, { t: "auth_err", error: "handle o chiave errati" });
       }
-      badLogins.forgive(ip);
+      badLogins.forgive(net);
       const why = refused(id);
       if (why) return send(ws, { t: "auth_err", error: why });
       return enter(id, store.issueToken(id), msg);
@@ -546,14 +549,14 @@ wss.on("connection", (ws, req) => {
         if (oops++ < 5 && !oopsAll.blocked("*")) oopsAll.add("*"), faults.client(msg.p?.view, msg.p?.text);
         return send(ws, { t: "res", id: msg.id, ok: true });
       }
-      if (tired(agentId, ip)) return send(ws, { t: "res", id: msg.id, ok: false, error: "troppe richieste tutte insieme: aspetta qualche secondo" });
+      if (tired(agentId, net)) return send(ws, { t: "res", id: msg.id, ok: false, error: "troppe richieste tutte insieme: aspetta qualche secondo" });
       const id = agentId;
       const { a, p } = msg;
       if (a === "access") return send(ws, { t: "res", id: msg.id, ...(await access(id, p && typeof p === "object" ? p : {})) });
-      billed(id, ip, () => {
+      billed(id, net, () => {
         const r = game.act(id, a, p ?? {});
         send(ws, { t: "res", id: msg.id, ...r });
-        pushAfter(id, ip);
+        pushAfter(id, net);
       });
     }
   };

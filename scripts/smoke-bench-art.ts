@@ -22,7 +22,7 @@ const diff = (a: Uint8ClampedArray, b: Uint8ClampedArray) => { let n = 0; for (l
 const rgba = (c: Uint32Array) => { const o = new Uint8ClampedArray(c.length * 4); for (let i = 0; i < c.length; i += 1) (o[i * 4] = c[i]! >> 16), (o[i * 4 + 1] = (c[i]! >> 8) & 255), (o[i * 4 + 2] = c[i]! & 255), (o[i * 4 + 3] = 255); return o; };
 /** Una tela finta che tiene l'ultimo quadro. */
 const canvas = (w: number, h: number) => {
-  let px = new Uint8ClampedArray(w * h * 4);
+  let px: Uint8ClampedArray = new Uint8ClampedArray(w * h * 4);
   const g = { createImageData: (a: number, b: number) => ({ width: a, height: b, data: new Uint8ClampedArray(a * b * 4) }), putImageData: (d: { data: Uint8ClampedArray }) => { px = d.data; } };
   return { g: g as never, px: () => px };
 };

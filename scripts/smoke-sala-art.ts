@@ -8,7 +8,7 @@ import { CASES } from "../server/sala-cases.ts";
 
 let bad = 0;
 const check = (name: string, l: string[] | boolean) => { const ok = l === true || (Array.isArray(l) && !l.length); if (!ok) bad += 1; console.log(`${ok ? "ok  " : "FAIL"} ${name}${ok || !Array.isArray(l) ? "" : ` · ${l.slice(0, 6).join(", ")}`}`); };
-let px = new Uint8ClampedArray(4); const over: string[] = [];
+let px: Uint8ClampedArray = new Uint8ClampedArray(4); const over: string[] = [];
 const g = { createImageData: (a: number, b: number) => ({ width: a, height: b, data: new Uint8ClampedArray(a * b * 4) }), putImageData: (d: { data: Uint8ClampedArray }) => { px = d.data; } } as unknown as CanvasRenderingContext2D;
 const seen = (name: string, w: number, h: number, least: number) => { const s = new Set<number>(); let q = 7; for (let i = 0; i < px.length; i += 1) q = (Math.imul(q, 31) + px[i]!) | 0; for (let i = 0; i < px.length; i += 4) if (px[i + 3]) s.add((px[i]! << 16) | (px[i + 1]! << 8) | px[i + 2]!); if (s.size > 256 || s.size < least || px.length !== w * h * 4) over.push(`${name}: ${s.size}`); return q; };
 const twins = (l: [string, number][]) => { const m = new Map<number, string>(), out: string[] = []; for (const [k, h] of l) m.has(h) ? out.push(`${k} = ${m.get(h)}`) : m.set(h, k); return out; };

@@ -48,9 +48,9 @@ export function repair(u: UnitView, close: Record<string, unknown> = {}): { min:
     if (m.hv && !u.safe) do1({ cmd: "drain" });
     const signs = Object.entries(u.signs).filter(([k]) => !tried.has(k));
     if (signs.length) { const [k, s] = signs[0]!; tried.add(k); do1({ cmd: "fix", node: k, fix: fixOf(s.says), hold: null }); if (!Object.keys(u.signs).length) { do1({ cmd: "power" }); if (m.hv) do1({ cmd: "drain" }); } continue; }
-    if (u.tested && u.outs.every((o) => o.v === 2)) break;
+    if (u.tested && u.outs!.every((o) => o.v === 2)) break;
     // la catena che porta all'uscita malata: si segue all'indietro
-    const bad = u.outs.filter((o) => o.v !== 2).map((o) => o.node);
+    const bad = u.outs!.filter((o) => o.v !== 2).map((o) => o.node);
     const chain: string[] = [];
     const walk = (k: string) => { if (chain.includes(k)) return; chain.push(k); for (const p of nodeOf(m, k)!.from) walk(p); };
     bad.forEach(walk);
@@ -115,7 +115,7 @@ if (import.meta.main) {
   const rows: { id: ModelId; n: number; min: number; par: number; wrong: number; stars: number; pay: number; steps: number }[] = [];
   let fail = 0;
   for (const m of MODELS.filter((x) => !process.env.SOLO || x.id === process.env.SOLO)) for (const n of [1, 2, 3]) {
-    const l = [];
+    const l: (ReturnType<typeof repair> & { pay: number })[] = [];
     for (let i = 0; i < N; i += 1) {
       // si salta la parte del cliente: il guasto a caso viene dal seme
       go({ cmd: "dev", job: m.id, seed: i * 131 + n * 7 + 1, pid: RESIDENTS[i % RESIDENTS.length]!.id, book: JSON.stringify({ done: n === 1 ? 0 : 60 }) });

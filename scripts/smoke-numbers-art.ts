@@ -12,7 +12,7 @@ let bad = 0;
 const check = (name: string, l: string[] | boolean) => { const ok = l === true || (Array.isArray(l) && !l.length); if (!ok) bad += 1; console.log(`${ok ? "ok  " : "FAIL"} ${name}${ok || !Array.isArray(l) ? "" : ` · ${l.slice(0, 6).join(", ")}`}`); };
 const count = (d: Uint8ClampedArray) => { const s = new Set<number>(); for (let i = 0; i < d.length; i += 4) if (d[i + 3]) s.add((d[i]! << 16) | (d[i + 1]! << 8) | d[i + 2]!); return s.size; };
 const sum = (d: Uint8ClampedArray) => { let h = 7; for (let i = 0; i < d.length; i += 1) h = (Math.imul(h, 31) + d[i]!) | 0; return h; };
-let px = new Uint8ClampedArray(4), most = 0;
+let px: Uint8ClampedArray = new Uint8ClampedArray(4), most = 0;
 const g = { createImageData: (a: number, b: number) => ({ width: a, height: b, data: new Uint8ClampedArray(a * b * 4) }), putImageData: (d: { data: Uint8ClampedArray }) => { px = d.data; } } as unknown as CanvasRenderingContext2D;
 const over: string[] = [], flat: string[] = [];
 const seen = (name: string, least: number, w: number, h: number) => { const n = count(px); most = Math.max(most, n); if (n > 256) over.push(`${name}: ${n}`); if (n < least || px.length !== w * h * 4) flat.push(`${name}: ${n}`); return sum(px); };
@@ -28,7 +28,7 @@ const fall = (o: Partial<F.FallView>, t = 90_000) => { F.drawFall(g, { lo: 3000,
 check("la cascata: vista, sintonia, segnali, rumore", twins([["tutta", fall({})], ["larga", fall({ lo: 5000, hi: 9000 })], ["stretta", fall({ lo: 6500, hi: 7500 })], ["altrove", fall({ at: 12000 })], ["vuota", fall({ signals: [] })], ["temporale", fall({ noise: 0.9 })], ["dopo", fall({}, 92_000)]]));
 const one = (even: boolean) => fall({ lo: 6500, hi: 7500, signals: [{ ...segnali.find((s) => s.net)!, even }] });
 check("chi legge numeri si riconosce dai trattini", one(true) !== one(false));
-const hand = (o: Partial<F.HandView>) => { F.drawHand(g, { seed: "prova", q: 0.8, hand: driftOf("prova").slice(0, 8), i: 8.4, now: 0, wide: 0, ...o }); return seen("mano", 8, F.HA_W, F.HA_H); };
+const hand = (o: Partial<F.HandView>) => { F.drawHand(g, { seed: "prova", q: 0.8, hand: driftOf("prova").slice(0, 8), i: 8.4, now: 0, wide: 0, ...o }, 700); return seen("mano", 8, F.HA_W, F.HA_H); };
 check("la mano: posto, segnale, passo, cuffie", twins([["ferma", hand({})], ["a destra", hand({ now: 0.8 })], ["debole", hand({ q: 0.25 })], ["più avanti", hand({ i: 14.2 })], ["cuffie", hand({ wide: 0.12 })], ["altra notte", hand({ seed: "altra" })]]));
 const map = (o: Partial<M.MapView>) => { M.drawMap(g, carta(o), 700); return seen("carta", 30, M.NM_W, M.NM_H); };
 check("la carta: fasce, scelta, spillo, ora", twins([["fasce", map({})], ["senza", map({ fixes: [] })], ["altra scelta", map({ pick: "Lima" })], ["trovata", map({ fixes: [], pick: null, found: towns.find((t) => t.city === "Lima")! })], ["mattina", map({ ms: Date.UTC(2026, 11, 26, 6) })]]));

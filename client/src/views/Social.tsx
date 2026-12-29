@@ -161,6 +161,14 @@ function MyCrew({ c }: { c: CrewView }) {
             </span>
           </div>
         ))}
+        {c.adrift && !c.lead ? (
+          <div className="spread">
+            <span className="t-amber">Chi guida la crew non torna da tempo: può farlo un altro membro.</span>
+            <button className="btn" onClick={() => void net.do("crewClaim")}>
+              Prendi la guida
+            </button>
+          </div>
+        ) : null}
         <div className="row">
           <input value={amount} onChange={(e) => setAmount(e.target.value.replace(/[^0-9]/g, ""))} placeholder="importo" style={{ width: 110 }} aria-label="Importo" />
           <button className="btn" disabled={!Number(amount)} onClick={() => void net.do("crewDonate", { amount: Number(amount) })}>

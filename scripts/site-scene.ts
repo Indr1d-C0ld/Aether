@@ -30,15 +30,16 @@ a.knownNodes = [...game.nodes.values()].filter((n) => (n as unknown as { inner?:
 const go = (p: Record<string, unknown>) => game.socialAct!(a, "site", p) as { ok: boolean; error?: string; data?: SiteView };
 
 /** Tutte le sedi e tutte le notti di guardia del mondo: si guardano una volta sola. */
-let world: { sites: { city: string; p: SiteView["places"][number] }[]; nights: { city: string; id: string; dept: string }[] } | null = null;
-function index() {
-  return (world ??= TOWNS.reduce((w, t) => {
+type World = { sites: { city: string; p: SiteView["places"][number] }[]; nights: { city: string; id: string; dept: string }[] };
+let world: World | null = null;
+function index(): World {
+  return (world ??= TOWNS.reduce<World>((w, t) => {
     (travel.state.at as Record<string, string>)[a.id] = t.city;
     const v = go({ cmd: "view" }).data!;
     w.sites.push(...v.places.map((p) => ({ city: t.city, p })));
     w.nights.push(...v.jobs.filter((j) => j.kind === "ronda").map((j) => ({ city: t.city, id: j.id, dept: j.dept as string })));
     return w;
-  }, { sites: [], nights: [] } as NonNullable<typeof world>));
+  }, { sites: [], nights: [] }));
 }
 /** "mestiere[,notte|giorno|ronda|collaudo[,scatti[,tutto|poco[,numero della sede[,stanza[,stato della prima guardia[,extra]]]]]]]" */
 export function sede(q: string[]): { v: RunView; q: SceneIn; l: Level } {
@@ -54,8 +55,8 @@ export function sede(q: string[]): { v: RunView; q: SceneIn; l: Level } {
   if (when === "ronda") {
     // le ronde le offre la città: si cerca una notte di guardia in quel mestiere, o la prima che c'è
     const jobs = index().nights;
-    night = jobs.find((j) => j.dept === dept) ?? jobs[+nth % jobs.length]!;
-    (travel.state.at as Record<string, string>)[a.id] = night.city;
+    const found = night = jobs.find((j) => j.dept === dept) ?? jobs[+nth % jobs.length]!;
+    (travel.state.at as Record<string, string>)[a.id] = found.city;
   }
   const e = go(night ? { cmd: "job", id: night.id } : { cmd: "enter", node: pick.p.id, way: way.id });
   if (!e.ok) throw new Error(e.error);

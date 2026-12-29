@@ -22,7 +22,7 @@ class Bot {
     this.ready = new Promise((r) => this.ws.on("open", () => r()));
     this.ws.on("message", (raw) => {
       const m = JSON.parse(String(raw)) as ServerMsg;
-      if (m.t === "state") this.state = m.s;
+      if (m.t === "state") this.state = { ...m.s, nodes: m.s.nodes ?? this.state?.nodes ?? [] } as GameState;
       if (m.t === "res") this.pending.get(m.id)?.(m);
     });
   }

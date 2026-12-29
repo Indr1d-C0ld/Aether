@@ -1559,7 +1559,7 @@ export class Game {
   wardial(agent: Agent, region: string) {
     const v = agent.tools.wardialer ?? 0;
     if (!v) return { ok: false, error: "non possiedi il War Dialer" };
-    if (!(region in REGION_NAME)) return { ok: false, error: "scegli una regione da scandagliare" };
+    if (!Object.hasOwn(REGION_NAME, region)) return { ok: false, error: "scegli una regione da scandagliare" };
     if (this.ops.has(agent.id)) return { ok: false, error: "il modem è occupato: stacca prima" };
     if (agent.scanUntil > now()) return { ok: false, error: "scansione già in corso" };
     if (agent.credits < SCAN_COST) return { ok: false, error: `la bolletta è ${fmtCr(SCAN_COST)} a scansione` };
@@ -3773,6 +3773,8 @@ export class Game {
   callsPulse: ((agent: Agent) => import("../shared/calls.ts").CallsPulse) | null = null;
   agencyPulse: ((agent: Agent) => import("../shared/agency.ts").AgencyPulse | null) | null = null;
   radioPulse: ((agent: Agent) => import("../shared/radio.ts").RadioPulse) | null = null;
+  /** Riallinea subito i canali di ReticoloNet a chi è in linea (di norma ogni 45 secondi). */
+  ircFolk?: () => void;
   crowdOnline: (() => CrowdUser[]) | null = null;
   crowdPm: ((agent: Agent, handle: string) => { name: string; trust: number; first: boolean } | null) | null = null;
   crowdGossip: (() => { who: string; city: string; text: string; tone: string } | null) | null = null;

@@ -55,7 +55,7 @@ check("la pianta di prova ha quindici stanze", P.cells.length === CELLS);
   check("il primo passo può essere in ogni fila, un sensore si sente", step(P, r, "go", 0)!.alarm === STEP_ALARM + MODULES.sensor.alarm);
   check("poi ci si sposta di una fila per volta", step(P, r, "go", 2) === null && step(P, r, "go", 1) !== null);
   const b = step(P, r, "go", 1)!;
-  check("lo specchio rimanda indietro, una volta sola", b.back === true && r.col === 1 && step(P, r, "go", 1)!.found === "empty" && r.col === 2);
+  check("lo specchio rimanda indietro, una volta sola", b.back === true && Number(r.col) === 1 && step(P, r, "go", 1)!.found === "empty" && Number(r.col) === 2);
 }
 {
   const r = newRun();

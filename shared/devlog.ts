@@ -7,6 +7,31 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.62.6",
+    date: "2026-12-30",
+    title: "Passo svelto",
+    tags: ["correzioni"],
+    items: [
+      "Il deck è molto più leggero: la scheda Carriera teneva occupato il telefono anche da ferma, adesso quasi per niente. Vanno più svelte anche le altre pagine, soprattutto mentre sei dentro un sistema.",
+      "BBS: i tasti del terminale rispondono sempre. Prima, premendo con calma, circa un tocco su quattro andava perso. Lo stesso per le carte sul pannello dell'agenzia.",
+      "Le schede che scegli di tenere in vista restano come le hai messe: a volte si perdevano.",
+      "Crew: se chi la guida è sospeso per sempre, o non si collega da trenta giorni, un membro può prendere la guida dalla scheda Crew o con /crew guida. Chi mancava resta nella crew.",
+      "Se il deck si inceppa vedi un avviso e un tasto per riaccenderlo, non più una pagina vuota.",
+      "Il gioco non lascia più sul dispositivo i file delle versioni vecchie.",
+    ],
+    en: {
+      title: "Quick step",
+      items: [
+        "The deck is much lighter: the Career tab kept your phone busy even when idle, and now it barely does. The other pages are quicker too, especially while you're inside a system.",
+        "BBS: the terminal keys always respond. Before, if you pressed slowly, about one tap in four was lost. The same goes for the cards on the agency's board.",
+        "The tabs you choose to keep in view stay the way you set them: they sometimes got lost.",
+        "Crews: if the leader is suspended for good, or hasn't logged in for thirty days, a member can take the lead from the Crew tab or with /crew guida. Whoever was away stays in the crew.",
+        "If the deck jams you see a notice and a button to restart it, instead of an empty page.",
+        "The game no longer leaves files from old versions on your device.",
+      ],
+    },
+  },
+  {
     v: "0.62.5",
     date: "2026-12-29",
     title: "Chiavi di casa",

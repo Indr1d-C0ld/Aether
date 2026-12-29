@@ -1839,6 +1839,9 @@ table.board tr.you td {
   border: 1px solid var(--line);
   background: var(--void);
   padding: 9px 10px;
+  /* sono 1216: quelli fuori dallo schermo non si disegnano */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 190px;
 }
 .ach.done {
   box-shadow: inset 0 0 0 1px rgb(126 249 255 / 0.25);

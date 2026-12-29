@@ -11,6 +11,35 @@ export function oops(view: string, err: unknown) {
   void net.do("oops", { view, text }, true);
 }
 
+/** L'ultima rete, intorno a tutto: senza, un errore nell'intestazione lascerebbe lo schermo vuoto. */
+export class Root extends Component<{ children: ReactNode }, { broken: boolean }> {
+  override state = { broken: false };
+  static getDerivedStateFromError() {
+    return { broken: true };
+  }
+  override componentDidCatch(err: unknown) {
+    oops("deck", err);
+  }
+  override render() {
+    if (!this.state.broken) return this.props.children;
+    return (
+      <div className="panel safe" style={{ maxWidth: 560, margin: "12vh auto" }}>
+        <div className="panel-body list">
+          <b className="px t-red" style={{ fontSize: 24 }}>
+            SEGNALE PERSO
+          </b>
+          <p className="dim" style={{ margin: 0 }}>Il deck si è inceppato. La tua partita è al sicuro sul server, e il difetto è già stato segnalato.</p>
+          <div className="row">
+            <button className="btn" onClick={() => location.reload()}>
+              Riaccendi il deck
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+}
+
 export class Safe extends Component<{ view: string; home: () => void; children: ReactNode }, { broken: boolean }> {
   override state = { broken: false };
   static getDerivedStateFromError() {

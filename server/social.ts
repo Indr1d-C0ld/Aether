@@ -13,6 +13,8 @@ type Trade = { id: string; from: string; to: string; key: string; name: string; 
 
 export const CREW_COST = 5000;
 export const CREW_MAX = 12;
+/** Dopo tanti giorni senza chi la guida, un membro può prendere il suo posto. */
+export const CREW_IDLE_DAYS = 30;
 const now = () => Date.now();
 const uid = (p: string) => `${p}_${randomBytes(4).toString("hex")}`;
 
@@ -48,6 +50,13 @@ export function installSocial(game: Game) {
     say(nl.id, `Ora guidi la crew [${c.tag}]`, "ok");
     game.mail(nl, `CREW ${c.tag}`, `Ora guidi la crew ${c.name}`, "Chi la guidava non c'è più, e sei nella crew da più tempo: inviti, cassa e motto adesso spettano a te.");
   }
+  /** Chi la guida non torna: sospeso per sempre, o lontano da troppi giorni. */
+  const adrift = (c: Crew) => {
+    const l = game.agents.get(c.leader);
+    if (!l) return true;
+    if (l.ban && !l.ban.until) return true;
+    return !game.online.has(l.id) && now() - (l.lastSeen || l.createdAt) > CREW_IDLE_DAYS * 86400_000;
+  };
   const crew = {
     create(a: AgentDoc, tagRaw: string, nameRaw: string): R {
       const tag = tagRaw.trim().toUpperCase();
@@ -150,6 +159,20 @@ export function installSocial(game: Game) {
       game.mail(t, `CREW ${c.tag}`, `Dalla cassa: ${fmtCr(n)}`, `${a.handle} ti ha assegnato ${fmtCr(n)} dalla cassa della crew.`);
       ping(...c.members);
       return { ok: true, note: `${fmtCr(n)} a ${t.handle}` };
+    },
+    /** Prendere la guida di una crew rimasta senza. */
+    claim(a: AgentDoc): R {
+      const c = crewOfAgent(a);
+      if (!c) return { ok: false, error: "non sei in una crew" };
+      if (c.leader === a.id) return { ok: false, error: "la guidi già" };
+      if (!adrift(c)) return { ok: false, error: "chi guida la crew c'è ancora" };
+      const old = game.agents.get(c.leader);
+      c.leader = a.id;
+      save();
+      if (old) game.mail(old, `CREW ${c.tag}`, `La crew ${c.name} ha un'altra guida`, `Mancavi da tempo, e adesso la guida ${a.handle}. Il tuo posto nella crew c'è ancora.`);
+      for (const id of c.members) if (id !== a.id) say(id, `${a.handle} adesso guida la crew`, "info");
+      ping(...c.members);
+      return { ok: true, note: `adesso guidi la crew [${c.tag}]` };
     },
     motto(a: AgentDoc, text: string): R {
       const c = crewOfAgent(a);
@@ -367,6 +390,8 @@ export function installSocial(game: Game) {
         return crew.donate(a, Number(p.amount));
       case "crewGrant":
         return crew.grant(a, s("handle"), Number(p.amount));
+      case "crewClaim":
+        return crew.claim(a);
       case "crewMotto":
         return crew.motto(a, s("text"));
       case "pay":
@@ -402,6 +427,7 @@ export function installSocial(game: Game) {
       bank: c.members.includes(me.id) ? c.bank : 0,
       mine: c.members.includes(me.id),
       lead: c.leader === me.id,
+      adrift: c.members.includes(me.id) && adrift(c),
       invited: c.invites.includes(me.id),
     };
   };

@@ -32,6 +32,16 @@ const when = (at: number) => {
   return `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
 };
 
+/** Un tasto del terminale, che si preme anche dalla tastiera. Sta qui fuori: definito dentro la pagina rinasceva a ogni ridisegno, e un clic lento si perdeva. */
+function Key({ k, c, label, on, disabled }: { k: Record<string, () => void>; c: string; label: string; on: () => void; disabled?: boolean }) {
+  if (!disabled) k[c] = on;
+  return (
+    <button className="bbs-key" disabled={disabled} onClick={on}>
+      <b>[{c}]</b> {label}
+    </button>
+  );
+}
+
 export function BbsView({ ctx }: { ctx: DeckCtx }) {
   const [list, setList] = useState<BbsInfo[] | null>(null);
   const [dialing, setDialing] = useState<BbsInfo | null>(null);
@@ -214,14 +224,6 @@ export function BbsView({ ctx }: { ctx: DeckCtx }) {
 
   // ---------------------------------------------------------------- in linea
   const k = keys.current = {} as Record<string, () => void>;
-  const Key = ({ c, label, on, disabled }: { c: string; label: string; on: () => void; disabled?: boolean }) => {
-    if (!disabled) k[c] = on;
-    return (
-      <button className="bbs-key" disabled={disabled} onClick={on}>
-        <b>[{c}]</b> {label}
-      </button>
-    );
-  };
 
   return (
     <div className="bbs-term" data-bbs={home.info.id}>
@@ -288,18 +290,18 @@ export function BbsView({ ctx }: { ctx: DeckCtx }) {
           </div>
           {home.next ? <div className="bbs-line bbs-amber">{home.next}</div> : null}
           <div className="bbs-menu">
-            {home.hasFiles ? <Key c="F" label="Area file" on={() => void openFiles()} /> : null}
-            <Key c="U" label="Utenti" on={() =>
+            {home.hasFiles ? <Key k={k} c="F" label="Area file" on={() => void openFiles()} /> : null}
+            <Key k={k} c="U" label="Utenti" on={() =>
                 void cmd("users").then(async (d) => {
                   if (!d) return;
                   const w = await net.do("life", {}, true);
                   setScreen({ k: "users", rows: (d as { rows: BbsUserRow[] }).rows, who: w.ok ? (w.data as { rows: WhoRow[] }).rows : [] });
                 })
               } />
-            <Key c="B" label="Bollettini" on={() => setScreen({ k: "bulletin", n: 0 })} />
-            <Key c="S" label="Chiama il sysop" on={() => void cmd("page").then((d) => d && setMsg((d as { line: string }).line))} />
-            {home.info.owner && !home.info.mine && ctx.state.me.faction === "blue" ? <Key c="D" label="Segnala alla Guardia" on={() => void cmd("report")} /> : null}
-            <Key c="G" label="Riattacca" on={() => void bye()} />
+            <Key k={k} c="B" label="Bollettini" on={() => setScreen({ k: "bulletin", n: 0 })} />
+            <Key k={k} c="S" label="Chiama il sysop" on={() => void cmd("page").then((d) => d && setMsg((d as { line: string }).line))} />
+            {home.info.owner && !home.info.mine && ctx.state.me.faction === "blue" ? <Key k={k} c="D" label="Segnala alla Guardia" on={() => void cmd("report")} /> : null}
+            <Key k={k} c="G" label="Riattacca" on={() => void bye()} />
           </div>
         </>
       ) : null}
@@ -315,8 +317,8 @@ export function BbsView({ ctx }: { ctx: DeckCtx }) {
           ))}
           {!screen.rows.length ? <div className="bbs-line">Nessuna discussione. Comincia tu.</div> : null}
           <div className="bbs-menu">
-            <Key c="N" label="Nuova discussione" on={() => setScreen({ k: "compose", area: screen.area, name: screen.name })} />
-            <Key c="Q" label="Menu" on={() => void goHome()} />
+            <Key k={k} c="N" label="Nuova discussione" on={() => setScreen({ k: "compose", area: screen.area, name: screen.name })} />
+            <Key k={k} c="Q" label="Menu" on={() => void goHome()} />
           </div>
         </>
       ) : null}
@@ -377,7 +379,7 @@ export function BbsView({ ctx }: { ctx: DeckCtx }) {
               <button className="bbs-key">
                 <b>[↵]</b> Rispondi
               </button>
-              <Key c="Q" label="Torna all'area" on={() => void openArea(screen.back)} />
+              <Key k={k} c="Q" label="Torna all'area" on={() => void openArea(screen.back)} />
             </div>
           </form>
         </>
@@ -452,7 +454,7 @@ export function BbsView({ ctx }: { ctx: DeckCtx }) {
             </div>
           ))}
           <div className="bbs-menu">
-            <Key c="Q" label="Menu" on={() => void goHome()} />
+            <Key k={k} c="Q" label="Menu" on={() => void goHome()} />
           </div>
         </>
       ) : null}
@@ -462,7 +464,7 @@ export function BbsView({ ctx }: { ctx: DeckCtx }) {
           <div className="bbs-h">{screen.name}</div>
           <pre className="bbs-pre bbs-green">{screen.body}</pre>
           <div className="bbs-menu">
-            <Key c="Q" label="Torna ai file" on={() => void openFiles()} />
+            <Key k={k} c="Q" label="Torna ai file" on={() => void openFiles()} />
           </div>
         </>
       ) : null}
@@ -484,7 +486,7 @@ export function BbsView({ ctx }: { ctx: DeckCtx }) {
             </div>
           ))}
           <div className="bbs-menu">
-            <Key c="Q" label="Menu" on={() => void goHome()} />
+            <Key k={k} c="Q" label="Menu" on={() => void goHome()} />
           </div>
         </>
       ) : null}
@@ -494,8 +496,8 @@ export function BbsView({ ctx }: { ctx: DeckCtx }) {
           <div className="bbs-h">Bollettino {screen.n + 1}/{home.bulletins.length} · {home.bulletins[screen.n]?.title}</div>
           <pre className="bbs-pre">{home.bulletins[screen.n]?.body}</pre>
           <div className="bbs-menu">
-            <Key c="N" label="Successivo" disabled={screen.n + 1 >= home.bulletins.length} on={() => setScreen({ k: "bulletin", n: screen.n + 1 })} />
-            <Key c="Q" label="Menu" on={() => void goHome()} />
+            <Key k={k} c="N" label="Successivo" disabled={screen.n + 1 >= home.bulletins.length} on={() => setScreen({ k: "bulletin", n: screen.n + 1 })} />
+            <Key k={k} c="Q" label="Menu" on={() => void goHome()} />
           </div>
         </>
       ) : null}
@@ -512,8 +514,8 @@ export function BbsView({ ctx }: { ctx: DeckCtx }) {
           </div>
           <pre className="bbs-pre bbs-green bbs-big">{screen.s.line}</pre>
           <div className="bbs-menu">
-            <Key c="R" label="Altra partita" disabled={!screen.s.over} on={() => void cmd("door", { door: "tris", act: "again" }).then((d) => d && setScreen({ k: "tris", s: d as TrisState }))} />
-            <Key c="Q" label="Menu" on={() => void goHome()} />
+            <Key k={k} c="R" label="Altra partita" disabled={!screen.s.over} on={() => void cmd("door", { door: "tris", act: "again" }).then((d) => d && setScreen({ k: "tris", s: d as TrisState }))} />
+            <Key k={k} c="Q" label="Menu" on={() => void goHome()} />
           </div>
         </>
       ) : null}
@@ -531,8 +533,8 @@ export function BbsView({ ctx }: { ctx: DeckCtx }) {
           <pre className="bbs-pre bbs-green bbs-big">{screen.s.log.join("\n")}</pre>
           {screen.s.stage === "side" ? (
             <div className="bbs-menu">
-              <Key c="1" label="Stati Uniti" on={() => void cmd("door", { door: "gtw", act: "side", side: "usa" }).then((d) => d && setScreen({ k: "gtw", s: d as GtwState }))} />
-              <Key c="2" label="Unione Sovietica" on={() => void cmd("door", { door: "gtw", act: "side", side: "urss" }).then((d) => d && setScreen({ k: "gtw", s: d as GtwState }))} />
+              <Key k={k} c="1" label="Stati Uniti" on={() => void cmd("door", { door: "gtw", act: "side", side: "usa" }).then((d) => d && setScreen({ k: "gtw", s: d as GtwState }))} />
+              <Key k={k} c="2" label="Unione Sovietica" on={() => void cmd("door", { door: "gtw", act: "side", side: "urss" }).then((d) => d && setScreen({ k: "gtw", s: d as GtwState }))} />
             </div>
           ) : null}
           {screen.s.stage === "targets" ? (
@@ -542,22 +544,22 @@ export function BbsView({ ctx }: { ctx: DeckCtx }) {
                   {t}
                 </button>
               ))}
-              <Key c="L" label="Lancia" disabled={!screen.s.targets.length} on={() => void cmd("door", { door: "gtw", act: "launch" }).then((d) => d && (sfx.alarm(), setScreen({ k: "gtw", s: d as GtwState })))} />
+              <Key k={k} c="L" label="Lancia" disabled={!screen.s.targets.length} on={() => void cmd("door", { door: "gtw", act: "launch" }).then((d) => d && (sfx.alarm(), setScreen({ k: "gtw", s: d as GtwState })))} />
             </div>
           ) : null}
           <div className="bbs-menu">
-            {screen.s.stage === "run" ? <Key c="R" label="Ricomincia" on={() => void cmd("door", { door: "gtw", act: "reset" }).then((d) => d && setScreen({ k: "gtw", s: d as GtwState }))} /> : null}
-            <Key c="Q" label="Menu" on={() => void goHome()} />
+            {screen.s.stage === "run" ? <Key k={k} c="R" label="Ricomincia" on={() => void cmd("door", { door: "gtw", act: "reset" }).then((d) => d && setScreen({ k: "gtw", s: d as GtwState }))} /> : null}
+            <Key k={k} c="Q" label="Menu" on={() => void goHome()} />
           </div>
         </>
       ) : null}
 
-      {screen.k === "trade" ? <Trade s={screen.s} set={(s) => setScreen({ k: "trade", s })} cmd={cmd} home={() => void goHome()} Key={Key} /> : null}
+      {screen.k === "trade" ? <Trade s={screen.s} set={(s) => setScreen({ k: "trade", s })} cmd={cmd} home={() => void goHome()} k={k} /> : null}
     </div>
   );
 }
 
-function Trade({ s, set, cmd, home, Key }: { s: TradeState; set: (s: TradeState) => void; cmd: (c: string, p?: Record<string, unknown>) => Promise<unknown>; home: () => void; Key: (p: { c: string; label: string; on: () => void; disabled?: boolean }) => React.ReactElement }) {
+function Trade({ s, set, cmd, home, k }: { s: TradeState; set: (s: TradeState) => void; cmd: (c: string, p?: Record<string, unknown>) => Promise<unknown>; home: () => void; k: Record<string, () => void>;}) {
   const go = (p: Record<string, unknown>) => void cmd("door", { door: "mercante", ...p }).then((d) => d && set(d as TradeState));
   const load = s.goods.reduce((q, g) => q + g.have, 0);
   return (
@@ -607,7 +609,7 @@ function Trade({ s, set, cmd, home, Key }: { s: TradeState; set: (s: TradeState)
         </div>
       </div>
       <div className="bbs-menu">
-        <Key c="Q" label="Menu" on={home} />
+        <Key k={k} c="Q" label="Menu" on={home} />
       </div>
     </>
   );

@@ -89,12 +89,12 @@ export function installRadio(game: Game, crowd: ReturnType<typeof installCrowd>,
 
   // ---------------------------------------------------------------- la batteria e quanto ti si nota
   const capOf = (m: Me) => BATS[m.gear.bat]!.cap;
-  const chargeOf = (m: Me) => Math.min(capOf(m), m.charge.v + ((now() - m.charge.at) / REFILL_MS) * capOf(m));
+  const chargeOf = (m: Me) => Math.min(capOf(m), (m.charge.v || 0) + ((now() - m.charge.at) / REFILL_MS) * capOf(m));
   const expoOf = (m: Me) => Math.max(0, m.expo.v - ((now() - m.expo.at) / H) * 10);
   const flat = { ok: false, error: "la batteria è scarica: si ricarica da sola, un po' alla volta" } as const;
   function drain(m: Me, n: number): boolean {
     const v = chargeOf(m);
-    if (v < n) return false;
+    if (!(v >= n)) return false;
     m.charge = { v: v - n, at: now() };
     m.book.bat += n;
     return true;
@@ -238,7 +238,7 @@ export function installRadio(game: Game, crowd: ReturnType<typeof installCrowd>,
   function rec(a: AgentDoc, m: Me, w: Where, p: Record<string, unknown>): R {
     const band = String(p.band ?? "") as Band;
     const demod = String(p.demod ?? "") as Demod;
-    if (!(band in BANDS) || !(demod in DEMODS)) return { ok: false, error: "scegli banda e demodulatore" };
+    if (!Object.hasOwn(BANDS, band) || !Object.hasOwn(DEMODS, demod)) return { ok: false, error: "scegli banda e demodulatore" };
     const raw = Array.isArray(p.track) ? p.track.slice(0, REC_N).map(Number) : [];
     if (raw.length < REC_N || raw.some((x) => !Number.isFinite(x))) return { ok: false, error: "la registrazione si è interrotta" };
     const track = raw.map((x) => clamp(x, 0, 1));
@@ -573,7 +573,7 @@ export function installRadio(game: Game, crowd: ReturnType<typeof installCrowd>,
     const n = nets(m, w).find((x) => x.key === String(p.key ?? ""));
     if (!n) return { ok: false, error: "quella rete non si sente più" };
     const act = String(p.act ?? "") as NetAct;
-    if (!(act in NET_ACTS)) return { ok: false, error: "comando sconosciuto" };
+    if (!Object.hasOwn(NET_ACTS, act)) return { ok: false, error: "comando sconosciuto" };
     const s = netSt(m, n.key);
     const why = netWhy(a, m, n, s, act);
     if (why !== null) return { ok: false, error: why ?? "con questa rete non serve" };
@@ -1047,7 +1047,7 @@ export function installRadio(game: Game, crowd: ReturnType<typeof installCrowd>,
   function send(a: AgentDoc, m: Me, w: Where, what: string): R {
     const why = dossierWhy(m, w);
     if (why) return { ok: false, error: why };
-    if (!(what in DOSSIER)) return { ok: false, error: "a chi lo dai?" };
+    if (!Object.hasOwn(DOSSIER, what)) return { ok: false, error: "a chi lo dai?" };
     const e: Record<string, REff> = { vendi: { cr: 420, ethics: -3, heat: 3, xp: 20 }, stampa: { fame: 5, ethics: 1, xp: 40, cr: 80 }, citta: { ethics: 3, heat: -5, cr: 160, xp: 30, war: a.faction === "blue" ? 2 : 0 } };
     m.dossier[w.city] = 0;
     m.sent[w.city] = week();
@@ -1214,8 +1214,8 @@ export function installRadio(game: Game, crowd: ReturnType<typeof installCrowd>,
       case "van": return done(van(a, m, w, String(p.opt ?? "")));
       case "set": {
         if (typeof p.ant === "string" && m.gear.ants.includes(p.ant as Ant)) m.gear.ant = p.ant as Ant;
-        if (typeof p.skin === "string" && p.skin in SKINS) m.gear.skin = p.skin;
-        if (typeof p.body === "string" && p.body in BODIES) m.gear.body = p.body;
+        if (typeof p.skin === "string" && Object.hasOwn(SKINS, p.skin)) m.gear.skin = p.skin;
+        if (typeof p.body === "string" && Object.hasOwn(BODIES, p.body)) m.gear.body = p.body;
         changed(a);
         return done({ ok: true });
       }

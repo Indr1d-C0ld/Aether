@@ -85,8 +85,9 @@ export function Cork({ c, act, focus, focusMax }: { c: CaseView; act: Act; focus
   const seen = (id: string) => c.threads.some((t) => t.a === id || t.b === id);
   // quello che si dice a parole è lungo: il disegno va piccolo, accanto al titolo
   const long = (x: Clue) => x.k === "alibi" || x.k === "verifica" || x.k === "movente" || x.k === "prova";
-  const Card = ({ x }: { x: Clue }) => (
-    <button data-pin={x.id} className={`ag-card ${x.k} ${sel === x.id || two === x.id ? "on" : ""} ${seen(x.id) ? "tied" : ""}`} aria-pressed={sel === x.id || two === x.id} style={{ rotate: `${((hash(x.id) % 7) - 3) * 0.4}deg` }} onClick={() => tap(x.id)}>
+  // una funzione, non un componente: così la carta resta la stessa fra un ridisegno e l'altro, e non perde il tocco
+  const card = (x: Clue) => (
+    <button key={x.id} data-pin={x.id} className={`ag-card ${x.k} ${sel === x.id || two === x.id ? "on" : ""} ${seen(x.id) ? "tied" : ""}`} aria-pressed={sel === x.id || two === x.id} style={{ rotate: `${((hash(x.id) % 7) - 3) * 0.4}deg` }} onClick={() => tap(x.id)}>
       {long(x) ? null : <ClueImg id={artOf(x)} k={2} />}
       <span><small className="ag-k">{long(x) ? <ClueImg id={artOf(x)} k={1} /> : null}{x.k === "traccia" || x.k === "fatto" ? DIMS[x.dim!].label : CLUE_LABEL[x.k]}</small><span>{x.text}</span></span>
     </button>
@@ -96,12 +97,12 @@ export function Cork({ c, act, focus, focusMax }: { c: CaseView; act: Act; focus
       <div className="spread"><span className="label">Il pannello</span><span className="rf-row">{c.threads.length ? <button className={`btn small ${yarnOn ? "on" : ""}`} aria-pressed={yarnOn} onClick={() => (sfx.agency("tic"), setYarnOn(!yarnOn))}>{yarnOn ? "Fili in vista" : "Fili nascosti"}</button> : null}<small className="faint">{c.cold ? "qui il filo non finisce, ma ogni sbaglio pesa" : "occhi freschi per"}</small>{c.cold ? null : <Pips n={focus} max={focusMax} tone="cyan" label={`Fili che puoi ancora sbagliare oggi: ${focus}`} />}</span></div>
       <div className="ag-cork" style={bg}>
         <div className="ag-corkin" ref={box} style={{ minWidth: c.suspects.length * 172 + 40 }}>
-          <div className="ag-floor">{floor.length ? floor.map((x) => <Card key={x.id} x={x} />) : <p className="ag-void">Qui non c'è ancora niente. Comincia dal posto in cui è successo.</p>}</div>
+          <div className="ag-floor">{floor.length ? floor.map(card) : <p className="ag-void">Qui non c'è ancora niente. Comincia dal posto in cui è successo.</p>}</div>
           <div className="ag-cols" style={{ gridTemplateColumns: `repeat(${c.suspects.length}, minmax(0, 1fr))` }}>
             {c.suspects.map((s) => (
               <div key={s.id} className={`ag-col ${c.crossed.includes(s.id) ? "out" : ""}`}>
                 <button data-pin={`p:${s.id}`} className={`ag-photo ${sel === `p:${s.id}` || two === `p:${s.id}` ? "on" : ""}`} aria-pressed={sel === `p:${s.id}` || two === `p:${s.id}`} style={{ rotate: `${((hash(s.id) % 9) - 4) * 0.5}deg` }} onClick={() => tap(`p:${s.id}`)}><FaceImg face={s.face} size={128} /><b>{s.name ?? s.handle}</b><small>{s.trade}</small></button>
-                {c.clues.filter((x) => x.pid === s.id).sort((x, y) => ORDER.indexOf(x.k) - ORDER.indexOf(y.k)).map((x) => <Card key={x.id} x={x} />)}
+                {c.clues.filter((x) => x.pid === s.id).sort((x, y) => ORDER.indexOf(x.k) - ORDER.indexOf(y.k)).map(card)}
               </div>
             ))}
           </div>

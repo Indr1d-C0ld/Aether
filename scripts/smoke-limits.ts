@@ -111,6 +111,22 @@ const other = await enter("Altro", true, "10.0.0.2");
   await sleep(1500);
 }
 
+// ---- con IPv6 una casa ha miliardi di indirizzi: si conta la rete
+{
+  const l = Array.from({ length: 24 }, (_, i) => conn({ t: "hello", token: "nessuno" }, `2001:db8:aa:bb::${(i + 1).toString(16)}`));
+  await until(() => l.every((c) => c.auth !== "" || c.code !== 0));
+  const same = conn({ t: "hello", token: "nessuno" }, "2001:db8:aa:bb:1:2:3:4"), far = conn({ t: "hello", token: "nessuno" }, "2001:db8:aa:cc::1");
+  await until(() => (same.code !== 0 || same.auth !== "") && far.auth !== "");
+  check("ventiquattro connessioni da una rete IPv6, la venticinquesima no; da un'altra rete sì", l.every((c) => c.code === 0) && same.code === 1013 && far.code === 0 && far.auth !== "", [l.map((c) => c.code), same.code, far.code]);
+  for (const c of [...l, same, far]) c.ws.terminate();
+}
+
+// ---- un file che non c'è è un 404, non la pagina del gioco
+{
+  const get = (p: string) => fetch(`http://127.0.0.1:${port}${p}`).then((r) => r.status);
+  check("un file sparito con una versione nuova risponde 404", (await get("/assets/index-vecchio.js")) === 404 && (await get("/niente.png")) === 404);
+}
+
 // ---- troppe finestre con lo stesso handle
 {
   const l = [];

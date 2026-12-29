@@ -142,7 +142,7 @@ const table = (set: SetId, main: MainId, x: Partial<Pic> = {}): Pic => ({ ...tab
 }
 // ---------------------------------------------------------------- il mirino
 {
-  let d = new Uint8ClampedArray(0);
+  let d: Uint8ClampedArray = new Uint8ClampedArray(0);
   const g = { createImageData: (W: number, H: number) => ({ width: W, height: H, data: new Uint8ClampedArray(W * H * 4) }), putImageData: (im: { data: Uint8ClampedArray }) => { d = im.data; } } as unknown as Parameters<typeof drawCam>[0];
   const over: string[] = [], size: string[] = [], away: string[] = [];
   const tags = new Set<Tag>();

@@ -189,7 +189,7 @@ export function installTravel(game: Game, crowd: ReturnType<typeof installCrowd>
     if (!e) return { ok: false, error: "da qui questa linea non parte" };
     const n = e.stops.indexOf(to) + 1;
     if (!n) return { ok: false, error: "questa linea non ferma lì" };
-    if (!(cls in CLASSES)) return { ok: false, error: "scegli dove sederti" };
+    if (!Object.hasOwn(CLASSES, cls)) return { ok: false, error: "scegli dove sederti" };
     if (cls === "senza" && e.kind === "aereo") return { ok: false, error: "senza biglietto, su un aereo, non si sale" };
     const path = [from, ...e.stops.slice(0, n)];
     const full = path.slice(1).reduce((k, c, i) => k + fare(e.kind, dist(path[i]!, c), SHEET[e.style].price), 0);

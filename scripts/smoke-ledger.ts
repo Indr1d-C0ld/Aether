@@ -54,7 +54,7 @@ const J = JSON.stringify;
   const { ASK_EVER, ...rest } = TXT, words = [...flat(rest), ...ASK_EVER.map((x) => x[1])].map((s) => s.replace("{n}", "12").replace("{m}", "7").replace("{d}", "lunedì").replace("{h}", "21:00"));
   const no = lost(new Set([...all, ...words]));
   check(`${new Set([...all, ...words]).size} frasi del registro, tutte con il loro inglese`, !no.length, `${no.length}: ${no.slice(0, 14).join(" | ")}`);
-  const mine = TRACKS.filter((x) => x.key.startsWith("rg:")).flatMap((t) => t.names.map((name, i) => ({ id: achId(t, i), name })));
+  const mine = TRACKS.filter((x) => x.key.startsWith("rg:")).flatMap((t) => t.names.map((name, i) => ({ id: achId(t.key, i), name })));
   check(`${mine.length} traguardi del registro, tradotti`, mine.length === 140 && !lost(mine.map((x) => x.name)).length, lost(mine.map((x) => x.name)).slice(0, 5).join(" | "));
 }
 

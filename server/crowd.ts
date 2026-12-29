@@ -75,7 +75,9 @@ export function installCrowd(game: Game, orgs: Orgs) {
     return id && game.nodes.has(id) ? id : null;
   };
   /** L'aria di adesso: quella dell'atmosfera, piegata se una storia ha deciso il cielo. */
-  const airNow = (t: Town): Air => { const a = airAt(placeOf(t), now()), s = state.sky[t.city]; return s && s.until > now() ? bend(a, s.w) : a; };
+  const airNow = (t: Town): Air => { const a = still(airAt(placeOf(t), now())), s = state.sky[t.city]; return s && s.until > now() ? bend(a, s.w) : a; };
+  /** Quando l'ora è ferma (nelle prove) lo è anche il cielo: niente temporali né burrasche, che cambiano da un giorno all'altro. */
+  const still = (a: Air): Air => (game.clockForce ? { ...(a.w === "temporale" || a.w === "vento" ? bend(a, "nuvole") : a), wind: Math.min(a.wind, 40) } : a);
   const skyNow = (t: Town): Weather => airNow(t).w;
   const jailed = (r: Resident) => (state.over[r.id]?.jail ?? 0) > now();
   const ver = new Map<string, number>();
@@ -1175,6 +1177,9 @@ export function installCrowd(game: Game, orgs: Orgs) {
       return { ok: Boolean(s), data: s };
     }
     if (typeof p.step === "string") enter(story(String(p.id))!, p.step);
+    // una sera in cui questi residenti sono tutti in linea: quanti lo siano davvero dipende dal giorno
+    if (p.irc) for (const r of RESIDENTS.filter((x) => hash(x.id) % 3 === 0).slice(0, 24)) state.extras.push({ pid: r.id, day: localDay(townOf(r).x, now()), from: 18, to: 22, act: "irc", place: null }), touch(r.id);
+    if (p.irc) game.ircFolk?.();
     if (typeof p.jail === "string") arrest(residentById.get(p.jail)!, 10, "prova");
     if (p.jobs) return { ok: true, data: RESIDENTS.map((r) => ({ id: r.id, j: jobPlan(r, localDay(townOf(r).x, now())) })).filter((x) => x.j).map((x) => ({ id: x.id, from: x.j!.from, node: x.j!.node.id })) };
     if (typeof p.run === "string") {

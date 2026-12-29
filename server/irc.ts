@@ -169,6 +169,7 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
     return { org: pick(orgNames()).org, relay: pick([...game.nodes.values()].filter((n) => n.kind === "relay")).name, virus: game.lifeStrain?.() ?? null, gossip: game.crowdGossip?.() ?? null, other: names.length ? pick(names) : "Ohm" };
   };
   const folkIn = (c: Chan) => [...c.users.keys()].map((n) => folk.get(n)).filter((u): u is CrowdUser => Boolean(u));
+  game.ircFolk = syncFolk;
   setInterval(syncFolk, 45_000).unref();
   setTimeout(syncFolk, 1500).unref();
 
@@ -317,7 +318,7 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
     ["/dcc send nick n [prezzo]", "offri il file o l'oggetto n. n (gratis, o al prezzo indicato)"],
     ["/dcc get nick · /dcc rifiuta nick", "accetti o rifiuti quello che ti offre"],
     ["/sfida nick posta · /accetta · /rifiuta", "duello: stesso bersaglio, vince chi lo buca per primo"],
-    ["/crew crea SIGLA nome · invita nick · entra SIGLA · lascia · espelli nick · cassa importo · dai nick importo · motto testo", "la tua crew"],
+    ["/crew crea SIGLA nome · invita nick · entra SIGLA · lascia · espelli nick · cassa importo · dai nick importo · motto testo · guida", "la tua crew"],
     ["/stats [nick]", "numeri di carriera"],
     ["!aiuto in canale", "i comandi dei bot (voci, classifica, dadi, XDCC…)"],
   ];
@@ -576,6 +577,7 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
         if (sub === "espelli") return game2(c.kick(a, args[1] ?? ""));
         if (sub === "cassa") return game2(c.donate(a, Number(args[1])));
         if (sub === "dai") return game2(c.grant(a, args[1] ?? "", Number(args[2])));
+        if (sub === "guida") return game2(c.claim(a));
         if (sub === "motto") return game2(c.motto(a, args.slice(1).join(" ")));
         const mine = social.crewOfAgent(a);
         return fine(mine ? `Crew [${mine.tag}] ${mine.name} · ${mine.members.length} membri · cassa ${fmtCr(mine.bank)} · canale #${mine.tag.toLowerCase()}` : "Non sei in una crew. /crew crea SIGLA nome (5.000 CR, 550 XP)");

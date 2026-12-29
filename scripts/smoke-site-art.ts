@@ -18,7 +18,7 @@ const check = (name: string, l: string[] | boolean) => {
 type G = Parameters<typeof drawSite>[0];
 /** Una tela che ricorda l'ultima immagine. */
 function tela() {
-  let d = new Uint8ClampedArray(0);
+  let d: Uint8ClampedArray = new Uint8ClampedArray(0);
   let w = 0;
   const g = { createImageData: (W: number, H: number) => ({ width: W, height: H, data: new Uint8ClampedArray(W * H * 4) }), putImageData: (im: { data: Uint8ClampedArray; width: number }) => { d = im.data; w = im.width; } } as unknown as G;
   return {

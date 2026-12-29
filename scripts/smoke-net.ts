@@ -75,10 +75,12 @@ if (A.state!.op!.target.sec.monitor) await A.do("run", { tool: "monbypass" });
 if (!A.state!.op!.bypass.proxy) await A.do("run", { tool: "proxy" });
 if (!A.state!.op!.bypass.firewall) await A.do("run", { tool: "firewall" });
 await A.idle();
-await A.do("run", { tool: "breaker" });
-await A.idle();
-await sleep(300);
-for (let i = 0; i < 60 && !A.state!.op?.files; i += 1) await sleep(150); // con il PC carico lo stato arriva più tardi
+// con il PC carico lo stato arriva più tardi, e il breaker può trovare il firewall ancora in corso: si riprova
+for (let n = 0; n < 6 && !A.state!.op?.files; n += 1) {
+  await A.do("run", { tool: "breaker" });
+  await A.idle();
+  for (let i = 0; i < 20 && !A.state!.op?.files; i += 1) await sleep(150);
+}
 const files = A.state!.op!.files!.filter((f) => !f.loot);
 for (const f of files.slice(0, 2)) {
   if (f.encryption) (await A.do("run", { tool: "decrypt", fileId: f.id }), await A.idle());

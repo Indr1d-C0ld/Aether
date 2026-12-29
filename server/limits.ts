@@ -2,6 +2,21 @@
 // connessioni che chiedono e non leggono le risposte, riempiva la memoria in mezzo minuto e teneva occupato il server per tutti.
 // Chi gioca non se ne accorge: le soglie stanno parecchie volte sopra l'uso più intenso misurato con scripts/load.ts.
 
+/**
+ * Da dove arriva qualcuno, per contarlo. Un indirizzo IPv4 è una casa. Con IPv6 ogni casa ne ha miliardi, tutti con le stesse
+ * prime quattro cifre (/64): si conta quella rete, altrimenti basterebbe cambiare indirizzo a ogni tentativo.
+ */
+export function netOf(ip: string): string {
+  const bare = ip.split("%")[0]!.toLowerCase();
+  if (!bare.includes(":")) return bare;
+  const v4 = /^(?:0*:)*:?(?:ffff:)(\d+\.\d+\.\d+\.\d+)$/.exec(bare);
+  if (v4) return v4[1]!;
+  const [head = "", tail] = bare.split("::");
+  const a = head ? head.split(":") : [], b = tail ? tail.split(":") : [];
+  const all = tail === undefined ? a : [...a, ...Array<string>(Math.max(0, 8 - a.length - b.length)).fill("0"), ...b];
+  return `${all.slice(0, 4).map((x) => x.replace(/^0+(?=.)/, "")).join(":")}::/64`;
+}
+
 /** Oltre questi byte in coda verso un client, lo stato nuovo aspetta: quando si riparte bastano le differenze. */
 export const SLOW_BYTES = 256 * 1024;
 /** Oltre questi, dall'altra parte non legge più nessuno: si chiude. Uno stato intero è molto più piccolo. */

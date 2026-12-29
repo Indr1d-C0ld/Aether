@@ -331,6 +331,27 @@ const wire = (game: any, who: any, bank: any, to: string, amount: number, opId: 
   } else check("c'è un contratto da provare", false);
 }
 
+// ---- nomi che ogni oggetto ha di suo («constructor»): non sono comandi, né scocche, né regioni
+{
+  w.game.clockForce = "giorno";
+  a.credits = 50_000;
+  const rf = (cmd: string, p: any = {}) => w.game.act(a.id, "radio", { cmd, ...p });
+  const odd = ["constructor", "toString", "__proto__", "hasOwnProperty"];
+  const key = rf("view").data?.nets?.[0]?.key ?? "x";
+  const passed = odd.flatMap((x) => [rf("net", { key, act: x }), rf("buy", { what: x }), rf("rec", { band: x, demod: x, filter: 1, gain: 0.5, track: [], start: Date.now() }), w.game.act(a.id, "travel", { cmd: "buy", cls: x })]).filter((r: any) => r?.ok);
+  rf("set", { skin: "constructor", body: "toString" });
+  const me = w.game.act(a.id, "radio", { cmd: "view" }).data;
+  check("un nome qualunque non passa per un comando", passed.length === 0, passed);
+  check("e non rovina né la batteria né la radio", !/constructor|toString|null,"max"/.test(JSON.stringify(me?.gear ?? {})), me?.gear);
+}
+
+// ---- da dove si arriva: con IPv6 si conta la rete, non l'indirizzo
+{
+  const { netOf } = await import("../server/limits.ts");
+  const t: [string, string][] = [["203.0.113.7", "203.0.113.7"], ["::ffff:203.0.113.7", "203.0.113.7"], ["2001:db8:1:2:3:4:5:6", "2001:db8:1:2::/64"], ["2001:0DB8:0001:0002::1", "2001:db8:1:2::/64"], ["2001:db8::1", "2001:db8:0:0::/64"], ["fe80::1%eth0", "fe80:0:0:0::/64"], ["::1", "0:0:0:0::/64"], ["?", "?"]];
+  check("gli indirizzi della stessa casa contano per uno", t.every(([x, y]) => netOf(x) === y), t.map(([x]) => netOf(x)));
+}
+
 // ---- la Borsa: un margine solo
 {
   w.game.clockForce = "giorno";

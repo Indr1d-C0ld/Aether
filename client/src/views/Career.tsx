@@ -1,5 +1,5 @@
 // Carriera: le statistiche personali e i traguardi, serie per serie, con l'avanzamento verso il prossimo grado.
-import { useMemo, useState } from "react";
+import { memo, useMemo, useRef, useState } from "react";
 import { ACH_CAT, ACH_TOTAL, STAT_LABEL, TIER_COLOR, TIER_FAME, TIER_NAME, TRACKS, achDesc, achId, fmtGoal, trackValue, type AchCat, type Track } from "../../../shared/achievements.ts";
 import { MISSION_LABEL, REGION_NAME, KIND_LABEL, fmtCr, NUM_LOCALE } from "../../../shared/rules.ts";
 import type { MissionType, NodeKind } from "../../../shared/types.ts";
@@ -11,10 +11,18 @@ import { Badge } from "../badges.tsx";
 
 const fmt = (n: number) => Math.round(n).toLocaleString(NUM_LOCALE);
 
+/** Lo stesso oggetto di prima, se dentro non è cambiato niente: lo stato nuovo ne porta sempre una copia. */
+function useSame<T>(v: T): T {
+  const was = useRef({ v, s: "" });
+  const s = JSON.stringify(v);
+  if (was.current.s !== s) was.current = { v, s };
+  return was.current.v;
+}
+
 export function Career({ ctx }: { ctx: DeckCtx }) {
   const me = ctx.state.me;
   const [tab, setTab] = useState<"traguardi" | "statistiche">("traguardi");
-  const self = { xp: me.xp, fame: me.fame, credits: me.credits };
+  const self = useSame({ xp: me.xp, fame: me.fame, credits: me.credits }), counters = useSame(me.counters), feats = useSame(me.feats);
   const got = me.feats.filter((f) => f.includes("#"));
   const byTier = [0, 1, 2, 3].map((t) => got.filter((f) => f.endsWith(`#${t}`)).length);
   return (
@@ -62,7 +70,7 @@ export function Career({ ctx }: { ctx: DeckCtx }) {
       </div>
       {got.length ? <Latest ids={got} /> : null}
       <Progress ctx={ctx} />
-      {tab === "traguardi" ? <Achievements counters={me.counters} feats={me.feats} self={self} /> : <Stats ctx={ctx} />}
+      {tab === "traguardi" ? <Achievements counters={counters} feats={feats} self={self} /> : <Stats ctx={ctx} />}
     </div>
   );
 }
@@ -155,17 +163,19 @@ function Progress({ ctx }: { ctx: DeckCtx }) {
   );
 }
 
-function Achievements({ counters, feats, self }: { counters: Record<string, number>; feats: string[]; self: { xp: number; fame: number; credits: number } }) {
+const Achievements = memo(function Achievements({ counters, feats, self }: { counters: Record<string, number>; feats: string[]; self: { xp: number; fame: number; credits: number } }) {
   const [cat, setCat] = useState<AchCat | "tutte">("tutte");
   const [show, setShow] = useState<"tutti" | "in corso" | "completati">("tutti");
   const rows = useMemo(
-    () =>
-      TRACKS.map((t) => {
+    () => {
+      const got = new Set(feats);
+      return TRACKS.map((t) => {
         const v = trackValue(t, counters, self);
-        const tiers = t.goals.map((_, i) => feats.includes(achId(t.key, i)) || v >= t.goals[i]!);
+        const tiers = t.goals.map((_, i) => got.has(achId(t.key, i)) || v >= t.goals[i]!);
         const next = tiers.indexOf(false);
         return { t, v, tiers, next };
-      }),
+      });
+    },
     [counters, feats, self],
   );
   const list = rows
@@ -205,9 +215,10 @@ function Achievements({ counters, feats, self }: { counters: Record<string, numb
       </div>
     </div>
   );
-}
+});
 
-function AchCard({ t, v, tiers, next }: { t: Track; v: number; tiers: boolean[]; next: number }) {
+type AchRow = { t: Track; v: number; tiers: boolean[]; next: number };
+const AchCard = memo(function AchCard({ t, v, tiers, next }: AchRow) {
   const [pick, setPick] = useState<number | null>(null);
   const done = next === -1;
   const now = done ? 3 : next;
@@ -246,7 +257,7 @@ function AchCard({ t, v, tiers, next }: { t: Track; v: number; tiers: boolean[];
       </div>
     </div>
   );
-}
+}, (a, b) => a.t === b.t && a.v === b.v && a.next === b.next && a.tiers.every((g, i) => g === b.tiers[i]));
 
 function Stats({ ctx }: { ctx: DeckCtx }) {
   const me = ctx.state.me;

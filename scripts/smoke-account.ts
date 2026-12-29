@@ -138,6 +138,27 @@ const open = (file: string) => {
   check("la sfida aperta si chiude", !game.meta.duels.length && act(foe, "duelOffer", { handle: three.handle, stake: 100 }).ok);
   act(foe, "duelDecline");
   check("e lo scambio pure", !game.stateFor(out.id, false).trades.length && act(out, "tradeOffer", { handle: two.handle, key: "st_x", price: 100 }).ok);
+  // ---- chi guida c'è ancora, ma non torna
+  {
+    const { CREW_IDLE_DAYS } = await import("../server/social.ts");
+    const day = 86400_000, seen = (d: number) => ((two.lastSeen = Date.now() - d * day), (two.createdAt = Date.now() - 400 * day));
+    seen(CREW_IDLE_DAYS - 1);
+    check("se chi guida manca da poco la guida non si prende", !act(three, "crewClaim").ok && view(three).adrift === false && crew().leader === two.id);
+    seen(CREW_IDLE_DAYS + 1);
+    check("se manca da un mese, un membro lo vede e può prenderla", view(three).adrift === true && view(foe)?.adrift !== true);
+    check("chi non è nella crew no", !act(foe, "crewClaim").ok && crew().leader === two.id);
+    game.online.add(two.id);
+    check("finché è collegato la guida resta sua", !act(three, "crewClaim").ok);
+    game.online.delete(two.id);
+    const ok = act(three, "crewClaim");
+    check("presa la guida, si usa la cassa, e chi mancava resta membro e lo sa", ok.ok && crew().leader === three.id && crew().members.includes(two.id) && act(three, "crewMotto", { text: "si riparte" }).ok && two.mail.some((q: any) => /altra guida/.test(q.subject)), ok);
+    three.ban = { until: Date.now() + day, reason: "", at: Date.now(), by: "Regia" };
+    three.lastSeen = Date.now();
+    check("una sospensione che finisce non basta", !act(two, "crewClaim").ok);
+    three.ban = { ...three.ban, until: 0 };
+    check("una senza fine sì", act(two, "crewClaim").ok && crew().leader === two.id);
+    three.ban = null;
+  }
   remove(out);
   check("chi se ne va non resta fra gli inviti", !crew().invites.includes(out.id));
   // una sfida già cominciata: chi resta riprende la sua posta

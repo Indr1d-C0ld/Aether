@@ -410,6 +410,22 @@ Si conta il tempo di processore e non quello di orologio, così un computer occu
 
 Prove: `scripts/smoke-integrity.ts` (guasti, salvataggi, conti) e `scripts/smoke-limits.ts` (un server come quello pubblico: raffiche, chi non legge, troppe finestre, la corrente che va via dopo un'iscrizione).
 
+## Pagine leggere e conti per rete (0.62.6)
+
+**Un orologio per l'intestazione, un altro per le pagine.** `Deck` si ridisegna da 2 a 20 volte al secondo (ora, trace, programmi in corso). Le pagine no: stanno in `Page`, che è `memo`, e ricevono un contesto nuovo solo quando cambiano lo stato, la scheda, la rotta o la selezione, oppure è passato il loro intervallo (mezzo secondo; un minuto per Carriera, un decimo per Crew, dove si giocano i colpi in squadra). Seguono ogni fotogramma solo Connessione e Mappa (`LIVE`). Una pagina che deve muoversi più in fretta usa un orologio suo (`useFrame`), non quello del deck. Carriera ha 1216 schede: ognuna si ridisegna solo se cambia il suo valore, e il browser salta quelle fuori dallo schermo (`content-visibility`). Da ferma: da 1000 a meno di 10 millesimi di secondo di lavoro al secondo.
+
+**Mai un componente dentro un altro.** Definito durante il disegno è un tipo nuovo ogni volta: React toglie e rimette il pulsante, e se succede fra la pressione e il rilascio il clic si perde. Nelle BBS erano 14 su 60. Si mette fuori, o si usa una funzione che restituisce gli elementi.
+
+**Voci del browser.** `aether.tabs.<id>` sono le schede scelte (`tabs.ts`), `aether.seen.<id>` quelle già viste (`Guide.tsx`): prima erano la stessa voce e si cancellavano a vicenda. La memoria del service worker porta il numero della versione (`sw.js?v=`), così quella vecchia si svuota. Un file che non c'è risponde 404, non la pagina del gioco.
+
+**Indirizzi.** Accessi, iscrizioni, connessioni e lavoro si contano per rete (`netOf` in `server/limits.ts`): un indirizzo IPv4, o la /64 di uno IPv6. Anche un blocco dell'amministrazione vale per tutta la /64. Nell'elenco delle sessioni si vede sempre l'indirizzo intero.
+
+**Nomi che arrivano da fuori.** Per sapere se una chiave sta in una tabella si usa `Object.hasOwn`, mai `in`: `"constructor" in TABELLA` è sempre vero.
+
+**Crew senza guida.** `crewClaim` (il tasto «Prendi la guida», o `/crew guida`): vale se chi guida è sospeso senza scadenza o non si collega da `CREW_IDLE_DAYS` giorni. Chi mancava resta membro e lo legge nella posta.
+
+**Prove.** `npm run typecheck` controlla anche `scripts/` (`tsconfig.scripts.json`). A ogni push GitHub ripete tipi, build e prove. Nessuna prova deve dipendere dal giorno in cui gira: con l'ora ferma (`clockForce`) anche il cielo resta senza temporali né burrasche, `smoke-crowd` chiede al server una sera affollata, e le simulazioni a caso hanno sorte e data fisse.
+
 ## Account e sessioni (0.62.5)
 
 **Sessioni.** Ogni accesso ha un codice suo, casuale (192 bit), che scade 30 giorni dopo l'ultimo uso. Nel database c'è solo la sua impronta SHA-256, con il prefisso `h1:`: chi legge il file del mondo o una sua copia non ci entra. All'avvio `Store` trasforma le righe in chiaro delle versioni di prima e riscrive il file, così non ne resta traccia nelle pagine libere; chi era dentro resta dentro. Le copie del mondo fatte prima della 0.62.5 contengono ancora i codici in chiaro.
@@ -1354,7 +1370,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 29 dicembre 2026 (0.62.5).
+Aggiornato al 30 dicembre 2026 (0.62.6).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.
@@ -1363,6 +1379,6 @@ Aggiornato al 29 dicembre 2026 (0.62.5).
 5. **Stagioni ed eventi a copione**: messi da parte su richiesta (17 novembre). Al loro posto ci sono eventi che nascono da soglie: guerre commerciali, stato d'emergenza, scandali, retate, aiuto da fuori, allerte virali (0.12-0.21).
 6. ~~Mini-giochi opzionali~~ (fatti: griglia del firewall 0.5, rotori del Decrypter 0.6, toni della Blue Box 0.7, oscilloscopio delle barriere biometriche 0.8).
 7. ~~APK Android~~ (fatto, 0.28: Trusted Web Activity con Bubblewrap, `android/`; APK allegato alle release su GitHub, `assetlinks.json` servito da `aether.conf`; dal 16/12/2026 il file del dominio lo tiene la landing, con le voci di tutte le app).
-8. **Sicurezza di rete**: ~~HTTPS/WSS dietro un proxy~~ (Apache su Balthasar), ~~limite di frequenza~~ (30 messaggi al secondo per connessione, tetti su accessi sbagliati e iscrizioni). ~~Scadenza dei token~~ (0.21.1: 30 giorni dall'ultimo uso, rinnovata a ogni accesso, `AETHER_SESSION_DAYS`; le sessioni scadute si cancellano a ogni nuovo accesso e all'avvio). ~~Uscita vera, cambio della chiave, codici non leggibili sul disco~~ (0.62.5). Restano i limiti per indirizzo con IPv6.
+8. **Sicurezza di rete**: ~~HTTPS/WSS dietro un proxy~~ (Apache su Balthasar), ~~limite di frequenza~~ (30 messaggi al secondo per connessione, tetti su accessi sbagliati e iscrizioni). ~~Scadenza dei token~~ (0.21.1: 30 giorni dall'ultimo uso, rinnovata a ogni accesso, `AETHER_SESSION_DAYS`; le sessioni scadute si cancellano a ogni nuovo accesso e all'avvio). ~~Uscita vera, cambio della chiave, codici non leggibili sul disco~~ (0.62.5). ~~Limiti per indirizzo con IPv6~~ (0.62.6: si conta la rete /64).
 9. **Proposta sandbox** del 25 novembre: completa (0.12-0.21). Seconda proposta del 26 novembre (imprevisti, effetto domino, nemesi e favori, territori, bottino con un contenuto, operazioni lunghe): completa (0.22-0.27).
 10. ~~Inglese~~ (fatto, 0.29: interfaccia, regole, traguardi e testi del server, con lo stesso catalogo; resta in italiano l'IRC). Vedi «Due lingue nello stesso mondo».

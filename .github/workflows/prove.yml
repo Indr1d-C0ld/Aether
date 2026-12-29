@@ -1,0 +1,40 @@
+# A ogni modifica: i tipi di tutto il codice (script compresi), la costruzione del client e le prove smoke.
+name: Prove
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prove-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - name: Tipi
+        run: npm run typecheck
+      - name: Client
+        run: npm run build
+      - name: Prove smoke
+        run: JOBS=3 TMPDIR="$RUNNER_TEMP" bash scripts/test-all.sh
+      - name: Registri delle prove fallite
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: registri
+          path: ${{ runner.temp }}/tmp.*/*.log
+          if-no-files-found: ignore

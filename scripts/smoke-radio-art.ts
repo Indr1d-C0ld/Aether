@@ -20,7 +20,7 @@ const check = (name: string, l: string[] | boolean) => {
 type G = Parameters<typeof drawRx>[0];
 /** Una tela che ricorda l'ultima immagine. */
 function tela() {
-  let d = new Uint8ClampedArray(0);
+  let d: Uint8ClampedArray = new Uint8ClampedArray(0);
   let w = 0;
   const g = { createImageData: (W: number, H: number) => ({ width: W, height: H, data: new Uint8ClampedArray(W * H * 4) }), putImageData: (im: { data: Uint8ClampedArray; width: number }) => { d = im.data; w = im.width; } } as unknown as G;
   const seen = () => { const s = new Set<number>(); for (let i = 0; i < d.length; i += 4) s.add((d[i]! << 16) | (d[i + 1]! << 8) | d[i + 2]!); return s; };

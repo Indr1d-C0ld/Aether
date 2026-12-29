@@ -99,7 +99,7 @@ const callsCmds = ["view", "open", "easy", "dial", "dial", "dial", "say", "say",
 const benchCmds = ["view", "take", "take", "take", "drop", "week", "buy", "buy", "haggle", "dump", "sell", "sell", "give", "scrap", "use", "tool", "gear", "part", "part", "setup", "sign", "paint", "mod", "thing", "power", "power", "drain", "heat", "look", "look", "probe", "probe", "probe", "fix", "fix", "fix", "fix", "close", "close", "close"];
 const phoneCmds = ["view", "feed", "feed", "who", "post", "like", "like", "say", "say", "follow", "look", "look", "accuse", "decide", "decide", "cam", "shoot", "shoot", "shoot", "caps", "hang", "hang", "unhang", "drop", "give", "enter", "solve", "solve", "help", "answer", "answer", "answer", "read", "load", "buy", "dev"];
 const towns = [...new Set(RESIDENTS.map((r) => r.city))];
-let run: { id: string; seed: number; cab: string } | null = null;
+let run = null as { id: string; seed: number; cab: string } | null;
 const denCmds = ["enter", "go", "go", "go", "probe", "leave", "save", "seen"];
 
 const players = ["fuzzA", "fuzzB", "fuzzC", "fuzzD"].map((h, i) => game.createAgent(h, i % 2 ? "blue" : "red", undefined, true));
@@ -276,7 +276,7 @@ for (let i = 0; i < steps; i += 1) {
     const d = n && n.kind !== "gateway" ? deptOf(n) : null;
     const lv = (game.act(a.id, "place", { cmd: "view" }).data as { levers?: { id: string; opts: { id: string }[] }[] } | undefined)?.levers;
     const l = lv?.length ? pick(lv) : null;
-    p.id = rnd() < 0.05 ? pick(nasty) : (l?.id ?? pick(d?.l ?? [["x"]])[0]);
+    p.id = rnd() < 0.05 ? pick(nasty) : (l?.id ?? (d ? pick([...d.l])[0] : "x"));
     p.arg = rnd() < 0.1 ? pick(nasty) : l?.opts.length ? pick(l.opts).id : "";
     p.row = rnd() < 0.05 ? pick(nasty) : rnd() < 0.5 && n && d ? places.board(n).odd : Math.floor(rnd() * 7) - 1;
     p.way = pick(["vendi", "segnala", "taci", "boh"]);
@@ -673,7 +673,7 @@ for (let i = 0; i < steps; i += 1) {
     p.pid = odd() ? pick(nasty) : rnd() < 0.5 && v.people.length ? pick(v.people).id : pick(RESIDENTS).id;
     p.how = odd() ? pick(nasty) : pick(Object.keys(HOW)), p.k = odd() ? pick(nasty) : pick(CE.SET_KEYS);
     const ring = v.rings.length ? pick(v.rings) : null;
-    p.id = odd() ? pick(nasty) : p.cmd === "fact" ? pick(v.call?.beat.quiz?.opts ?? [{ id: "x" }]).id : p.cmd === "ring" ? ring?.id : p.cmd === "tap" ? pick(["cambia", "recita", "taci", "amico"]) : p.cmd === "learn" ? pick(CE.MASK_IDS) : p.cmd === "kit" ? pick(CE.KIT_KEYS) : pick(Object.keys((typeof p.k === "string" && CE.SETUP[p.k as "luce"]?.opts) || { x: 0 }));
+    p.id = odd() ? pick(nasty) : p.cmd === "fact" ? (v.call?.beat.quiz ? pick(v.call.beat.quiz.opts).id : "x") : p.cmd === "ring" ? ring?.id : p.cmd === "tap" ? pick(["cambia", "recita", "taci", "amico"]) : p.cmd === "learn" ? pick(CE.MASK_IDS) : p.cmd === "kit" ? pick(CE.KIT_KEYS) : pick(Object.keys((typeof p.k === "string" && CE.SETUP[p.k as "luce"]?.opts) || { x: 0 }));
     p.opt = odd() ? pick(nasty) : ring ? pick(ring.opts).id : "x";
     p.input = odd() ? pick(nasty) : v.shift && rnd() < 0.8 ? CE.shiftBot(v.shift.spec, rnd(), i) : [[rnd() * 50, 1, "taxi"]];
     if (me.shift && rnd() < 0.7) me.shift.at -= 90_000;

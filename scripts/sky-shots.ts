@@ -7,7 +7,7 @@ import { CARD_H, CARD_W, cloudCard, DOME_H, DOME_W, drawCard, drawDome, sightCar
 export class Tela {
   w: number; h: number; d: Uint8Array;
   constructor(w: number, h: number) { (this.w = w), (this.h = h), (this.d = new Uint8Array(w * h * 3)); }
-  createImageData(w: number, h: number) { return { width: w, height: h, data: new Uint8ClampedArray(w * h * 4) } as ImageData; }
+  createImageData(w: number | ImageData, h = 0) { const a = typeof w === "number" ? w : w.width, b = typeof w === "number" ? h : w.height; return { width: a, height: b, data: new Uint8ClampedArray(a * b * 4) } as ImageData; }
   putImageData(im: ImageData, x0: number, y0: number) { for (let y = 0; y < im.height; y += 1) for (let x = 0; x < im.width; x += 1) { const o = ((y + y0) * this.w + x + x0) * 3, i = (y * im.width + x) * 4; if (im.data[i + 3]) (this.d[o] = im.data[i]!), (this.d[o + 1] = im.data[i + 1]!), (this.d[o + 2] = im.data[i + 2]!); } }
 }
 const crc = (b: Uint8Array) => { let c = ~0; for (const x of b) { c ^= x; for (let k = 0; k < 8; k += 1) c = (c >>> 1) ^ (c & 1 ? 0xedb88320 : 0); } return ~c >>> 0; };

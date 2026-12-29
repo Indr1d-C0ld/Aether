@@ -1,7 +1,7 @@
 // Service worker minimale: cache dello shell per l'avvio offline della PWA.
 // Il gioco resta online (WebSocket), ma l'interfaccia si apre anche senza rete.
 // Gli indirizzi partono dall'ambito del service worker: il gioco può stare sotto un percorso (es. /aether/).
-const CACHE = "aether-v4";
+const CACHE = `aether-${new URL(self.location.href).searchParams.get("v") || "v4"}`;
 const BASE = new URL(self.registration.scope).pathname;
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll([BASE, `${BASE}manifest.webmanifest`, `${BASE}icon.svg`])));
@@ -13,7 +13,7 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== "GET" || url.origin !== location.origin || !url.pathname.startsWith(BASE) || url.pathname === `${BASE}ws`) return;
+  if (e.request.method !== "GET" || url.origin !== location.origin || !url.pathname.startsWith(BASE) || url.pathname === `${BASE}ws` || url.pathname === `${BASE}health`) return;
   e.respondWith(
     fetch(e.request)
       .then((res) => {
@@ -23,7 +23,7 @@ self.addEventListener("fetch", (e) => {
         }
         return res;
       })
-      .catch(() => caches.match(e.request).then((r) => r ?? caches.match(BASE))),
+      .catch(() => caches.match(e.request).then((r) => r ?? (e.request.mode === "navigate" ? caches.match(BASE) : undefined) ?? Response.error())),
   );
 });
 

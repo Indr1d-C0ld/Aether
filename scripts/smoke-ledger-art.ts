@@ -14,7 +14,7 @@ const check = (name: string, l: string[] | boolean) => {
 };
 const count = (d: Uint8ClampedArray) => { const s = new Set<number>(); for (let i = 0; i < d.length; i += 4) if (d[i + 3]) s.add((d[i]! << 16) | (d[i + 1]! << 8) | d[i + 2]!); return s.size; };
 const sum = (d: Uint8ClampedArray) => { let h = 7; for (let i = 0; i < d.length; i += 1) h = (Math.imul(h, 31) + d[i]!) | 0; return h; };
-const canvas = () => { let px = new Uint8ClampedArray(4); const g = { createImageData: (a: number, b: number) => ({ width: a, height: b, data: new Uint8ClampedArray(a * b * 4) }), putImageData: (d: { data: Uint8ClampedArray }) => { px = d.data; } }; return { g: g as never, px: () => px }; };
+const canvas = () => { let px: Uint8ClampedArray = new Uint8ClampedArray(4); const g = { createImageData: (a: number, b: number) => ({ width: a, height: b, data: new Uint8ClampedArray(a * b * 4) }), putImageData: (d: { data: Uint8ClampedArray }) => { px = d.data; } }; return { g: g as never, px: () => px }; };
 const over: string[] = [], flat: string[] = [];
 let most = 0;
 const seen = (name: string, px: Uint8ClampedArray, least = 25) => { const n = count(px); most = Math.max(most, n); if (n > 256) over.push(`${name}: ${n}`); if (n < least) flat.push(`${name}: ${n}`); return sum(px); };

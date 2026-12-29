@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import type { GameState, OpView } from "../../../shared/types.ts";
 import { fmtCr, latticeClock } from "../../../shared/rules.ts";
 import { net, type Snapshot } from "../net.ts";
@@ -78,6 +78,53 @@ export function traceNow(op: OpView, elapsedMs: number) {
   const p = tr.active ? tr.progressMs + (tr.rate ?? 1) * elapsedMs : tr.progressMs;
   return { progress: Math.min(p, tr.totalMs), total: tr.totalMs, frac: Math.min(1, p / tr.totalMs) };
 }
+
+/** Le pagine che seguono il trace fotogramma per fotogramma. Le altre si ridisegnano quando cambia qualcosa, o al loro passo. */
+const LIVE = new Set<ViewId>(["conn", "map"]);
+const PACE_MS: Partial<Record<ViewId, number>> = { career: 60_000, crew: 100 }; // in «crew» ci sono i colpi in squadra
+/** La pagina aperta. L'intestazione batte da 2 a 20 volte al secondo: se le pagine la seguissero, quelle grandi bloccherebbero tutto. */
+const Page = memo(function Page({ view, ctx, elapsed, frac }: { view: ViewId; ctx: DeckCtx; elapsed: number; frac: number | null }) {
+  return (
+    <>
+      {view === "today" && <TodayPanel ctx={ctx} />}
+      {view === "map" && <MapView ctx={ctx} trace={frac} />}
+      {view === "conn" && <Connection ctx={ctx} elapsed={elapsed} />}
+      {view === "board" && <Board ctx={ctx} />}
+      {view === "mail" && <Mail ctx={ctx} />}
+      {view === "shop" && <Shop ctx={ctx} />}
+      {view === "gateway" && <Gateway ctx={ctx} />}
+      {view === "ranks" && <Ranks ctx={ctx} />}
+      {view === "feed" && <Feed ctx={ctx} />}
+      {view === "career" && <Career ctx={ctx} />}
+      {view === "irc" && <IrcView />}
+      {view === "bbs" && <BbsView ctx={ctx} />}
+      {view === "lab" && <LabPanel ctx={ctx} />}
+      {view === "world" && <WorldPanel ctx={ctx} />}
+      {view === "people" && <PeoplePanel ctx={ctx} />}
+      {view === "radio" && <RadioPanel ctx={ctx} />}
+      {view === "site" && <SitePanel ctx={ctx} />}
+      {view === "photo" && <PhonePanel ctx={ctx} />}
+      {view === "bench" && <BenchPanel ctx={ctx} />}
+      {view === "onair" && <OnAirPanel ctx={ctx} />}
+      {view === "calls" && <CallsPanel ctx={ctx} />}
+      {view === "van" && <VanPanel ctx={ctx} />}
+      {view === "court" && <CourtPanel ctx={ctx} />}
+      {view === "alias" && <AliasPanel ctx={ctx} />}
+      {view === "sky" && <SkyPanel ctx={ctx} />}
+      {view === "robot" && <RobotPanel ctx={ctx} />}
+      {view === "numbers" && <NumbersPanel ctx={ctx} />}
+      {view === "slow" && <SlowPanel ctx={ctx} />}
+      {view === "traffic" && <TrafficPanel ctx={ctx} />}
+      {view === "sala" && <SalaPanel ctx={ctx} />}
+      {view === "orbit" && <OrbitPanel ctx={ctx} />}
+      {view === "record" && <RecordPanel ctx={ctx} />}
+      {view === "agency" && <AgencyPanel ctx={ctx} />}
+      {view === "stocks" && <StocksPanel ctx={ctx} />}
+      {view === "crew" && <SocialView ctx={ctx} />}
+      {view === "admin" && ctx.state.me.admin && <AdminView ctx={ctx} />}
+    </>
+  );
+});
 
 export function Deck({ snap }: { snap: Snapshot }) {
   const state = snap.state!;
@@ -165,6 +212,13 @@ export function Deck({ snap }: { snap: Snapshot }) {
   const irc = useIrc();
   const ctx: DeckCtx = { state, serverNow, route, setRoute, go: setView, selected, setSelected };
   const tabs = useTabs(ctx, view);
+  // il contesto delle pagine: nuovo quando cambia qualcosa di loro, o è passato il loro intervallo
+  const held = useRef<{ view: ViewId; at: number; ctx: DeckCtx } | null>(null);
+  const h = held.current;
+  const fresh = h && h.view === view && h.ctx.state === state && h.ctx.route === route && h.ctx.selected === selected && !LIVE.has(view) && Math.abs(serverNow - h.at) < (PACE_MS[view] ?? 480);
+  if (!fresh) held.current = { view, at: serverNow, ctx };
+  const live = LIVE.has(view);
+  const page = <Page view={view} ctx={held.current!.ctx} elapsed={live ? elapsed : 0} frac={live ? (trace?.frac ?? null) : null} />;
   const unread = state.mail.filter((m) => m.unread).length;
   const mine = state.missions.filter((m) => m.mine).length;
 
@@ -300,42 +354,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
             {state.intrusions.length && view !== "feed" ? <IntrusionAlert ctx={ctx} /> : null}
             <Hush air={me.air} view={view} busy={Boolean(op)} />
             <Safe view={view} home={() => setView("today")}>
-              {view === "today" && <TodayPanel ctx={ctx} />}
-              {view === "map" && <MapView ctx={ctx} trace={trace?.frac ?? null} />}
-              {view === "conn" && <Connection ctx={ctx} elapsed={elapsed} />}
-              {view === "board" && <Board ctx={ctx} />}
-              {view === "mail" && <Mail ctx={ctx} />}
-              {view === "shop" && <Shop ctx={ctx} />}
-              {view === "gateway" && <Gateway ctx={ctx} />}
-              {view === "ranks" && <Ranks ctx={ctx} />}
-              {view === "feed" && <Feed ctx={ctx} />}
-              {view === "career" && <Career ctx={ctx} />}
-              {view === "irc" && <IrcView />}
-              {view === "bbs" && <BbsView ctx={ctx} />}
-              {view === "lab" && <LabPanel ctx={ctx} />}
-              {view === "world" && <WorldPanel ctx={ctx} />}
-              {view === "people" && <PeoplePanel ctx={ctx} />}
-              {view === "radio" && <RadioPanel ctx={ctx} />}
-              {view === "site" && <SitePanel ctx={ctx} />}
-              {view === "photo" && <PhonePanel ctx={ctx} />}
-              {view === "bench" && <BenchPanel ctx={ctx} />}
-              {view === "onair" && <OnAirPanel ctx={ctx} />}
-              {view === "calls" && <CallsPanel ctx={ctx} />}
-              {view === "van" && <VanPanel ctx={ctx} />}
-              {view === "court" && <CourtPanel ctx={ctx} />}
-              {view === "alias" && <AliasPanel ctx={ctx} />}
-              {view === "sky" && <SkyPanel ctx={ctx} />}
-              {view === "robot" && <RobotPanel ctx={ctx} />}
-              {view === "numbers" && <NumbersPanel ctx={ctx} />}
-              {view === "slow" && <SlowPanel ctx={ctx} />}
-              {view === "traffic" && <TrafficPanel ctx={ctx} />}
-              {view === "sala" && <SalaPanel ctx={ctx} />}
-              {view === "orbit" && <OrbitPanel ctx={ctx} />}
-              {view === "record" && <RecordPanel ctx={ctx} />}
-              {view === "agency" && <AgencyPanel ctx={ctx} />}
-              {view === "stocks" && <StocksPanel ctx={ctx} />}
-              {view === "crew" && <SocialView ctx={ctx} />}
-              {view === "admin" && me.admin && <AdminView ctx={ctx} />}
+              {page}
             </Safe>
           </>
         )}

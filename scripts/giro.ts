@@ -1,6 +1,6 @@
 // Il giro delle pagine, senza schermo: si chiede al motore quello che chiede il client aprendo ogni scheda. Una pagina che
 // non si apre, a qualunque ora e in qualunque stato del mondo, è un difetto. Lo usano collaudo.ts e fuzz.ts.
-import type { Agent } from "../server/game.ts";
+import type { AgentDoc as Agent } from "../server/game.ts";
 import type { Game } from "../server/game.ts";
 import { shopsOf } from "../shared/shops.ts";
 

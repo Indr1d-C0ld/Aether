@@ -75,7 +75,7 @@ const J = JSON.stringify, H = 3600_000;
   const all = [...TOOL_IDS.flatMap((k) => [TOOLS[k].label, TOOLS[k].note]), ...Object.values(REMEDIES), ...Object.values(TROUBLES).flatMap((x) => [x.label, x.says]), ...GAS.flatMap((g) => [g.label, g.note]), ...CLOUD_IDS.flatMap((k) => [CLOUDS[k].label, CLOUDS[k].note]), ...SIGHT_IDS.flatMap((k) => [SIGHTS[k].label, SIGHTS[k].note]), ...Object.values(ASKS).map((x) => x.label), ...WINDS, ...DEEDS.map((d) => d.label), ...BANDS, ...REC_IDS.map((k) => RECS[k].label), ...HAZARD_IDS.map((k) => HAZARDS[k].label), ...LEVELS, ...CLIENTS.flatMap((x) => [x.who, ...Object.values(x.asks), ...x.good, ...x.bad]), ...SAYINGS.flatMap((x) => [x.text, x.asks]), ...flat(rest)].map((s) => s.replaceAll("{c}", "Milano").replace("{x}", "cirri"));
   const no = lost(new Set(all)).filter((x) => x !== "Fata Morgana");
   check(`${new Set(all).size} frasi del meteo, tutte con il loro inglese`, !no.length, `${no.length}: ${no.slice(0, 12).join(" | ")}`);
-  const mine = TRACKS.filter((x) => x.key.startsWith("me:")).flatMap((t) => t.names.map((name, i) => ({ id: achId(t, i), name })));
+  const mine = TRACKS.filter((x) => x.key.startsWith("me:")).flatMap((t) => t.names.map((name, i) => ({ id: achId(t.key, i), name })));
   check(`${mine.length} traguardi del meteo, tradotti`, mine.length >= 140 && !lost(mine.map((x) => x.name)).length, lost(mine.map((x) => x.name)).slice(0, 5).join(" | "));
   check("i nomi delle tempeste sono tutti diversi", new Set(NAMES).size === NAMES.length);
 }

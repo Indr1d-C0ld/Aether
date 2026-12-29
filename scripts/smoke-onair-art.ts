@@ -17,7 +17,7 @@ const count = (d: Uint8ClampedArray) => { const s = new Set<number>(); for (let 
 const sum = (d: Uint8ClampedArray) => { let h = 7; for (let i = 0; i < d.length; i += 1) h = (Math.imul(h, 31) + d[i]!) | 0; return h; };
 /** Una tela finta che tiene l'ultimo quadro. */
 const canvas = (w: number, h: number) => {
-  let px = new Uint8ClampedArray(w * h * 4);
+  let px: Uint8ClampedArray = new Uint8ClampedArray(w * h * 4);
   const g = { createImageData: (a: number, b: number) => ({ width: a, height: b, data: new Uint8ClampedArray(a * b * 4) }), putImageData: (d: { data: Uint8ClampedArray }) => { px = d.data; } };
   return { g: g as never, px: () => px };
 };

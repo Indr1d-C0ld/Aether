@@ -15,7 +15,8 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.62.5](https://img.shields.io/badge/versione-0.62.5-39ff88)
+![Versione 0.62.6](https://img.shields.io/badge/versione-0.62.6-39ff88)
+[![Prove](https://github.com/Indr1d-C0ld/Aether/actions/workflows/prove.yml/badge.svg)](https://github.com/Indr1d-C0ld/Aether/actions/workflows/prove.yml)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
 
@@ -1190,7 +1191,7 @@ rischiare ancora. I posti vuoti li coprono gli abitanti, quindi si gioca anche d
 
 ## Crew, duelli e scambi
 
-- **Crew**: fino a 12 handle della stessa cellula, con un canale privato, una cassa comune e un posto in classifica.
+- **Crew**: fino a 12 handle della stessa cellula, con un canale privato, una cassa comune e un posto in classifica. Se chi la guida è sospeso per sempre o non si collega da trenta giorni, un membro può prendere il suo posto.
 - **Duelli**: stessa posta, un bersaglio a sorte uguale per tutti e due, dieci minuti. Chi buca per primo prende il piatto.
 - **Scambi**: qualunque oggetto passa di mano, a un prezzo o in regalo; i crediti si mandano con una commissione del 5%. Fra pagamenti e scambi si arriva a 20.000 CR al giorno.
 
@@ -1276,6 +1277,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.62.6 | 30 dicembre 2026 | Passo svelto: pagine molto più leggere, nessun tocco perso nelle BBS, le schede scelte restano dove le metti, e una crew senza chi la guida può sceglierne un'altra |
 | 0.62.5 | 29 dicembre 2026 | Chiavi di casa: la chiave si cambia dal gioco, «Esci» chiude la sessione anche sul server, gli altri dispositivi si chiudono con un tocco, e una crew non resta più senza guida |
 | 0.62.4 | 29 dicembre 2026 | Una volta sola: file, nastri, immagini, fascicoli e riscatti pagano una volta; contratti che chiedono il lavoro; un tetto unico per pagamenti e scambi; canali di crew riservati; nomi dei giocatori intatti in inglese |
 | 0.62.3 | 29 dicembre 2026 | Nervi saldi: un guasto in un punto non ferma più il mondo, un account solo non può più rallentare o riempire il server, e ogni salvataggio scrive tutto il mondo insieme |
@@ -1384,13 +1386,13 @@ Il server usa solo Node 26 (TypeScript nativo, `node:sqlite`) e la libreria `ws`
 Controlli:
 
 ```bash
-npm run typecheck
+npm run typecheck                   # tipi di server, client e script; su GitHub girano a ogni push insieme a build e prove (.github/workflows/prove.yml)
 node scripts/smoke.ts 7099          # con un server avviato su AETHER_PORT=7099: ciclo rosso + caccia blu
 node scripts/smoke-gateway.ts 7099  # assalto a un gateway e rivalsa (server con AETHER_DEV=1)
 node scripts/smoke-market.ts 7099   # mercato nero, ricettatore e taglie (server con AETHER_DEV=1)
 node scripts/smoke-depth.ts 7099    # archivi, banca, oggetti, giustizia, War Dialer (AETHER_DEV=1 AETHER_FAST=1)
 node scripts/smoke-blue.ts 7099     # lato blu completo: 7 tipi di contratto (AETHER_DEV=1 AETHER_FAST=1)
-node scripts/smoke-limits.ts 9100   # accende da sé un server come quello pubblico e gli dà addosso: raffiche, chi non legge, troppe finestre
+node scripts/smoke-limits.ts 9100   # accende da sé un server come quello pubblico e gli dà addosso: raffiche, chi non legge, troppe finestre, reti IPv6
 node scripts/smoke-once.ts           # premi che si prendono una volta sola, tetto agli scambi, canali di ReticoloNet, nomi in inglese (si avvia da solo)
 node scripts/smoke-account.ts 7077   # uscita, cambio della chiave, sessioni sul disco, crew rimaste senza guida (serve un server acceso con AETHER_DEV=1, e lo stesso AETHER_DB)
 scripts/test-all.sh                 # tutti gli 87 test smoke (scripts/smoke-*.ts), ognuno su un mondo pulito, 4 alla volta (JOBS=8 per otto): da tre a cinque minuti

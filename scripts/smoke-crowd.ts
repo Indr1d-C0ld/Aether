@@ -5,8 +5,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import WebSocket from "ws";
 import { LOOKS } from "../client/src/faces-data.ts";
-import type { GameState, ServerMsg } from "../shared/types.ts";
-import type { IrcEvent } from "../shared/irc.ts";
+import type { GameState, IrcEvent, ServerMsg } from "../shared/types.ts";
 import { HOW, TRUST, type CrowdNow, type NodeCrowd, type PersonView, type StreetView } from "../shared/crowd.ts";
 import { JUDGE_IDS, LAWYER_IDS } from "../shared/court.ts";
 import { TRICK_IDS, VOLTO_IDS, faceOf } from "../shared/alias.ts";
@@ -102,7 +101,7 @@ check("di una persona mai vista si sa solo il mestiere", !p.met && p.name !== re
 check("prima di parlarci non si chiede niente", !(await R.crowd("drink", { id })).ok && !(await R.crowd("intro", { id })).ok && !(await R.crowd("hand", { id })).ok);
 check("tre modi di attaccare discorso", p.talk.how.length === 3 && new Set(p.talk.how).size === 3);
 check("un modo inventato non vale", !(await R.crowd("talk", { id, how: "ipnotizza" })).ok);
-const how = p.talk.how.find((h) => h === res.temper.best) ?? p.talk.how.find((h) => h !== res.temper.bad)!;
+const how = p.talk.how.find((h) => res.temper.best.includes(h)) ?? p.talk.how.find((h) => h !== res.temper.bad)!;
 let r = await R.crowd("talk", { id, how });
 p = await R.who(id);
 check(`parlare fa conoscere (${HOW[how]})`, r.ok && p.met && p.name === res.name && p.trust > 0);
@@ -210,6 +209,7 @@ check("di un sistema che non conosci non si sa niente", !(await R.crowd("node", 
 // ---- ReticoloNet
 const taken = await enter(RESIDENTS[0]!.handle, "red");
 check("il nick di un residente non si può prendere", taken.err === "handle già in uso");
+await R.crowd("dev", { irc: true }); // quanti chattano a quest'ora dipende dal giorno: qui si chiede una sera affollata
 await R.act("ircSync");
 await sleep(1800);
 await R.act("ircSync");
@@ -218,6 +218,7 @@ const sync = R.irc.filter((e) => e.e === "sync").at(-1) as Extract<IrcEvent, { e
 const nicks = sync.chans.find((c) => c.name === "#reticolo")!.users.map((u) => u.nick);
 const folk = nicks.filter((n) => RESIDENTS.some((x) => x.handle === n));
 check("in canale ci sono gli abitanti che sono in linea", folk.length > 5);
+if (folk.length <= 5) console.log("     in canale:", folk.length, "di", nicks.length);
 if (folk.length) {
   await R.act("irc", { text: `/msg ${folk[0]} ciao, che lavoro fai?`, where: "#reticolo" });
   let got = false;
