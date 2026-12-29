@@ -7,6 +7,35 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.62.4",
+    date: "2026-12-29",
+    title: "Una volta sola",
+    tags: ["correzioni"],
+    items: [
+      "Un premio si prende una volta sola. Un file già aperto, un nastro del cielo già visto, un'immagine o un fascicolo già chiusi si possono riprendere in mano, ma non pagano di nuovo.",
+      "Riscatti: chi ha pagato si fa le copie di tutto, e per tre giorni non paga più nessuno.",
+      "Contratti: per riaccendere un sistema bisogna riavviarlo davvero, e se torna in linea da solo il contratto scade, senza conseguenze. Per sigillare un relay bisogna bonificarlo dopo aver accettato, anche se sembra pulito.",
+      "Scambi: il prezzo massimo è 20.000 CR, e conta nei crediti che si possono mandare in un giorno. Per cifre più alte c'è il mercato nero.",
+      "Ricevere pochi spiccioli da qualcuno non fa più segnalare il tuo conto alle banche.",
+      "ReticoloNet: il canale della crew è solo della crew, e si chiude quando la crew si scioglie. Le crew con la sigla di un canale di tutti ne hanno uno con un nome suo: lo trovi scritto in «Crew e sfide».",
+      "ReticoloNet: con /join si aprono di nuovo canali propri, e chi ne apre uno lo comanda anche quando torna. Quando ne escono tutti il canale sparisce, e i messaggi arrivano a 500 caratteri.",
+      "In inglese i nomi dei giocatori restano come sono scritti, e le foto dicono bene se è giorno o notte.",
+    ],
+    en: {
+      title: "Only once",
+      items: [
+        "A reward can only be taken once. A file you've already opened, a sky tape you've already watched, an image or a dossier you've already closed can be picked up again, but they don't pay twice.",
+        "Ransoms: whoever paid makes backups of everything, and for three days won't pay anyone again.",
+        "Contracts: to bring a system back up you have to actually restart it, and if it comes back online by itself the contract expires, with no consequences. To seal a relay you have to clean it after accepting, even if it looks clean.",
+        "Trades: the maximum price is 20,000 CR, and it counts towards the credits you can send in a day. For larger sums there's the black market.",
+        "Receiving small change from someone no longer gets your account flagged by the banks.",
+        "LatticeNet: the crew channel belongs to the crew alone, and closes when the crew disbands. Crews whose tag matches a public channel get one with its own name: you'll find it written in the crew panel.",
+        "LatticeNet: /join opens channels of your own again, and whoever opens one still runs it after coming back. When everyone leaves, the channel disappears, and messages can be up to 500 characters long.",
+        "In English, player names stay the way they're written, and photos say correctly whether it's day or night.",
+      ],
+    },
+  },
+  {
     v: "0.62.3",
     date: "2026-12-29",
     title: "Nervi saldi",

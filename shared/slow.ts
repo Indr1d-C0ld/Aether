@@ -257,6 +257,7 @@ export type Hot = { pid: string; name: string; why: string; until: number; done:
 export type Take = {
   id: string; key: string; shot: Shot; st: StId | null; by: string | null; pal: string | null; at: number; khz: number; city: string; mode: ModeId; sure: boolean; opts: ModeId[]; lines: number[]; tint: number[]; narrow: number[]; slant: number; shift: number;
   fixed: boolean; seen: boolean; auto: boolean; keep: boolean; reads: Partial<Record<ReadId, string>>; wait: number; asked: boolean; hot: Hot | null; about: string;
+  /** già raddrizzata una volta, poi buttata e ripresa: non insegna niente di nuovo */ again?: boolean;
 };
 export type Quiz = { read: ReadId; opts: { id: string; label: string; pic?: Pic; slant?: number }[]; tap?: boolean };
 export type StCard = { id: StId; call: string; seed: number; kind: KindId; grade: Grade; mode: ModeId; flaw: FlawId; takes: number; best: number; slant: number | null; cands: number | null; candList: string[]; place: string | null; city: string | null; lat: number | null; lon: number | null; wait: number; rule: RuleId | null; turns: number[]; khz: number; pid: string | null; twin: string | null; last: number; state: "in onda" | "in silenzio" };

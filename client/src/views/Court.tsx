@@ -14,6 +14,7 @@ import { ActBtn, FaceImg, ago } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 import { hhmm } from "./PhoneBits.tsx";
 import { fmtN, Says, type Say } from "./Travel.tsx";
+import { RAW } from "../i18n.ts";
 
 const TABS: Record<Exclude<TbTab, "causa">, string> = { corridoio: "Corridoio", bacheca: "Bacheca", giuria: "Giuria", registro: "Registro" };
 let lastTab: TbTab = "corridoio";
@@ -109,7 +110,7 @@ function Hall({ v, act, says, go, open }: P) {
       {v.rivals.length ? (
         <section>
           <span className="spread"><span className="label">Altri hacker sotto processo</span><small className="faint">chi gioca blu può scrivere all'accusa</small></span>
-          <ul className="tb-rivals">{v.rivals.map((r) => <li key={r.id}><span><b>{r.handle}</b><small className="dim">{r.charges === 1 ? "un capo d'accusa" : `${r.charges} capi d'accusa`}</small></span><ActBtn label="Deposita una memoria" note="in aula ci sarà un testimone in più" why={r.why} onClick={() => void act("memo", { id: r.id }).then((x) => x && sfx.court("timbro"))} /></li>)}</ul>
+          <ul className="tb-rivals">{v.rivals.map((r) => <li key={r.id}><span><b {...RAW}>{r.handle}</b><small className="dim">{r.charges === 1 ? "un capo d'accusa" : `${r.charges} capi d'accusa`}</small></span><ActBtn label="Deposita una memoria" note="in aula ci sarà un testimone in più" why={r.why} onClick={() => void act("memo", { id: r.id }).then((x) => x && sfx.court("timbro"))} /></li>)}</ul>
         </section>
       ) : null}
     </div>

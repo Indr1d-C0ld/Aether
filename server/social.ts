@@ -2,7 +2,8 @@
 // «duel*», «trade*», «pay»); la rete IRC (server/irc.ts) offre gli stessi gesti come comandi.
 import { randomBytes } from "node:crypto";
 import type { Game, AgentDoc } from "./game.ts";
-import { fmtCr, levelOf, rankOf } from "../shared/rules.ts";
+import { crewChan, isCommonChan } from "./irc.ts";
+import { fmtCr, GIFT_DAILY, levelOf, rankOf } from "../shared/rules.ts";
 import type { CrewView, DuelView, Faction, TradeView } from "../shared/types.ts";
 
 type R = { ok: boolean; error?: string; note?: string; data?: unknown };
@@ -12,7 +13,6 @@ type Trade = { id: string; from: string; to: string; key: string; name: string; 
 
 export const CREW_COST = 5000;
 export const CREW_MAX = 12;
-const PAY_DAILY = 20000;
 const now = () => Date.now();
 const uid = (p: string) => `${p}_${randomBytes(4).toString("hex")}`;
 
@@ -48,6 +48,7 @@ export function installSocial(game: Game) {
       if (name.length < 3) return { ok: false, error: "nome: almeno 3 caratteri" };
       if (crewOfAgent(a)) return { ok: false, error: "sei già in una crew" };
       if (crews()[tag]) return { ok: false, error: "sigla già presa" };
+      if (isCommonChan(tag)) return { ok: false, error: "sigla riservata: in chat c'è già un canale di tutti con quel nome" };
       if (a.xp < 550) return { ok: false, error: "servono 550 XP per fondare una crew" };
       if (a.credits < CREW_COST) return { ok: false, error: `fondare una crew costa ${fmtCr(CREW_COST)}` };
       a.credits -= CREW_COST;
@@ -162,17 +163,12 @@ export function installSocial(game: Game) {
     if (!t || t.id === a.id) return { ok: false, error: "handle sconosciuto" };
     if (a.xp < 200) return { ok: false, error: "servono 200 XP per mandare crediti" };
     if (!(n >= 10)) return { ok: false, error: "minimo 10 CR" };
-    const day = new Date().toISOString().slice(0, 10);
-    const key = `pay:${day}`;
-    const sent = a.counters[key] ?? 0;
-    if (sent + n > PAY_DAILY) return { ok: false, error: `puoi mandare al massimo ${fmtCr(PAY_DAILY)} al giorno (te ne restano ${fmtCr(Math.max(0, PAY_DAILY - sent))})` };
+    if (n > game.giftLeft(a)) return { ok: false, error: `puoi mandare al massimo ${fmtCr(GIFT_DAILY)} al giorno (te ne restano ${fmtCr(game.giftLeft(a))})` };
     const fee = Math.ceil(n * 0.05);
     if (a.credits < n + fee) return { ok: false, error: `servono ${fmtCr(n + fee)} (commissione del 5%)` };
     a.credits -= n + fee;
     t.credits += n;
-    for (const k of Object.keys(a.counters)) if (k.startsWith("pay:") && k !== key) delete a.counters[k];
-    a.counters[key] = sent + n;
-    game.touch("agent", a.id);
+    game.gift(a, n);
     game.touch("agent", t.id);
     game.bump(a, "paid", n);
     game.mail(t, "CONTO", `Ricevuti ${fmtCr(n)}`, `${a.handle} ti ha mandato ${fmtCr(n)}.`);
@@ -189,7 +185,7 @@ export function installSocial(game: Game) {
       if (!t || t.id === a.id) return { ok: false, error: "handle sconosciuto" };
       if (!st) return { ok: false, error: "non è nel tuo archivio" };
       if (st.cargo) return { ok: false, error: "un carico non si cede: va consegnato" };
-      if (p > 100000) return { ok: false, error: "prezzo massimo 100.000 CR" };
+      if (p > GIFT_DAILY) return { ok: false, error: `prezzo massimo ${fmtCr(GIFT_DAILY)}: per di più c'è il mercato nero` };
       if ([...trades.values()].some((x) => x.from === a.id && x.key === key)) return { ok: false, error: "lo stai già offrendo a qualcuno" };
       if ([...trades.values()].filter((x) => x.from === a.id).length >= 5) return { ok: false, error: "hai già cinque offerte aperte" };
       const tr: Trade = { id: uid("tr"), from: a.id, to: t.id, key, name: st.name, rarity: st.rarity ?? 0, price: p, expiresAt: now() + 10 * 60_000 };
@@ -208,12 +204,15 @@ export function installSocial(game: Game) {
         return { ok: false, error: "l'oggetto non c'è più" };
       }
       if (a.credits < tr.price) return { ok: false, error: "crediti insufficienti" };
+      // il prezzo di uno scambio sono crediti mandati a un altro: stesso tetto dei pagamenti
+      if (tr.price > game.giftLeft(a)) return { ok: false, error: `puoi mandare al massimo ${fmtCr(GIFT_DAILY)} al giorno (te ne restano ${fmtCr(game.giftLeft(a))})` };
       if (a.storage.reduce((s, x) => s + x.size, 0) + st.size > game.storageMax(a)) return { ok: false, error: "archivio pieno" };
       trades.delete(id);
       from.storage = from.storage.filter((x) => x !== st);
       a.storage.push({ ...st, key: uid("st"), at: now() });
       a.credits -= tr.price;
       from.credits += tr.price;
+      if (tr.price) game.gift(a, tr.price);
       game.touch("agent", a.id);
       game.touch("agent", from.id);
       game.bump(from, "traded");
@@ -369,6 +368,7 @@ export function installSocial(game: Game) {
     const ms = c.members.map((id) => game.agents.get(id)).filter((x): x is AgentDoc => Boolean(x));
     return {
       tag: c.tag,
+      chan: crewChan(c.tag),
       name: c.name,
       faction: c.faction,
       motto: c.motto,

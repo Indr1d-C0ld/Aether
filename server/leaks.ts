@@ -23,6 +23,7 @@ type R = { ok: boolean; error?: string; note?: string; data?: unknown };
 type Org = { cash: number; rep: number; fear: number };
 type Orgs = { news: (kind: "economia" | "legge" | "gente", text: string, n: NodeDoc | null, feed?: boolean) => void; isOrg: (n: NodeDoc) => boolean; org: (n: NodeDoc) => Org; rivalsOf: (n: NodeDoc) => string[]; blame: (n: NodeDoc, rivalId: string) => void };
 
+const LEAK_MEMORY = 7 * 86_400_000; // per quanto si ricorda che un file è già stato aperto
 const dev = () => process.env.AETHER_DEV === "1";
 
 export function installLeaks(game: Game, orgs: Orgs) {
@@ -34,6 +35,8 @@ export function installLeaks(game: Game, orgs: Orgs) {
     if ((d !== "t:copy" && d !== "z:dossier") || !node || agent.npc || !orgs.isOrg(node)) return;
     const st = [...agent.storage].filter((x) => x.nodeId === node.id && !x.item && !x.content).sort((a, b) => b.at - a.at)[0];
     if (!st) return;
+    // quello che c'è in un file si scopre la prima volta: ricopiarlo non fa trovare un altro segreto
+    if (!force && !game.once(agent, `segreto:${node.id}:${st.fileId}`, LEAK_MEMORY)) return;
     const value = st.value ?? node.files.find((f) => f.id === st.fileId)?.value ?? 0;
     let kind: LeakContent["kind"] | null = force;
     if (!kind && d === "z:dossier") kind = "scandal";

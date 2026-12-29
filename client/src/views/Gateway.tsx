@@ -4,6 +4,7 @@ import { NoteButton } from "./Notes.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 import { DenPanel } from "./Rooms.tsx";
 import { ChipsPanel, FamePanel, InventoryPanel, LawPanel, SocPanel } from "./Dossier.tsx";
+import { RAW } from "../i18n.ts";
 
 export function Gateway({ ctx }: { ctx: DeckCtx }) {
   const me = ctx.state.me;
@@ -24,7 +25,7 @@ export function Gateway({ ctx }: { ctx: DeckCtx }) {
             <span className="label">Chi sei in rete</span>
           </div>
           <div className="panel-body list" style={{ gap: 6 }}>
-            <Row k="Handle" v={me.handle} />
+            <Row k="Handle" v={me.handle} raw />
             <Row k="Cellula" v={me.faction === "red" ? "Rossa" : "Blu"} />
             <Row k="Rango" v={`${me.rank} · ${me.xp} XP${me.nextXp ? ` / ${me.nextXp}` : ""}`} />
             <Row k="Crediti" v={fmtCr(me.credits)} />
@@ -82,7 +83,7 @@ export function Gateway({ ctx }: { ctx: DeckCtx }) {
               me.known.map((k) => (
                 <div key={k.ip} className="spread" style={{ borderBottom: "1px solid var(--line)", paddingBottom: 4 }}>
                   <span>
-                    <span className="t-fac">{k.ip}</span> {k.handle ? <b>{k.handle}</b> : null}
+                    <span className="t-fac">{k.ip}</span> {k.handle ? <b {...RAW}>{k.handle}</b> : null}
                     <div className="faint" style={{ fontSize: 12 }}>{k.note}</div>
                   </span>
                   <button
@@ -132,11 +133,11 @@ export function Gateway({ ctx }: { ctx: DeckCtx }) {
   );
 }
 
-function Row({ k, v }: { k: string; v: string }) {
+function Row({ k, v, raw }: { k: string; v: string; raw?: boolean }) {
   return (
     <div className="spread" style={{ borderBottom: "1px solid var(--line)", paddingBottom: 4 }}>
       <span className="dim">{k}</span>
-      <span>{v}</span>
+      <span {...(raw ? RAW : {})}>{v}</span>
     </div>
   );
 }

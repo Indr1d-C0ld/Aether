@@ -314,7 +314,8 @@ export function installOnAir(game: Game, w: { crowd: ReturnType<typeof installCr
       const free = LETTERS.filter((x) => (only ? x.id === only : !m.recent.includes(x.id) && !m.day.letters.some((y) => y.id === x.id)));
       for (let k = 0; k < 30 && free.length; k += 1) {
         const d = pick(free);
-        const r = pick(loyal.length > 3 && Math.random() < 0.8 ? loyal : near.length ? near : RESIDENTS);
+        // una lettera chiesta per nome (nelle prove) arriva anche se in città hanno già scritto tutti
+        const r = pick(only && k > 14 ? RESIDENTS : loyal.length > 3 && Math.random() < 0.8 ? loyal : near.length ? near : RESIDENTS);
         if (m.day.letters.some((x) => x.pid === r.id) || people.jailed(r) || (d.fit && !only && !d.fit(r))) continue;
         let q: string | null = null;
         if (d.two) { const ties = people.tiesNow(r.id).filter((x) => x.tie !== "vecchi conti"); q = (ties.length ? pick(ties).id : pick(RESIDENTS.filter((x) => x.id !== r.id)).id); }

@@ -56,6 +56,7 @@ import { SocialView } from "./Social.tsx";
 import { TodayPanel } from "./Today.tsx";
 import { oops, Safe } from "./Safe.tsx";
 import { ALWAYS, readPins, TAB_NAMES, usePins } from "../tabs.ts";
+import { RAW } from "../i18n.ts";
 
 export type ViewId = "today" | "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "photo" | "agency" | "bench" | "radio" | "onair" | "calls" | "van" | "court" | "alias" | "record" | "sky" | "orbit" | "robot" | "numbers" | "slow" | "traffic" | "sala" | "site";
 
@@ -216,7 +217,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
         <div className="brand t-fac">AETHER</div>
         <div className="stat top-extra">
           <span>{me.faction === "red" ? "Cellula rossa" : "Cellula blu"}</span>
-          <b className="t-fac">{me.handle}</b>
+          <b className="t-fac" {...RAW}>{me.handle}</b>
         </div>
         <div className="stat top-extra">
           <span title={`Fama: ${me.fameTitle}`}>Rango</span>

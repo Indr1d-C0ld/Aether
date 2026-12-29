@@ -30,6 +30,7 @@ import { net } from "../net.ts";
 import { sfx } from "../audio.ts";
 import { roomPic, type RoomPic } from "../rooms-art.ts";
 import type { DeckCtx } from "./Deck.tsx";
+import { RAW } from "../i18n.ts";
 
 const send = (cmd: string, p: Record<string, unknown> = {}, quiet = true) =>
   net.do("den", { cmd, ...p }, quiet).then((r) => {
@@ -292,7 +293,7 @@ export function DenPanel({ ctx }: { ctx: DeckCtx }) {
             </div>
           ))}
           {!den.tapes.length ? <p className="dim" style={{ margin: 0, fontSize: 14 }}>{den.guarded ? "Ancora nessuno. Prima o poi qualcuno ci prova, anche quando non sei collegato: qui ne trovi la registrazione." : "Finché sei protetto non ci prova nessuno. Intanto puoi disporre le stanze e collaudarle."}</p> : null}
-          {den.foes.length ? <p className="faint" style={{ margin: 0, fontSize: 13 }}>{den.foes.map((f) => <span key={f.handle} className="room-foe"><b>{f.handle}</b> {`tentativi ${f.tries}, preso ${f.caught}`}</span>)}</p> : null}
+          {den.foes.length ? <p className="faint" style={{ margin: 0, fontSize: 13 }}>{den.foes.map((f) => <span key={f.handle} className="room-foe"><b {...RAW}>{f.handle}</b> {`tentativi ${f.tries}, preso ${f.caught}`}</span>)}</p> : null}
         </div>
       </div>
     </section>

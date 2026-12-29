@@ -34,7 +34,10 @@ type Tuning = Play & { key: string; st: StId | null; by: string | null; from: st
 type Me = {
   open: boolean; gear: GearId[]; takes: Take[]; st: Record<StId, Know>; pals: Record<string, Pal>; echoes: Echo[]; mine: Shot[]; keys: string[]; claimed: string[]; decoys: string[]; pieces: string[]; cases: string[]; pts: number; n: number; play: Tuning | null;
   asked: { khz: number; free: boolean; until: number } | null; sentAt: number; day: { d: number; sent: number }; leave: { from: number; until: number; got: number } | null; leftAt: number; show: { week: number; take: string; pts: number } | null; lastShow: { place: number; title: string } | null; seenEcho: number; book: Record<string, number>; log: SlowView["log"];
+  gone: Record<string, Gone>;
 };
+/** Quello che si sa di un'immagine buttata: se la si riprende è la stessa, non una nuova. */
+type Gone = Pick<Take, "reads" | "wait" | "asked" | "hot"> & { at: number; fixed: boolean };
 /** Le immagini di chi gioca, in giro per un giorno. */
 type Aired = { id: string; aid: string; by: string; shot: Shot; mode: ModeId; khz: number; city: string; lat: number; lon: number; kw: number; at: number; heard: string[] };
 
@@ -66,7 +69,7 @@ export function installSlow(game: Game, w: { crowd: ReturnType<typeof installCro
   const write = (m: Me, text: string) => { m.log.unshift({ at: now(), text }), (m.log.length = Math.min(m.log.length, 40)); };
   const touch = (a: AgentDoc) => { dirty.add(a.id), game.touch("agent", a.id), game.dirty.add(a.id); };
   const points = (a: AgentDoc, m: Me, n: number) => { const r = rankOf(m.pts); m.pts += n; if (rankOf(m.pts) > r) stat(a, "rank"); };
-  const blank = (): Me => ({ open: false, gear: [], takes: [], st: {}, pals: {}, echoes: [], mine: [], keys: [], claimed: [], decoys: [], pieces: [], cases: [], pts: 0, n: 0, play: null, asked: null, sentAt: 0, day: { d: 0, sent: 0 }, leave: null, leftAt: 0, show: null, lastShow: null, seenEcho: 0, book: {}, log: [] });
+  const blank = (): Me => ({ open: false, gear: [], takes: [], st: {}, pals: {}, echoes: [], mine: [], keys: [], claimed: [], decoys: [], pieces: [], cases: [], pts: 0, n: 0, play: null, asked: null, sentAt: 0, day: { d: 0, sent: 0 }, leave: null, leftAt: 0, show: null, lastShow: null, seenEcho: 0, book: {}, log: [], gone: {} });
   function meOf(a: AgentDoc): Me { let m = mine.get(a.id); if (!m) mine.set(a.id, (m = { ...blank(), ...(game.store.get<Partial<Me>>("slow", a.id) ?? {}) })); return m; }
   const here = (a: AgentDoc): Town => townByName.get(w.travel.cityNow(a) ?? "") ?? w.shops.home(a);
   const spotOf = (t: Town): Spot => ({ lat: t.lat, lon: lonOf(t.x) });
@@ -96,12 +99,19 @@ export function installSlow(game: Game, w: { crowd: ReturnType<typeof installCro
 
   // ---------------------------------------------------------------- un'immagine entra
   function gotCase(a: AgentDoc, m: Me): CaseCard | null { const l = CASES.filter((c) => !m.cases.includes(c.id)); if (!l.length) return null; const c = pick(l); m.cases.push(c.id), stat(a, "case"), peak(a, "cases", m.cases.length); return c; }
-  const drop = (m: Me, id: string) => { m.takes = m.takes.filter((x) => x.id !== id); };
+  /** Un'immagine esce dal cassetto, ma di lei ci si ricorda per due giorni: finché la si può ancora ricevere. */
+  function forget(m: Me, x: Take) {
+    m.takes = m.takes.filter((y) => y !== x);
+    const { reads, wait, asked, hot } = x, n = now();
+    m.gone[x.key] = { at: n, reads, wait, asked, hot, fixed: x.fixed || Boolean(x.again) };
+    m.gone = Object.fromEntries(Object.entries(m.gone).filter(([, g]) => n - g.at < 2 * DAY).sort(([, p], [, q]) => q.at - p.at).slice(0, 200));
+  }
   function store(a: AgentDoc, m: Me, t: Omit<Take, "id" | "opts" | "fixed" | "seen" | "keep" | "reads" | "wait" | "asked" | "hot" | "about">, more: Partial<Take> = {}): Take {
-    const z = `${t.key}:${a.id}`, opts = t.sure ? [t.mode] : [t.mode, ...MODE_IDS.filter((x) => x !== t.mode && (MODES[x].order === "grigio") === (MODES[t.mode].order === "grigio")).sort((x, y) => frac(`${z}:${x}`) - frac(`${z}:${y}`)).slice(0, 3)].sort((x, y) => frac(`${z}:o:${x}`) - frac(`${z}:o:${y}`));
-    const x: Take = { id: `t${(m.n += 1)}`, ...t, opts, fixed: false, seen: !t.auto, keep: false, reads: {}, wait: 0, asked: false, hot: null, about: "", ...more }; m.takes.unshift(x);
+    const was = m.gone[t.key], z = `${t.key}:${a.id}`, opts = t.sure ? [t.mode] : [t.mode, ...MODE_IDS.filter((x) => x !== t.mode && (MODES[x].order === "grigio") === (MODES[t.mode].order === "grigio")).sort((x, y) => frac(`${z}:${x}`) - frac(`${z}:${y}`)).slice(0, 3)].sort((x, y) => frac(`${z}:o:${x}`) - frac(`${z}:o:${y}`));
+    const x: Take = { id: `t${(m.n += 1)}`, ...t, opts, fixed: false, seen: !t.auto, keep: false, reads: { ...was?.reads }, wait: was?.wait ?? 0, asked: was?.asked ?? false, hot: was?.hot ?? null, about: "", ...(was?.fixed ? { again: true } : {}), ...more }; m.takes.unshift(x);
     // il cassetto non è infinito: escono le più vecchie che nessuno ha voluto tenere
-    while (m.takes.length > KEEP.takes) { const i = m.takes.findLastIndex((y, j) => j > 0 && !y.keep && !(y.hot && !y.hot.done) && m.show?.take !== y.id); m.takes.splice(i > 0 ? i : m.takes.length - 1, 1); }
+    while (m.takes.length > KEEP.takes) { const i = m.takes.findLastIndex((y, j) => j > 0 && !y.keep && !(y.hot && !y.hot.done) && m.show?.take !== y.id); forget(m, m.takes[i > 0 ? i : m.takes.length - 1]!); }
+    if (was) return x;
     stat(a, "take"), count(m, "immagini"); if (t.auto && !t.pal) stat(a, "tape"); first(a, `turn:${Math.floor(turnOf(t.at) / 18)}`), first(a, `in:${t.city}`);
     return x;
   }
@@ -118,6 +128,7 @@ export function installSlow(game: Game, w: { crowd: ReturnType<typeof installCro
   /** Raddrizzata: adesso si sa chi l'ha mandata, e va al suo posto. */
   function develop(a: AgentDoc, m: Me, x: Take): string[] {
     const gains: string[] = [], s = x.st ? stationById(x.st) : null, pts = score(x.lines); x.about = aboutOf(x.shot.s, Boolean(x.st) && !m.st[x.st!]?.city);
+    if (x.again) return ["questa la conoscevi già"];
     if (s) {
       const { k, fresh } = know(a, m, s); k.n += 1, (k.last = now()), (k.best = Math.max(k.best, pts)); if (fresh) gains.push(cash(a, 50 + s.grade * 15)), write(m, s.call ? `Prima immagine di ${s.call}.` : "Un'immagine senza nominativo."); if (s.grade >= 4) stat(a, "rare"); if (s.odd) stat(a, `odd:${s.odd}`);
       if (s.odd === "pagina") { const p = pieceOf(s, dayOf(x.at), Number(x.key.split(":")[2])), key = `${p.net}:${p.i}`; if (p.net && !m.pieces.includes(key)) { m.pieces.push(key), stat(a, "piece"); if ([0, 1, 2].every((i) => m.pieces.includes(`${p.net}:${i}`))) { const nm = w.numbers.gift(a, p.net); stat(a, "page"), gains.push(nm ? fill(PIECES, { k: nm }) : "una pagina di codice intera"); } else gains.push(pick(PIECE)); } }
@@ -141,7 +152,7 @@ export function installSlow(game: Game, w: { crowd: ReturnType<typeof installCro
     // la bobina della notte
     if (m.leave && n >= m.leave.until) {
       const l = m.leave, t = here(a), got: { x: Airing; s: Station; q: number }[] = []; m.leave = null, dirty.add(a.id);
-      for (let ms = l.from; ms < l.until; ms += TURN) { let top: (typeof got)[number] | null = null; for (const x of dayAirings(dayOf(ms))) { if (x.turn !== turnOf(ms)) continue; const s = stationById(x.st)!; if (!s.meet || m.takes.some((y) => y.key === takeKey(x))) continue; const q = reach(t, s, x.khz, at(x.day, x.turn) + TURN / 2); if (q >= 0.2 && (!top || q > top.q)) top = { x, s, q }; } if (top) got.push(top); }
+      for (let ms = l.from; ms < l.until; ms += TURN) { let top: (typeof got)[number] | null = null; for (const x of dayAirings(dayOf(ms))) { if (x.turn !== turnOf(ms)) continue; const s = stationById(x.st)!; if (!s.meet || m.gone[takeKey(x)] || m.takes.some((y) => y.key === takeKey(x))) continue; const q = reach(t, s, x.khz, at(x.day, x.turn) + TURN / 2); if (q >= 0.2 && (!top || q > top.q)) top = { x, s, q }; } if (top) got.push(top); }
       const max = rigOf(m.gear).tapes, take = got.sort((p, q) => q.q - p.q).slice(0, max); for (const { x, s, q } of take) { const seed = `notte:${takeKey(x)}:${a.id}`, r = linesOf(seed, autoHand(seed), zeros(), q, s.mode, rigOf(m.gear)); store(a, m, { key: takeKey(x), shot: shotOf(s, x.day, x.k), st: s.id, by: null, pal: null, at: at(x.day, x.turn), khz: x.khz, city: t.city, mode: s.mode, sure: true, ...r, narrow: zeros(), slant: s.slant, shift: 0, auto: true }); }
       stat(a, "night"), write(m, take.length ? pick(NIGHT) : NIGHT_NO);
     }
@@ -226,14 +237,14 @@ export function installSlow(game: Game, w: { crowd: ReturnType<typeof installCro
         const r = linesOf(c.seed, p.hand, p.narrow, c.q, c.mode, rigOf(m.gear)), pts = score(r.lines), old = m.takes.find((t) => t.key === c.key); if (c.by) { const src = air.find((q) => q.id === c.from); if (src && !src.heard.includes(a.id)) { src.heard.push(a.id), (airDirty = true); const o = game.agents.get(src.aid); if (o) { const om = meOf(o), q = here(a); om.echoes.unshift({ id: `e${(om.n += 1)}`, at: now(), who: a.handle, pid: null, city: q.city, km: Math.round(kmApart(src, spotOf(q))), q: c.q, lines: r.lines, mode: c.mode, says: "", shot: src.shot, liked: false, player: true }), (om.echoes.length = Math.min(om.echoes.length, KEEP.echoes)), stat(o, "seenby"), touch(o), game.out.toast(o.id, "Qualcuno in rete ha ricevuto una tua immagine.", "ok"); } } stat(a, "peer"); }
         if (pts < 14) return stat(a, "snow"), say(pick(SNOWED), [], { bad: true });
         if (old) { const was = score(old.lines), up = merge(old, r.lines, r.tint, p.narrow as number[]); if (up > 0.2) stat(a, "merge"); const gains = up > 0 ? [`da ${was} a ${score(old.lines)} su cento`] : []; if (old.fixed && was < GOOD && score(old.lines) >= GOOD) { const s = old.st ? stationById(old.st) : null, n = addKeys(a, m, keysOf({ shot: old.shot, mode: old.mode, kind: s?.kind ?? null, grade: s?.grade ?? null })); if (n) gains.push(n === 1 ? "una casella in più nelle serie" : `${n} caselle in più nelle serie`); } return say(pick(up > 0.2 ? MERGED : SNOWED), gains, { take: old.id }); }
-        const t = store(a, m, { key: c.key, shot: c.shot, st: c.st, by: c.by, pal: null, at: c.at, khz: c.khz, city: c.city, mode: c.mode, sure: c.sure, ...r, narrow: p.narrow as number[], slant: c.slant, shift: c.shift, auto: false }); if (pts >= 95) stat(a, "perfect"); if (c.q < 0.28 && pts >= GOOD) stat(a, "faint"); if (!c.sure) stat(a, "late"); if ((p.narrow as number[]).every((n) => !n) && pts >= 80) stat(a, "wide");
+        const known = Boolean(m.gone[c.key]), t = store(a, m, { key: c.key, shot: c.shot, st: c.st, by: c.by, pal: null, at: c.at, khz: c.khz, city: c.city, mode: c.mode, sure: c.sure, ...r, narrow: p.narrow as number[], slant: c.slant, shift: c.shift, auto: false }); if (known) return say(pick(pts >= 40 ? TAKEN : SNOWED), ["questa la conoscevi già"], { take: t.id }); if (pts >= 95) stat(a, "perfect"); if (c.q < 0.28 && pts >= GOOD) stat(a, "faint"); if (!c.sure) stat(a, "late"); if ((p.narrow as number[]).every((n) => !n) && pts >= 80) stat(a, "wide");
         const s = c.st ? stationById(c.st) : null; if (s && s.kind !== "belvedere") { const km = kmApart(s, spotOf(here(a))); count(m, "km", Math.round(km)); if (km > 9000) stat(a, "far"); } if (c.key.startsWith("stanza:")) stat(a, "room"), write(m, ROOM);
         return say(c.key.startsWith("stanza:") ? ROOM : pick(pts >= 40 ? TAKEN : SNOWED), [xp(a, Math.round(3 + pts / 14))], { take: t.id, got: Math.random() < 0.1 ? gotCase(a, m) : null });
       }
       case "fix": {
         if (!x) return no("quell'immagine non c'è più"); if (x.fixed) return no("è già dritta"); if (!isIn(MODE_IDS, p.mode) || !x.opts.includes(p.mode)) return no("scegli uno dei formati proposti"); const sl = Number(p.slant), sh = Number(p.shift); if (!Number.isFinite(sl) || Math.abs(sl) > SLANT_MAX || !Number.isFinite(sh)) return no("quella misura non esiste");
         const off = Math.abs((((sh - x.shift) % 240) + 360) % 240 - 120); stat(a, "try"); if (p.mode !== x.mode) return stat(a, "mismode"), say(UNFIXED.mode, [], { bad: true }); if (Math.abs(sl - x.slant) > rigOf(m.gear).true_) return say(UNFIXED.slant, [], { bad: true }); if (off > 10) return say(UNFIXED.shift, [], { bad: true });
-        x.fixed = true, (x.seen = true); if (!x.sure) stat(a, "guess"); const gains = develop(a, m, x); return say(score(x.lines) >= GOOD ? pick(FIXED) : POOR, gains, { take: x.id, got: Math.random() < 0.16 ? gotCase(a, m) : null });
+        x.fixed = true, (x.seen = true); if (!x.sure && !x.again) stat(a, "guess"); const gains = develop(a, m, x); return say(score(x.lines) >= GOOD ? pick(FIXED) : POOR, gains, { take: x.id, got: !x.again && Math.random() < 0.16 ? gotCase(a, m) : null });
       }
       case "ask": {
         if (!x) return no("quell'immagine non c'è più"); if (x.asked) return no("l'hai già chiesta: ce ne vuole un'altra"); if (!x.st && !x.by) return no("nessuno, al ritrovo, l'ha vista passare"); if (score(x.lines) >= 92) return no("più intera di così non diventa"); const pal = Object.values(m.pals).some((q) => palLevel(q.pts) >= 2), cost = pal ? 0 : 60; if (a.credits < cost) return no(`servono ${fmtCr(cost)}`); if (cost) cash(a, -cost);
@@ -241,7 +252,7 @@ export function installSlow(game: Game, w: { crowd: ReturnType<typeof installCro
         return say(pick(COPIED), gains, { take: x.id });
       }
       case "keep": { if (!x) return no("quell'immagine non c'è più"); if (!x.keep && m.takes.filter((t) => t.keep).length >= 40) return no("la parete è piena: togline una"); x.keep = !x.keep; if (x.keep) stat(a, "wall"); return say(x.keep ? "Appesa alla parete, con uno spillo rosso." : "Tolta dalla parete. Resta un quadratino più chiaro."); }
-      case "bin": { if (!x) return no("quell'immagine non c'è più"); if (m.show?.take === x.id) return no("è alla mostra: non si può buttare"); if (x.hot && !x.hot.done) return no("qualcuno la rivuole: prima decidi"); drop(m, x.id), stat(a, "bin"); return say("Nel cestino. Le immagini cadono piano, anche quelle."); }
+      case "bin": { if (!x) return no("quell'immagine non c'è più"); if (m.show?.take === x.id) return no("è alla mostra: non si può buttare"); if (x.hot && !x.hot.done) return no("qualcuno la rivuole: prima decidi"); forget(m, x); if (!x.again) stat(a, "bin"); return say("Nel cestino. Le immagini cadono piano, anche quelle."); }
       case "read": {
         if (!x?.fixed) return no("prima va raddrizzata"); if (!isIn(READ_IDS, p.read)) return no("quella strada non c'è"); if (x.reads[p.read]) return no("quella domanda ha già una risposta"); if (score(x.lines) < 25) return no("c'è troppa neve per leggerci qualcosa"); const q = quizOf(m, x, p.read); if (!q) return no("su questa immagine non ha senso"); return say("", [], { quiz: { read: p.read, opts: q.opts, tap: q.tap } });
       }

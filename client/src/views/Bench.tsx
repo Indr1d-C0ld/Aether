@@ -16,6 +16,7 @@ import { FaceImg } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 import { Bar, hhmm } from "./PhoneBits.tsx";
 import { Says, fmtN, type Say } from "./Travel.tsx";
+import { RAW } from "../i18n.ts";
 
 const TABS: Record<BenchTab, string> = { banco: "Banco", clienti: "Chi aspetta", mercatino: "Mercatino", mensola: "Mensola", attrezzi: "Attrezzi", registro: "Registro" };
 let lastTab: BenchTab = "banco";
@@ -127,7 +128,7 @@ function Hub({ v, act, says, ctx, open, go }: P) {
             {w.last ? <small className="faint">{w.last.prize ? `La settimana scorsa: posto ${w.last.place} su ${w.last.of}, ${fmtCr(w.last.prize)} di premio.` : `La settimana scorsa: posto ${w.last.place} su ${w.last.of}.`}</small> : null}
           </div>
           <ol className="bn-rank">
-            {rows.length ? rows.map(({ r, i }) => <li key={r.who} className={r.me ? "t-amber" : ""}><span className="faint">{i + 1}</span>{r.face ? <FaceImg face={r.face} /> : <span className="ph-ava" aria-hidden="true">{r.who.slice(0, 1).toUpperCase()}</span>}<b>{r.who}</b><span>{`${r.min} min`}</span></li>) : <li className="dim">Ancora nessuno.</li>}
+            {rows.length ? rows.map(({ r, i }) => <li key={r.who} className={r.me ? "t-amber" : ""}><span className="faint">{i + 1}</span>{r.face ? <FaceImg face={r.face} /> : <span className="ph-ava" aria-hidden="true">{r.who.slice(0, 1).toUpperCase()}</span>}<b {...RAW}>{r.who}</b><span>{`${r.min} min`}</span></li>) : <li className="dim">Ancora nessuno.</li>}
           </ol>
         </div>
       </section>

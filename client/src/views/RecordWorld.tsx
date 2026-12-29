@@ -7,6 +7,7 @@ import { useAsk, type P } from "./Record.tsx";
 import { Chart, dayText, ME, OTHER, THIRD, unitOf } from "./RecordCharts.tsx";
 import { Left } from "./BenchBits.tsx";
 import { fmtN } from "./Travel.tsx";
+import { RAW } from "../i18n.ts";
 
 // ------------------------------------------------------------------ contro di me
 export function Bets({ v, act, says }: P) {
@@ -93,7 +94,7 @@ export function TheWorld({ v, says }: P) {
         <span className="label">Tu e gli altri</span>
         {s ? <>
           <div className="rg-places">{s.places.map((p) => <article key={p.id}><span className="faint">{PLACES[p.id][0]}</span><b className="rg-big">{`${p.pos}°`}</b><small className="dim">{`su ${p.of}`}</small><span>{unitOf(p.mine, PLACES[p.id][1])}</span><small className="faint">{`a metà classifica: ${unitOf(p.median, PLACES[p.id][1])}`}</small></article>)}</div>
-          <label className="rg-field"><span className="faint">Contro chi</span><select value={foe ?? ""} onChange={(e) => (sfx.ledger("tasto"), setFoe(e.target.value || null))}><option value="">Solo la media</option>{s.rivals.map((r) => <option key={r.id} value={r.id}>{r.handle}</option>)}</select></label>
+          <label className="rg-field"><span className="faint">Contro chi</span><select value={foe ?? ""} onChange={(e) => (sfx.ledger("tasto"), setFoe(e.target.value || null))}><option value="">Solo la media</option>{s.rivals.map((r) => <option key={r.id} value={r.id} {...RAW}>{r.handle}</option>)}</select></label>
           {s.race ? <Chart title="Esperienza guadagnata in trenta giorni" lines={[{ id: "me", label: "Tu", color: ME, values: s.race.me }, ...(rival ? [{ id: "foe", label: rival.handle, color: OTHER, values: s.race.them }] : []), { id: "mid", label: "Metà classifica", color: THIRD, values: s.race.mid, dash: true }]} x={(i) => dayText(s.race!.from + i)} h={180} /> : null}
         </> : <p className="dim">Un attimo…</p>}
       </section>

@@ -6,6 +6,7 @@ import type { GameState, ServerMsg } from "../shared/types.ts";
 import { TRACKS } from "../shared/achievements.ts";
 import { FEATS } from "../shared/depth.ts";
 import { TOWNS } from "../server/crowd-gen.ts";
+import { PARTS } from "../shared/photo.ts";
 import * as SL from "../shared/slow.ts";
 import * as TXT from "../server/slow-text.ts";
 import { DAY, FATE_IDS, FLAW_IDS, FRAME_IDS, GEAR_IDS, GOOD, KIND_IDS, LINES, MODE_IDS, READ_IDS, SETS, STEPS, THEME_IDS, TURNS, airingsOn, dayOf, driftOf, keysOf, linesOf, rigOf, score, type SlowReply, type SlowView, type Station } from "../shared/slow.ts";
@@ -119,5 +120,6 @@ check("tutti e sette i modi di leggere", READ_IDS.every((r) => did.includes(r)),
   await b.dev({ rested: true }); let n = 0; for (let i = 0; i < 12 && (i < 5 || !n); i += 1) { await b.dev({ rested: true }); const khz = [13_000, 7_100, 10_200, 5_300][i % 4]! + i * 65; await b.on("listen", { khz }); const v = await b.view(); if (!v.asked?.free) continue; const r = await b.on("send", { src: v.srcs[i % v.srcs.length]!.id, mode: MODE_IDS[i % MODE_IDS.length]!, khz }); if (r.ok) n += r.echoes?.length ?? 0; } const v = await b.view(); check(`le immagini trovano chi le guarda (${n} risposte)`, v.echoes.length > 0 && v.pals.length > 0 && v.pals.every((p) => p.name && p.face), v.echoes.length);
   const t = v.takes.find((x) => x.pal); check("e qualcuno manda la sua in cambio", !t || (t.fixed && t.shot.s.k === "foto" || true));
 }
+const hours = Object.values(PARTS).map((q) => i18n.t(`Roma, ${q}`)); check("in inglese una foto dice bene la città e l'ora", hours.every((x) => x.startsWith("Rome, ") && !/, of /.test(x)), hours);
 const lt = lost([...a.texts, ...b.texts].filter((x) => !TOWNS.some((q) => q.city === x))); check(`${a.texts.size + b.texts.size} frasi ricevute, tutte anche in inglese`, !lt.length, lt.slice(0, 30));
 a.close(), b.close(); console.log(fails.length ? `\n${fails.length} FALLITI: ${fails.join(" · ")}` : "\ntutto ok"); process.exit(fails.length ? 1 : 0);

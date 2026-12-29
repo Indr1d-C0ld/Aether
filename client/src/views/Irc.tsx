@@ -6,6 +6,8 @@ import { ircStore, type Win } from "../irc.ts";
 import { net } from "../net.ts";
 import { sfx } from "../audio.ts";
 import { NUM_LOCALE } from "../../../shared/rules.ts";
+import { Handle } from "../components/Handle.tsx";
+import { RAW } from "../i18n.ts";
 
 const NICK_COLORS = ["#ff5c7a", "#ffb000", "#f6e05e", "#39ff88", "#2ef2ff", "#6ea8ff", "#c18cff", "#ff2bd6", "#7ee8c7", "#ffa36c", "#9be564", "#8fd3ff"];
 const colorOf = (nick: string) => NICK_COLORS[[...nick].reduce((q, c) => (q * 31 + c.charCodeAt(0)) >>> 0, 7) % NICK_COLORS.length]!;
@@ -108,14 +110,14 @@ export function IrcView() {
               void submit();
             }}
           >
-            <span className="irc-prompt">[{win?.id === "*" ? "status" : win?.id.replace("@", "")}]</span>
+            <span className="irc-prompt" {...RAW}>[{win?.id === "*" ? "status" : win?.id.replace("@", "")}]</span>
             <input ref={input} value={text} onChange={(e) => setText(e.target.value)} onKeyDown={onKey} maxLength={320} autoComplete="off" spellCheck={false} aria-label="Riga di comando IRC" placeholder="scrivi, o /aiuto" />
           </form>
         </div>
         {win?.chan ? <NickList users={win.chan.users} me={s.nick} /> : null}
       </div>
       <div className="irc-status">
-        <span>{s.nick}</span>
+        <span {...RAW}>{s.nick}</span>
         <span>{s.host}</span>
         <span>{s.server}:6667</span>
         <span className="irc-status-right">
@@ -131,7 +133,7 @@ function WinList({ wins, active }: { wins: Win[]; active: string }) {
     <div className="irc-wins" role="tablist" aria-label="Finestre">
       {wins.map((w) => (
         <button key={w.id} role="tab" aria-selected={w.id === active} className={`${w.id === active ? "on" : ""} ${w.hl ? "hl" : w.unread ? "unread" : ""}`} onClick={() => ircStore.focus(w.id)}>
-          <span className="irc-win-name">{w.id === "*" ? "Status" : w.id.replace("@", "")}</span>
+          <span className="irc-win-name" {...RAW}>{w.id === "*" ? "Status" : w.id.replace("@", "")}</span>
           {w.unread ? <span className="irc-win-n">{w.unread > 99 ? "99+" : w.unread}</span> : null}
         </button>
       ))}
@@ -149,7 +151,7 @@ function NickList({ users, me }: { users: IrcUser[]; me: string }) {
       {users.map((u) => (
         <button key={u.nick} className={`${u.away ? "away" : ""} ${u.nick === me ? "me" : ""}`} title={`${u.nick}${u.bot ? " (bot)" : ""} — clic: query`} onClick={() => u.nick !== me && ircStore.focus(`@${u.nick}`)}>
           <span className={`irc-mode m${u.mode === "~" ? "o" : u.mode === "@" ? "o" : u.mode === "+" ? "v" : ""}`}>{u.mode === "~" ? "@" : u.mode || " "}</span>
-          {u.nick}
+          <Handle>{u.nick}</Handle>
         </button>
       ))}
     </div>

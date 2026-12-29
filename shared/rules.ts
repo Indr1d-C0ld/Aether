@@ -278,6 +278,8 @@ export const WATCH_ALERT = 0.75; // nodo in allerta dopo un'intrusione
 // Colpi senza contratto: quanto si può portare via
 export const heistCap = (tier: number) => 1000 + tier * 1000; // tetto dell'antifrode per bonifico, secondo il grado della banca
 export const HEIST_COOLDOWN = 10 * 60_000; // dopo un bonifico rubato il tuo conto resta segnalato
+export const HEIST_NOTICED = 500; // sotto questa cifra, un bonifico rubato da un altro non segnala il conto di chi lo riceve
+export const GIFT_DAILY = 20_000; // quanti crediti al giorno si possono mandare ad altri giocatori, con pagamenti e scambi insieme
 export const FENCE_MEMORY = 2 * 3600_000; // il ricettatore non ricompra lo stesso file dallo stesso handle
 export const FENCE_REPEAT = 0.1;
 export const SHOP_CASH: [number, number] = [100, 400];

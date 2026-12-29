@@ -20,8 +20,8 @@ export function Hunt({ v, act, says }: P) {
       <section>
         <span className="label">Dove sta succedendo</span>
         <ul className="sk-storms">{v.storms.map((s) => <li key={s.id}>
-          <Wx w={s.w} /><span><b>{s.tape ? `Nastro d'archivio: ${s.city}` : s.city}</b><small className="dim">{s.tape ? "Un temporale di anni fa, registrato bene. Si rivive gratis, rende meno." : `${WEATHER[s.w]}, raffiche a ${s.wind} km/h, ${s.km} km da qui`}</small>{s.name ? <small className="t-red">{`Fa parte della tempesta ${s.name}`}</small> : null}</span>
-          <button className="btn primary" disabled={(!s.tape && !v.chasesLeft) || v.credits < s.cost} onClick={() => { setSeen(false); void act("chase", { id: s.id }).then((r) => r && sfx.sky(s.tape ? "tasto" : "motore")); }}>{s.cost ? `Parti, ${fmtCr(s.cost)}` : s.tape ? "Guarda il nastro" : "Parti"}</button>
+          <Wx w={s.w} /><span><b>{s.tape ? `Nastro d'archivio: ${s.city}` : s.city}</b><small className="dim">{s.tape ? (s.seen ? "Già visto. Si può rivedere per allenarsi, senza paga: fra un paio d'ore ne arriva un altro." : "Un temporale di anni fa, registrato bene. Si rivive gratis, rende meno.") : `${WEATHER[s.w]}, raffiche a ${s.wind} km/h, ${s.km} km da qui`}</small>{s.name ? <small className="t-red">{`Fa parte della tempesta ${s.name}`}</small> : null}</span>
+          <button className="btn primary" disabled={(!s.tape && !v.chasesLeft) || v.credits < s.cost} onClick={() => { setSeen(false); void act("chase", { id: s.id }).then((r) => r && sfx.sky(s.tape ? "tasto" : "motore")); }}>{s.cost ? `Parti, ${fmtCr(s.cost)}` : s.tape ? (s.seen ? "Rivedi il nastro" : "Guarda il nastro") : "Parti"}</button>
         </li>)}</ul>
         {v.storms.length === 1 ? <p className="faint">Nessun temporale a portata di gomme. Il cielo cambia: ripassa fra qualche ora.</p> : null}
       </section>

@@ -5,7 +5,7 @@ import { BROKER_DAILY, INTEL_DESC, INTEL_FEE, INTEL_LISTING_H, INTEL_MAX_PRICE, 
 import { clockShort, fmtCr } from "../../../shared/rules.ts";
 import { net } from "../net.ts";
 import type { DeckCtx } from "./Deck.tsx";
-import { t } from "../i18n.ts";
+import { t, RAW } from "../i18n.ts";
 
 const KIND_CHIP: Record<IntelKind, string> = { cred: "red", addr: "amber", dial: "green", inner: "cyan", dossier: "violet" };
 
@@ -97,7 +97,7 @@ export function IntelMarket({ ctx }: { ctx: DeckCtx }) {
                     <span className={`chip ${KIND_CHIP[l.kind]}`}>{INTEL_NAME[l.kind]}</span> {l.title}
                   </div>
                   <div className="faint" style={{ fontSize: 12 }}>
-                    da <span className={l.npc ? "" : "t-fac"}>{l.seller}</span>
+                    da <span className={l.npc ? "" : "t-fac"} {...RAW}>{l.seller}</span>
                     {l.npc ? " (abitante)" : ""} · <span>{`${l.sold === 1 ? "una copia venduta · " : l.sold ? `${l.sold} copie vendute · ` : ""}ancora ${Math.max(1, Math.ceil((l.until - ctx.serverNow) / 3600_000))} h`}</span>
                   </div>
                 </div>

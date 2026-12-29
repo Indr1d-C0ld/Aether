@@ -231,7 +231,7 @@ export function chaseBot(c: Chase): ChAct {
   const b = l.sort((p, q) => goal(p.x, p.y) - goal(q.x, q.y))[0]!;
   return b.n ? { k: "vai", x: b.x, y: b.y } : { k: "aspetta" };
 }
-export type StormRow = { id: string; city: string; name: string | null; w: Weather; wind: number; charge: number; cost: number; km: number; tape: boolean };
+export type StormRow = { id: string; city: string; name: string | null; w: Weather; wind: number; charge: number; cost: number; km: number; tape: boolean; /** nastro già visto: si rivede, ma non paga */ seen?: boolean };
 
 // ------------------------------------------------------------------ le allerte: che cosa si può fare
 export type Deed = { id: string; label: string; kinds: HazardId[]; pts: number; cost: number; p: number; side?: "red" | "blue"; /** non aiuta: approfitta */ greedy?: boolean; /** serve essere lì */ here?: boolean };

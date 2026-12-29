@@ -6,6 +6,7 @@ import { sfx } from "../audio.ts";
 import { drawMem, drawRelic, ME_H, ME_W, memKey, RE_H, RE_W } from "../robot-room.ts";
 import { Bust, Part, PieceCard, type P } from "./RobotBits.tsx";
 import { Tiny } from "./Travel.tsx";
+import { RAW } from "../i18n.ts";
 
 const day = (ms: number) => new Date(ms).toLocaleDateString(NUM_LOCALE, { day: "numeric", month: "short" });
 export function Memories({ v, act, says }: P) {
@@ -31,7 +32,7 @@ export function Album({ v }: P) {
       <section><span className="label">{`La mensola: ${v.relics.length} su ${RELICS.length}`}</span><p className="rb-relic">{pick === null ? "Non servono a niente. Li tiene in fila lo stesso." : RELICS[pick]}</p><ul className="rb-relics">{RELICS.map((r, i) => { const own = v.relics.includes(i); return <li key={r}><button disabled={!own} className={pick === i ? "on" : ""} title={own ? r : undefined} aria-label={own ? r : "Un cimelio che manca"} onClick={() => (sfx.robot("tasto"), setPick(i))}><Tiny w={RE_W} h={RE_H} k={2} paint={drawRelic} id={`${i}|${own ? 1 : 0}`} /></button></li>; })}</ul></section>
       <section><span className="label">{`I pezzi: ${v.seen.length} su ${PART_IDS.length}`}</span>{SLOT_IDS.map((s) => <div key={s} className="rb-shelf"><small className="faint">{SLOTS[s]}</small><ul>{partsIn(s).map((k) => <li key={k} className={seen.has(k) ? "" : "no"} title={seen.has(k) ? PARTS[k].note : undefined}>{seen.has(k) ? <Part p={{ part: k, coat: "latta", grade: 3, worn: 0 }} /> : <span className="rb-hole" aria-hidden="true">?</span>}<small>{seen.has(k) ? PARTS[k].label : "mai visto"}</small></li>)}</ul></div>)}</section>
       <section><span className="label">{`I difetti: ${v.quirks.length} su ${QUIRK_IDS.length}`}</span><ul className="rb-quirks">{QUIRK_IDS.map((q) => <li key={q} className={v.quirks.includes(q) ? "" : "no"}><b>{v.quirks.includes(q) ? QUIRKS[q].label : "???"}</b>{v.quirks.includes(q) ? <><small className="dim">{QUIRKS[q].note}</small><small className="t-green">{QUIRKS[q].perk}</small></> : null}</li>)}</ul><p className="faint"><span>Quanto è raro un pezzo: </span>{([1, 2, 3, 4, 5] as const).map((g) => <span key={g} className="rb-gr" style={{ color: GRADES[g].color }}>{GRADES[g].label}</span>)}</p></section>
-      {v.friends.length ? <section><span className="label">I robot degli altri</span><ul className="rb-friends">{v.friends.map((f) => <li key={f.owner}><Bust s={f.shape} /><b>{f.name}</b><small className="dim">{f.type}</small><small className="faint">{f.owner}</small><small className="t-cyan">{BONDS[f.bond]![1]}</small></li>)}</ul></section> : null}
+      {v.friends.length ? <section><span className="label">I robot degli altri</span><ul className="rb-friends">{v.friends.map((f) => <li key={f.owner}><Bust s={f.shape} /><b>{f.name}</b><small className="dim">{f.type}</small><small className="faint" {...RAW}>{f.owner}</small><small className="t-cyan">{BONDS[f.bond]![1]}</small></li>)}</ul></section> : null}
     </>
   );
 }

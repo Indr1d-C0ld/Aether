@@ -10,6 +10,7 @@ import { STREET_H, drawStreet, streetWidth, type Hit } from "../street-art.ts";
 import type { ShopKind } from "../../../shared/shops.ts";
 import { GiftBox, ShopDoors, hitAt, openShop } from "./Storefront.tsx";
 import type { DeckCtx } from "./Deck.tsx";
+import { RAW } from "../i18n.ts";
 
 const EV = "aether:who";
 /** Apre la scheda di una persona, da qualunque schermata. */
@@ -579,7 +580,7 @@ export function PersonHost({ ctx }: { ctx: DeckCtx }) {
             <FaceImg face={p.face} size={128} />
             <div>
               <div>
-                <b>{p.met ? p.name : "Mai visto prima"}</b> {p.handle ? <span className="t-fac">{p.handle}</span> : null}
+                <b>{p.met ? p.name : "Mai visto prima"}</b> {p.handle ? <span className="t-fac" {...RAW}>{p.handle}</span> : null}
               </div>
               <div className="dim" style={{ fontSize: 14 }}>
                 <span>{p.trade}</span> · {p.city}, <span className="t-amber">{p.clock}</span> · {p.age} anni

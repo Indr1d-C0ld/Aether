@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { HEIST_REST_PAY, HEIST_ROUND_S, HEIST_TIERS, HEIST_WORDS, LOCK_WORD, ROLES, type HeistPathView, type HeistRole, type HeistRoomView, type HeistSeat } from "../../../shared/heist.ts";
 import { fmtCr } from "../../../shared/rules.ts";
-import { t as tr } from "../i18n.ts";
+import { t as tr, RAW } from "../i18n.ts";
 import { net } from "../net.ts";
 import { sfx } from "../audio.ts";
 import type { DeckCtx } from "./Deck.tsx";
@@ -231,7 +231,7 @@ export function HeistLive({ ctx }: { ctx: DeckCtx }) {
       <div className="heist-crew faint">
         {seats.map((s) => (
           <span key={s.role}>
-            {w.roles[s.role]}: <b className={s.me ? "t-fac" : ""}>{s.who}</b>
+            {w.roles[s.role]}: <b className={s.me ? "t-fac" : ""} {...RAW}>{s.who}</b>
             {s.npc ? " · abitante" : s.auto ? " · distratto" : ""}
           </span>
         ))}

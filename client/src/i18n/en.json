@@ -4451,7 +4451,6 @@
   "Campioni in quarantena": "Quarantined samples",
   "Campo vicino": "Near field",
   "canale": "channel",
-  "Canale della crew: #": "Crew channel: #",
   "canale occupato": "channel occupied",
   "Canale_4_basso": "Channel_4_bass",
   "canali · lag 0.": "channels · lag 0.",
@@ -8296,6 +8295,7 @@
   "Domenica": "Sunday",
   "domenica sera, bolletta alle stelle, zero rimpianti": "Sunday night, sky-high phone bill, zero regrets",
   "Dopo": "After",
+  "dopo aver accettato, il relay va bonificato con il Patch Kit anche se sembra pulito": "after accepting, the relay has to be cleaned with the Patch Kit even if it looks clean",
   "Dopo cena": "After dinner",
   "Dopo dieci minuti, da qualche parte, qualcuno russa piano.": "Ten minutes later, somewhere, someone is snoring softly.",
   "Dopo due giorni qualcuno ha scritto per chiedere chi sei.": "Two days later someone wrote to ask who you are.",
@@ -9849,7 +9849,7 @@
   "File rubati in vendita fra handle. Un file comprato vale come quello originale per consegnare un contratto. Il mercato trattiene il": "Stolen files for sale between handles. A bought file counts as the original for delivering a contract. The Market keeps",
   "File sopra il tuo Decrypter": "Files above your Decrypter",
   "File venduti ad altri": "Files sold to others",
-  "File, exploit, chip e gadget passano di mano così: l'altro ha dieci minuti per accettare. Senza prezzo è un regalo.": "Files, exploits, chips and gadgets change hands this way: the other side has ten minutes to accept. No price makes it a gift.",
+  "File, exploit, chip e gadget passano di mano così: l'altro ha dieci minuti per accettare. Senza prezzo è un regalo. Il prezzo conta nei 20.000 CR al giorno che si possono mandare.": "Files, exploits, chips and gadgets change hands like this: the other person has ten minutes to accept. With no price it's a gift. The price counts towards the 20,000 CR a day you can send.",
   "Fili giusti": "Right threads",
   "Fili in vista": "Threads showing",
   "Fili incrociati": "Crossed Wires",
@@ -10522,6 +10522,7 @@
   "già tuo": "already yours",
   "già usato": "already used",
   "già usato in questa connessione": "already used in this connection",
+  "Già visto. Si può rivedere per allenarsi, senza paga: fra un paio d'ore ne arriva un altro.": "Already seen. You can watch it again for practice, unpaid: another one arrives in a couple of hours.",
   "Giacarta": "Jakarta",
   "Giacca con la spilla": "Jacket with a pin",
   "Giacca e cartellina": "Jacket and folder",
@@ -12624,6 +12625,7 @@
   "Il lavoro": "The job",
   "Il lavoro di prima": "The old job",
   "Il lavoro di prova è scaduto": "The trial job has expired",
+  "Il lavoro in squadra si è interrotto per un guasto del Reticolo. Non è colpa vostra.": "The crew job was cut short by a fault in the Lattice. It's not your fault.",
   "Il lavoro perfetto": "The Perfect Job",
   "Il lavoro si fa dalla Console.": "The work is done from the Console.",
   "Il letto": "The bed",
@@ -13387,6 +13389,7 @@
   "Il sequestro è provvisorio: hai sette giorni per farti processare nella scheda Tribunale.": "The seizure is provisional: you have seven days to stand trial in the Court tab.",
   "il serbatoio è già pieno": "the tank is already full",
   "il serbatoio è più pieno": "the tank is fuller",
+  "il server è pieno di canali: entra in uno che c'è già": "the server is full of channels: join one that already exists",
   "Il servizio di notifiche l'ha accettata: se non compare, guarda i permessi del telefono.": "The notification service accepted it: if it doesn't show up, check your phone's permissions.",
   "Il servizio di notifiche non l'ha accettata: spegni e riattiva su questo dispositivo.": "The notification service didn't accept it: turn it off and on again on this device.",
   "Il sesto tono": "The sixth tone",
@@ -13410,6 +13413,7 @@
   "il sistema è già in linea": "the system is already online",
   "Il sistema è in allerta.": "The system is on alert.",
   "Il sistema è spento. Con il Patch Kit puoi rimetterlo in linea.": "The system is down. With the Patch Kit you can bring it back online.",
+  "il sistema è tornato in linea senza di te": "the system came back online without you",
   "Il sistema immunitario": "The Immune System",
   "il sistema non è in allerta": "the system is not on alert",
   "Il sistema risponde anche quando è spento. Non indagare di venerdì.": "The system answers even when it's off. Do not investigate on a Friday.",
@@ -15404,6 +15408,7 @@
   "La linea che taglia la torta in orizzontale.": "The line that cuts a cake horizontally.",
   "la linea della sicurezza è muta: allerta spenta": "the security line is dead: alert off",
   "La linea di produzione": "The production line",
+  "La linea è caduta per un guasto del Reticolo. Non è colpa tua.": "The line dropped because of a fault in the Lattice. It's not your fault.",
   "La linea è diventata calda": "The line has gone warm",
   "la linea è pulita": "the line is clean",
   "La linea è sempre occupata": "The Line Is Always Busy",
@@ -18515,6 +18520,7 @@
   "Nastro azzurro": "Blue Ribbon",
   "Nastro dello schermo": "Screen ribbon cable",
   "Nastro di Max": "Max's Tape",
+  "nastro già visto: solo allenamento": "tape already seen: practice only",
   "Nastro in loop": "Tape on Loop",
   "nastro in loop: trace fermo per 15 secondi": "tape on loop: trace frozen for 15 seconds",
   "Nastro riavvolto": "Rewound Tape",
@@ -21758,7 +21764,6 @@
   "Prezzo di favore": "Special price",
   "prezzo fra 100 e 50.000 CR": "price between 100 and 50,000 CR",
   "Prezzo già discusso": "Price already discussed",
-  "prezzo massimo 100.000 CR": "maximum price 100,000 CR",
   "Prezzo pieno": "Full price",
   "Prezzo pieno, più il disturbo. Adesso il posto è tuo davvero.": "Full fare, plus the trouble. Now the seat really is yours.",
   "Prima": "First",
@@ -22778,6 +22783,7 @@
   "Quel cappotto": "That Coat",
   "quel codice lo leggi già": "you can already read that code",
   "quel disco non c'è più": "that record is gone",
+  "quel fascicolo oggi l'hai già timbrato": "you already stamped that file today",
   "quel file non è nel tuo archivio": "that file isn't in your archive",
   "quel file non ha niente di speciale": "that file is nothing special",
   "Quel fischio regolare, sulle onde corte, è una fotografia. Basta tenerla fra due staffe per mezzo minuto, e guardare chi c'è.": "That regular whistle, on short wave, is a photograph. Just keep it between two brackets for half a minute, and see who's there.",
@@ -23052,6 +23058,7 @@
   "Questa l'ha scritta quando mi ero già spostato di un posto.": "It wrote this one when I had already moved up a seat.",
   "questa l'hanno già sentita": "they've already heard this one",
   "questa l'Ufficio ce l'ha già": "the Office already has this one",
+  "questa la conoscevi già": "you already knew this one",
   "Questa la conservo": "This one I'm keeping",
   "Questa la metto all'asta.": "I'm putting this one up for auction.",
   "Questa la scrivo": "I'm Writing That Down",
@@ -23731,6 +23738,7 @@
   "Riagganciato di colpo": "Hung up abruptly",
   "Rianimatore": "Resuscitator",
   "Riannoda una telefonata caduta.": "Tie a dropped phone call back together.",
+  "Riaperto. Dentro c'è ancora quello che avevi trovato.": "Reopened. What you had found is still inside.",
   "riapre un programma che non compila": "reopens a program that won't compile",
   "Riapri il fascicolo": "Reopen the file",
   "Riapri la guida": "Reopen the guide",
@@ -24308,6 +24316,7 @@
   "Rivedi": "Replay",
   "Rivedi i nastri": "Review the tapes",
   "Rivedi i nastri.": "Review the tapes.",
+  "Rivedi il nastro": "Watch the tape again",
   "Rivedi la classifica dell'ultima estate": "Look back at last summer's high scores",
   "Rivedi una connessione sul nastro": "Replay a connection on tape",
   "Rivedi una connessione sul nastro.": "Replay a connection on tape.",
@@ -25376,6 +25385,7 @@
   "sei già in aula": "you're already in court",
   "sei già in macchina, sotto un'altra finestra": "you're already in the car, under another window",
   "sei già in mezzo a un campo, col vento che monta": "you're already in the middle of a field, with the wind picking up",
+  "sei già in troppi canali": "you're already in too many channels",
   "sei già in una crew": "you're already in a crew",
   "sei già in una squadra": "you're already on a team",
   "sei già in viaggio": "you're already traveling",
@@ -26108,6 +26118,7 @@
   "Sigla": "Tag",
   "SIGLA": "TAG",
   "sigla già presa": "tag already taken",
+  "sigla riservata: in chat c'è già un canale di tutti con quel nome": "reserved tag: the chat already has a public channel with that name",
   "sigla: da 2 a 5 lettere o cifre": "tag: 2 to 5 letters or digits",
   "Sigle composte": "Jingles composed",
   "sigle di vecchi telefilm": "old TV theme songs",
@@ -28287,6 +28298,8 @@
   "Troppa fretta. Ha ripreso a leggere la stessa pagina.": "Too much of a hurry. They went back to reading the same page.",
   "Troppe antenne, per una casa che dichiara di occuparsi di cultura.": "Too many aerials for a house that claims to deal in culture.",
   "Troppe botte. È tornato a casa in una scatola, ma la scatola la teneva chiusa lui.": "Too many knocks. It came home in a box, but it was the one holding the box shut.",
+  "troppe finestre aperte con questo handle: chiudine una e riprova": "too many windows open with this handle: close one and try again",
+  "troppe richieste tutte insieme: aspetta qualche secondo": "too many requests at once: wait a few seconds",
   "Troppi buchi: con questi numeri non si va da nessuna parte. Fra due ore li ripete.": "Too many gaps: these numbers lead nowhere. In two hours they'll be repeated.",
   "Troppi giri: la molla è saltata al punto di partenza.": "Too many turns: the spring jumped back to the start.",
   "troppi messaggi": "too many messages",
@@ -29445,6 +29458,7 @@
   "Un nastro per esercitarsi": "A tape to practise on",
   "un nastro, un paio di forbici": "a ribbon, a pair of scissors",
   "Un neon che ronza": "A buzzing neon tube",
+  "un nick così lungo non esiste": "no nick is that long",
   "un nido di carta": "a nest made of paper",
   "Un nido, sotto l'ala, tenuto lì per scaramanzia.": "A nest under the wing, kept there for luck.",
   "un nodo compare due volte nel rimbalzo": "a node appears twice in the route",
@@ -32160,11 +32174,7 @@
   "Zucchero": "Sugar",
   "Zucchero e rum": "Sugar and Rum",
   "Zuppa di consonanti": "Consonant soup",
-  "Zuppa, torta, e il camion accanto che racconta dove sono i posti di blocco.": "Soup, pie, and the next truck over telling you where the roadblocks are.",
-  "La linea è caduta per un guasto del Reticolo. Non è colpa tua.": "The line dropped because of a fault in the Lattice. It's not your fault.",
-  "Il lavoro in squadra si è interrotto per un guasto del Reticolo. Non è colpa vostra.": "The crew job was cut short by a fault in the Lattice. It's not your fault.",
-  "troppe finestre aperte con questo handle: chiudine una e riprova": "too many windows open with this handle: close one and try again",
-  "troppe richieste tutte insieme: aspetta qualche secondo": "too many requests at once: wait a few seconds"
+  "Zuppa, torta, e il camion accanto che racconta dove sono i posti di blocco.": "Soup, pie, and the next truck over telling you where the roadblocks are."
  },
  "patterns": [
   [
@@ -34776,6 +34786,10 @@
    "“For {0}'s birthday I'd like a nice phone call. I stammer on the phone.”"
   ],
   [
+   "{0} ha pagato un riscatto da poco, e adesso ha le copie di tutto: non pagherebbe",
+   "{0} paid a ransom not long ago, and now has backups of everything: they wouldn't pay"
+  ],
+  [
    "{0} ha preso l'ascensore fino al piano {1}. Ho sentito il campanello all'arrivo.",
    "{0} took the elevator to floor {1}. I heard the bell when it arrived."
   ],
@@ -36162,6 +36176,10 @@
   [
    "chi ha scritto «{0}»? non per denunciarlo. per stringergli la mano.",
    "who wrote “{0}”? not to report them. to shake their hand."
+  ],
+  [
+   "copia non fatta: non si salvano {0}. Guarda il registro dei difetti",
+   "copy not made: {0} can't be saved. Check the fault log"
   ],
   [
    "CPU sabotata fino alle {0}: i tuoi strumenti vanno a metà velocità.",
@@ -37796,6 +37814,10 @@
    "Rejected: similarity {0}%. The trace advanced by {1}%."
   ],
   [
+   "salvato tutto tranne: {0}. Guarda il registro dei difetti",
+   "saved everything except: {0}. Check the fault log"
+  ],
+  [
    "Sciopero da {0}: i cancelli restano chiusi fino a domani.",
    "Strike at {0}: the gates stay closed until tomorrow."
   ],
@@ -38194,6 +38216,10 @@
   [
    "Leggono una lettera arrivata da {0}. Si sente la carta.",
    "They're reading a letter that came from {0}. You can hear the paper."
+  ],
+  [
+   "ne ignori già {0}: prima togline qualcuno con /unignore",
+   "you already ignore {0}: remove some with /unignore first"
   ],
   [
    "non ci sta: il tuo impianto arriva a {0} giga, forzando",
@@ -39252,6 +39278,10 @@
    "lunch break: there's nobody at the desks in {0}"
   ],
   [
+   "prezzo massimo {0}: per di più c'è il mercato nero",
+   "maximum price {0}: for more there's the black market"
+  ],
+  [
    "Provoca {0} effetti domino sabotando un fornitore.",
    "Trigger {0} domino effects by sabotaging a supplier."
   ],
@@ -39870,6 +39900,10 @@
   [
    "{0} aspetta un ritratto completo di {1}, a {2}.",
    "{0} is waiting for a complete portrait of {1}, in {2}."
+  ],
+  [
+   "{0} aveva già le copie di tutto e non ha pagato",
+   "{0} already had backups of everything and didn't pay"
   ],
   [
    "{0} copre {1}. {2} non sa di essere al coperto.",
@@ -42436,10 +42470,6 @@
    "It has {0}, and there's no copy. I know, I know."
   ],
   [
-   "Canale della crew: #{0} · punteggio {1}",
-   "Crew channel: #{0} · score {1}"
-  ],
-  [
    "Capisci {0} volte chi comanda una rete.",
    "Work out {0} times who runs a net."
   ],
@@ -42820,6 +42850,10 @@
    "Move the van to another city {0} times."
   ],
   [
+   "Canale della crew: {0} · punteggio {1}",
+   "Crew channel: {0} · score {1}"
+  ],
+  [
    "Capisci {0} regole diverse dei giorni.",
    "Work out {0} different rules of the days."
   ],
@@ -43106,6 +43140,10 @@
   [
    "{0} → {1} · {2} (ora sulla tua mappa)",
    "{0} → {1} · {2} (now on your map)"
+  ],
+  [
+   "{0} adesso è il canale della crew {1}",
+   "{0} is now the channel of crew {1}"
   ],
   [
    "{0} cartoline di conferma nel diario.",
@@ -47078,6 +47116,10 @@
   [
    "{0} ripristinato dal backup",
    "{0} restored from backup"
+  ],
+  [
+   "{0} si è chiuso con la crew",
+   "{0} closed along with the crew"
   ],
   [
    "{0} te ne sarà riconoscente",
@@ -52228,6 +52270,10 @@
    "{0}, {1} stars"
   ],
   [
+   "{0}, di mattina",
+   "{0}, in the morning"
+  ],
+  [
    "{0}, dietro {1}",
    "{0}, behind {1}"
   ],
@@ -52634,6 +52680,10 @@
   [
    "{0}, da vicino",
    "{0}, up close"
+  ],
+  [
+   "{0}, di giorno",
+   "{0}, by day"
   ],
   [
    "{0}: {1} ({2})",
@@ -53044,6 +53094,10 @@
    "{0}, {1} km away"
   ],
   [
+   "{0}, di notte",
+   "{0}, at night"
+  ],
+  [
    "{0}: ★★ · {1}",
    "{0}: ★★ · {1}"
   ],
@@ -53442,6 +53496,10 @@
   [
    "{0}, adesso.",
    "{0}, right now."
+  ],
+  [
+   "{0}, di sera",
+   "{0}, in the evening"
   ],
   [
    "{0}, ore {1}",
@@ -54806,14 +54864,6 @@
   [
    "{0}_2",
    "{0}_2"
-  ],
-  [
-   "salvato tutto tranne: {0}. Guarda il registro dei difetti",
-   "saved everything except: {0}. Check the fault log"
-  ],
-  [
-   "copia non fatta: non si salvano {0}. Guarda il registro dei difetti",
-   "copy not made: {0} can't be saved. Check the fault log"
   ]
  ]
 }

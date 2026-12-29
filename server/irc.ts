@@ -12,7 +12,7 @@ import { MOTD, CHATTER, RUMORS, QUOTES, EIGHTBALL, CLIENT_VERSIONS, QUIT_MSGS, G
 
 type R = { ok: boolean; error?: string; note?: string; data?: unknown };
 type Mode = "" | "+" | "@" | "~";
-type Chan = { name: string; topic: string; topicBy: string; modes: string; users: Map<string, Mode>; only?: "red" | "blue"; crew?: string; secret?: boolean; bans: Set<string>; invites: Set<string>; log: IrcLine[]; lore?: string };
+type Chan = { name: string; topic: string; topicBy: string; modes: string; users: Map<string, Mode>; only?: "red" | "blue"; crew?: string; secret?: boolean; bans: Set<string>; invites: Set<string>; log: IrcLine[]; lore?: string; owner?: string };
 type Prefs = { chans: string[]; away: string; ignore: string[]; mutedUntil: number; lastSeenAt: number; lastSaid: string };
 
 const SERVER = "irc.reticolo.net";
@@ -23,6 +23,16 @@ const NEWS = "Lumen";
 const now = () => Date.now();
 const pick = <T>(a: readonly T[]): T => a[Math.floor(Math.random() * a.length)]!;
 const hash = (s: string) => [...s].reduce((q, c) => (Math.imul(q, 33) ^ c.charCodeAt(0)) >>> 0, 5381);
+
+/** I canali di ReticoloNet, quelli che ci sono sempre: nessuna crew può prenderne il nome. */
+const COMMON = ["#reticolo", "#aiuto", "#mercato", "#rossi", "#blu", "#2600", "#warez", "#cyberia", "#gibson", "#wopr"];
+export const isCommonChan = (tag: string) => COMMON.includes(`#${tag.toLowerCase()}`);
+/** Il canale di una crew. Una sigla uguale a un canale di tutti (dalle crew nate prima del divieto) ha un nome suo. */
+export const crewChan = (tag: string) => (isCommonChan(tag) ? `#${tag.toLowerCase()}-crew` : `#${tag.toLowerCase()}`);
+const CHANS_OWN = 12; // chi è già in tanti canali non ne apre altri
+const CHANS_IN = 24; // e più di così non se ne seguono
+const CHANS_MAX = 400; // in tutto il server
+const IGNORE_MAX = 100, NICK_MAX = 24, LINE_MAX = 500;
 
 export function installIrc(game: Game, social: Social, send: (agentId: string, ev: IrcEvent) => void) {
   let lineId = 0;
@@ -54,6 +64,34 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
   mk("#gibson", "«Le quattro password più usate…» · se sei qui, sai già perché", { secret: true, modes: "+nst", lore: "elite" });
   mk("#wopr", "STRANO GIOCO. L'UNICA MOSSA VINCENTE È NON GIOCARE.", { secret: true, modes: "+nst", lore: "elite" });
   const chan = (name: string) => chans.get(name.toLowerCase()) ?? null;
+  /** Aperto da un giocatore: vive finché serve a qualcuno, e non si salva. */
+  const casual = (c: Chan) => !c.crew && !COMMON.includes(c.name);
+  const tidy = (c: Chan) => { if (casual(c) && ![...c.users.keys()].some((n) => !bots.has(n))) chans.delete(c.name.toLowerCase()); };
+  /** Chiude un canale: chi c'era ne esce, e di quello che si è detto non resta niente. */
+  function close(c: Chan, why: string) {
+    chans.delete(c.name.toLowerCase());
+    for (const a of game.agents.values()) {
+      const p = a.npc ? null : prefsOf(a);
+      if (!p?.chans.includes(c.name) && !c.users.has(a.handle)) continue;
+      if (p) p.chans = p.chans.filter((x) => x !== c.name);
+      game.touch("agent", a.id);
+      if (online(a)) send(a.id, { e: "gone", chan: c.name }), tell(a, `*** ${why}`);
+    }
+  }
+  type CrewLike = { tag: string; name: string; motto?: string };
+  /** Il canale di una crew è solo suo: se qualcuno l'aveva aperto prima, si chiude e se ne apre uno nuovo. */
+  function crewRoom(crew: CrewLike, fresh = false): Chan {
+    const name = crewChan(crew.tag), old = chan(name);
+    if (old?.crew === crew.tag && !fresh) return old;
+    if (old) close(old, `${old.name} adesso è il canale della crew [${crew.tag}]`);
+    return mk(name, `Crew [${crew.tag}] ${crew.name}${crew.motto ? ` · ${crew.motto}` : ""}`, { crew: crew.tag, modes: "+nstk" });
+  }
+  const crewOfChan = (name: string) => Object.values(social.crews()).find((x) => crewChan(x.tag) === name.toLowerCase()) ?? null;
+  // elenchi degli ignorati scritti prima che ci fosse un limite
+  for (const a of game.agents.values()) {
+    const p = (a as unknown as { irc?: Prefs }).irc, keep = p?.ignore.filter((n) => n.length <= NICK_MAX).slice(-IGNORE_MAX);
+    if (p && keep!.length !== p.ignore.length) (p.ignore = keep!), game.touch("agent", a.id);
+  }
 
   // i bot: i servizi e gli handle NPC del mondo
   const addBot = (nick: string, host: string) => bots.set(nick, { host, version: pick(CLIENT_VERSIONS) });
@@ -167,19 +205,28 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
   const botSay = (c: Chan, nick: string, text: string, delay = 600 + Math.random() * 1800) => setTimeout(() => (text.startsWith("/me ") ? line(c, nick, "act", text.slice(4)) : line(c, nick, "msg", text)), delay).unref();
 
   // ---------------------------------------------------------------- entrare e uscire
+  /** Chi ha aperto un canale lo comanda, anche quando ricarica la pagina o torna il giorno dopo. */
+  const seat = (c: Chan, a: AgentDoc): Mode => (c.owner === a.id || (casual(c) && c.users.size === 0) ? "@" : "");
   function join(a: AgentDoc, name: string, quiet = false): string | null {
     if (!/^#[A-Za-z0-9_\-]{1,20}$/.test(name)) return "nome di canale non valido";
-    let c = chan(name);
+    const owner = crewOfChan(name), many = prefsOf(a).chans.length;
+    let c = owner ? crewRoom(owner) : chan(name);
+    if (c && !quiet && many >= CHANS_IN && !c.users.has(a.handle)) return "sei già in troppi canali";
     if (!c) {
-      if (prefsOf(a).chans.length >= 12) return "sei già in troppi canali";
-      c = mk(name.toLowerCase(), "", { modes: "+nt" });
-      c.users.set(a.handle, "@");
+      if (many >= CHANS_OWN) return "sei già in troppi canali";
+      if (chans.size >= CHANS_MAX) {
+        // si fa posto togliendo il più vecchio in cui non c'è nessuno
+        const idle = [...chans.values()].find((x) => casual(x) && !members(x).length);
+        if (!idle) return "il server è pieno di canali: entra in uno che c'è già";
+        chans.delete(idle.name.toLowerCase());
+      }
+      c = mk(name.toLowerCase(), "", { modes: "+nt", owner: a.id });
     }
     if (c.users.has(a.handle) && online(a) && !quiet) return "sei già lì";
     if (c.only && c.only !== a.faction && !a.staff) return `${c.name}: Cannot join channel (+i) — è il canale dell'altra cellula`;
     if (c.crew && social.crewOfAgent(a)?.tag !== c.crew && !a.staff) return `${c.name}: Cannot join channel (+k) — canale di crew`;
     if (c.bans.has(a.handle.toLowerCase()) && !a.staff) return `${c.name}: Cannot join channel (+b) — sei bannato`;
-    if (!c.users.has(a.handle)) c.users.set(a.handle, c.users.size === 0 ? "@" : "");
+    if (!c.users.has(a.handle)) c.users.set(a.handle, c.users.size === 0 ? "@" : seat(c, a));
     const p = prefsOf(a);
     if (!p.chans.includes(c.name)) (p.chans.push(c.name), game.touch("agent", a.id));
     line(c, a.handle, "join", hostOf(a));
@@ -202,7 +249,7 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
     game.touch("agent", a.id);
     send(a.id, { e: "gone", chan: c.name });
     pushChan(c);
-    if (![...c.users.keys()].some((n) => !bots.has(n)) && !c.only && !c.secret && !c.crew && !["#reticolo", "#aiuto", "#mercato", "#2600", "#warez", "#cyberia"].includes(c.name)) chans.delete(c.name.toLowerCase());
+    tidy(c);
     return null;
   }
 
@@ -213,9 +260,7 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
     const crew = social.crewOfAgent(a);
     const wanted = new Set(p.chans.length ? p.chans : ["#reticolo", a.faction === "red" ? "#rossi" : "#blu"]);
     if (crew) {
-      const cn = `#${crew.tag.toLowerCase()}`;
-      if (!chan(cn)) mk(cn, `Crew [${crew.tag}] ${crew.name}${crew.motto ? ` · ${crew.motto}` : ""}`, { crew: crew.tag, modes: "+nstk" });
-      wanted.add(cn);
+      wanted.add(crewRoom(crew).name);
     }
     const ok: Chan[] = [];
     for (const name of wanted) {
@@ -223,7 +268,7 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
       if (!c) continue;
       if ((c.only && c.only !== a.faction && !a.staff) || (c.crew && crew?.tag !== c.crew && !a.staff) || c.bans.has(a.handle.toLowerCase())) continue;
       const had = c.users.has(a.handle);
-      if (!had) c.users.set(a.handle, "");
+      if (!had) c.users.set(a.handle, seat(c, a));
       if (!p.chans.includes(c.name)) p.chans.push(c.name);
       ok.push(c);
     }
@@ -381,6 +426,8 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
         const n = (args[0] ?? "").toLowerCase();
         const p = prefsOf(a);
         if (!n) return fine(`Ignorati: ${p.ignore.join(", ") || "nessuno"}`);
+        if (n.length > NICK_MAX) return err("un nick così lungo non esiste");
+        if (cmd === "ignore" && !p.ignore.includes(n) && p.ignore.length >= IGNORE_MAX) return err(`ne ignori già ${IGNORE_MAX}: prima togline qualcuno con /unignore`);
         p.ignore = p.ignore.filter((x) => x !== n);
         if (cmd === "ignore") p.ignore.push(n);
         game.touch("agent", a.id);
@@ -437,6 +484,7 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
             tell(victim, `Sei stato espulso da ${cur.name} da ${a.handle} (${args.slice(1).join(" ") || "nessun motivo"})`);
           } else if (bots.has(n)) setTimeout(() => (cur.users.set(n, ""), line(cur, n, "join", bots.get(n)!.host), pushChan(cur), botSay(cur, n, pick(["ma che ho fatto?", "lamer", "rejoin automatico, tie'", "ok ok, calma"]))), 4000).unref();
           pushChan(cur);
+          tidy(cur);
           return { ok: true };
         }
         const m: Mode = cmd === "op" ? "@" : cmd === "voice" ? "+" : "";
@@ -470,6 +518,7 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
           line(c, t.handle, "quit", `Killed (${a.handle} (${args.slice(1).join(" ") || "nessun motivo"}))`);
           c.users.delete(t.handle);
           pushChan(c);
+          tidy(c);
           send(t.id, { e: "gone", chan: c.name });
         }
         prefsOf(t).chans = [];
@@ -758,12 +807,16 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
   };
   social.on((ev) => {
     if (!ev.crew) return;
-    const cn = `#${ev.crew.tag.toLowerCase()}`;
+    const cn = crewChan(ev.crew.tag);
     if (ev.type === "crew-new" || ev.type === "crew-join") {
-      if (!chan(cn)) mk(cn, `Crew [${ev.crew.tag}] ${ev.crew.name}`, { crew: ev.crew.tag, modes: "+nstk" });
+      crewRoom(ev.crew, ev.type === "crew-new");
       if (ev.agent && online(ev.agent)) join(ev.agent, cn, true);
     }
-    if (ev.type === "crew-leave" && ev.agent) part(ev.agent, cn, "ha lasciato la crew");
+    if (ev.type === "crew-leave" && ev.agent) {
+      part(ev.agent, cn, "ha lasciato la crew");
+      const c = chan(cn);
+      if (c && !ev.crew.members.length) close(c, `${c.name} si è chiuso con la crew`);
+    }
     if (ev.type === "crew-motto") {
       const c = chan(cn);
       if (c) (c.topic = `Crew [${ev.crew.tag}] ${ev.crew.name} · ${ev.crew.motto}`), pushChan(c);
@@ -772,7 +825,7 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
 
   /** Dal client: una riga scritta nella finestra `where` («*» stato, «#canale», «@nick»). */
   function input(a: AgentDoc, text: string, where: string): R {
-    const t = String(text ?? "").replace(/[\r\n]+/g, " ").trim();
+    const t = String(text ?? "").replace(/[\r\n]+/g, " ").trim().slice(0, LINE_MAX);
     if (!t) return { ok: false, error: "vuoto" };
     if (a.awaiting) return { ok: false, error: "iscrizione in attesa" };
     if (t.startsWith("/") && !t.startsWith("//")) return command(a, t, where);
@@ -790,7 +843,7 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
   const saved = game.store.get<Record<string, { topic: string; topicBy: string; log: IrcLine[] }>>("irc", "log");
   if (saved)
     for (const [name, v] of Object.entries(saved)) {
-      const c = chan(name) ?? (name.startsWith("#") && Object.values(social.crews()).some((x) => `#${x.tag.toLowerCase()}` === name) ? mk(name, v.topic, { crew: name.slice(1).toUpperCase(), modes: "+nstk" }) : null);
+      const crew = crewOfChan(name), c = crew ? crewRoom(crew) : chan(name);
       if (!c) continue;
       c.log = v.log.slice(-150);
       if (v.topicBy !== SERVICE) (c.topic = v.topic), (c.topicBy = v.topicBy);
@@ -800,7 +853,7 @@ export function installIrc(game: Game, social: Social, send: (agentId: string, e
   function save() {
     if (savedAt === lineId) return;
     savedAt = lineId;
-    game.store.put("irc", "log", Object.fromEntries([...chans.values()].filter((c) => c.log.length).map((c) => [c.name, { topic: c.topic, topicBy: c.topicBy, log: c.log.slice(-150) }])));
+    game.store.put("irc", "log", Object.fromEntries([...chans.values()].filter((c) => c.log.length && !casual(c)).map((c) => [c.name, { topic: c.topic, topicBy: c.topicBy, log: c.log.slice(-150) }])));
   }
 
   return { connected, disconnected, input, save, stats: () => ({ chans: chans.size, lines: lineId }) };

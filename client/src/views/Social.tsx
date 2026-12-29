@@ -6,7 +6,8 @@ import { fmtCr, NUM_LOCALE } from "../../../shared/rules.ts";
 import { rarityColor } from "../../../shared/depth.ts";
 import { net } from "../net.ts";
 import type { DeckCtx } from "./Deck.tsx";
-import { t } from "../i18n.ts";
+import { t, RAW } from "../i18n.ts";
+import { Handle } from "../components/Handle.tsx";
 
 const left = (t: number, now: number) => {
   const s = Math.max(0, Math.round((t - now) / 1000));
@@ -61,7 +62,7 @@ export function SocialView({ ctx }: { ctx: DeckCtx }) {
                         <span className={c.faction === "red" ? "t-mag" : "t-cyan"}>[{c.tag}]</span> {c.name}
                         {c.motto ? <div className="faint" style={{ fontSize: 12 }}>«{c.motto}»</div> : null}
                       </td>
-                      <td className="dim">{c.leader}</td>
+                      <td className="dim" {...RAW}>{c.leader}</td>
                       <td>
                         {c.members.length}
                         <span className="t-green" style={{ fontSize: 12 }}> · {c.members.filter((m) => m.online).length} online</span>
@@ -146,7 +147,7 @@ function MyCrew({ c }: { c: CrewView }) {
           <div key={m.handle} className="spread stat-row">
             <span>
               <span className={`dot ${m.online ? "on" : ""}`} style={{ display: "inline-block", marginRight: 6 }} />
-              {m.handle} {m.handle === c.leader ? <span className="chip amber">guida</span> : null}
+              <Handle>{m.handle}</Handle> {m.handle === c.leader ? <span className="chip amber">guida</span> : null}
             </span>
             <span className="row" style={{ gap: 6 }}>
               <span className="faint">
@@ -187,7 +188,7 @@ function MyCrew({ c }: { c: CrewView }) {
         ) : null}
         <div className="spread">
           <span className="faint" style={{ fontSize: 12 }}>
-            Canale della crew: #{c.tag.toLowerCase()} · punteggio {c.score.toLocaleString(NUM_LOCALE)}
+            Canale della crew: {c.chan} · punteggio {c.score.toLocaleString(NUM_LOCALE)}
           </span>
           <button className="btn small danger" onClick={() => confirm(t("Lasciare la crew?")) && void net.do("crewLeave")}>
             Lascia
@@ -213,7 +214,7 @@ function Duels({ ctx }: { ctx: DeckCtx }) {
           d.state === "live" ? (
             <>
               <div>
-                Contro <b>{d.foe}</b> · in palio <span className="t-amber">{fmtCr(d.stake * 2)}</span>
+                Contro <b {...RAW}>{d.foe}</b> · in palio <span className="t-amber">{fmtCr(d.stake * 2)}</span>
               </div>
               <div className="px t-red" style={{ fontSize: 22 }}>
                 Bersaglio: {d.node}
@@ -234,7 +235,7 @@ function Duels({ ctx }: { ctx: DeckCtx }) {
           ) : d.incoming ? (
             <>
               <div>
-                <b>{d.foe}</b> ti sfida: <span className="t-amber">{fmtCr(d.stake)}</span> a testa.
+                <b {...RAW}>{d.foe}</b> ti sfida: <span className="t-amber">{fmtCr(d.stake)}</span> a testa.
               </div>
               <div className="row">
                 <button className="btn primary" onClick={() => void net.do("duelAccept")}>
@@ -248,7 +249,7 @@ function Duels({ ctx }: { ctx: DeckCtx }) {
           ) : (
             <div className="spread">
               <span>
-                Hai sfidato <b>{d.foe}</b> per {fmtCr(d.stake)}: aspetti la risposta.
+                Hai sfidato <b {...RAW}>{d.foe}</b> per {fmtCr(d.stake)}: aspetti la risposta.
               </span>
               <button className="btn small" onClick={() => void net.do("duelDecline")}>
                 Ritira
@@ -292,11 +293,11 @@ function Trades({ ctx }: { ctx: DeckCtx }) {
             <span>
               {t.incoming ? (
                 <>
-                  <b>{t.with}</b> ti offre
+                  <b {...RAW}>{t.with}</b> ti offre
                 </>
               ) : (
                 <>
-                  Offri a <b>{t.with}</b>
+                  Offri a <b {...RAW}>{t.with}</b>
                 </>
               )}{" "}
               <span style={{ color: rarityColor(t.rarity) }}>{t.name}</span> {t.price ? <span className="t-amber">per {fmtCr(t.price)}</span> : <span className="t-green">in regalo</span>}{" "}
@@ -330,7 +331,7 @@ function Trades({ ctx }: { ctx: DeckCtx }) {
           </button>
         </div>
         <span className="faint" style={{ fontSize: 12 }}>
-          File, exploit, chip e gadget passano di mano così: l'altro ha dieci minuti per accettare. Senza prezzo è un regalo.
+          File, exploit, chip e gadget passano di mano così: l'altro ha dieci minuti per accettare. Senza prezzo è un regalo. Il prezzo conta nei 20.000 CR al giorno che si possono mandare.
         </span>
       </div>
     </div>

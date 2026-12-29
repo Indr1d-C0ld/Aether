@@ -75,7 +75,9 @@ import {
   ALERT_MINUTES,
   FENCE_MEMORY,
   FENCE_REPEAT,
+  GIFT_DAILY,
   HEIST_COOLDOWN,
+  HEIST_NOTICED,
   SHOP_CASH,
   WATCH_ALERT,
   WATCH_BLACKOUT,
@@ -204,6 +206,7 @@ type Agent = {
   grudges: Record<string, number>; // quante volte ha colpito ciascuna organizzazione
   fenced: Record<string, number>; // file già venduti al ricettatore (nodo:file → quando)
   heistAt: number; // ultimo bonifico rubato verso il proprio conto
+  paid?: Record<string, number>; // premi già presi (che cosa → fino a quando ce ne si ricorda): vedi once()
   // amministrazione e accessi
   staff?: boolean; // l'account dell'amministratore: fuori dalle classifiche
   ban?: { until: number; reason: string; by: string; at: number } | null; // until 0 = per sempre
@@ -260,6 +263,8 @@ type WNode = Omit<SeedNode, "files" | "records"> & {
   sensors?: Sensor[];
   offlineUntil?: number;
   offlineBy?: string;
+  bootBy?: { id: string; at: number }; // chi l'ha rimesso in linea, e quando
+  purgeBy?: { id: string; at: number }; // chi l'ha bonificato per ultimo, e quando
   alertUntil?: number;
   cooldown?: Record<string, number>; // comandi di sistema: quando tornano disponibili
   logs: LogEntry[];
@@ -396,6 +401,7 @@ const LOG_TTL_NODE = 75 * 60_000;
 const FORENSIC_WINDOW = 30 * 60_000;
 // AETHER_FAST=1 (solo test): indagini e scansioni in pochi secondi
 const FAST = process.env.AETHER_FAST === "1";
+const PAID_MAX = 400; // quanti premi già presi si ricordano, al massimo, per ogni handle
 const SWEEP_DELAY = FAST ? 6_000 : 6 * 60_000;
 /** Un evento con probabilità p; nei test (AETHER_FAST) accade sempre, così gli script sono ripetibili. */
 const chance = (p: number) => FAST || Math.random() < p;
@@ -836,10 +842,12 @@ export class Game {
     const dest = this.findAccount(to);
     const destAgent = dest ? null : ([...this.agents.values()].find((a) => a.account === to) ?? null);
     if (!dest && !destAgent) return { ok: false, error: "conto di destinazione inesistente" };
-    if (destAgent && now() - destAgent.heistAt < HEIST_COOLDOWN && !(target.ledger ?? []).some((l) => l.opId === op.id)) {
+    // pochi spiccioli mandati da un altro non segnalano il conto di chi li riceve: sarebbe un dispetto da 1 CR
+    const spite = Boolean(destAgent && destAgent.id !== agent.id && amount < HEIST_NOTICED);
+    if (destAgent && !spite && now() - destAgent.heistAt < HEIST_COOLDOWN && !(target.ledger ?? []).some((l) => l.opId === op.id)) {
       return { ok: false, error: `quel conto è segnalato sui circuiti interbancari: riprova fra ${Math.ceil((HEIST_COOLDOWN - (now() - destAgent.heistAt)) / 60_000)} min` };
     }
-    if (destAgent) destAgent.heistAt = now();
+    if (destAgent && !spite) destAgent.heistAt = now();
     const holder = personById.get(from.personId)?.name ?? from.holder ?? "?";
     from.balance -= amount;
     const led: Ledger = { id: uid("ld"), at: now(), from: from.number, to, amount, actorId: agent.id, opId: op.id, reversed: false, toAgentId: destAgent?.id ?? null };
@@ -1278,6 +1286,40 @@ export class Game {
       this.achieve(agent, key);
     }
     return agent.counters[key]!;
+  }
+
+  /** Un premio già preso? (`key`: che cosa, per esempio «nastro:41») */
+  given(agent: Agent, key: string) {
+    return (agent.paid?.[key] ?? 0) > now();
+  }
+
+  /**
+   * Un premio si dà una volta sola: vero la prima volta che si chiede di quella cosa, falso finché ce ne si ricorda (`ms`).
+   * Va usato dove quello che si paga si può buttare, richiudere o ricopiare: il ricordo sta qui, non nella cosa buttata.
+   */
+  once(agent: Agent, key: string, ms: number) {
+    if (this.given(agent, key)) return false;
+    const t = now(), paid = (agent.paid ??= {});
+    paid[key] = t + ms;
+    const keys = Object.keys(paid);
+    if (keys.length > PAID_MAX) {
+      const live = keys.filter((k) => paid[k]! > t).sort((x, y) => paid[y]! - paid[x]!).slice(0, PAID_MAX);
+      agent.paid = Object.fromEntries(live.map((k) => [k, paid[k]!]));
+    }
+    this.touch("agent", agent.id);
+    return true;
+  }
+
+  /** Quanti crediti può ancora mandare oggi ad altri giocatori: pagamenti e scambi si contano insieme. */
+  giftLeft(agent: Agent) {
+    return Math.max(0, GIFT_DAILY - (agent.counters[`pay:${new Date(now()).toISOString().slice(0, 10)}`] ?? 0));
+  }
+
+  gift(agent: Agent, amount: number) {
+    const key = `pay:${new Date(now()).toISOString().slice(0, 10)}`;
+    for (const k of Object.keys(agent.counters)) if (k.startsWith("pay:") && k !== key) delete agent.counters[k];
+    agent.counters[key] = (agent.counters[key] ?? 0) + amount;
+    this.touch("agent", agent.id);
   }
 
   spec(agent: Agent, id: SpecId) {
@@ -2807,6 +2849,7 @@ export class Game {
     if (!agent.tools.patch) return { ok: false, error: "serve il Patch Kit" };
     if ((target.offlineUntil ?? 0) < now()) return { ok: false, error: "il sistema è già in linea" };
     target.offlineUntil = 0;
+    target.bootBy = { id: agent.id, at: now() };
     target.alertUntil = now() + ALERT_MINUTES * 60_000;
     this.log(target, `SYS boot by ${agent.handle.toLowerCase()}`, {});
     this.bumpArchivist(agent);
@@ -3418,6 +3461,8 @@ export class Game {
         if (n.offlineUntil && n.offlineUntil < t) {
           // torna su da solo, e per un po' non si fida di nessuno
           n.offlineUntil = 0;
+          // è tornato su da solo: chi doveva riavviarlo non ha più niente da fare
+          for (const m of this.missions.values()) if (m.type === "restart" && m.nodeId === n.id && (m.status === "open" || m.status === "taken")) m.expiresAt = Math.min(m.expiresAt, t - 1);
           n.alertUntil = t + ALERT_MINUTES * 60_000;
           this.touch("node", n.id);
         }
@@ -4507,6 +4552,7 @@ export class Game {
         if (task.arg.mode === "purge") {
           const removed = target.backdoors.filter((b) => b.ownerId !== agent.id);
           target.backdoors = target.backdoors.filter((b) => b.ownerId === agent.id);
+          target.purgeBy = { id: agent.id, at: now() };
           // la bonifica cambia anche la password del relay: chi aveva le chiavi le perde
           target.password = pick(DICTIONARY.filter((w) => w !== target.password));
           for (const a of this.agents.values()) {
@@ -4967,8 +5013,8 @@ export class Game {
         if (!ok) fail = "il nodo non risulta rinforzato da te";
         break;
       case "seal":
-        ok = node.backdoors.filter((b) => b.ownerId !== agent.id).length === 0;
-        if (!ok) fail = "il relay ha ancora backdoor";
+        ok = node.backdoors.every((b) => b.ownerId === agent.id) && node.purgeBy?.id === agent.id && node.purgeBy.at >= (m.takenAt ?? 0);
+        if (!ok) fail = node.backdoors.some((b) => b.ownerId !== agent.id) ? "il relay ha ancora backdoor" : "dopo aver accettato, il relay va bonificato con il Patch Kit anche se sembra pulito";
         break;
       case "honeypot":
         ok = Boolean(node.files.find((f) => f.id === m.fileId)?.honeypot?.ownerId === agent.id);
@@ -5063,8 +5109,9 @@ export class Game {
         if (!ok) fail = "non risulta che tu abbia spento quel sistema dopo aver accettato";
         break;
       case "restart":
-        ok = (node.offlineUntil ?? 0) < now();
-        if (!ok) fail = "il sistema è ancora spento";
+        // non basta aspettare che torni su da solo: si paga chi l'ha riavviato
+        ok = (node.offlineUntil ?? 0) < now() && node.bootBy?.id === agent.id && node.bootBy.at >= m.createdAt;
+        if (!ok) fail = (node.offlineUntil ?? 0) >= now() ? "il sistema è ancora spento" : "il sistema è tornato in linea senza di te";
         break;
       case "raid":
         ok = (agent.raids ?? []).some((r) => r.targetId === m.targetAgentId && r.at >= (m.takenAt ?? 0));

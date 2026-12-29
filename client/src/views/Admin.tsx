@@ -10,6 +10,8 @@ import type { MissionType } from "../../../shared/types.ts";
 import { net } from "../net.ts";
 import { Badge } from "../badges.tsx";
 import type { DeckCtx } from "./Deck.tsx";
+import { Handle } from "../components/Handle.tsx";
+import { RAW } from "../i18n.ts";
 
 type Tab = "panoramica" | "regolazioni" | "account" | "connessioni" | "messaggi" | "bbs" | "manutenzione" | "difetti" | "registro";
 const TABS: Tab[] = ["panoramica", "regolazioni", "account", "connessioni", "messaggi", "bbs", "manutenzione", "difetti", "registro"];
@@ -173,7 +175,7 @@ function Overview({ ctx, open }: { ctx: DeckCtx; open: (id: string) => void }) {
                 </div>
                 {(d.top[k] ?? []).map((r, i) => (
                   <button key={r.id} className="linkrow" onClick={() => open(r.id)}>
-                    <span className="faint">{i + 1}.</span> <span className={r.faction === "red" ? "t-mag" : "t-cyan"}>{r.handle}</span>
+                    <span className="faint">{i + 1}.</span> <span className={r.faction === "red" ? "t-mag" : "t-cyan"} {...RAW}>{r.handle}</span>
                     <span style={{ marginLeft: "auto" }}>{k === "credits" ? fmtCr(r.value) : fmt(r.value)}</span>
                   </button>
                 ))}
@@ -425,7 +427,7 @@ function Accounts({ ctx, focus, setFocus }: { ctx: DeckCtx; focus: string | null
           {d?.list.map((a) => (
             <button key={a.id} className={`acct-row ${focus === a.id ? "on" : ""}`} onClick={() => setFocus(a.id)}>
               <span className={`dot ${a.online ? "on" : ""}`} />
-              <span className={a.faction === "red" ? "t-mag" : "t-cyan"}>{a.handle}</span>
+              <span className={a.faction === "red" ? "t-mag" : "t-cyan"} {...RAW}>{a.handle}</span>
               {a.staff ? <span className="chip red">admin</span> : null}
               {a.status !== "attivo" ? <span className={`chip ${a.status === "bannato" ? "red" : "amber"}`}>{a.status}</span> : null}
               <span className="faint" style={{ marginLeft: "auto", fontSize: 12 }}>
@@ -469,7 +471,7 @@ function AccountDetail({ id, ctx, after, close }: { id: string; ctx: DeckCtx; af
         <div className="panel-head">
           <span>
             <span className={`px ${d.faction === "red" ? "t-mag" : "t-cyan"}`} style={{ fontSize: 26 }}>
-              {d.handle}
+              <Handle>{d.handle}</Handle>
             </span>{" "}
             <span className="faint">
               {d.rank} · {d.faction === "red" ? "cellula rossa" : "cellula blu"}
@@ -721,7 +723,7 @@ function Sessions({ ctx, open }: { ctx: DeckCtx; open: (id: string) => void }) {
             <tbody>
               {d?.sessions.map((s, i) => (
                 <tr key={`${s.ip}-${s.since}-${i}`}>
-                  <td>{s.agentId ? <button className="linkrow" onClick={() => open(s.agentId!)}>{s.handle}</button> : <span className="faint">non autenticato</span>}</td>
+                  <td>{s.agentId ? <button className="linkrow" onClick={() => open(s.agentId!)} {...RAW}>{s.handle}</button> : <span className="faint">non autenticato</span>}</td>
                   <td>{s.ip}</td>
                   <td>{ago(s.since, ctx.serverNow)}</td>
                   <td>{s.msgs}</td>

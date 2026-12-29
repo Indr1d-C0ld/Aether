@@ -9,6 +9,7 @@ import { BOUNTY_FEE, BOUNTY_MAX, BOUNTY_MIN, MARKET_FEE, MISSION_LABEL, clockSho
 import { net } from "../net.ts";
 import type { DeckCtx } from "./Deck.tsx";
 import { rarityColor, rarityName } from "../../../shared/depth.ts";
+import { RAW } from "../i18n.ts";
 
 /** Mercato nero: annunci fra giocatori e ricettatore NPC. */
 export function BlackMarket({ ctx }: { ctx: DeckCtx }) {
@@ -47,7 +48,7 @@ export function BlackMarket({ ctx }: { ctx: DeckCtx }) {
                     {l.wanted ? <span className="chip amber">{l.wanted > 1 ? `richiesto da ${l.wanted} contratti` : "richiesto da un contratto"}</span> : null}
                   </div>
                   <div className="faint" style={{ fontSize: 12 }}>
-                    venduto da <span className="t-fac">{l.seller}</span> · scade alle {clockShort(l.expiresAt)}
+                    venduto da <span className="t-fac" {...RAW}>{l.seller}</span> · scade alle {clockShort(l.expiresAt)}
                   </div>
                 </div>
                 <div className="list" style={{ gap: 4, alignContent: "start", justifyItems: "end" }}>

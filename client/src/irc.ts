@@ -2,6 +2,7 @@
 // Vive fuori dallo stato di gioco: arriva a eventi e non deve ridisegnare il resto del deck.
 import type { IrcChan, IrcEvent, IrcLine } from "../../shared/types.ts";
 import { blip } from "./audio.ts";
+import { knowNames } from "./i18n.ts";
 
 export type Win = { id: string; lines: IrcLine[]; unread: number; hl: boolean; chan: IrcChan | null };
 export type IrcSnap = { v: number; wins: Win[]; active: string; nick: string; host: string; server: string; ready: boolean; unread: number; hl: boolean };
@@ -57,14 +58,14 @@ class IrcStore {
       const st = this.win("*");
       const at = Date.now();
       ev.motd.forEach((text, i) => st.lines.push({ id: -1000 + i, at, chan: "*", nick: ev.server, kind: "sys", text }));
-      for (const c of ev.chans) this.win(c.name).chan = c;
+      for (const c of ev.chans) (this.win(c.name).chan = c), knowNames(c.users.filter((u) => !u.bot).map((u) => u.nick));
       for (const l of ev.backlog) this.win(l.chan).lines.push(l);
       // al primo ingresso si apre sul primo canale; ai ricollegamenti si resta dov'eri
       const first = ev.chans.find((c) => c.name === "#reticolo")?.name ?? ev.chans[0]?.name ?? "*";
       const keep = this.snap.ready && this.wins.has(this.snap.active) ? this.snap.active : first;
       return this.emit({ nick: ev.nick, host: ev.host, server: ev.server, ready: true, active: keep });
     }
-    if (ev.e === "chan") this.win(ev.chan.name).chan = ev.chan;
+    if (ev.e === "chan") (this.win(ev.chan.name).chan = ev.chan), knowNames(ev.chan.users.filter((u) => !u.bot).map((u) => u.nick));
     if (ev.e === "gone") {
       this.wins.delete(ev.chan.toLowerCase());
       return this.emit({ active: this.snap.active === ev.chan.toLowerCase() ? "*" : this.snap.active });

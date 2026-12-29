@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { latticeClock } from "../../../shared/rules.ts";
 import { net } from "../net.ts";
 import type { DeckCtx } from "./Deck.tsx";
+import { isName, RAW } from "../i18n.ts";
 
 /** La lettera da aprire arrivando da un'altra scheda (il riassunto al rientro). */
 let wanted: string | null = null;
@@ -34,7 +35,7 @@ export function Mail({ ctx }: { ctx: DeckCtx }) {
               }}
             >
               <div className="spread">
-                <span className="t-fac" style={{ fontSize: 12 }}>{x.from}</span>
+                <span className="t-fac" style={{ fontSize: 12 }} {...(isName(x.from) ? RAW : {})}>{x.from}</span>
                 <span className="faint" style={{ fontSize: 12 }}>{latticeClock(x.at).slice(11, 16)}</span>
               </div>
               <div>{x.subject}</div>
@@ -45,7 +46,7 @@ export function Mail({ ctx }: { ctx: DeckCtx }) {
         {m ? (
           <article className="panel">
             <div className="panel-head">
-              <span className="label">{m.from}</span>
+              <span className="label" {...(isName(m.from) ? RAW : {})}>{m.from}</span>
               <span className="faint">{latticeClock(m.at)}</span>
             </div>
             <div className="panel-body">

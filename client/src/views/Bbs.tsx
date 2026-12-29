@@ -8,6 +8,8 @@ import { sfx } from "../audio.ts";
 import type { DeckCtx } from "./Deck.tsx";
 import type { WarezRow } from "../../../shared/malware.ts";
 import { SysopPanel } from "./Sysop.tsx";
+import { Handle } from "../components/Handle.tsx";
+import { RAW } from "../i18n.ts";
 
 type WhoRow = { handle: string; city: string; clock: string; status: "sveglio" | "dorme" | "custodia"; about: string; last: string; lastAt: number };
 type WarezData = { rows: WarezRow[]; kb: number; builds?: { id: string; name: string; up: boolean }[] };
@@ -257,13 +259,13 @@ export function BbsView({ ctx }: { ctx: DeckCtx }) {
               <div className="bbs-h">Ultimi chiamanti</div>
               {home.callers.slice(0, 6).map((c) => (
                 <div key={c.handle + c.at} className="bbs-line">
-                  {c.handle} <span>{c.from} · {when(c.at)}</span>
+                  <Handle>{c.handle}</Handle> <span>{c.from} · {when(c.at)}</span>
                 </div>
               ))}
               <div className="bbs-h">Il muro</div>
               {home.oneliners.slice(0, 6).map((o) => (
                 <div key={o.handle} className="bbs-line">
-                  <i data-i18n-skip>«{o.text}»</i> <span>{o.handle}</span>
+                  <i data-i18n-skip>«{o.text}»</i> <span {...RAW}>{o.handle}</span>
                 </div>
               ))}
               <form
@@ -470,14 +472,14 @@ export function BbsView({ ctx }: { ctx: DeckCtx }) {
           <div className="bbs-h">Utenti</div>
           {screen.rows.map((u) => (
             <div key={u.handle} className="bbs-line">
-              <b>{u.handle}</b> · {u.level}
+              <b {...RAW}>{u.handle}</b> · {u.level}
               <span>{u.days} giorni · {u.posts} msg · {u.uploads} file · {when(u.last)}</span>
             </div>
           ))}
           <div className="bbs-h">La gente del Reticolo · {screen.who.filter((w) => w.status === "sveglio").length} svegli adesso</div>
           {screen.who.map((w) => (
             <div key={w.handle} className="bbs-line" title={w.about}>
-              <b className={w.status === "sveglio" ? "bbs-green" : w.status === "custodia" ? "bbs-red" : ""}>{w.handle}</b> · {w.city}, {w.clock} · {w.status === "custodia" ? "in custodia" : w.status}
+              <b className={w.status === "sveglio" ? "bbs-green" : w.status === "custodia" ? "bbs-red" : ""} {...RAW}>{w.handle}</b> · {w.city}, {w.clock} · {w.status === "custodia" ? "in custodia" : w.status}
               <span>{w.last ? `${w.last} · ${when(w.lastAt)}` : w.about}</span>
             </div>
           ))}
@@ -591,7 +593,7 @@ function Trade({ s, set, cmd, home, Key }: { s: TradeState; set: (s: TradeState)
           <div className="bbs-h">Oggi</div>
           {s.today.map((r, i) => (
             <div key={i} className="bbs-line">
-              {i + 1}. {r.handle} <span>{r.score}</span>
+              {i + 1}. <Handle>{r.handle}</Handle> <span>{r.score}</span>
             </div>
           ))}
         </div>
@@ -599,7 +601,7 @@ function Trade({ s, set, cmd, home, Key }: { s: TradeState; set: (s: TradeState)
           <div className="bbs-h">Di sempre</div>
           {s.best.map((r, i) => (
             <div key={i} className="bbs-line">
-              {i + 1}. {r.handle} <span>{r.score}</span>
+              {i + 1}. <Handle>{r.handle}</Handle> <span>{r.score}</span>
             </div>
           ))}
         </div>

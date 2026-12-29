@@ -389,6 +389,7 @@ export type GameState = {
 
 export type CrewView = {
   tag: string;
+  chan: string; // il canale della crew su ReticoloNet
   name: string;
   faction: Faction;
   motto: string;

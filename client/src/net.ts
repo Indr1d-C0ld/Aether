@@ -1,7 +1,7 @@
 // Collegamento WebSocket al server autoritativo, con riconnessione e azioni a promessa.
 import type { ClientMsg, Faction, GameState, ServerMsg } from "../../shared/types.ts";
 import { ircStore } from "./irc.ts";
-import { lang } from "./i18n.ts";
+import { knowNames, lang } from "./i18n.ts";
 
 export type Toast = { id: number; text: string; tone: "ok" | "warn" | "bad" | "info"; badge?: string };
 export type NetStatus = "connecting" | "online" | "offline";
@@ -89,6 +89,7 @@ class Net {
           break;
         case "state":
           // l'elenco dei nodi arriva a intervalli: quando manca si tiene l'ultimo ricevuto
+          knowNames(msg.s.board.map((r) => r.handle));
           this.set({ status: "online", state: { ...msg.s, nodes: msg.s.nodes ?? this.snap.state?.nodes ?? [] }, receivedAt: performance.now() });
           break;
         case "delta": {
@@ -96,6 +97,7 @@ class Net {
           const old = this.snap.state;
           if (!old) break;
           const s = { ...old, ...msg.s } as GameState;
+          if (msg.s.board) knowNames(msg.s.board.map((r) => r.handle));
           for (const k of msg.gone ?? []) delete (s as unknown as Record<string, unknown>)[k];
           if (msg.nodes || msg.lost) {
             const fresh = new Map((msg.nodes ?? []).map((n) => [n.id, n]));

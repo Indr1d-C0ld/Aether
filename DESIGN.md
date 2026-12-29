@@ -326,7 +326,7 @@ Solo scena: non decide nulla, legge lo stato che arriva dal server e non blocca 
 
 **Crescita.** 20 ranghi (fino a 640.000 XP), livello 1-99 (`levelOf`), sette **specializzazioni** (`shared/progress.ts`) che salgono con i contatori personali e danno fino al 10% nel loro campo.
 
-**Fra giocatori** (`server/social.ts`). Crew (stessa cellula, max 12, cassa, classifica), duelli (stessa posta, bersaglio a sorte alla portata del più debole, 10 minuti, 5% al banco), scambio di oggetti con prezzo o in regalo, crediti (5% di commissione, 20.000 CR al giorno, da 200 XP).
+**Fra giocatori** (`server/social.ts`). Crew (stessa cellula, max 12, cassa, classifica, canale riservato), duelli (stessa posta, bersaglio a sorte alla portata del più debole, 10 minuti, 5% al banco), scambio di oggetti con prezzo o in regalo, crediti (5% di commissione, da 200 XP). Pagamenti e prezzi degli scambi arrivano insieme a 20.000 CR al giorno.
 
 **ReticoloNet** (`server/irc.ts`, testi in `server/irc-text.ts`). Canali pubblici, di cellula (`#rossi`, `#blu`), di crew, e due segreti; query; operatori; MOTD; CTCP; netsplit; bot (X, Oracolo con `!voce`, Lumen che rilancia il feed, XDCC-Kestrel con un pacchetto al giorno, e gli handle NPC che chiacchierano solo se c'è qualcuno). I comandi di gioco (`/paga`, `/dcc`, `/sfida`, `/crew`) chiamano gli stessi gesti di `social.ts`: la chat non ha poteri suoi. L'amministratore è IRC operator (`/wallops`, `/kill`, `/silence`) e può mettere la rete in sola lettura dalle regolazioni. Gli arretrati si salvano col mondo.
 
@@ -409,6 +409,29 @@ Si conta il tempo di processore e non quello di orologio, così un computer occu
 | Memoria con 21 connessioni che non leggono | 485 MB dopo 30 s, e saliva | 290 MB al massimo in 75 s |
 
 Prove: `scripts/smoke-integrity.ts` (guasti, salvataggi, conti) e `scripts/smoke-limits.ts` (un server come quello pubblico: raffiche, chi non legge, troppe finestre, la corrente che va via dopo un'iscrizione).
+
+## Premi che si prendono una volta (0.62.4)
+
+**La regola.** Se quello che si paga si può buttare, richiudere, ricopiare o rifare, il ricordo del premio non può stare nella cosa: sta nell'agente. `game.once(agent, chiave, durata)` è vero la prima volta e falso finché se ne ricorda (al massimo 400 premi per handle, i più lunghi); `game.given` guarda senza segnare. Chi scrive un modulo nuovo parte da qui.
+
+| Che cosa | Come si ricorda |
+|---|---|
+| Segreti nei file (`leaks.ts`) | nodo e file, per 7 giorni: il contenuto si decide alla prima copia |
+| Nastri delle tempeste (`sky.ts`) | il nastro, per 3 ore: si rivede per allenarsi, senza paga |
+| Immagini a scansione lenta (`slow.ts`) | `gone`: due giorni di letture, attese e domande; tornano com'erano |
+| Fascicoli del traffico (`traffic.ts`) | `shut`: due giorni; timbrato non si riapre, a metà si riprende da dov'era |
+| Stime del Registro (`ledger.ts`) | il giorno va solo avanti, anche se l'orologio torna indietro |
+| Riscatti (`malware.ts`) | il nodo, per 3 giorni: ha le copie di tutto. Lo sa anche chi vuole infettarlo, che riceve un avviso prima |
+
+**Contratti che chiedono il lavoro.** «Riavvio» si consegna se l'ultimo riavvio è di chi ha il contratto (`bootBy`), e scade se il sistema torna su da solo. «Sigillo» chiede una bonifica fatta dopo aver accettato (`purgeBy`): basta averla fatta, anche se non c'era niente da togliere.
+
+**Crediti fra giocatori.** Pagamenti e scambi hanno un tetto solo, `GIFT_DAILY` (20.000 CR al giorno). Restano fuori, per scelta: cassa della crew, mercato nero, duelli e taglie, che hanno già commissioni, depositi o limiti loro. Un bonifico sotto `HEIST_NOTICED` (500 CR) mandato da un altro non segnala il conto di chi lo riceve.
+
+**ReticoloNet.** Il canale di una crew appartiene alla crew: se qualcuno aveva aperto prima un canale con quel nome, si chiude e se ne apre uno nuovo. Le sigle uguali a un canale di tutti sono riservate; le crew nate prima del divieto usano `#sigla-crew`. Un canale aperto da un giocatore vive finché non ne escono tutti, non si salva, e resta di chi l'ha aperto anche quando ricarica la pagina. Limiti: chi è già in 12 canali non ne apre di nuovi, se ne seguono al massimo 24, 400 canali in tutto, 100 nick ignorati, 500 caratteri a messaggio.
+
+**Nomi.** In inglese un nome non si traduce, nemmeno se è una parola italiana. Da solo si scrive con `<Handle>` o con `{...RAW}`; dentro le frasi del server lo riconosce `knowNames`, che si riempie con la classifica e la chat e vale solo per le parti variabili: un giocatore che si chiama «Banca» non tocca il resto dell'interfaccia.
+
+Prova: `scripts/smoke-once.ts`, un controllo per ogni punto, con un orologio suo.
 
 ## Penombra (0.62.0)
 
@@ -1005,7 +1028,7 @@ Il traduttore (`client/src/i18n.ts`) osserva il DOM con un `MutationObserver` e 
 - Le parti variabili si traducono a loro volta (una parola del gioco dentro una frase: «in allerta», «Banca»).
 - Le desinenze attaccate a parte («contratt{i|o}») non si possono tradurre: nel codice le frasi si scrivono intere in
   ogni ramo (`n === 1 ? "1 sistema" : \`${n} sistemi\``).
-- `data-i18n-skip` esclude ciò che scrivono i giocatori (IRC, messaggi e titoli dei BBS); i campi di testo non si
+- `data-i18n-skip` esclude ciò che scrivono i giocatori (IRC, messaggi e titoli dei BBS); i loro nomi restano com'erano (0.62.4); i campi di testo non si
   toccano, i loro placeholder sì. Le finestre di conferma e il canvas della mappa passano da `t()`.
 - Numeri, date e orari seguono la lingua (`NUM_LOCALE` in `shared/rules.ts`: `it-IT` sul server, `en-GB` nel client in
   inglese).
@@ -1319,7 +1342,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 29 dicembre 2026 (0.62.3).
+Aggiornato al 29 dicembre 2026 (0.62.4).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

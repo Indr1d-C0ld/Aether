@@ -229,8 +229,13 @@ export function installSky(game: Game, w: { crowd: ReturnType<typeof installCrow
     m.storms = { h, l: [...l, { id: `${h}:nastro`, city: old.city, name: null, w: "temporale", wind: 40 + (hash(`n${h}`) % 40), charge: 70, cost: 0, km: 0, tape: true }] }, dirty.add(a.id);
     return m.storms.l;
   }
+  const tapeKey = (s: StormRow) => `cielo:${s.id}`;
+  /** Un nastro già visto: si rivede per allenarsi, ma non paga e non conta. */
+  const rerun = (a: AgentDoc, s: StormRow | null) => Boolean(s?.tape && game.given(a, tapeKey(s)));
   function endChase(a: AgentDoc, m: Me): { says: string; gains: string[]; bad: boolean } {
-    const c = m.chase!, f = m.from!, s = chaseScore(c), cr = Math.round((s.pts * (f.tape ? 1.2 : 2.6 + f.charge / 100)) / 5) * 5, gains = [`${s.pts} punti`];
+    const c = m.chase!, f = m.from!, s = chaseScore(c), k = c.over === "fermo" ? "fermo" : s.pts >= 65 ? "alto" : s.pts >= 30 ? "medio" : "basso";
+    if (f.tape && !game.once(a, tapeKey(f), 3 * H)) return { says: pick(CH_END[k]), gains: [`${s.pts} punti`, "nastro già visto: solo allenamento"], bad: k === "fermo" };
+    const cr = Math.round((s.pts * (f.tape ? 1.2 : 2.6 + f.charge / 100)) / 5) * 5, gains = [`${s.pts} punti`];
     if (cr) gains.push(cash(a, cr));
     gains.push(xp(a, 8 + Math.round(s.pts / 4)));
     stat(a, "chase"), count(m, "chase"), stat(a, "probe", c.put.filter((p) => p.hit).length), stat(a, "shot", c.shots.filter((x) => x.pts >= 13).length);
@@ -241,7 +246,6 @@ export function installSky(game: Game, w: { crowd: ReturnType<typeof installCrow
     if (f.name) stat(a, `named:${f.name}`);
     if (!f.tape && s.sonde) m.fresh = Math.max(m.fresh, now() + 6 * H), gains.push("previsioni più precise per sei ore");
     peak(a, "chasetop", s.pts), (m.best = Math.max(m.best, s.pts));
-    const k = c.over === "fermo" ? "fermo" : s.pts >= 65 ? "alto" : s.pts >= 30 ? "medio" : "basso";
     return { says: pick(CH_END[k]), gains, bad: k === "fermo" };
   }
 
@@ -330,7 +334,7 @@ export function installSky(game: Game, w: { crowd: ReturnType<typeof installCrow
       look: m.look?.key === `${t.city}:${Math.floor(n / H)}` ? lookView(m.look) : null, looks: LOOKS - m.day.looks.length, clouds: m.clouds, sights: m.sights,
       offers: m.offers.map(({ client: _c, ...o }) => o), jobs: [...m.jobs].reverse().map(({ client: _c, said: _s, ...j }) => j), rep: m.rep,
       days: [...dayTowns(a).filter((c) => !m.days.some((b) => b.city === c.city && b.at === noonOf(c))).map((c): DayRow => ({ city: c.city, at: noonOf(c), local: localText(c, noonOf(c)), mine: null, desk: deskGuess(c, noonOf(c)), done: null })), ...[...m.days].reverse().map((b): DayRow => ({ city: b.city, at: b.at, local: localText(townByName.get(b.city)!, b.at), mine: b.mine, desk: b.desk, done: b.done }))], streak: m.streak,
-      storms: stormsFor(a, m), chase: m.chase, chaseFrom: m.from, chasesLeft: CHASES - m.day.chases, best: m.best,
+      storms: stormsFor(a, m).map((s) => (rerun(a, s) ? { ...s, seen: true } : s)), chase: m.chase, chaseFrom: m.from, chasesLeft: CHASES - m.day.chases, best: m.best,
       alerts: [...world.alerts].sort((p2, q) => q.level - p2.level || q.from - p2.from).map((al) => alertRow(a, m, al)), past: m.past, hands: HANDS - m.day.hands,
       forecast: Array.from({ length: 13 }, (_, i) => { const q = i ? guessAir(t, (Math.floor(n / H) + i * 6) * H, sk, a.id) : x; return { h: i * 6, w: q.w, t: Math.round(q.t), rain: q.rain, wind: q.wind }; }),
       saying: { d: m.saying.d, id: sy.id, text: sy.text, asks: sy.asks, said: m.saying.said, was: pr ? bandOf(pr.pc) : null, pc: pr?.pc ?? null, n: pr?.n ?? null }, records: world.records, log: m.log, book: m.book,
@@ -456,7 +460,7 @@ export function installSky(game: Game, w: { crowd: ReturnType<typeof installCrow
         if (!s.tape && w.travel.cityNow(a) === null) return no("non da qui: sei in viaggio");
         if (a.credits < s.cost) return no(`per la benzina servono ${fmtCr(s.cost)}`);
         a.credits -= s.cost, (m.chase = newChase(1 + Math.floor(Math.random() * 1e9))), (m.from = s);
-        if (!s.tape) m.day.chases += 1; else stat(a, "tape");
+        if (!s.tape) m.day.chases += 1; else if (!rerun(a, s)) stat(a, "tape");
         return say("", s.cost ? [`−${fmtCr(s.cost)} di benzina`] : []);
       }
       case "step": {
@@ -466,7 +470,7 @@ export function installSky(game: Game, w: { crowd: ReturnType<typeof installCrow
         const n = chaseStep(m.chase, k === "vai" ? { k, x: Number(p.x), y: Number(p.y) } : ({ k } as ChAct));
         if (!n) return no("questa mossa non si può fare");
         m.chase = n;
-        if (coreDist(n) < 2.2 && !n.over) stat(a, "close");
+        if (coreDist(n) < 2.2 && !n.over && !rerun(a, m.from)) stat(a, "close");
         if (!n.over) return say(n.last === "foto" ? `Foto: ${n.shots.at(-1)!.pts} punti su 20.` : n.hail ? "Grandine: qualcosa ha perso la vernice." : "");
         const e = endChase(a, m);
         return say(e.says, e.gains, e.bad);

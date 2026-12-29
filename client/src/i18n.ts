@@ -97,7 +97,7 @@ function byPattern(s: string): { p: Pat; out: string; words: boolean } | null {
       const v = m[Number(i) + 1] ?? "";
       const core = v.trim();
       if (!core) return v;
-      return /[A-Za-zÀ-ÿ]/.test(core) ? v.replace(core, translate(core) ?? enNum(core)) : enNum(v);
+      return /[A-Za-zÀ-ÿ]/.test(core) ? v.replace(core, () => part(core) ?? enNum(core)) : enNum(v);
     });
     // un modello «di servizio» («{0} · {1}») che non ha tradotto niente, o solo i numeri, non conta: si prova il prossimo
     if (out === s) continue;
@@ -142,7 +142,7 @@ function list(s: string): string | null {
   if (!s.includes("; ") || SENTENCE.test(s) || exact.has(s)) return null;
   const out: string[] = [];
   for (const x of s.split("; ")) {
-    const tr = lookup(x.trim());
+    const tr = isName(x.trim()) ? x.trim() : lookup(x.trim());
     if (tr === null) return null;
     out.push(tr);
   }
@@ -158,7 +158,7 @@ function row(s: string): string | null {
     let hit: string | undefined;
     for (; j >= i; j -= 2) {
       const run = parts.slice(i, j + 1).join("");
-      hit = exact.get(run) ?? (run.endsWith(":") && exact.has(run.slice(0, -1)) ? `${exact.get(run.slice(0, -1))}:` : undefined);
+      hit = (isName(run) ? run : exact.get(run)) ?? (run.endsWith(":") && exact.has(run.slice(0, -1)) ? `${exact.get(run.slice(0, -1))}:` : undefined);
       if (hit !== undefined) break;
     }
     if (hit === undefined) return null;
@@ -169,6 +169,20 @@ function row(s: string): string | null {
 }
 
 const memo = new Map<string, string | null>();
+
+// I nomi dei giocatori non si traducono, nemmeno quando sono una parola italiana: «Pirata» non diventa «Pirate», che
+// potrebbe essere un'altra persona. Dove il nome sta da solo lo si segna con RAW (o con <Handle>); dentro le frasi del
+// server («Pirata ti ha mandato 100 CR») lo si riconosce da questo elenco, che si riempie con la classifica e la chat.
+export const RAW = { translate: "no", "data-i18n": "off" } as const;
+const names = new Set<string>();
+export function knowNames(list: Iterable<string>) {
+  const n = names.size;
+  for (const x of list) names.add(x);
+  if (names.size !== n) memo.clear();
+}
+export const isName = (s: string) => names.has(s);
+/** Un pezzo di una frase più grande: se è il nome di qualcuno resta com'è. */
+const part = (s: string) => (names.has(s) ? s : translate(s));
 /** Tutta fra virgolette, dalla prima all'ultima lettera: «…», anche con altre virgolette dentro. */
 const quoted = (s: string) => {
   if (s[0] !== "«" || !s.endsWith("»")) return false;
@@ -204,7 +218,7 @@ function translate(s: string): string | null {
   // una riga d'elenco: «3. Prima di staccare…», «- …», «· …»
   const item = out === null ? /^(\d+[.)]|[-•·*])(\s+)(.+)$/s.exec(s) : null;
   if (item) {
-    const rest = translate(item[3]!);
+    const rest = part(item[3]!);
     if (rest !== null) out = item[1]! + item[2]! + rest;
   }
   if (out === null && s.length > 24) {
@@ -222,7 +236,7 @@ function translate(s: string): string | null {
         .map((x) => {
           const core = x.trim();
           if (!core) return x;
-          const tr = translate(core);
+          const tr = part(core);
           if (tr === null) {
             if (ITALIAN.test(core) && missing.size < 5000) missing.add(core);
             return x;
@@ -323,7 +337,8 @@ function textsOf(el: Element) {
       return;
     }
   }
-  texts.forEach((n, i) => setText(n, t(src[i]!)));
+  // fra più pezzi, uno che è il nome di qualcuno resta com'è
+  texts.forEach((n, i) => setText(n, texts.length > 1 && isName(src[i]!.trim()) ? src[i]! : t(src[i]!)));
 }
 function element(el: Element) {
   let done = attrWritten.get(el);

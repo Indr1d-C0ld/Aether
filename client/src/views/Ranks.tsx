@@ -3,6 +3,7 @@ import type { BoardRow } from "../../../shared/types.ts";
 import { fmtCr } from "../../../shared/rules.ts";
 import type { DeckCtx } from "./Deck.tsx";
 import { Art, art } from "../art.tsx";
+import { RAW } from "../i18n.ts";
 
 const TABS: { id: string; label: string; key: keyof BoardRow; hint: string; filter?: "red" | "blue" }[] = [
   { id: "xp", label: "Reputazione", key: "xp", hint: "Esperienza accumulata con i contratti." },
@@ -49,7 +50,7 @@ export function Ranks({ ctx }: { ctx: DeckCtx }) {
                   <td className="px" style={{ fontSize: 20 }}>{i + 1}</td>
                   <td>
                     {r.npc ? <Art src={art.npc(r.handle)} size={24} className="npc-face" /> : null}
-                    <span className={r.faction === "red" ? "t-mag" : "t-cyan"}>{r.handle}</span> {r.crew ? <span className="faint">[{r.crew}]</span> : null}{" "}
+                    <span className={r.faction === "red" ? "t-mag" : "t-cyan"} {...RAW}>{r.handle}</span> {r.crew ? <span className="faint">[{r.crew}]</span> : null}{" "}
                     {r.npc ? <span className="faint" style={{ fontSize: 12 }}>npc</span> : r.online ? <span className="t-green" style={{ fontSize: 12 }}>● online</span> : null}
                     <div className="faint" style={{ fontSize: 12 }}>
                       {r.fameTitle}

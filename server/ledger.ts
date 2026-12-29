@@ -382,7 +382,8 @@ export function installLedger(game: Game, w: { crowd: ReturnType<typeof installC
   // ---------------------------------------------------------------- a occhio
   function guesses(a: AgentDoc, m: Me): Guess[] {
     const d = dayAt(m, now());
-    if (m.guess.d === d && m.guess.l.length) return m.guess.l;
+    // un orologio spostato indietro non riapre un giorno già stimato
+    if (d <= m.guess.d && m.guess.l.length) return m.guess.l;
     const r = dice(hash(`occhio:${a.id}:${d}`)), l7 = slice(m, d - 7, d - 1), nodes = [...game.nodes.values()], all = sharers();
     const own: [string, number, Metric["unit"]][] = [
       ...(Object.keys(ASK_WEEK) as MetricId[]).map((k) => [ASK_WEEK[k]!, Math.round(total(l7, k)), metricOf(k).unit] as [string, number, Metric["unit"]]),

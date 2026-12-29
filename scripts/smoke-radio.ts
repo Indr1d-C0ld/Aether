@@ -120,10 +120,10 @@ await a.dev({ gear: { rx: 2, bat: 2, ant: "discone", ants: ["stilo", "discone"] 
 {
   let r = await a.rf("rec", { band: "vhf", demod: "fm", track: [0.5], start: Date.now() });
   check("una registrazione a metà non vale", !r.ok);
-  // i segnali del mondo cambiano a ogni avvio: a volte uno sta proprio sul bordo, e allora si prova un po' più in là
+  // i segnali del mondo cambiano a ogni avvio: a volte uno sta proprio lì, e si prende: allora si prova un po' più in là
   for (const f of [0.001, 0.999, 0.08, 0.92, 0.31, 0.69]) {
     r = await a.rf("rec", { band: "vhf", demod: "fm", filter: 1, gain: 0.5, track: Array(REC_N).fill(f), start: Date.now() - 5000 });
-    if (!r.ok || !r.bad || r.says.includes("niente")) break;
+    if (!r.ok || (r.bad && r.says.includes("niente"))) break;
   }
   check("dove non c'è niente si sente niente", r.ok && r.bad && r.says.includes("niente"));
   const s = v.signals.find((x) => x.band === "vhf" && x.motion !== "raffiche") ?? v.signals.find((x) => x.motion === "fisso" || x.motion === "pendolo")!;

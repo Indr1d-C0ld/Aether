@@ -10,6 +10,7 @@ import { TravelPanel } from "./Travel.tsx";
 import { net } from "../net.ts";
 import { blockWanted, peopleWanted, CityPanel, FriendsPanel, GathersPanel, NowPanel, StoriesPanel, streetWanted, travelWanted, useCrowd, wantStreet } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
+import { RAW } from "../i18n.ts";
 
 type SoulRow = { handle: string; city: string; clock: string; status: "sveglio" | "dorme" | "custodia"; about: string; last: string; ambition: string; progress: number; favor: number; gang: string | null; can: { act: string; label: string; why: string | null }[] };
 type GangRow = { id: string; name: string; side: "red" | "blue"; motto: string; members: string[]; score: number; mine: boolean };
@@ -171,7 +172,7 @@ function BookPanel({ ctx }: { ctx: DeckCtx }) {
           {(souls?.rows ?? []).map((p) => (
             <div key={p.handle} className="lab-build">
               <div style={{ flex: "1 1 260px" }}>
-                <b className={p.status === "sveglio" ? "t-green" : p.status === "custodia" ? "t-red" : ""}>{p.handle}</b>{" "}
+                <b className={p.status === "sveglio" ? "t-green" : p.status === "custodia" ? "t-red" : ""} {...RAW}>{p.handle}</b>{" "}
                 <span className="faint">{p.city}, {p.clock} · {p.status === "custodia" ? "in custodia" : p.status}{p.gang ? ` · ${p.gang}` : ""}</span>
                 <div className="dim" style={{ fontSize: 12 }}>{p.about}. Vuole {p.ambition} ({p.progress}%).</div>
                 {p.last ? <div className="faint" style={{ fontSize: 12 }}>Ultima notizia: {p.last}.</div> : null}
