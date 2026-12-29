@@ -676,7 +676,8 @@ npm run dev        # game server (port 7077, --watch) + Vite (port 5173)
 ```
 
 Open `http://localhost:5173`. For multiplayer, open a second private window and register a handle on the other side.
-Production: `npm run build && npm start` (one Node process on port 7077). Tests: `scripts/test-all.sh` (85 smoke tests,
+Production: `npm run build && npm start` (one Node process on port 7077). On a Debian server with Apache, `sudo bash deploy/balthasar/installa.sh` installs and updates it: it copies the world to `/var/backups/aether` first, and goes back to the previous code and world by itself if the new version doesn't answer.
+Tests: `scripts/test-all.sh` (85 smoke tests,
 each on a fresh world) and `node scripts/collaudo.ts` (simulated weeks of play with every system running); `node scripts/load.ts 25,50,100` measures the server under many simulated players. The full documentation, rules and design notes are in Italian: [README.md](README.md),
 [DESIGN.md](DESIGN.md).
 

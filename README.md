@@ -1444,6 +1444,10 @@ Node 26 verificato in `/opt/aether/node`, servizio systemd in sandbox, conf Apac
 sudo bash deploy/balthasar/installa.sh
 ```
 
+L'installatore prepara tutto a gioco acceso; poi lo ferma per pochi secondi, copia il mondo in `/var/backups/aether`
+(copia verificata, restano le ultime 5) e accende la versione nuova. Se la copia non riesce non cambia niente; se la versione
+nuova non risponde tornano da soli il codice e il mondo di prima.
+
 ## Struttura
 
 Le regole e le scelte di progetto, sistema per sistema, sono in [DESIGN.md](DESIGN.md).
