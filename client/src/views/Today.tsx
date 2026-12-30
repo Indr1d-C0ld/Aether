@@ -10,26 +10,11 @@ import { drawHome, HOME_H, HOME_SPOTS, HOME_W, type HomeView } from "../home-art
 import { net } from "../net.ts";
 import { ALWAYS, TAB_NAMES, usePins } from "../tabs.ts";
 import { drawDayIcon, TI } from "../today-icons.ts";
-import { openAgency } from "./Agency.tsx";
-import { openOnAir } from "./OnAir.tsx";
-import { openCalls } from "./Calls.tsx";
-import { openAlias } from "./Alias.tsx";
-import { openSky } from "./Sky.tsx";
-import { openOrbit } from "./Orbit.tsx";
-import { openRobot } from "./Robot.tsx";
-import { openNumbers } from "./Numbers.tsx";
-import { openSlow } from "./Slow.tsx";
-import { openSala } from "./Sala.tsx";
-import { openTraffic } from "./Traffic.tsx";
-import { openRecord } from "./Record.tsx";
-import { openCourt } from "./Court.tsx";
-import { openVan } from "./Van.tsx";
-import { openBench } from "./Bench.tsx";
-import { Left, Live } from "./BenchBits.tsx";
-import { FaceImg, goBlock, openPeople, openPerson, openPhoto, openRadio, openSite, openStreet, openTravel } from "./Crowd.tsx";
 import type { DeckCtx, ViewId } from "./Deck.tsx";
-import { hhmm, Snap } from "./PhoneBits.tsx";
-import { fmtN, Tiny } from "./Travel.tsx";
+import { Snap } from "./PhoneBits.tsx";
+import { goBlock, openAt, openPeople, openPerson, openPhoto, openRadio, openSite, openStreet, openTravel } from "../doors.ts";
+import { FaceImg, fmtN, hhmm, Left, Live, Tiny } from "./Bits.tsx";
+import { glide } from "../hooks.ts";
 
 type Tab = "oggi" | "diario" | "abitudini";
 const TABS: Record<Tab, string> = { oggi: "Oggi", diario: "Diario", abitudini: "Abitudini" };
@@ -50,21 +35,7 @@ function visit(ctx: DeckCtx, go: Card["go"], home: string) {
   if (view === "radio") return tab ? openRadio(ctx, tab) : ctx.go("radio");
   if (view === "site") return tab ? openSite(ctx, tab) : ctx.go("site");
   if (view === "photo") return tab ? openPhoto(ctx, tab) : ctx.go("photo");
-  if (view === "agency") return openAgency(ctx, tab ?? "");
-  if (view === "onair") return openOnAir(ctx, tab ?? "");
-  if (view === "calls") return openCalls(ctx, tab ?? "");
-  if (view === "van") return openVan(ctx, tab ?? "");
-  if (view === "court") return openCourt(ctx, tab ?? "");
-  if (view === "alias") return openAlias(ctx, tab ?? "");
-  if (view === "robot") return openRobot(ctx, tab ?? "");
-  if (view === "numbers") return openNumbers(ctx, tab ?? "");
-  if (view === "slow") return openSlow(ctx, tab ?? "");
-  if (view === "traffic") return openTraffic(ctx, tab ?? "");
-  if (view === "sala") return openSala(ctx, tab ?? "");
-  if (view === "orbit") return openOrbit(ctx, tab ?? "");
-  if (view === "sky") return openSky(ctx, tab ?? "");
-  if (view === "record") return openRecord(ctx, tab ?? "");
-  if (view === "bench") return openBench(ctx, tab ?? "");
+  if (tab) return openAt(ctx, view as ViewId, tab);
   ctx.go(view as ViewId);
 }
 
@@ -133,7 +104,7 @@ function Now({ v, ctx, act, err, diary }: { v: TodayView; ctx: DeckCtx; act: Act
     const c = v.cards.find((x) => x.spot === id);
     if (c && mark !== c.id) {
       sfx.click(), setMark(c.id), setFar(null);
-      return cards.current?.querySelector(`[data-card="${c.id}"]`)?.scrollIntoView({ block: "center", behavior: "smooth" });
+      return cards.current?.querySelector(`[data-card="${c.id}"]`)?.scrollIntoView({ block: "center", behavior: glide() });
     }
     const go = c?.go ?? dflt[id];
     if (closed.includes(go.view)) return sfx.click(), setFar(`${TAB_NAMES[go.view as ViewId]}: si apre più avanti, facendo esperienza.`);

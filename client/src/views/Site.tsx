@@ -10,10 +10,9 @@ import { sfx } from "../audio.ts";
 import { net } from "../net.ts";
 import { BLUE_H, BLUE_W, SITE_H, SITE_W, cellAt, drawBlank, drawBlue, drawSite, footX, type Pos } from "../site-art.ts";
 import { SHELF_H, SHELF_W, SIC, drawSIcon, drawShelf } from "../site-icons.ts";
-import { FaceImg, WhoCard, openPerson, openTravel, siteWanted } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { Stage } from "./Radio.tsx";
-import { Gains, Says, Tiny, Until, fmtN, useWide, type Say } from "./Travel.tsx";
+import { openPerson, openTravel, siteWanted } from "../doors.ts";
+import { FaceImg, fmtN, Gains, Says, Stage, Tiny, Until, useWide, WhoCard, type Say } from "./Bits.tsx";
 
 type Reply = { says: string; gains: string[]; bad: boolean; frames?: Frame[]; stop?: string | null; site: SiteView };
 type Act = (cmd: string, more?: Record<string, unknown>) => Promise<Reply | null>;

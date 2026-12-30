@@ -78,6 +78,7 @@ export function installOrbit(game: Game, w: { crowd: ReturnType<typeof installCr
     memo.set(t.city, { at, l });
     return l;
   }
+  for (const a of game.recent()) game.warm.push(() => void passes(here(a)));
   const mayHear = (m: Me, p: Pass) => p.sat !== "rondine" || found(m);
   function whyNot(m: Me, p: Pass): string | null { const s = SATS[p.sat]; return antFor(m.gear, s.band) ? null : s.band === "uhf" ? "serve un'antenna per i 435 MHz" : "serve una parabola"; }
   const row = (m: Me, p: Pass): PassRow => ({ ...p, booked: m.books.some((b) => b.id === p.id), done: m.done[p.id]?.how ?? null, why: whyNot(m, p), seen: Boolean(m.eyed[p.id]) });

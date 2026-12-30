@@ -675,6 +675,12 @@ process.on("uncaughtException", (err) => {
   }
 });
 
+/** I conti lunghi, a bocconi da pochi millesimi: fra l'uno e l'altro il server risponde a chi c'è. */
+function warmUp() {
+  if (game.warmUp(6)) setTimeout(warmUp, 12).unref();
+}
+
 http.listen(PORT, HOST, () => {
+  warmUp();
   console.log(`AETHER · server su http://${HOST}:${PORT} · db ${DB_PATH} · salvataggio ogni ${FLUSH_TICKS / 4} s`);
 });

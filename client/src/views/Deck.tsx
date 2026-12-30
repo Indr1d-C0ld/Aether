@@ -1,8 +1,8 @@
-import { memo, useEffect, useRef, useState } from "react";
+import { memo, Suspense, useEffect, useRef, useState } from "react";
 import type { GameState, OpView } from "../../../shared/types.ts";
 import { fmtCr, latticeClock } from "../../../shared/rules.ts";
 import { net, type Snapshot } from "../net.ts";
-import { useFrame } from "../hooks.ts";
+import { glide, useFrame } from "../hooks.ts";
 import { sfx } from "../audio.ts";
 import { music } from "../music.ts";
 import { tuned, tuneTo } from "../tuner.ts";
@@ -11,52 +11,16 @@ import { Hush } from "./Hush.tsx";
 import { LangToggle } from "./LangToggle.tsx";
 import { CinemaLayer, Rolling } from "../cinema.tsx";
 import { JailScreen } from "./Dossier.tsx";
-import { MapView } from "./MapView.tsx";
-import { Connection } from "./Connection.tsx";
-import { Board } from "./Board.tsx";
-import { Mail } from "./Mail.tsx";
-import { Shop } from "./Shop.tsx";
-import { Gateway } from "./Gateway.tsx";
-import { Ranks } from "./Ranks.tsx";
-import { Feed } from "./Feed.tsx";
-import { Career } from "./Career.tsx";
-import { AdminView } from "./Admin.tsx";
 import { Guide, useTabs } from "./Guide.tsx";
 import { AwayCard } from "./Away.tsx";
 import { HeistLive } from "./Heist.tsx";
 import { pushOff } from "../push.ts";
 import { IrcView, useIrc } from "./Irc.tsx";
-import { BbsView } from "./Bbs.tsx";
-import { LabPanel } from "./Lab.tsx";
-import { WorldPanel } from "./World.tsx";
-import { PeoplePanel } from "./People.tsx";
-import { openTravel, PersonHost } from "./Crowd.tsx";
-import { TripStrip } from "./Travel.tsx";
-import { RadioPanel, RadioStrip } from "./Radio.tsx";
-import { SitePanel, SiteStrip } from "./Site.tsx";
-import { AgencyPanel } from "./Agency.tsx";
-import { OnAirPanel } from "./OnAir.tsx";
-import { CallsPanel } from "./Calls.tsx";
-import { AliasPanel } from "./Alias.tsx";
-import { SkyPanel } from "./Sky.tsx";
-import { OrbitPanel } from "./Orbit.tsx";
-import { RobotPanel } from "./Robot.tsx";
-import { NumbersPanel } from "./Numbers.tsx";
-import { SlowPanel } from "./Slow.tsx";
-import { SalaPanel } from "./Sala.tsx";
-import { TrafficPanel } from "./Traffic.tsx";
-import { RecordPanel } from "./Record.tsx";
-import { CourtPanel } from "./Court.tsx";
-import { VanPanel } from "./Van.tsx";
-import { BenchPanel } from "./Bench.tsx";
-import { PhonePanel } from "./Phone.tsx";
-import { ShopHost } from "./Storefront.tsx";
-import { StocksPanel } from "./Stocks.tsx";
-import { SocialView } from "./Social.tsx";
-import { TodayPanel } from "./Today.tsx";
 import { oops, Safe } from "./Safe.tsx";
 import { ALWAYS, readPins, TAB_NAMES, usePins } from "../tabs.ts";
 import { RAW } from "../i18n.ts";
+import { openTravel } from "../doors.ts";
+import { backTo, later } from "../later.ts";
 
 export type ViewId = "today" | "map" | "conn" | "board" | "mail" | "shop" | "gateway" | "ranks" | "feed" | "career" | "admin" | "irc" | "crew" | "bbs" | "lab" | "world" | "people" | "stocks" | "photo" | "agency" | "bench" | "radio" | "onair" | "calls" | "van" | "court" | "alias" | "record" | "sky" | "orbit" | "robot" | "numbers" | "slow" | "traffic" | "sala" | "site";
 
@@ -82,55 +46,71 @@ export function traceNow(op: OpView, elapsedMs: number) {
 /** Le pagine che seguono il trace fotogramma per fotogramma. Le altre si ridisegnano quando cambia qualcosa, o al loro passo. */
 const LIVE = new Set<ViewId>(["conn", "map"]);
 const PACE_MS: Partial<Record<ViewId, number>> = { career: 60_000, crew: 100 }; // in «crew» ci sono i colpi in squadra
+const MapView = later(() => import("./MapView.tsx").then((m) => m.MapView));
+const Connection = later(() => import("./Connection.tsx").then((m) => m.Connection));
+/** Ogni pagina è un pezzo a sé: si scarica la prima volta che si apre. */
+const PAGES = {
+  today: later(() => import("./Today.tsx").then((m) => m.TodayPanel)),
+  board: later(() => import("./Board.tsx").then((m) => m.Board)),
+  mail: later(() => import("./Mail.tsx").then((m) => m.Mail)),
+  shop: later(() => import("./Shop.tsx").then((m) => m.Shop)),
+  gateway: later(() => import("./Gateway.tsx").then((m) => m.Gateway)),
+  ranks: later(() => import("./Ranks.tsx").then((m) => m.Ranks)),
+  feed: later(() => import("./Feed.tsx").then((m) => m.Feed)),
+  career: later(() => import("./Career.tsx").then((m) => m.Career)),
+  bbs: later(() => import("./Bbs.tsx").then((m) => m.BbsView)),
+  lab: later(() => import("./Lab.tsx").then((m) => m.LabPanel)),
+  world: later(() => import("./World.tsx").then((m) => m.WorldPanel)),
+  people: later(() => import("./People.tsx").then((m) => m.PeoplePanel)),
+  radio: later(() => import("./Radio.tsx").then((m) => m.RadioPanel)),
+  site: later(() => import("./Site.tsx").then((m) => m.SitePanel)),
+  photo: later(() => import("./Phone.tsx").then((m) => m.PhonePanel)),
+  bench: later(() => import("./Bench.tsx").then((m) => m.BenchPanel)),
+  onair: later(() => import("./OnAir.tsx").then((m) => m.OnAirPanel)),
+  calls: later(() => import("./Calls.tsx").then((m) => m.CallsPanel)),
+  van: later(() => import("./Van.tsx").then((m) => m.VanPanel)),
+  court: later(() => import("./Court.tsx").then((m) => m.CourtPanel)),
+  alias: later(() => import("./Alias.tsx").then((m) => m.AliasPanel)),
+  sky: later(() => import("./Sky.tsx").then((m) => m.SkyPanel)),
+  robot: later(() => import("./Robot.tsx").then((m) => m.RobotPanel)),
+  numbers: later(() => import("./Numbers.tsx").then((m) => m.NumbersPanel)),
+  slow: later(() => import("./Slow.tsx").then((m) => m.SlowPanel)),
+  traffic: later(() => import("./Traffic.tsx").then((m) => m.TrafficPanel)),
+  sala: later(() => import("./Sala.tsx").then((m) => m.SalaPanel)),
+  orbit: later(() => import("./Orbit.tsx").then((m) => m.OrbitPanel)),
+  record: later(() => import("./Record.tsx").then((m) => m.RecordPanel)),
+  agency: later(() => import("./Agency.tsx").then((m) => m.AgencyPanel)),
+  stocks: later(() => import("./Stocks.tsx").then((m) => m.StocksPanel)),
+  crew: later(() => import("./Social.tsx").then((m) => m.SocialView)),
+  admin: later(() => import("./Admin.tsx").then((m) => m.AdminView)),
+};
+const warm = (v: ViewId) => (v === "map" ? MapView : v === "conn" ? Connection : v === "irc" ? null : PAGES[v])?.warm();
+// le righe in alto e le finestre stanno nel deck, ma il loro codice è quello delle pagine
+const RadioStrip = later(() => import("./Radio.tsx").then((m) => m.RadioStrip));
+const SiteStrip = later(() => import("./Site.tsx").then((m) => m.SiteStrip));
+const TripStrip = later(() => import("./Travel.tsx").then((m) => m.TripStrip));
+const PersonHost = later(() => import("./Crowd.tsx").then((m) => m.PersonHost));
+const ShopHost = later(() => import("./Storefront.tsx").then((m) => m.ShopHost));
+
 /** La pagina aperta. L'intestazione batte da 2 a 20 volte al secondo: se le pagine la seguissero, quelle grandi bloccherebbero tutto. */
 const Page = memo(function Page({ view, ctx, elapsed, frac }: { view: ViewId; ctx: DeckCtx; elapsed: number; frac: number | null }) {
-  return (
-    <>
-      {view === "today" && <TodayPanel ctx={ctx} />}
-      {view === "map" && <MapView ctx={ctx} trace={frac} />}
-      {view === "conn" && <Connection ctx={ctx} elapsed={elapsed} />}
-      {view === "board" && <Board ctx={ctx} />}
-      {view === "mail" && <Mail ctx={ctx} />}
-      {view === "shop" && <Shop ctx={ctx} />}
-      {view === "gateway" && <Gateway ctx={ctx} />}
-      {view === "ranks" && <Ranks ctx={ctx} />}
-      {view === "feed" && <Feed ctx={ctx} />}
-      {view === "career" && <Career ctx={ctx} />}
-      {view === "irc" && <IrcView />}
-      {view === "bbs" && <BbsView ctx={ctx} />}
-      {view === "lab" && <LabPanel ctx={ctx} />}
-      {view === "world" && <WorldPanel ctx={ctx} />}
-      {view === "people" && <PeoplePanel ctx={ctx} />}
-      {view === "radio" && <RadioPanel ctx={ctx} />}
-      {view === "site" && <SitePanel ctx={ctx} />}
-      {view === "photo" && <PhonePanel ctx={ctx} />}
-      {view === "bench" && <BenchPanel ctx={ctx} />}
-      {view === "onair" && <OnAirPanel ctx={ctx} />}
-      {view === "calls" && <CallsPanel ctx={ctx} />}
-      {view === "van" && <VanPanel ctx={ctx} />}
-      {view === "court" && <CourtPanel ctx={ctx} />}
-      {view === "alias" && <AliasPanel ctx={ctx} />}
-      {view === "sky" && <SkyPanel ctx={ctx} />}
-      {view === "robot" && <RobotPanel ctx={ctx} />}
-      {view === "numbers" && <NumbersPanel ctx={ctx} />}
-      {view === "slow" && <SlowPanel ctx={ctx} />}
-      {view === "traffic" && <TrafficPanel ctx={ctx} />}
-      {view === "sala" && <SalaPanel ctx={ctx} />}
-      {view === "orbit" && <OrbitPanel ctx={ctx} />}
-      {view === "record" && <RecordPanel ctx={ctx} />}
-      {view === "agency" && <AgencyPanel ctx={ctx} />}
-      {view === "stocks" && <StocksPanel ctx={ctx} />}
-      {view === "crew" && <SocialView ctx={ctx} />}
-      {view === "admin" && ctx.state.me.admin && <AdminView ctx={ctx} />}
-    </>
-  );
+  if (view === "map") return <MapView ctx={ctx} trace={frac} />;
+  if (view === "conn") return <Connection ctx={ctx} elapsed={elapsed} />;
+  if (view === "irc") return <IrcView />;
+  if (view === "admin" && !ctx.state.me.admin) return null;
+  const P = PAGES[view];
+  return <P ctx={ctx} />;
 });
 
 export function Deck({ snap }: { snap: Snapshot }) {
   const state = snap.state!;
   const me = state.me;
   // si apre su Oggi; chi ha la prima missione da fare comincia dalla mappa, con la guida
-  const [view, setView] = useState<ViewId>(() => (me.guide && me.guide.stage !== "off" ? "map" : readPins(me.id).start));
+  const [view, setView] = useState<ViewId>(() => {
+    const back = backTo();
+    if (back && back in TAB_NAMES) return back as ViewId;
+    return me.guide && me.guide.stage !== "off" ? "map" : readPins(me.id).start;
+  });
   const [pins] = usePins(me.id);
   const [wide, setWide] = useState(false); // con «solo le mie», le altre si aprono a richiesta
   const [route, setRoute] = useState<string[]>([]);
@@ -195,7 +175,7 @@ export function Deck({ snap }: { snap: Snapshot }) {
   useEffect(() => {
     const bar = document.querySelector<HTMLElement>(".nav");
     const b = bar?.querySelector<HTMLElement>(".on");
-    if (bar && b && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: b.offsetLeft - bar.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+    if (bar && b && bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left: b.offsetLeft - bar.offsetLeft - (bar.clientWidth - b.offsetWidth) / 2, behavior: glide() });
   }, [view]);
 
   // quello che si rompe fuori dalle pagine (un timer, una promessa) si racconta lo stesso
@@ -207,6 +187,12 @@ export function Deck({ snap }: { snap: Snapshot }) {
     window.addEventListener("error", err);
     window.addEventListener("unhandledrejection", rej);
     return () => (window.removeEventListener("error", err), window.removeEventListener("unhandledrejection", rej));
+  }, []);
+
+  // finita la prima pagina si chiedono quelle che non possono farsi aspettare: chi si collega vuole la console subito
+  useEffect(() => {
+    const t = window.setTimeout(() => (["conn", "map", "board", "mail"] as const).forEach(warm), 2500);
+    return () => window.clearTimeout(t);
   }, []);
 
   const irc = useIrc();
@@ -315,6 +301,9 @@ export function Deck({ snap }: { snap: Snapshot }) {
             key={n.id}
             data-view={n.id}
             className={view === n.id ? "on" : ""}
+            aria-current={view === n.id ? "page" : undefined}
+            onPointerEnter={() => warm(n.id)}
+            onFocus={() => warm(n.id)}
             onClick={() => {
               sfx.click();
               setMenu(false);
@@ -345,24 +334,30 @@ export function Deck({ snap }: { snap: Snapshot }) {
           <>
             <Guide ctx={ctx} view={view} />
             {op || view === "mail" ? null : <AwayCard ctx={ctx} />}
-            {me.travel && view !== "people" ? <TripStrip trip={me.travel} serverNow={serverNow} onOpen={() => openTravel(ctx)} /> : null}
-            {me.radio?.van && view !== "radio" ? <RadioStrip radio={me.radio} serverNow={serverNow} onOpen={() => setView("radio")} /> : null}
-            {me.site?.run && view !== "site" ? <SiteStrip onOpen={() => setView("site")} /> : null}
+            <Suspense fallback={null}>
+              {me.travel && view !== "people" ? <TripStrip trip={me.travel} serverNow={serverNow} onOpen={() => openTravel(ctx)} /> : null}
+              {me.radio?.van && view !== "radio" ? <RadioStrip radio={me.radio} serverNow={serverNow} onOpen={() => setView("radio")} /> : null}
+              {me.site?.run && view !== "site" ? <SiteStrip onOpen={() => setView("site")} /> : null}
+            </Suspense>
             {tabs.hint ? <p className="tab-hint">{tabs.hint}</p> : null}
             {state.notice ? <div className={`notice ${state.notice.tone}`}>{state.notice.text}</div> : null}
             {me.jailUntil > serverNow ? <JailScreen ctx={ctx} /> : null}
             {state.intrusions.length && view !== "feed" ? <IntrusionAlert ctx={ctx} /> : null}
             <Hush air={me.air} view={view} busy={Boolean(op)} />
             <Safe view={view} home={() => setView("today")}>
-              {page}
+              <Suspense fallback={<p className="page-wait" role="status">Carico la pagina…</p>}>{page}</Suspense>
             </Safe>
           </>
         )}
       </main>
 
       {/* la scheda di una persona si apre da ogni schermata: mappa, strada, storie */}
-      <ShopHost ctx={ctx} />
-      <PersonHost ctx={ctx} />
+      <Safe view="scheda" home={() => setView("today")}>
+        <Suspense fallback={null}>
+          <ShopHost ctx={ctx} />
+          <PersonHost ctx={ctx} />
+        </Suspense>
+      </Safe>
       <CinemaLayer state={state} traceFrac={trace?.frac ?? null} serverNow={serverNow} />
 
       <footer className="bottombar">

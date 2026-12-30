@@ -9,8 +9,7 @@ import { COVER_NAME, coverOf, drawTail, TAIL_H, TAIL_W } from "../agency-tail.ts
 import { drawTorch, TORCH_H } from "../agency-torch.ts";
 import { sfx } from "../audio.ts";
 import { ClueImg, isTyping, Stage } from "./AgencyBits.tsx";
-import { FaceImg } from "./Crowd.tsx";
-import { Bar } from "./PhoneBits.tsx";
+import { Bar, FaceImg } from "./Bits.tsx";
 
 const clockOf = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 /** Un tasto che vale anche dalla tastiera. */

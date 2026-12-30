@@ -5,7 +5,7 @@ import { CLUE_LABEL, DIMS, type CaseView, type Clue, type Col, type Mark, type R
 import { sfx } from "../audio.ts";
 import { grain, hash, Pix } from "../pix.ts";
 import { artOf, ClueImg, Pips, type Act } from "./AgencyBits.tsx";
-import { FaceImg } from "./Crowd.tsx";
+import { FaceImg } from "./Bits.tsx";
 
 const COL: Record<Col, string> = { ...(Object.fromEntries(Object.entries(DIMS).map(([k, d]) => [k, d.label])) as Record<Exclude<Col, "ora" | "movente">, string>), ora: "Quella sera", movente: "Movente" };
 /** Sotto ogni ritratto prima i segni, che sono quelli da cui partono più fili. */

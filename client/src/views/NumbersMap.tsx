@@ -4,9 +4,8 @@ import { bearingTo, gapDeg } from "../../../shared/hf.ts";
 import { VICES } from "../../../shared/numbers.ts";
 import { sfx } from "../audio.ts";
 import { BAND, drawMap, mapX, mapY, NM_H, NM_W } from "../numbers-map.ts";
-import { Live } from "./BenchBits.tsx";
 import { Choose, Nothing, type P } from "./NumbersBits.tsx";
-import { Until } from "./Travel.tsx";
+import { Live, Until } from "./Bits.tsx";
 
 export function Bearings(p: P) {
   const { v, act, says, sel, off } = p, n = v.nets.find((x) => x.id === sel), [city, setCity] = useState<string | null>(null), towns = useMemo(() => [...v.towns].sort((a, b) => a.city.localeCompare(b.city)), [v.towns]); if (!n) return <>{says}<Nothing {...p} /></>;

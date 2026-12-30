@@ -7,13 +7,13 @@ import { sfx } from "../audio.ts";
 import { net } from "../net.ts";
 import { SHOP_H, drawShop } from "../shop-art.ts";
 import type { Hit } from "../street-art.ts";
-import { FaceImg, WhoCard, openPerson, openRadio } from "./Crowd.tsx";
 import { CabCard, CabPanel } from "./Cabinet.tsx";
 import type { DeckCtx } from "./Deck.tsx";
+import { openPerson, openRadio, openShop } from "../doors.ts";
+import { FaceImg, WhoCard } from "./Bits.tsx";
+import { glide, dialogRef } from "../hooks.ts";
 
 const EV = "aether:shop";
-/** Entra in una bottega, da qualunque schermata. */
-export const openShop = (city: string, kind: ShopKind) => window.dispatchEvent(new CustomEvent(EV, { detail: { city, kind } }));
 const at = (h: number) => `${String(Math.floor(h) % 24).padStart(2, "0")}:${h % 1 ? "30" : "00"}`;
 export const hoursOf = (k: ShopKind) => (SHOPS[k].hours[1] - SHOPS[k].hours[0] >= 24 ? "sempre aperto" : `${at(SHOPS[k].hours[0])}–${at(SHOPS[k].hours[1])}`);
 
@@ -148,12 +148,12 @@ export function ShopHost({ ctx }: { ctx: DeckCtx }) {
   const act = async (cmd: "deal" | "buy", id: string, more: Record<string, unknown> = {}) => {
     // la risposta si legge dove parla chi sta al banco, non in un avviso a parte
     const r = await net.do("shop", { cmd, ...at, id, ...more }, true);
-    if (!r.ok) return sfx.bad(), setSays({ text: r.error ?? "qualcosa non ha funzionato", bad: true }), body.current?.scrollTo({ top: 0, behavior: "smooth" });
+    if (!r.ok) return sfx.bad(), setSays({ text: r.error ?? "qualcosa non ha funzionato", bad: true }), body.current?.scrollTo({ top: 0, behavior: glide() });
     if (r.ok) {
       sfx.cash();
       setOpt(null);
       if (r.note) setSays({ text: r.note, bad: false });
-      body.current?.scrollTo({ top: 0, behavior: "smooth" });
+      body.current?.scrollTo({ top: 0, behavior: glide() });
       setV((r.data as { shop: ShopView }).shop);
       window.dispatchEvent(new CustomEvent("aether:crowd"));
     }
@@ -162,7 +162,7 @@ export function ShopHost({ ctx }: { ctx: DeckCtx }) {
   const pick = (id: string) => (id.startsWith("cab:") ? (sfx.click(), setCab(id.slice(4) as CabId)) : openPerson(id));
   return (
     <div className="who-back" onClick={(e) => e.target === e.currentTarget && !cab && close()}>
-      <div className="panel who-sheet shop-sheet" role="dialog" aria-label={S.name}>
+      <div ref={dialogRef} className="panel who-sheet shop-sheet" role="dialog" aria-label={S.name}>
         <div className="panel-head">
           <span className="label">
             <span>{S.name}</span> · <span>{v.city}</span>

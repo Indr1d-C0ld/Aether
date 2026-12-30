@@ -92,7 +92,19 @@ textarea {
   outline: none;
   min-height: 40px;
 }
+/* dove si trova la tastiera: si vede solo a chi la usa. Chi ha un segno suo lo tiene */
+:where(a, button, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+:where(.nav, .tabs, .toasts) button:focus-visible {
+  outline-offset: -2px;
+}
+.who-sheet:focus-visible {
+  outline: none;
+}
 input:focus,
+textarea:focus,
 select:focus {
   border-color: var(--faction);
   box-shadow: var(--glow);
@@ -13742,3 +13754,31 @@ html[lang="en"] .ls-mates q { quotes: "“" "”"; }
 .hush { margin: 0 0 14px; padding: 12px 14px; border-left: 2px solid #4a5068; background: #0d1020; }
 .hush p { margin: 0; white-space: pre-line; line-height: 1.55; }
 .hush .rg-pills { margin-top: 10px; }
+
+/* ---------- pagine a pezzi ---------- */
+/* chi ha una rete svelta non la vede nemmeno: compare dopo un attimo */
+.page-wait {
+  margin: 0;
+  padding: 24px 4px;
+  color: var(--dim);
+  animation: page-wait 0.3s steps(1) both;
+}
+@keyframes page-wait {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- meno movimento, per chi lo ha chiesto al sistema ---------- */
+/* ogni animazione arriva subito alla fine e lì resta. Le inquadrature di cinema.tsx, se le si riaccende, durano il loro tempo */
+@media (prefers-reduced-motion: reduce) {
+  *:not(.cine-shot),
+  *::before,
+  *::after {
+    animation-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -5,7 +5,7 @@ import { AXES, AXIS_IDS, FOLKS, MODES, PART_IDS, PARTS, SIGNS_OF_NEED, SLOT_IDS,
 import { sfx } from "../audio.ts";
 import { drawHours, drawRoll, drawSign, HR_H, HR_W, RL_H, RL_W, rollAt, SG_H, SG_W } from "../sala-paper.ts";
 import { Desk, Dial, Fit, Focus, Hands, Head, None, Part, Sheet, type P, type Q } from "./SalaBits.tsx";
-import { Tiny } from "./Travel.tsx";
+import { Tiny } from "./Bits.tsx";
 
 function Roll({ p, act }: Q) {
   const r = p.roll!, [pins, setPins] = useState<number[]>([]), [sel, setSel] = useState<number | null>(null), m = r.marks.find((x) => x.id === sel) ?? null, by = useMemo(() => [...r.marks].sort((a, b) => a.x - b.x), [r.marks]), id = useMemo(() => JSON.stringify({ marks: r.marks, picked: pins, sel, quiet: r.quiet, done: !r.left }), [r, pins, sel]);

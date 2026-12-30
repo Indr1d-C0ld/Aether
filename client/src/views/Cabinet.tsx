@@ -7,9 +7,10 @@ import { fmtCr } from "../../../shared/rules.ts";
 import { drawCab, fxStep, newFx } from "../arcade-art.ts";
 import { ensureAudio, sfx } from "../audio.ts";
 import { net } from "../net.ts";
-import { FaceImg, openPerson } from "./Crowd.tsx";
 import { Handle } from "../components/Handle.tsx";
 import { RAW } from "../i18n.ts";
+import { openPerson } from "../doors.ts";
+import { FaceImg } from "./Bits.tsx";
 
 const PLAY_COST = 10;
 const KEYMAP: Record<string, number> = { ArrowLeft: L, a: L, A: L, ArrowRight: R, d: R, D: R, ArrowUp: U, w: U, W: U, ArrowDown: D, s: D, S: D, " ": A, Enter: A, z: A, Z: A, x: A, X: A, Control: A };

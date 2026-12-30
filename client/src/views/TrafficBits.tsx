@@ -5,7 +5,7 @@ import { NUM_LOCALE } from "../../../shared/rules.ts";
 import { DOODLES, FAMS, GRADES, JOBS, LIVERIES, modelById, opById, READS, VERDICTS, type Blip, type FamId, type Grade, type JobId, type Livery, type LiveryId, type ReadId, type TrafficReply, type TrafficView, type VerdictId } from "../../../shared/traffic.ts";
 import { drawFace, TH_H, TH_W } from "../traffic-sky.ts";
 import type { DeckCtx } from "./Deck.tsx";
-import { Tiny } from "./Travel.tsx";
+import { Tiny } from "./Bits.tsx";
 
 export type TfTab = "schermo" | "finestra" | "quaderno" | "indagini" | "tetti" | "archivio";
 export type Act = (cmd: string, more?: Record<string, unknown>) => Promise<TrafficReply | null>;

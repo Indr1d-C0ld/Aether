@@ -4,10 +4,11 @@ import { fmtCr } from "../../../shared/rules.ts";
 import { FATES, FATE_IDS, FLAWS, GOOD, MODES, READS, READ_IDS, SLANT_MAX, SW, THEMES, palLevel, readsFor, score, topicOf, type ModeId, type Quiz, type ReadId, type Take, type ThemeId } from "../../../shared/slow.ts";
 import { sfx } from "../audio.ts";
 import { plain } from "../slow-develop.ts";
-import { FaceImg, openPerson } from "./Crowd.tsx";
 import { Empty, fromOf, khz, lookAt, Marks, Pills, Screen, TakePic, tell, useBusy, when, type P } from "./SlowBits.tsx";
 import { aim } from "./SlowSend.tsx";
-import { Tiny, Until } from "./Travel.tsx";
+import { openPerson } from "../doors.ts";
+import { FaceImg, Tiny, Until } from "./Bits.tsx";
+import { glide } from "../hooks.ts";
 
 type Lens = "tutto" | "0" | "1" | "2" | "grana";
 const LENS: [Lens, string][] = [["tutto", "Intera"], ["0", "Solo il rosso"], ["1", "Solo il verde"], ["2", "Solo il blu"], ["grana", "La grana"]];
@@ -24,7 +25,7 @@ export function LightTable(p: P) {
       {says}
       {t.fixed ? <Straight key={t.id} {...p} t={t} /> : <Crooked key={t.id} {...p} t={t} />}
       <section><span className="spread"><span className="label">Sul tavolo</span><small className="dim">{l.length === 1 ? "un'immagine" : `${l.length} immagini`}</small></span>
-        <ul className="sl-strip">{shown.map((x) => <li key={x.id}><button className={x.id === t.id ? "on" : ""} aria-pressed={x.id === t.id} onClick={() => (sfx.slow("foglio"), hush(), pick(x.id), document.querySelector(".main")?.scrollTo({ top: 0, behavior: "smooth" }))}><TakePic t={x} /><span><b>{fromOf(v, x)}</b>{x.fixed ? <Marks t={x} /> : <small className="t-amber">da raddrizzare</small>}{x.hot && !x.hot.done ? <small className="t-red">qualcuno la rivuole</small> : null}</span></button></li>)}</ul>
+        <ul className="sl-strip">{shown.map((x) => <li key={x.id}><button className={x.id === t.id ? "on" : ""} aria-pressed={x.id === t.id} onClick={() => (sfx.slow("foglio"), hush(), pick(x.id), document.querySelector(".main")?.scrollTo({ top: 0, behavior: glide() }))}><TakePic t={x} /><span><b>{fromOf(v, x)}</b>{x.fixed ? <Marks t={x} /> : <small className="t-amber">da raddrizzare</small>}{x.hot && !x.hot.done ? <small className="t-red">qualcuno la rivuole</small> : null}</span></button></li>)}</ul>
         {l.length > 12 ? <button className="btn small" onClick={() => setFew(!few)}>{few ? "Mostrale tutte" : "Solo le prime"}</button> : null}</section>
     </>
   );

@@ -10,11 +10,9 @@ import { JOB_KIND, SENSES, SENSE_IDS } from "../../../shared/van.ts";
 import { sfx } from "../audio.ts";
 import { net } from "../net.ts";
 import { COVER_H, COVER_W, drawCover, drawPress, PRESS_H, PRESS_SPOTS, PRESS_W } from "../van-press.ts";
-import { Live } from "./BenchBits.tsx";
-import { ActBtn, FaceImg, openPerson } from "./Crowd.tsx";
-import { Bar, hhmm } from "./PhoneBits.tsx";
-import { fmtN, Gains, Tiny, Until } from "./Travel.tsx";
 import type { P } from "./VanBits.tsx";
+import { openPerson } from "../doors.ts";
+import { ActBtn, Bar, FaceImg, fmtN, Gains, hhmm, Live, Tiny, Until } from "./Bits.tsx";
 
 type Go = (cmd: string, more?: Record<string, unknown>, sound?: Parameters<typeof sfx.van>[0]) => Promise<LoneReply | null>;
 type Room = "numeri" | "loro" | "fare" | "conti";

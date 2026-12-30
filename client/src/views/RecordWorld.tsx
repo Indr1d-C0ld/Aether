@@ -5,9 +5,8 @@ import { fmtCr } from "../../../shared/rules.ts";
 import { sfx } from "../audio.ts";
 import { useAsk, type P } from "./Record.tsx";
 import { Chart, dayText, ME, OTHER, THIRD, unitOf } from "./RecordCharts.tsx";
-import { Left } from "./BenchBits.tsx";
-import { fmtN } from "./Travel.tsx";
 import { RAW } from "../i18n.ts";
+import { fmtN, Left } from "./Bits.tsx";
 
 // ------------------------------------------------------------------ contro di me
 export function Bets({ v, act, says }: P) {

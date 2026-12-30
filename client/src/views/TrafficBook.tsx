@@ -4,10 +4,10 @@ import { fmtCr } from "../../../shared/rules.ts";
 import { FAMS, GRADES, JOBS, LIVERIES, PIECES, PIECE_IDS, SETS, modelById, opById, type FamId, type Grade, type PlaneCard, type TrafficReply } from "../../../shared/traffic.ts";
 import { sfx } from "../audio.ts";
 import { CH_H, CH_W, drawSketch } from "../traffic-chart.ts";
-import { Live } from "./BenchBits.tsx";
-import { openPerson } from "./Crowd.tsx";
 import { dayOnly, Empty, Face, keyName, num, Pills, Rare, when, type P } from "./TrafficBits.tsx";
-import { Until } from "./Travel.tsx";
+import { openPerson } from "../doors.ts";
+import { Live, Until } from "./Bits.tsx";
+import { glide } from "../hooks.ts";
 
 type Part = "macchine" | "lavagna" | "serie" | "cercano" | "diario";
 let last: Part = "macchine";
@@ -32,7 +32,7 @@ export function Notebook(p: P) {
           {list?.pid === c.pid ? <ul className="tf-pax">{list.l.map((x) => <li key={x.role + x.name}><small className="faint">{x.role}</small>{x.pid ? <button className="btn small" onClick={() => openPerson(x.pid!)}>{x.name}</button> : <b>{x.name}</b>}<small className="dim">{x.note}</small></li>)}</ul> : null}
         </section> : null}
         <div className="tf-find"><input type="search" value={q} placeholder="Nome, codice, modello" aria-label="Cerca nel quaderno" onChange={(e) => setQ(e.target.value)} /><select value={fam} aria-label="Famiglia" onChange={(e) => setFam(e.target.value as FamId | "")}><option value="">Tutte le famiglie</option>{(Object.keys(FAMS) as FamId[]).map((f) => <option key={f} value={f}>{FAMS[f].label}</option>)}</select><select value={g} aria-label="Grado" onChange={(e) => setG(Number(e.target.value) as Grade | 0)}><option value={0}>Tutti i gradi</option>{([1, 2, 3, 4, 5, 6] as Grade[]).map((k) => <option key={k} value={k}>{GRADES[k].label}</option>)}</select></div>
-        {!cards ? <p className="dim">Un attimo…</p> : rows.length ? <ul className="tf-cards">{rows.slice(0, n).map((x) => <li key={x.pid}><button className={sel === x.pid ? "on" : ""} onClick={() => (sfx.traffic("foglio"), setList(null), p.hush(), pick(sel === x.pid ? null : x.pid), document.querySelector(".main")?.scrollTo({ top: 0, behavior: "smooth" }))}><Face model={x.model} livery={x.livery} seed={x.pid} grade={x.grade} /><b>{x.name || x.code}</b><Rare g={x.grade} /><small className="dim">{x.model ? modelById.get(x.model)!.name : "mai visto"}</small></button></li>)}</ul> : <p className="dim">Nessuna macchina così.</p>}
+        {!cards ? <p className="dim">Un attimo…</p> : rows.length ? <ul className="tf-cards">{rows.slice(0, n).map((x) => <li key={x.pid}><button className={sel === x.pid ? "on" : ""} onClick={() => (sfx.traffic("foglio"), setList(null), p.hush(), pick(sel === x.pid ? null : x.pid), document.querySelector(".main")?.scrollTo({ top: 0, behavior: glide() }))}><Face model={x.model} livery={x.livery} seed={x.pid} grade={x.grade} /><b>{x.name || x.code}</b><Rare g={x.grade} /><small className="dim">{x.model ? modelById.get(x.model)!.name : "mai visto"}</small></button></li>)}</ul> : <p className="dim">Nessuna macchina così.</p>}
         {rows.length > n ? <button className="btn" onClick={() => setN(n + 48)}>Altre pagine</button> : null}
       </> : part === "lavagna" ? <Board {...p} open={(id) => (setPart((last = "macchine")), pick(id))} /> : part === "serie" ? <Sets {...p} /> : part === "cercano" ? <section>{v.wants.length ? <ul className="sl-sets">{v.wants.map((x) => <li key={x.id} className={x.done ? "done" : ""}><span className="spread"><button className="btn small" onClick={() => openPerson(x.pid)}>{x.who}</button><b className="t-green">{fmtCr(x.pay)}</b></span><p>{x.text}</p><small className="dim">{x.done ? "Trovato: ti ha già ringraziato." : <>{"Scade fra "}<Until at={x.until} off={off} /></>}</small></li>)}</ul> : <p className="dim">Oggi nessuno cerca niente.</p>}</section>
         : <section>{v.log.length ? <ul className="ob-log">{v.log.map((l, i) => <li key={i}><small className="faint">{when(l.at)}</small> {l.text}</li>)}</ul> : <p className="dim">Il diario comincia quando succede qualcosa.</p>}</section>}

@@ -7,9 +7,10 @@ import { plain, useShot } from "../slow-develop.ts";
 import { FULL, NONE, paintTake } from "../slow-pic.ts";
 import { HUES } from "../slow-signs.ts";
 import { Song, singing } from "../slow-sound.ts";
-import { openPerson } from "./Crowd.tsx";
 import { khz, kmText, Screen, useBusy, when, type P } from "./SlowBits.tsx";
-import { Until } from "./Travel.tsx";
+import { openPerson } from "../doors.ts";
+import { Until } from "./Bits.tsx";
+import { glide } from "../hooks.ts";
 
 let last: { src: string; sign: Sign; mode: ModeId; at: number } = { src: "cartello", sign: { ground: "notte", figure: "gatto", line: 0, hue: 3 }, mode: "cartolina", at: 0 };
 /** Un'altra pagina sceglie che cosa mandare. */
@@ -51,7 +52,7 @@ export function Send(p: P) {
         <small className="faint">Prima si chiede, poi si trasmette: chi copre gli altri resta senza risposta. Il segnale viaggia, chi c'è guarda, e a volte manda qualcosa in cambio.</small>
       </section>
       <section><span className="spread"><span className="label">Le tue immagini</span><small className="dim">{v.srcs.length ? `${v.srcs.length} da scegliere` : "ancora nessuna"}</small></span>
-        {v.srcs.length ? <ul className="sl-strip">{v.srcs.map((s) => <li key={s.id}><button className={o.src === s.id ? "on" : ""} aria-pressed={o.src === s.id} onClick={() => (sfx.slow("foglio"), set({ src: s.id }), document.querySelector(".main")?.scrollTo({ top: 0, behavior: "smooth" }))}><Screen shot={plain(s.s)} k={0.5} /><span><b>{s.label}</b><small className="dim">{TOPICS[topicOf(s.s)]}</small></span></button></li>)}</ul> : <p className="dim">Le foto fatte con il telefono, la tua stanza, il robot, le immagini ricevute: quando ci sono, compaiono qui.</p>}</section>
+        {v.srcs.length ? <ul className="sl-strip">{v.srcs.map((s) => <li key={s.id}><button className={o.src === s.id ? "on" : ""} aria-pressed={o.src === s.id} onClick={() => (sfx.slow("foglio"), set({ src: s.id }), document.querySelector(".main")?.scrollTo({ top: 0, behavior: glide() }))}><Screen shot={plain(s.s)} k={0.5} /><span><b>{s.label}</b><small className="dim">{TOPICS[topicOf(s.s)]}</small></span></button></li>)}</ul> : <p className="dim">Le foto fatte con il telefono, la tua stanza, il robot, le immagini ricevute: quando ci sono, compaiono qui.</p>}</section>
       {v.echoes.length && !got?.length ? <section><span className="label">Le ultime risposte</span><ul className="sl-echoes">{v.echoes.slice(0, 4).map((e) => <Reply key={e.id} e={e} />)}</ul></section> : null}
     </>
   );

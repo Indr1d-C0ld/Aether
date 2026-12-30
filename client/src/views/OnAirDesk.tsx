@@ -3,10 +3,10 @@ import { useEffect, useRef, useState } from "react";
 import { ANGLES, ANGLE_IDS, CHECK_COST, DAYS, EDITION_MAX, GENRES, GENRE_IDS, NEWS_KIND, RARE, SHOWS, TIRED_AT, between, type Cell, type DayKind } from "../../../shared/onair.ts";
 import { fmtCr } from "../../../shared/rules.ts";
 import { sfx } from "../audio.ts";
-import { ActBtn, FaceImg, openPerson } from "./Crowd.tsx";
 import { Picker } from "./OnAir.tsx";
 import { CoverImg, Dot, h2, ShowImg, type P } from "./OnAirBits.tsx";
-import { Until } from "./Travel.tsx";
+import { openPerson } from "../doors.ts";
+import { ActBtn, FaceImg, Until } from "./Bits.tsx";
 
 export function Grid({ v, act, says }: P) {
   const [day, setDay] = useState<DayKind>(v.day);

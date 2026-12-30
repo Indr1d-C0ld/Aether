@@ -7,23 +7,22 @@ import { JOB_KIND, MODELS, type FurgoReply, type FurgoView, type RoadView, type 
 import { sfx } from "../audio.ts";
 import { net } from "../net.ts";
 import { drawYard, YARD_H, YARD_W, yardSpot } from "../van-art.ts";
-import { Live } from "./BenchBits.tsx";
-import { ActBtn, FaceImg, openPerson } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { Bar, hhmm } from "./PhoneBits.tsx";
-import { fmtN, Says, Until, type Say } from "./Travel.tsx";
 import { LAND_NAME, liveryOf, RoadMap, type Act, type FgTab, type P } from "./VanBits.tsx";
 import { Press } from "./VanPress.tsx";
 import { VanLog } from "./VanBook.tsx";
 import { DriveGame, DriveOver } from "./VanDrive.tsx";
 import { BodyShop, Inside } from "./VanShop.tsx";
 import { StakeOver, StakePanel, StakeStart } from "./VanStake.tsx";
+import { askedOf, openPerson } from "../doors.ts";
+import { ActBtn, Bar, FaceImg, fmtN, hhmm, Live, Says, Until, type Say } from "./Bits.tsx";
 
 const TABS: Record<FgTab, string> = { cortile: "Cortile", strade: "Strade", veglie: "Veglie", interni: "Interni", carrozzeria: "Carrozzeria", rivista: "Rivista", registro: "Registro" };
 let lastTab: FgTab = "cortile";
-export const openVan = (ctx: DeckCtx, tab: string) => { if (tab in TABS) lastTab = tab as FgTab; ctx.go("van"); };
+const arrive = (tab: string) => { if (tab in TABS) lastTab = tab as FgTab; };
 
 export function VanPanel({ ctx }: { ctx: DeckCtx }) {
+  useState(() => { const t = askedOf("van"); if (t) arrive(t); }); // la scheda chiesta da un'altra pagina, prima di leggerla
   const [v, setV] = useState<FurgoView | null>(null);
   const [says, setSays] = useState<Say | null>(null);
   const [tab, setTab] = useState<FgTab>(lastTab);

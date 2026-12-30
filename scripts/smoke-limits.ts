@@ -3,6 +3,7 @@
 // raffiche di azioni, connessioni che chiedono e non leggono, troppe finestre, e la corrente che va via subito dopo un'iscrizione.
 // Uso: node scripts/smoke-limits.ts [porta]
 import { spawn } from "node:child_process";
+import { gzipSync } from "node:zlib";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -125,6 +126,18 @@ const other = await enter("Altro", true, "10.0.0.2");
 {
   const get = (p: string) => fetch(`http://127.0.0.1:${port}${p}`).then((r) => r.status);
   check("un file sparito con una versione nuova risponde 404", (await get("/assets/index-vecchio.js")) === 404 && (await get("/niente.png")) === 404);
+}
+
+// ---- all'ingresso si scarica poco: le pagine arrivano quando si aprono
+{
+  const text = (p: string) => fetch(`http://127.0.0.1:${port}/${p}`).then((r) => r.text());
+  const html = await text(""), first = html.match(/src="[^"]*(assets\/index-[^"]+\.js)"/)?.[1];
+  if (first) {
+    const seen = new Map<string, string>(), walk = async (f: string) => { if (seen.has(f)) return; seen.set(f, ""), seen.set(f, await text(f)); for (const m of seen.get(f)!.matchAll(/(?:from|import)\s*"\.\/([^"]+\.js)"/g)) await walk(`assets/${m[1]}`); };
+    await walk(first);
+    const kb = Math.round([...seen.values()].reduce((n, x) => n + gzipSync(x).length, 0) / 1024);
+    check(`l'ingresso scarica ${kb} KB compressi, meno di 230`, kb > 40 && kb < 230, [...seen.keys()]);
+  } else console.log("--   client non compilato: il peso dell'ingresso non si misura");
 }
 
 // ---- troppe finestre con lo stesso handle

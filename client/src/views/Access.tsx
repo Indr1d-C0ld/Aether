@@ -12,6 +12,7 @@ import { art } from "../art.tsx";
 /** L'APK dell'app Android, allegato all'ultima release su GitHub (android/README.md). */
 const ANDROID_APK = "https://github.com/Indr1d-C0ld/Aether/releases/latest/download/aether.apk";
 import { DevLog } from "./DevLog.tsx";
+import { calm } from "../hooks.ts";
 
 /** Chi è in minoranza guadagna di più: lo si dice prima di scegliere. */
 function Few({ few, side }: { few: Minority | null; side: Faction }) {
@@ -45,7 +46,9 @@ export function Access({ snap }: { snap: Snapshot }) {
     if (!c) return;
     const g = c.getContext("2d")!;
     let raf = 0;
-    const loop = (t: number) => {
+    const still = calm();
+    const loop = (now: number) => {
+      const t = still ? 4000 : now;
       if (heroRef.current === "ok") drawRain(g, c.width, c.height, t);
       else drawSkyline(g, c.width, c.height, t);
       raf = requestAnimationFrame(loop);

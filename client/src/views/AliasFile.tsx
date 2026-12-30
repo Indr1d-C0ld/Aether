@@ -5,8 +5,7 @@ import { MASKS } from "../../../shared/calls.ts";
 import { KIND_LABEL, fmtCr } from "../../../shared/rules.ts";
 import { sfx } from "../audio.ts";
 import { Ico, Look, Meters, WhoBtn, type P } from "./AliasBits.tsx";
-import { Left } from "./BenchBits.tsx";
-import { ActBtn, FaceImg, ago } from "./Crowd.tsx";
+import { ActBtn, ago, FaceImg, Left } from "./Bits.tsx";
 
 const kindName = (k: string) => (KIND_LABEL[k as keyof typeof KIND_LABEL] ?? k).toLowerCase();
 const pct = (n: number) => `${Math.round((1 - n) * 100)}%`;

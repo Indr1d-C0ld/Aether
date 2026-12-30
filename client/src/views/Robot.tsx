@@ -4,22 +4,22 @@ import { AXES, AXIS_IDS, BONDS, bondOf, complete, ERRANDS, ERRAND_IDS, MOODS, od
 import { sfx } from "../audio.ts";
 import { net } from "../net.ts";
 import { drawHome, homeSpots, RH_H, RH_W } from "../robot-room.ts";
-import { Live } from "./BenchBits.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { hhmm } from "./PhoneBits.tsx";
 import { Bust, PieceCard, type Act, type P, type RbTab } from "./RobotBits.tsx";
 import { Bench } from "./RobotBench.tsx";
 import { Album, Memories } from "./RobotBook.tsx";
 import { League } from "./RobotRing.tsx";
 import { Explore } from "./RobotRun.tsx";
-import { Says, Until, type Say } from "./Travel.tsx";
+import { hhmm, Live, Says, Until, type Say } from "./Bits.tsx";
+import { askedOf } from "../doors.ts";
 
 const TABS: Record<RbTab, string> = { casa: "A casa", banco: "Al banco", esplora: "Esplora", lega: "La Lega", ricordi: "Ricordi", album: "Album" };
 let lastTab: RbTab = "casa";
 /** Da un'altra pagina: apre il robot sulla scheda giusta. */
-export const openRobot = (ctx: DeckCtx, tab: string) => { if (tab in TABS) lastTab = tab as RbTab; ctx.go("robot"); };
+const arrive = (tab: string) => { if (tab in TABS) lastTab = tab as RbTab; };
 
 export function RobotPanel({ ctx }: { ctx: DeckCtx }) {
+  useState(() => { const t = askedOf("robot"); if (t) arrive(t); }); // la scheda chiesta da un'altra pagina, prima di leggerla
   const [v, setV] = useState<RobView | null>(null), [says, setSays] = useState<Say | null>(null), [tab, setTab] = useState<RbTab>(lastTab);
   const go = useCallback((t: RbTab) => { sfx.robot("tasto"), (lastTab = t), setSays(null), setTab(t), document.querySelector(".main")?.scrollTo(0, 0); }, []);
   const load = useCallback(async (open = false) => { const r = await net.do("robot", { cmd: "view", open }, true); if (r.ok) setV((r.data as RobReply).view); }, []);

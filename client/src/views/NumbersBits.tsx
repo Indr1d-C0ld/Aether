@@ -5,7 +5,7 @@ import { NUM_LOCALE } from "../../../shared/rules.ts";
 import { sfx } from "../audio.ts";
 import { drawNet, NC_H, NC_W } from "../numbers-card.ts";
 import type { DeckCtx } from "./Deck.tsx";
-import { Tiny } from "./Travel.tsx";
+import { Tiny } from "./Bits.tsx";
 
 export type NuTab = "ascolto" | "schede" | "calendario" | "carta" | "tavolo" | "archivio";
 export type Act = (cmd: string, more?: Record<string, unknown>) => Promise<NumReply | null>;

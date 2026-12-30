@@ -5,8 +5,8 @@ import { WEATHER, type Weather } from "../../../shared/crowd.ts";
 import type { Frame, MapSky } from "../../../shared/sky.ts";
 import { sfx } from "../audio.ts";
 import { CARTA_H, CARTA_W, cartaX, cartaY, drawCarta, HEAT, LAYERS, type Layer } from "../sky-art.ts";
-import { Live } from "./BenchBits.tsx";
 import { deg, isNight, Level, useAsk, Wx, type P } from "./Sky.tsx";
+import { Live } from "./Bits.tsx";
 
 type Cellina = { w: Weather; t: number; wind: number; rain: number };
 type Row = { at: number; local: string; mine: Cellina; desk: Cellina };

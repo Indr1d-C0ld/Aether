@@ -4,10 +4,8 @@ import { JOBS, PLACES, type AliasView2, type EndView, type SceneView } from "../
 import { OUT_H, OUT_W, drawOut, endScene, outOf, type OutFx } from "../alias-art.ts";
 import { sfx } from "../audio.ts";
 import { Ico, WhoBtn, type Act } from "./AliasBits.tsx";
-import { Live } from "./BenchBits.tsx";
 import { Stars3 } from "./CourtBits.tsx";
-import { FaceImg } from "./Crowd.tsx";
-import { Gains } from "./Travel.tsx";
+import { FaceImg, Gains, Live } from "./Bits.tsx";
 
 const KIND = { fatto: "vuole sapere di te", mestiere: "ti chiede del mestiere", doppio: "ti ha riconosciuto", gesto: "aspetta di vedere che fai" } as const;
 /** L'esito dell'ultima risposta: la pagina della fine lo ritrova qui. */

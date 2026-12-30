@@ -395,6 +395,8 @@ const GIVEN_BACK = new Set(["stock", "duelDecline", "cancelBounty"]);
 const uid = (p: string) => `${p}_${randomBytes(5).toString("hex")}`;
 const pick = <T>(arr: T[]): T => arr[Math.floor(Math.random() * arr.length)]!;
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
+/** Quante ore resta in bacheca un lavoro. Quello che non è un numero vale come non detto: senza, il lavoro non scadrebbe mai. */
+const jobHours = (x: unknown) => { const n = Math.round(Number(x ?? 6)); return Number.isFinite(n) ? clamp(n, 1, 24) : 6; };
 
 const LOG_TTL_RELAY = 25 * 60_000;
 const LOG_TTL_NODE = 75 * 60_000;
@@ -1369,7 +1371,7 @@ export class Game {
     const fee = Math.ceil(reward * BOUNTY_FEE);
     if (agent.credits < reward + fee) return { ok: false, error: `servono ${fmtCr(reward + fee)} (ricompensa più commissione)` };
     if ([...this.missions.values()].filter((m) => m.postedBy === agent.id && (m.status === "open" || m.status === "taken")).length >= 3) return { ok: false, error: "hai già tre lavori aperti in bacheca" };
-    const hours = Math.max(1, Math.min(24, Math.round(Number(p.hours ?? 6))));
+    const hours = jobHours(p.hours);
     const when = conds.includes("notte") ? "notte" : conds.includes("giorno") ? "giorno" : undefined;
     const m = this.baseMission(goal.side, goal.side === "red" ? "chain" : "audit", node);
     m.objectives = [{ deed: goal.deed, n: 1, nodeId: node.id, when, label: `${goal.label(node.org)}${when === "notte" ? ", di notte (ora loro)" : when === "giorno" ? ", in orario d'ufficio" : ""}` }];
@@ -3431,6 +3433,8 @@ export class Game {
         }
         // la fama sbiadisce: circa l'1% l'ora, se non la alimenti
         if (a.fame > 25) (a.fame *= 0.99992), this.touch("agent", a.id);
+        // il ricettatore dimentica: le vendite vecchie non servono più a niente
+        for (const [k, at] of Object.entries(a.fenced ?? {})) if (t - at > FENCE_MEMORY) delete a.fenced[k], this.touch("agent", a.id);
         // i carichi corrotti si buttano da soli
         const live = a.storage.filter((st) => !st.expiresAt || st.expiresAt > t - 60_000);
         if (live.length !== a.storage.length) {
@@ -3457,6 +3461,14 @@ export class Game {
         if (n.patch && n.patch.until < t) {
           n.patch = null;
           this.touch("node", n.id);
+        }
+        // badge e impronte scaduti non aprono più niente: tenerli farebbe solo crescere il salvataggio
+        for (const k of ["badges", "bioSwap"] as const) {
+          const l = (n as unknown as Record<typeof k, { until: number }[] | undefined>)[k];
+          if (l?.some((x) => x.until < t)) {
+            (n as unknown as Record<typeof k, { until: number }[]>)[k] = l.filter((x) => x.until >= t);
+            this.touch("node", n.id);
+          }
         }
         if (n.offlineUntil && n.offlineUntil < t) {
           // torna su da solo, e per un po' non si fida di nessuno
@@ -3808,6 +3820,22 @@ export class Game {
   skyPulse: ((agent: Agent) => import("../shared/sky.ts").SkyPulse) | null = null;
   ledgerPulse: ((agent: Agent) => import("../shared/ledger.ts").LedgerPulse) | null = null;
   onPulse: (() => void)[] = [];
+  /** I conti lunghi da fare appena il server è su, un pezzetto alla volta: senza, li pagherebbe tutti insieme chi entra per primo. */
+  warm: (() => void)[] = [];
+  /** Chi ha giocato negli ultimi tre giorni: sono i primi a tornare. */
+  recent(): AgentDoc[] {
+    const seen = (a: AgentDoc) => a.lastSeen ?? 0;
+    return [...this.agents.values()].filter((a) => !a.npc && now() - seen(a) < 3 * 86_400_000).sort((p, q) => seen(q) - seen(p)).slice(0, 24);
+  }
+  /** Va avanti con quei conti per al più `ms` millesimi. Dice se ne restano. */
+  warmUp(ms: number): boolean {
+    const t0 = performance.now();
+    do {
+      const f = this.warm.shift();
+      if (f) this.safely("riscaldamento", f);
+    } while (this.warm.length && performance.now() - t0 < ms);
+    return this.warm.length > 0;
+  }
   /** Un account sta per essere eliminato: chi lo aveva fra i suoi lo lascia andare. */
   onRemove: ((a: AgentDoc) => void)[] = [];
   /** Un pezzo del mondo che si rompe non deve fermare gli altri: il server lo scrive nel registro, le prove invece si fermano. */
@@ -5306,7 +5334,7 @@ export class Game {
     const type = String(p.type) as MissionType;
     const audience: Faction = p.audience === "blue" ? "blue" : "red";
     const reward = Math.round(Number(p.reward));
-    const hours = Math.max(1, Math.min(24, Math.round(Number(p.hours ?? 6))));
+    const hours = jobHours(p.hours);
     if (!["copy", "wipe", "raid", "frame", "locate"].includes(type)) return { ok: false, error: "tipo di taglia non ammesso" };
     if (!Number.isFinite(reward) || reward < BOUNTY_MIN || reward > BOUNTY_MAX) return { ok: false, error: `ricompensa fra ${BOUNTY_MIN} e ${BOUNTY_MAX} CR` };
     const fee = Math.ceil(reward * BOUNTY_FEE);

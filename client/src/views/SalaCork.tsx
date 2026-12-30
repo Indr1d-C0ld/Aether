@@ -4,7 +4,7 @@ import { ASKS, BAIT_IDS, BAITS, DODGES, FORM_IDS, FORMS, inside, SPOTS, type Ask
 import { sfx } from "../audio.ts";
 import { CK_H, CK_W, corkAt, drawCork, drawMap, drawSpot, mapAt, MP } from "../sala-paper.ts";
 import { Desk, Focus, Head, None, optName, Sheet, type P, type Q } from "./SalaBits.tsx";
-import { Tiny, Until } from "./Travel.tsx";
+import { Tiny, Until } from "./Bits.tsx";
 
 /** Le prove di una pratica, domanda per domanda. */
 export const Proofs = ({ p }: { p: Practice }) => <ul className="ls-proofs">{(["chi", "dove", "cosa", "quando"] as AskId[]).map((k) => { const l = p.proofs.filter((x) => x.ask === k); return l.length ? <li key={k}><small className="label">{ASKS[k].label}</small><ul>{l.map((x) => <li key={x.id} className={x.strong ? "strong" : ""}><span>{x.text.split("\n").join(" ")}</span>{x.odd ? <small className="t-red">{x.odd}</small> : x.strong ? <small>pesa molto</small> : null}</li>)}</ul></li> : null; })}</ul>;

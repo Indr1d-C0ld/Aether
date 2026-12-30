@@ -4,7 +4,7 @@ import { ALARM_MAX, CMDS, CMD_IDS, complete, PLACES, RUNS_DAY, shapeOf, spotOf, 
 import { sfx } from "../audio.ts";
 import { CA_H, CA_W, drawMap, drawPlace, MAP_H, MAP_W, type MapView } from "../robot-places.ts";
 import { PieceCard, type P } from "./RobotBits.tsx";
-import { Tiny } from "./Travel.tsx";
+import { Tiny } from "./Bits.tsx";
 
 const HARD = ["tranquillo", "così così", "difficile"], TONE = ["t-green", "t-amber", "t-red"];
 const EV: Partial<Record<Ev, string>> = { muro: "Un muro. Lo ha trovato con la testa.", acqua: "L'acqua gli entra nelle giunture.", caduta: "Un buco. Ne esce con un'ammaccatura.", scossa: "Una scossa: per un attimo ricorda tutto.", urto: "Si sono scontrati.", visto: "Lo hanno visto!", preso: "Preso.", leva: "La leva scende: da qualche parte si apre una porta.", carica: "Attaccato alla presa: un po' di carica.", salto: "Un salto.", niente: "Non è successo niente.", difetto: "Ha fatto di testa sua.", sentito: "Resta fermo ad ascoltare.", fischio: "Fischia. Qualcuno si volta.", nastro: "Il nastro se lo porta via.", timido: "C'è qualcuno: si è dimenticato il resto.", incantato: "Si è incantato a guardare." };

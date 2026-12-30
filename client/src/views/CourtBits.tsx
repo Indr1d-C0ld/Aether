@@ -3,9 +3,9 @@ import type { ReactNode } from "react";
 import { TEMPERS } from "../../../shared/crowd.ts";
 import { JUDGES, LAWYERS, MOOD_WORD, TASTE, TONES, TO_WIN, type CourtReply, type CourtView, type DocView, type JudgeId, type JurorView, type LawyerId, type Tone, type Who } from "../../../shared/court.ts";
 import { drawCourtIcon, IC } from "../court-art.ts";
-import { FaceImg, openPerson } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { Tiny } from "./Travel.tsx";
+import { openPerson } from "../doors.ts";
+import { FaceImg, Tiny } from "./Bits.tsx";
 
 export type Act = (cmd: string, more?: Record<string, unknown>) => Promise<CourtReply | null>;
 export type TbTab = "corridoio" | "causa" | "bacheca" | "giuria" | "registro";

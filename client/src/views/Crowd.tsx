@@ -8,67 +8,15 @@ import { sfx } from "../audio.ts";
 import { Art, art } from "../art.tsx";
 import { STREET_H, drawStreet, streetWidth, type Hit } from "../street-art.ts";
 import type { ShopKind } from "../../../shared/shops.ts";
-import { GiftBox, ShopDoors, hitAt, openShop } from "./Storefront.tsx";
+import { GiftBox, ShopDoors, hitAt } from "./Storefront.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 import { RAW } from "../i18n.ts";
+import { callThem, openBlock, openPerson, openPhoto, openRadio, openShop, openSite, streetWanted, wantStreet } from "../doors.ts";
+import { ActBtn, ago, FaceImg, Trust, WhoCard } from "./Bits.tsx";
+import { dialogRef } from "../hooks.ts";
 
-const EV = "aether:who";
-/** Apre la scheda di una persona, da qualunque schermata. */
-export const openPerson = (id: string) => window.dispatchEvent(new CustomEvent(EV, { detail: id }));
-/** La città che un'altra schermata ha chiesto di vedere: la legge «Persone» quando si apre. */
-let wanted: string | null = null;
-export const openStreet = (ctx: DeckCtx, city: string) => ((wanted = city), ctx.go("people"));
-export const streetWanted = () => wanted;
-/** Dalla riga in alto si torna a bordo, da qualunque schermata. */
-let board = false;
-export const openTravel = (ctx: DeckCtx) => ((board = true), window.dispatchEvent(new CustomEvent("aether:travel")), ctx.go("people"));
-export const travelWanted = () => { const b = board; board = false; return b; };
-/** L'etere, sulla scheda che serve. */
-let band: string | null = null;
-export const openRadio = (ctx: DeckCtx, tab: string) => ((band = tab), window.dispatchEvent(new CustomEvent("aether:radio", { detail: tab })), ctx.go("radio"));
-export const radioWanted = () => { const b = band; band = null; return b; };
-/** Le sedi vere, sulla scheda che serve, e magari su un palazzo preciso. */
-let door: { tab: string; node?: string } | null = null;
-export const openSite = (ctx: DeckCtx, tab: string, node?: string) => ((door = { tab, node }), window.dispatchEvent(new CustomEvent("aether:site", { detail: door })), ctx.go("site"));
-export const siteWanted = () => { const b = door; door = null; return b; };
-/** Il telefono, sulla scheda che serve, e magari sul davanzale di una persona. */
-let pocket: { tab: string; who?: string } | null = null;
-export const openPhoto = (ctx: DeckCtx, tab: string, who?: string) => ((pocket = { tab, who }), window.dispatchEvent(new CustomEvent("aether:photo")), ctx.go("photo"));
-export const photoWanted = () => { const b = pocket; pocket = null; return b; };
-/** Il centralino, con un numero già scelto. */
-let dialed: string | null = null;
-export const callThem = (ctx: DeckCtx, pid: string) => ((dialed = pid), window.dispatchEvent(new CustomEvent("aether:calls")), ctx.go("calls"));
-export const phoneWanted = () => { const b = dialed; dialed = null; return b; };
-export const wantStreet = (city: string) => (wanted = city);
-/** Chi guarda una strada può entrare nel palazzo della stessa città. */
-const BV = "aether:block";
-let hall: string | null = null;
-export const openBlock = (city: string) => window.dispatchEvent(new CustomEvent(BV, { detail: city }));
-/** Il palazzo da un'altra pagina: la scheda Persone non è ancora aperta, e se lo ricorda. */
-export const goBlock = (ctx: DeckCtx, city: string) => ((hall = city), openBlock(city), ctx.go("people"));
-export const blockWanted = () => { const b = hall; hall = null; return b; };
-let folk: string | null = null;
-/** Una sotto-scheda di Persone («stories», «gather», «book»). */
-export const openPeople = (ctx: DeckCtx, tab: string) => ((folk = tab), ctx.go("people"));
-export const peopleWanted = () => { const b = folk; folk = null; return b; };
-export const ago = (ms: number) => (ms < 60_000 ? "adesso" : ms < 3600_000 ? `${Math.floor(ms / 60_000)} min fa` : `${Math.floor(ms / 3600_000)} h fa`);
 const within = (ms: number) => (ms < 3600_000 ? `fra ${Math.max(1, Math.round(ms / 60_000))} min` : `fra ${Math.round(ms / 3600_000)} h`);
 const hhmm = (h: number) => `${String(Math.floor(h) % 24).padStart(2, "0")}:${String(Math.round((h % 1) * 60) % 60).padStart(2, "0")}`;
-
-/** Il ritratto di un abitante: 64 pixel veri, quindi si mostra a 64 o a 128. */
-export function FaceImg({ face, size = 64 }: { face: StreetRow["face"]; size?: 64 | 128 }) {
-  return <Art key={face.id} className="face" src={art.crowd(face.id)} size={size} />;
-}
-export function Trust({ v }: { v: number }) {
-  return (
-    <span className="org-stat trust">
-      <span className="faint">Fiducia {v}:</span> <span>{trustName(v)}</span>
-      <span className="org-bar">
-        <i style={{ width: `${Math.min(100, Math.abs(v))}%`, background: v < 0 ? "var(--red)" : v >= 60 ? "var(--magenta)" : "var(--green)" }} />
-      </span>
-    </span>
-  );
-}
 
 /** I dati della gente, tenuti freschi finché la schermata è aperta. */
 export function useCrowd(every = 30_000) {
@@ -150,8 +98,8 @@ export function CityPanel({ now, ctx }: { now: CrowdNow; ctx: DeckCtx }) {
   // si parte da dove si è davvero; in viaggio, da casa
   const at = ctx.state.me.radio?.city;
   const here = at && now.cities.some((c) => c.city === at) ? at : null;
-  const [city, setCity] = useState(() => (wanted && now.cities.some((c) => c.city === wanted) ? wanted : (here ?? now.home)));
-  useEffect(() => void (wanted = null), []);
+  const [city, setCity] = useState(() => { const w = streetWanted(); return w && now.cities.some((c) => c.city === w) ? w : (here ?? now.home); });
+  useEffect(() => wantStreet(null), []);
   const [v, setV] = useState<StreetView | null>(null);
   const [sel, setSel] = useState<string | null>(null);
   const load = useCallback(async () => {
@@ -344,22 +292,6 @@ function Street({ v, sel, onPick }: { v: StreetView; sel: string | null; onPick:
     </div>
   );
 }
-export function WhoCard({ p, onClick }: { p: StreetRow; onClick: () => void }) {
-  return (
-    <button className={`who-card ${p.trust > 0 ? "known" : ""}`} onClick={onClick}>
-      <FaceImg face={p.face} />
-      <span className="who-text">
-        <b>{p.name ?? p.handle ?? "Mai visto prima"}</b>
-        <span className="faint">{p.trade}</span>
-        <span className="dim">
-          {p.act}
-          {p.place ? <span className="faint"> · {p.place}</span> : null}
-        </span>
-      </span>
-      {p.story ? <span className="who-story" title="È dentro una storia">!</span> : null}
-    </button>
-  );
-}
 
 // ------------------------------------------------------------------ le storie
 export function StoriesPanel({ now, ctx }: { now: CrowdNow; ctx: DeckCtx }) {
@@ -543,9 +475,9 @@ export function PersonHost({ ctx }: { ctx: DeckCtx }) {
       setId((e as CustomEvent<string>).detail);
     };
     const key = (e: KeyboardEvent) => e.key === "Escape" && setId(null);
-    window.addEventListener(EV, on);
+    window.addEventListener("aether:who", on);
     window.addEventListener("keydown", key);
-    return () => (window.removeEventListener(EV, on), window.removeEventListener("keydown", key));
+    return () => (window.removeEventListener("aether:who", on), window.removeEventListener("keydown", key));
   }, []);
   useEffect(() => {
     if (!id) return;
@@ -568,7 +500,7 @@ export function PersonHost({ ctx }: { ctx: DeckCtx }) {
   const cr = ctx.state.me.credits;
   return (
     <div className="who-back person" onClick={(e) => e.target === e.currentTarget && setId(null)}>
-      <div className="panel who-sheet" role="dialog" aria-label={p.name}>
+      <div ref={dialogRef} className="panel who-sheet" role="dialog" aria-label={p.name}>
         <div className="panel-head">
           <span className="label">{p.met ? p.name : "Una persona mai vista"}</span>
           <button className="btn small" onClick={() => setId(null)} aria-label="Chiudi">
@@ -724,14 +656,6 @@ export function PersonHost({ ctx }: { ctx: DeckCtx }) {
         </div>
       </div>
     </div>
-  );
-}
-export function ActBtn({ label, note, why, onClick }: { label: string; note: string | null; why: string | null; onClick: () => void }) {
-  return (
-    <button className="btn" disabled={Boolean(why)} onClick={onClick}>
-      <span>{label}</span>
-      {why || note ? <small className="faint">{why ?? note}</small> : null}
-    </button>
   );
 }
 /** La giornata: una striscia da mezzanotte a mezzanotte, e l'elenco di quello che resta. */

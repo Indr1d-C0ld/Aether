@@ -10,24 +10,25 @@ import { askShot, useShot } from "../slow-develop.ts";
 import { paintTake } from "../slow-pic.ts";
 import { drawNote, drawStudio, drawTool, NO_H, NO_W, SG_H, SG_W, SR_H, SR_W, studioSpots, thumbOf, toneRows, type Thumb } from "../slow-room.ts";
 import { Song, setSinging, singing } from "../slow-sound.ts";
-import { Live } from "./BenchBits.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 
 import { Book, CaseSheet } from "./SlowBook.tsx";
 import { Album, Pals } from "./SlowAlbum.tsx";
-import { hhmm } from "./PhoneBits.tsx";
 import { khz, lookAt, type Act, type P, type SlTab } from "./SlowBits.tsx";
 import { Send } from "./SlowSend.tsx";
 import { LightTable } from "./SlowTable.tsx";
-import { Says, Tiny, Until, type Say } from "./Travel.tsx";
+import { hhmm, Live, Says, Tiny, Until, type Say } from "./Bits.tsx";
+import { askedOf } from "../doors.ts";
+import { glide } from "../hooks.ts";
 
 const TABS: Record<SlTab, string> = { ritrovo: "Ritrovo", tavolo: "Tavolo di luce", trasmetti: "Trasmetti", album: "Album", amici: "Corrispondenti", archivio: "Archivio" };
 let lastTab: SlTab = "ritrovo", lastTake: string | null = null;
 let dial = { lo: HF_LO, hi: HF_HI, at: 0 };
 /** Da un'altra pagina: apre le immagini sulla scheda giusta, e sull'immagine giusta. */
-export const openSlow = (ctx: DeckCtx, tab: string) => { const [t, id] = tab.split(":"); if (t! in TABS) lastTab = t as SlTab; if (id) lastTake = id; ctx.go("slow"); };
+const arrive = (tab: string) => { const [t, id] = tab.split(":"); if (t! in TABS) lastTab = t as SlTab; if (id) lastTake = id; };
 
 export function SlowPanel({ ctx }: { ctx: DeckCtx }) {
+  useState(() => { const t = askedOf("slow"); if (t) arrive(t); }); // la scheda chiesta da un'altra pagina, prima di leggerla
   const [v, setV] = useState<SlowView | null>(null), [says, setSays] = useState<Say | null>(null), [tab, setTab] = useState<SlTab>(lastTab), [sel, setSel] = useState<string | null>(lastTake), [play, setPlay] = useState<Play | null>(null), [got, setGot] = useState<SlowReply["got"]>(null);
   const pick = useCallback((id: string) => setSel((lastTake = id)), []);
   const go = useCallback((t: SlTab, id?: string) => { sfx.slow(t === "tavolo" ? "luce" : "tasto"), (lastTab = t), id && setSel((lastTake = id)), setSays(null), setGot(null), setPlay(null), setTab(t), document.querySelector(".main")?.scrollTo(0, 0); }, []);
@@ -76,7 +77,7 @@ function Meeting(p: P) {
   const turn = (k: number) => { const at = Math.max(HF_LO, Math.min(HF_HI, k)); sfx.slow("manopola", (at - HF_LO) / tot), set(at < d.lo || at > d.hi ? zoomed(at, span) : { ...d, at }); };
   const seek = (dir: 1 | -1) => { const l = [...live].sort((a, b) => (a.khz - b.khz) * dir), s = l.find((x) => (x.khz - d.at) * dir > 2) ?? l.find((x) => Math.abs(x.khz - d.at) > 2); if (s) turn(s.khz); else sfx.slow("male"); };
   const touch = (e: PointerEvent) => { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(), raw = d.lo + ((e.clientX - r.left) / r.width) * span, s = [...live].sort((a, b) => Math.abs(a.khz - raw) - Math.abs(b.khz - raw))[0]; turn(s && Math.abs(s.khz - raw) < span / 40 ? s.khz : Math.round(raw / 5) * 5); };
-  const spot = (t: SlTab, label: string) => ({ id: t, ...studioSpots[t], label, onClick: () => (t === "ritrovo" ? box.current?.scrollIntoView({ block: "center", behavior: "smooth" }) : go(t)) }), meets = live.filter((s) => s.meet).length, who = (s: Signal) => (s.kind !== "immagine" ? null : s.by ?? (s.st ? v.stations.find((x) => x.id === s.st)?.call || null : null));
+  const spot = (t: SlTab, label: string) => ({ id: t, ...studioSpots[t], label, onClick: () => (t === "ritrovo" ? box.current?.scrollIntoView({ block: "center", behavior: glide() }) : go(t)) }), meets = live.filter((s) => s.meet).length, who = (s: Signal) => (s.kind !== "immagine" ? null : s.by ?? (s.st ? v.stations.find((x) => x.id === s.st)?.call || null : null));
   return (
     <>
       <Live w={SR_W} h={SR_H} focus={235} label={`Lo studio, a ${v.city}`} spots={[spot("ritrovo", "Il monitor"), spot("tavolo", "Il tavolo di luce"), spot("trasmetti", "La telecamera"), spot("album", "Le stampe sul filo"), spot("amici", "Le caselle della posta"), spot("archivio", "I faldoni")]}

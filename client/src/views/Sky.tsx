@@ -9,14 +9,12 @@ import { net } from "../net.ts";
 import { drawTetto, drawWx, TETTO_H, TETTO_W, tettoSpot, WX_H, WX_W } from "../sky-art.ts";
 import { CARD_H, CARD_W, cloudCard, DOME_H, DOME_W, drawCard, drawDome, sightCard, type DomeView } from "../sky-dome.ts";
 import type { Weather } from "../../../shared/crowd.ts";
-import { Left, Live } from "./BenchBits.tsx";
-import { openPerson } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { hhmm } from "./PhoneBits.tsx";
 import { Almanac, Forecasts } from "./SkyWork.tsx";
 import { Alerts, Hunt } from "./SkyStorm.tsx";
 import { Chart } from "./SkyMap.tsx";
-import { Says, Tiny, type Say } from "./Travel.tsx";
+import { askedOf, openPerson } from "../doors.ts";
+import { hhmm, Left, Live, Says, Tiny, type Say } from "./Bits.tsx";
 
 export type SkTab = "tetto" | "carta" | "previsioni" | "cielo" | "caccia" | "allerte" | "almanacco";
 const TABS: Record<SkTab, string> = { tetto: "Terrazza", carta: "Carta del tempo", previsioni: "Previsioni", cielo: "Guarda su", caccia: "Temporali", allerte: "Allerte", almanacco: "Almanacco" };
@@ -24,7 +22,7 @@ export type Act = (cmd: string, more?: Record<string, unknown>) => Promise<SkyRe
 export type P = { v: SkyView; act: Act; says: ReactNode; go: (t: SkTab) => void; ctx: DeckCtx };
 let lastTab: SkTab = "tetto";
 /** Da un'altra pagina: apre il meteo sulla scheda giusta. */
-export const openSky = (ctx: DeckCtx, tab: string) => { if (tab in TABS) lastTab = tab as SkTab; ctx.go("sky"); };
+const arrive = (tab: string) => { if (tab in TABS) lastTab = tab as SkTab; };
 /** Una lettura che non è la vista: fotogrammi, tabelloni, serie. */
 export function useAsk<T>(cmd: string, more: Record<string, unknown>, deps: unknown[]): T | null {
   const [d, setD] = useState<T | null>(null);
@@ -40,6 +38,7 @@ export const Level = ({ n }: { n: number }) => (n ? <span className={`sk-lv ${LV
 export const deg = (n: number) => `${n < 0 ? "−" : ""}${Math.abs(Math.round(n))}°`;
 
 export function SkyPanel({ ctx }: { ctx: DeckCtx }) {
+  useState(() => { const t = askedOf("sky"); if (t) arrive(t); }); // la scheda chiesta da un'altra pagina, prima di leggerla
   const [v, setV] = useState<SkyView | null>(null);
   const [says, setSays] = useState<Say | null>(null);
   const [tab, setTab] = useState<SkTab>(lastTab);

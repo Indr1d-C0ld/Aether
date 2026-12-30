@@ -4,10 +4,10 @@ import { WEATHER, type Weather } from "../../../shared/crowd.ts";
 import { fmtCr, NUM_LOCALE } from "../../../shared/rules.ts";
 import { ASKS, BANDS, CONF, JOBS_MAX, RECS, REC_IDS, WINDS, type ClientRow, type DayRow, type Series } from "../../../shared/sky.ts";
 import { sfx } from "../audio.ts";
-import { Left } from "./BenchBits.tsx";
-import { openPerson } from "./Crowd.tsx";
 import { Chart, ME, OTHER } from "./RecordCharts.tsx";
 import { deg, num, useAsk, Wx, type P } from "./Sky.tsx";
+import { openPerson } from "../doors.ts";
+import { Left } from "./Bits.tsx";
 
 const SKIES = Object.keys(WEATHER) as Weather[];
 const SURE: Record<number, string> = { 5: "di sicuro no", 20: "quasi di sicuro no", 35: "forse no", 50: "non lo so", 65: "forse sì", 80: "quasi di sicuro sì", 95: "di sicuro sì" };

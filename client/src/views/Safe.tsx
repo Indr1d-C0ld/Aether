@@ -1,5 +1,6 @@
 // La rete sotto ogni pagina: se una si rompe, il resto del deck continua a funzionare e il server lo viene a sapere.
 import { Component, type ReactNode } from "react";
+import { Missing, reloadTo } from "../later.ts";
 import { net } from "../net.ts";
 
 const told = new Set<string>();
@@ -40,12 +41,14 @@ export class Root extends Component<{ children: ReactNode }, { broken: boolean }
   }
 }
 
-export class Safe extends Component<{ view: string; home: () => void; children: ReactNode }, { broken: boolean }> {
-  override state = { broken: false };
-  static getDerivedStateFromError() {
-    return { broken: true };
+export class Safe extends Component<{ view: string; home: () => void; children: ReactNode }, { broken: boolean; missing: boolean }> {
+  override state = { broken: false, missing: false };
+  static getDerivedStateFromError(err: unknown) {
+    return { broken: true, missing: err instanceof Missing };
   }
   override componentDidCatch(err: unknown) {
+    // un pezzo che non arriva non è un difetto della pagina: di solito è uscita una versione nuova, e basta ricaricare
+    if (err instanceof Missing) return void reloadTo(this.props.view);
     oops(this.props.view, err);
   }
   override componentDidUpdate(old: { view: string }) {
@@ -53,8 +56,24 @@ export class Safe extends Component<{ view: string; home: () => void; children: 
   }
   override render() {
     if (!this.state.broken) return this.props.children;
+    if (this.state.missing)
+      return (
+        <div className="panel safe" role="alert">
+          <div className="panel-body list">
+            <b className="px t-amber" style={{ fontSize: 24 }}>
+              PAGINA NON ARRIVATA
+            </b>
+            <p className="dim" style={{ margin: 0 }}>Il deck non è riuscito a scaricarla: può essere la rete, o una versione nuova uscita adesso. La tua partita è al sicuro sul server.</p>
+            <div className="row">
+              <button className="btn" onClick={() => location.reload()}>
+                Riaccendi il deck
+              </button>
+            </div>
+          </div>
+        </div>
+      );
     return (
-      <div className="panel safe">
+      <div className="panel safe" role="alert">
         <div className="panel-body list">
           <b className="px t-red" style={{ fontSize: 24 }}>
             SEGNALE PERSO

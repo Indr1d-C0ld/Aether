@@ -9,8 +9,10 @@ import { sfx } from "../audio.ts";
 import { BLOCK_H, drawBlock } from "../block-art.ts";
 import { net } from "../net.ts";
 import type { Hit } from "../street-art.ts";
-import { ActBtn, FaceImg, Trust, openPerson } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
+import { openPerson } from "../doors.ts";
+import { ActBtn, FaceImg, Trust } from "./Bits.tsx";
+import { dialogRef } from "../hooks.ts";
 
 type Say = { text: string; gains: string[]; bad: boolean };
 type Sheet = { canvas: HTMLCanvasElement | null; hits: Hit[] };
@@ -255,7 +257,7 @@ export function BlockPanel({ now, ctx, from }: { now: CrowdNow; ctx: DeckCtx; fr
       )}
       {!wide && card ? createPortal(
         <div className="who-back" onClick={(e) => e.target === e.currentTarget && setSel(null)}>
-          <div className="panel who-sheet block-sheet" role="dialog" aria-label={title}>
+          <div ref={dialogRef} className="panel who-sheet block-sheet" role="dialog" aria-label={title}>
             <div className="panel-head">
               <span className="label">{title}</span>
               <button className="btn small" onClick={() => setSel(null)} aria-label="Chiudi">

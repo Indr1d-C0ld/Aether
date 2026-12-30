@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { COATS, GRADES, PARTS, QUIRKS, SLOTS, STATS, STAT_IDS, type Piece, type RobReply, type RobView, type Shape, type Specs, type Stats } from "../../../shared/robot.ts";
 import { drawPiece, drawPortrait, PI_H, PI_W, PO_H, PO_W } from "../robot-art.ts";
 import type { DeckCtx } from "./Deck.tsx";
-import { Tiny } from "./Travel.tsx";
+import { Tiny } from "./Bits.tsx";
 
 export type RbTab = "casa" | "banco" | "esplora" | "lega" | "ricordi" | "album";
 export type Act = (cmd: string, more?: Record<string, unknown>) => Promise<RobReply | null>;

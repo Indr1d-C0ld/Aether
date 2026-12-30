@@ -14,10 +14,9 @@ import { MAP_H, MAP_W, NEAR_H, NEAR_W, QSL_H, QSL_W, RASTER_H, RASTER_W, SEC_C, 
 import { DW, PRINT_H, PRINT_W, RH, RW, RX_SCREEN, SKIN, drawPrint, drawRx } from "../radio-art.ts";
 import { IC, drawRIcon } from "../radio-icons.ts";
 import type { Hit } from "../street-art.ts";
-import { FaceImg, WhoCard, openPerson, openTravel, radioWanted } from "./Crowd.tsx";
-import { openShop } from "./Storefront.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { Gains, Says, Tiny, Until, fmtN, useWide, type Say } from "./Travel.tsx";
+import { openPerson, openShop, openTravel, radioWanted } from "../doors.ts";
+import { FaceImg, fmtN, Gains, Says, Stage, Tiny, Until, useWide, WhoCard, type Say } from "./Bits.tsx";
 
 type Act = (cmd: string, more?: Record<string, unknown>) => Promise<(RadioSay & { puzzle?: Puzzle; wrong?: boolean }) | null>;
 type Tab = "spettro" | "reti" | "vicino" | "banco" | "incarichi" | "diario";
@@ -31,87 +30,6 @@ const Pic = ({ id, skin, label }: { id: string; skin: string; label?: string }) 
 let lastTab: Tab = "spettro";
 let lastKnobs: Knobs = { band: "vhf", f: 0.5, filter: 1, demod: "fm", gain: 0.5 };
 
-/** Una scena in pixel art: si ridisegna da sola, si tocca, si trascina. */
-export function Stage({ h, width, need, draw, label, onHit, onDrag, focus, fixed }: {
-  h: number; width: (cols: number) => number; need: number; draw: (g: CanvasRenderingContext2D, W: number, t: number) => Hit[]; label: string;
-  onHit?: (id: string, x: number, y: number) => void; onDrag?: (id: string, x: number, y: number, first: boolean) => void; focus?: number; fixed?: boolean;
-}) {
-  const wrap = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const hits = useRef<Hit[]>([]);
-  const paint = useRef(draw);
-  paint.current = draw;
-  const drag = useRef<string | null>(null);
-  const [box, setBox] = useState<{ k: number; cols: number }>({ k: 0, cols: 0 });
-  useEffect(() => {
-    const el = wrap.current;
-    if (!el) return;
-    const fit = () => { const d = window.devicePixelRatio || 1; const k = Math.max(1, Math.min(2, Math.floor((el.clientWidth * d) / need) / d)); setBox({ k, cols: Math.floor(el.clientWidth / k) }); };
-    fit();
-    const o = new ResizeObserver(fit);
-    o.observe(el);
-    return () => o.disconnect();
-  }, [need]);
-  const W = width(box.cols || need);
-  useEffect(() => {
-    const g = canvas.current?.getContext("2d");
-    if (!g || !box.k) return;
-    const el = wrap.current;
-    if (el && !fixed) el.scrollLeft = (focus ?? W / 2) * box.k - el.clientWidth / 2;
-    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let raf = 0;
-    let last = 0;
-    let rest = 60;
-    let n = 0;
-    const loop = (t: number) => {
-      raf = requestAnimationFrame(loop);
-      if (n && t - last < (still ? 1000 : rest)) return;
-      last = t;
-      const a = performance.now();
-      hits.current = paint.current(g, W, Date.now() % 1e8);
-      if (n) rest = Math.max(60, Math.min(400, (performance.now() - a) * 2.6));
-      n += 1;
-    };
-    raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [box.k, W, focus, fixed]);
-  const at = (e: { clientX: number; clientY: number; currentTarget: HTMLCanvasElement }): [number, number] => { const r = e.currentTarget.getBoundingClientRect(); return [((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * h]; };
-  const find = (x: number, y: number) => hits.current.findLast((q) => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h)?.id ?? null;
-  const k = box.k || 1;
-  return (
-    <div className={`trip-scene rf-stage ${fixed ? "fixed" : ""}`} ref={wrap}>
-      <canvas
-        ref={canvas}
-        width={W}
-        height={h}
-        style={{ width: W * k, height: h * k, touchAction: onDrag ? "pan-y" : undefined }}
-        role="img"
-        aria-label={label}
-        onPointerDown={(e) => {
-          if (!onDrag) return;
-          const [x, y] = at(e);
-          const id = find(x, y);
-          if (!id) return;
-          drag.current = id;
-          e.currentTarget.setPointerCapture(e.pointerId);
-          onDrag(id, x, y, true);
-        }}
-        onPointerMove={(e) => {
-          const [x, y] = at(e);
-          if (drag.current && onDrag) return onDrag(drag.current, x, y, false);
-          e.currentTarget.style.cursor = find(x, y) ? "pointer" : "default";
-        }}
-        onPointerUp={() => (drag.current = null)}
-        onPointerCancel={() => (drag.current = null)}
-        onClick={(e) => {
-          const [x, y] = at(e);
-          const id = find(x, y);
-          if (id) onHit?.(id, x, y);
-        }}
-      />
-    </div>
-  );
-}
 /** Un pulsante con quello che costa e quello che si rischia. */
 function Choice({ o, onClick }: { o: ActOpt; onClick: () => void }) {
   return (

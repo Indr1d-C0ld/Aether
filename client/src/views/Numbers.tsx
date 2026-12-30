@@ -7,24 +7,25 @@ import { net } from "../net.ts";
 import { drawFall, drawHand, HA_H, HA_W, WF_H, WF_W } from "../numbers-fall.ts";
 import { drawRoom, drawTool, NG_H, NG_W, NR_H, NR_W, roomSpots } from "../numbers-room.ts";
 import { playTune, sayDigit } from "../numbers-voice.ts";
-import { Live } from "./BenchBits.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 import { Groups, khz, turnAt, utcNow, type Act, type NuTab, type P } from "./NumbersBits.tsx";
 import { Archive, CaseSheet } from "./NumbersBook.tsx";
 import { Files, Planner } from "./NumbersFiles.tsx";
 import { Bearings } from "./NumbersMap.tsx";
 import { Table } from "./NumbersTable.tsx";
-import { hhmm } from "./PhoneBits.tsx";
-import { Says, Tiny, Until, type Say } from "./Travel.tsx";
+import { hhmm, Live, Says, Tiny, Until, type Say } from "./Bits.tsx";
+import { askedOf } from "../doors.ts";
+import { glide } from "../hooks.ts";
 
 const TABS: Record<NuTab, string> = { ascolto: "Ascolto", schede: "Schede", calendario: "Calendario", carta: "Cartina", tavolo: "Al tavolo", archivio: "Archivio" };
 let lastTab: NuTab = "ascolto", lastNet: string | null = null;
 let dial = { lo: 3000, hi: 18000, at: 6800 };
 /** Da un'altra pagina: apre le stazioni sulla scheda giusta. */
-export const openNumbers = (ctx: DeckCtx, tab: string) => { if (tab in TABS) lastTab = tab as NuTab; ctx.go("numbers"); };
+const arrive = (tab: string) => { if (tab in TABS) lastTab = tab as NuTab; };
 type Tune = NonNullable<NumReply["tune"]>;
 
 export function NumbersPanel({ ctx }: { ctx: DeckCtx }) {
+  useState(() => { const t = askedOf("numbers"); if (t) arrive(t); }); // la scheda chiesta da un'altra pagina, prima di leggerla
   const [v, setV] = useState<NumView | null>(null), [says, setSays] = useState<Say | null>(null), [tab, setTab] = useState<NuTab>(lastTab), [sel, setSel] = useState<string | null>(lastNet), [play, setPlay] = useState<Tune | null>(null), [got, setGot] = useState<NumReply["got"]>(null);
   const pick = useCallback((id: string) => setSel((lastNet = id)), []);
   const go = useCallback((t: NuTab, n?: string) => { sfx.numbers("tasto"), (lastTab = t), n && setSel((lastNet = n)), setSays(null), setGot(null), setPlay(null), setTab(t), document.querySelector(".main")?.scrollTo(0, 0); }, []);
@@ -70,7 +71,7 @@ function Listen(p: P) {
   const seek = (dir: 1 | -1) => { const l = [...live].sort((a, b) => (a.khz - b.khz) * dir), s = l.find((x) => (x.khz - d.at) * dir > 2) ?? l.find((x) => Math.abs(x.khz - d.at) > 2); if (s) turn(s.khz); else sfx.numbers("male"); };
   const touch = (e: PointerEvent) => { const r = (e.currentTarget as HTMLElement).getBoundingClientRect(); const raw = d.lo + ((e.clientX - r.left) / r.width) * span, s = [...live].sort((a, b) => Math.abs(a.khz - raw) - Math.abs(b.khz - raw))[0]; turn(s && Math.abs(s.khz - raw) < span / 40 ? s.khz : Math.round(raw / 5) * 5); };
   const u = utcNow(off), pins = v.nets.filter((n) => n.lat !== null).map((n) => ({ x: (n.lon! + 180) / 360, y: (82 - n.lat!) / 140 }));
-  const spot = (t: NuTab, label: string) => ({ id: t, ...roomSpots[t], label, onClick: () => (t === "ascolto" ? box.current?.scrollIntoView({ block: "center", behavior: "smooth" }) : go(t)) });
+  const spot = (t: NuTab, label: string) => ({ id: t, ...roomSpots[t], label, onClick: () => (t === "ascolto" ? box.current?.scrollIntoView({ block: "center", behavior: glide() }) : go(t)) });
   const ear = v.ears.find((e) => e.city === v.ear), known = v.known.filter((k) => k.on);
   return (
     <>

@@ -7,9 +7,8 @@ import { net } from "../net.ts";
 import { drawRondine, drawSpace, RON_H, RON_W, SPACE_H, SPACE_W } from "../orbit-art.ts";
 import { drawNumeri, drawStation, NU_H, NU_W, ST_H, ST_W } from "../orbit-dome.ts";
 import { drawSpy, PIC_H, PIC_W } from "../orbit-pic.ts";
-import { Live } from "./BenchBits.tsx";
 import { clockAt, nameIn, Qsl, type P } from "./Orbit.tsx";
-import { Tiny, Until } from "./Travel.tsx";
+import { Live, Tiny, Until } from "./Bits.tsx";
 
 export const Card = ({ id, got, k = 1 }: { id: StationId; got: boolean; k?: number }) => <Tiny w={ST_W} h={ST_H} k={k} paint={drawStation} id={`${id}|${got ? 1 : 0}`} label={got ? STATIONS[id].label : "Una stazione mai sentita"} />;
 

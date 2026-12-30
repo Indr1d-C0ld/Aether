@@ -13,19 +13,19 @@ import { net } from "../net.ts";
 import { ClueImg, FactChip, KindChip, Pips, StarRow, WhoIs, type Act, type AgTab, type P } from "./AgencyBits.tsx";
 import { CaseTab, EndCard } from "./AgencyCase.tsx";
 import { LineUp, StakeGame, TailGame, TorchGame } from "./AgencyPlay.tsx";
-import { Left, Live } from "./BenchBits.tsx";
-import { FaceImg } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { Bar, hhmm } from "./PhoneBits.tsx";
-import { fmtN, Says, Tiny, type Say } from "./Travel.tsx";
+import { Bar, FaceImg, fmtN, hhmm, Left, Live, Says, Tiny, type Say } from "./Bits.tsx";
+import { askedOf } from "../doors.ts";
+import { glide } from "../hooks.ts";
 
 const TABS: Record<AgTab, string> = { ufficio: "Ufficio", casi: "Casi", pratiche: "Pratiche", schedario: "Schedario", attrezzi: "Attrezzi", registro: "Registro" };
 let lastTab: AgTab = "ufficio";
 let lastCase: string | null = null;
 /** Da un'altra pagina: apre l'agenzia sulla scheda giusta. */
-export const openAgency = (ctx: DeckCtx, tab: string) => (tab in TABS && ((lastTab = tab as AgTab), (lastCase = null)), ctx.go("agency"));
+const arrive = (tab: string) => { if (tab in TABS) ((lastTab = tab as AgTab), (lastCase = null)); };
 
 export function AgencyPanel({ ctx }: { ctx: DeckCtx }) {
+  useState(() => { const t = askedOf("agency"); if (t) arrive(t); }); // la scheda chiesta da un'altra pagina, prima di leggerla
   const [v, setV] = useState<AgencyView | null>(null);
   const [says, setSays] = useState<Say | null>(null);
   const [tab, setTabRaw] = useState<AgTab>(lastTab);
@@ -91,8 +91,8 @@ function Office(p: P) {
   const list = useRef<HTMLElement>(null);
   const look = officeOf(v);
   const say: Record<Spot, [string, () => void]> = {
-    porta: ["La porta: chi ha suonato", () => list.current?.scrollIntoView({ block: "start", behavior: "smooth" })],
-    sedia: ["La sedia dei clienti", () => (v.offers[0] ? (setSel(v.offers[0].id), list.current?.scrollIntoView({ block: "start", behavior: "smooth" })) : undefined)],
+    porta: ["La porta: chi ha suonato", () => list.current?.scrollIntoView({ block: "start", behavior: glide() })],
+    sedia: ["La sedia dei clienti", () => (v.offers[0] ? (setSel(v.offers[0].id), list.current?.scrollIntoView({ block: "start", behavior: glide() })) : undefined)],
     telefono: ["Il telefono: le pratiche del giorno", () => go("pratiche")],
     sughero: ["Il pannello di sughero: i casi", () => (v.cases.length === 1 ? (sfx.click(), openCase(v.cases[0]!.id)) : go("casi"))],
     schedario: ["Lo schedario", () => go("schedario")],

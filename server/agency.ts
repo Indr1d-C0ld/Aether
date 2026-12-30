@@ -40,7 +40,7 @@ type Me = {
   sign: string; setup: Record<SetKey, string>; owned: string[]; gear: Gear[]; cases: Case[]; end: End | null; past: PastRow[]; seq: number; book: Book; file: Record<string, Partial<Record<Dim, string>>>;
   day: { d: number; used: number; extra: number; focus: number; offers: Offer[]; chores: Chore[]; coffee: boolean; stake: boolean };
   red: { who: string | null; frags: { text: string; dim: Dim | null; val: string | null }[]; found: number; tries: number; wait: number; done: string[] };
-  week: { n: number; score: number | null } | null; last: { place: number; cr: number } | null;
+  week: { n: number; score: number | null; /** il fascicolo rimesso nello scaffale: si riapre com'era, sbagli compresi */ kept?: Case } | null; last: { place: number; cr: number } | null;
 };
 type State = { me: Record<string, Me>; cold: Record<string, Record<string, number>>; rivals: Record<string, number>; rivalDay: number };
 
@@ -831,7 +831,12 @@ export function installAgency(game: Game, crowd: ReturnType<typeof installCrowd>
       const w = weekN();
       if (m.week?.n === w && m.week.score !== null) return no("questa settimana hai già firmato");
       if (m.cases.some((c) => c.week === w)) return no("il fascicolo è già sul tuo tavolo");
+      const kept = m.week?.n === w ? m.week.kept : undefined;
       m.week = { n: w, score: null };
+      if (kept) {
+        m.cases.push(kept);
+        return reply(a, { says: "Il fascicolo è come l'avevi lasciato: gli appunti, e anche gli sbagli." });
+      }
       open(a, m, coldPlot(w), 0, w);
       return reply(a, { says: "Un fascicolo grigio, legato con lo spago. Dentro c'è tutto: basta metterlo in ordine." });
     }
@@ -926,7 +931,7 @@ export function installAgency(game: Game, crowd: ReturnType<typeof installCrowd>
     if (!c) return no("questo fascicolo non è più aperto");
     if (cmd === "drop") {
       m.cases = m.cases.filter((x) => x !== c);
-      if (c.week !== null) { m.week = null; return reply(a, { says: "Il fascicolo torna nello scaffale. Fino a lunedì si può ricominciare da capo." }); }
+      if (c.week !== null) { m.week = { n: c.week, score: null, kept: c }; return reply(a, { says: "Il fascicolo torna nello scaffale, con i tuoi appunti dentro. Fino a lunedì lo ritrovi lì." }); }
       if (c.held && people.jailed(res(c.held))) people.free(res(c.held));
       m.book.streak = 0;
       stat(a, "drop");

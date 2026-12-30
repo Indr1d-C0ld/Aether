@@ -6,11 +6,10 @@ import { sfx } from "../audio.ts";
 import { BEL_H, BEL_W, drawBel } from "../orbit-art.ts";
 import { drawMeteo, drawSpy, PIC_H, PIC_W } from "../orbit-pic.ts";
 import { under } from "../../../shared/orbit.ts";
-import { Live } from "./BenchBits.tsx";
-import { FaceImg, openPerson } from "./Crowd.tsx";
 import { clockAt, nameIn, Qsl, waiting, type P } from "./Orbit.tsx";
-import { Tiny } from "./Travel.tsx";
 import { Orders } from "./OrbitNight.tsx";
+import { openPerson } from "../doors.ts";
+import { FaceImg, Live, Tiny } from "./Bits.tsx";
 
 export function Inbox(p: P) {
   const { v, says, go } = p, l = v.got.filter((g) => g.kind !== "ignoto"), [on, setOn] = useState<string | null>(null), g = l.find((x) => x.id === on) ?? l.find(waiting) ?? l[0] ?? null;

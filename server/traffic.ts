@@ -107,6 +107,7 @@ export function installTraffic(game: Game, w: { margin: Margin; crowd: ReturnTyp
   function heard(a: AgentDoc, m: Me, city: string, ms = now()): { on: Heard[]; off: Seen[] } {
     const ear = earOf(a, m, city), on: Heard[] = [], off: Seen[] = []; for (const s of skyOver(city, ms)) { const q = ear(s.f.x, s.f.y, s.f.alt), silent = silentAt(s.p, city, ms); if (q <= 0 || (silent && !m.today.bits[s.bid]?.length)) { off.push(s); continue; } on.push({ ...s, q, silent, say: sayOf(s.p, s.f, ms) }); } return { on, off };
   }
+  for (const a of game.recent()) game.warm.push(() => void skyOver(here(a).city, now()));
   const trailMemo = new Map<string, Pt[]>();
   function trail(p: Plane, city: string, ms: number, n = 14): Pt[] { const t = Math.floor(ms / MIN) * MIN, k = `${p.id}:${city}:${t}:${n}`; let l = trailMemo.get(k); if (!l) { if (trailMemo.size > 3000) trailMemo.clear(); l = trailOf(p, city, t + MIN, n); if (wearOf(p, dayOf(ms)) === "orologio") l = l.map(([x, y]) => { const s = sayOf(p, { x, y, alt: 0, hdg: fixOf(p, city, t)?.hdg ?? 0, kmh: 0, climb: 0, job: "linea", shape: "dritto", to: "", since: 0 }, ms); return [r1(s.x), r1(s.y)]; }); trailMemo.set(k, l); } return l; }
   const jobShape = (x: Seen): ShapeId => (x.p.odd === "disegno" ? "disegno" : x.f.shape);

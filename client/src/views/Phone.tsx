@@ -8,12 +8,12 @@ import {
 } from "../../../shared/photo.ts";
 import { sfx } from "../audio.ts";
 import { net } from "../net.ts";
-import { ago, openPerson, photoWanted } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { Ava, Bar, KIND, Snap, hhmm, type Act, type P } from "./PhoneBits.tsx";
+import { Ava, KIND, Snap, type Act, type P } from "./PhoneBits.tsx";
 import { CamTab, RollTab } from "./PhoneCam.tsx";
 import { CasesTab } from "./PhoneCases.tsx";
-import { Gains, Says, fmtN, type Say } from "./Travel.tsx";
+import { openPerson, photoWanted } from "../doors.ts";
+import { ago, Bar, fmtN, Gains, hhmm, Says, type Say } from "./Bits.tsx";
 
 export type PhoneTab = "davanzale" | "macchina" | "rullino" | "indagini" | "messaggi" | "registro";
 const TABS: Record<PhoneTab, string> = { davanzale: "Davanzale", macchina: "Fotocamera", rullino: "Rullino", indagini: "Indagini", messaggi: "Messaggi", registro: "Registro" };

@@ -4,9 +4,8 @@ import { fmtCr } from "../../../shared/rules.ts";
 import { LAWYERS, PREP, PREP_IDS, SUITS, SUIT_IDS, type CaseView, type LawyerId, type PrepId } from "../../../shared/court.ts";
 import { sfx } from "../audio.ts";
 import { Pips } from "./AgencyBits.tsx";
-import { Left } from "./BenchBits.tsx";
 import { Grade, Ico, Judge, Jury, Lawyer, Person, temperName, type P } from "./CourtBits.tsx";
-import { ActBtn, FaceImg } from "./Crowd.tsx";
+import { ActBtn, FaceImg, Left } from "./Bits.tsx";
 
 let lastLawyer: LawyerId = "a01";
 export function CasePage({ v, act, says, ctx, c, back }: P & { c: CaseView; back: () => void }) {

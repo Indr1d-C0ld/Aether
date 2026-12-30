@@ -3,10 +3,10 @@ import { useState } from "react";
 import { SETS, TOPICS, TOPIC_IDS, PAL_LEVELS, GOOD, score, topicOf, type TopicId } from "../../../shared/slow.ts";
 import { fmtCr } from "../../../shared/rules.ts";
 import { sfx } from "../audio.ts";
-import { FaceImg, openPerson } from "./Crowd.tsx";
 import { Empty, fromOf, keyName, Marks, TakePic, tell, type P } from "./SlowBits.tsx";
 import { Reply } from "./SlowSend.tsx";
-import { Left } from "./BenchBits.tsx";
+import { openPerson } from "../doors.ts";
+import { FaceImg, Left } from "./Bits.tsx";
 
 export function Album(p: P) {
   const { v, act, says, go, off } = p, l = v.takes.filter((t) => t.fixed), [f, setF] = useState<TopicId | "tutte" | "filo">("tutte"), [open, setOpen] = useState<string | null>(null), has = new Set(v.keys), topics = TOPIC_IDS.filter((t) => l.some((x) => topicOf(x.shot.s) === t)), shown = l.filter((t) => f === "tutte" || (f === "filo" ? t.keep : topicOf(t.shot.s) === f)), sh = v.show, mine = sh.mine ? v.takes.find((t) => t.id === sh.mine!.take) : null, fit = l.filter((t) => topicOf(t.shot.s) === sh.topic && score(t.lines) >= GOOD);

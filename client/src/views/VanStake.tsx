@@ -6,10 +6,10 @@ import { sfx } from "../audio.ts";
 import { drawStakeout, STK_H, STK_W, type StakeHit } from "../van-stake.ts";
 import { hexOf } from "../van-art.ts";
 import { Pips, Stage } from "./AgencyBits.tsx";
-import { FaceImg, openPerson } from "./Crowd.tsx";
-import { Bar, hhmm } from "./PhoneBits.tsx";
-import { Gains } from "./Travel.tsx";
 import { Trace, type Act, type P } from "./VanBits.tsx";
+import { openPerson } from "../doors.ts";
+import { Bar, FaceImg, Gains, hhmm } from "./Bits.tsx";
+import { glide } from "../hooks.ts";
 
 const FIT = [["l'insegna qui stona", "red"], ["l'insegna passa", "amber"], ["l'insegna è perfetta", "green"]] as const;
 const KIND: Record<ThingKind, string> = { gente: "Qualcuno", sede: "Una sede", segnale: "Un segnale", pattuglia: "La Guardia", gatto: "Un gatto" };
@@ -22,7 +22,7 @@ export function StakePanel({ s, v, act, says }: { s: StakeView; v: FurgoView; ac
   const tone = s.att > 75 ? "red" : s.att > 45 ? "amber" : "green";
   return (
     <div className="ag-play fg-stake">
-      <Stage w={STK_W} h={STK_H} label={`${SPOTS[s.spot].label}, ${s.city}, dal finestrino del furgone`} className="stake" draw={(g, t) => { hits.current = drawStakeout(g, { v: s, sky: v.sky, day: day(v.now), slots: v.van.slots, pick, body: hexOf(v.van.paint.body) }, t); }} onTap={(x, y) => { const h = [...hits.current].reverse().find((q) => x >= q.x - 4 && x <= q.x + q.w + 4 && y >= q.y - 4 && y <= q.y + q.h + 4); if (h) sfx.click(), setPick(h.id), document.getElementById(`fg-t-${h.id}`)?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }} />
+      <Stage w={STK_W} h={STK_H} label={`${SPOTS[s.spot].label}, ${s.city}, dal finestrino del furgone`} className="stake" draw={(g, t) => { hits.current = drawStakeout(g, { v: s, sky: v.sky, day: day(v.now), slots: v.van.slots, pick, body: hexOf(v.van.paint.body) }, t); }} onTap={(x, y) => { const h = [...hits.current].reverse().find((q) => x >= q.x - 4 && x <= q.x + q.w + 4 && y >= q.y - 4 && y <= q.y + q.h + 4); if (h) sfx.click(), setPick(h.id), document.getElementById(`fg-t-${h.id}`)?.scrollIntoView({ block: "nearest", behavior: glide() }); }} />
       <span className="spread"><b>{`${SPOTS[s.spot].label}, ${s.city}`}</b><span className="faint"><span>{`${hhmm(s.hour)}, ${WEATHER[v.sky]}`}</span> · <span className={`t-${FIT[s.fit][1]}`}>{FIT[s.fit][0]}</span></span></span>
       <div className="ag-hud">
         <Bar label="Attenzione" v={s.att} max={100} tone={tone} note={`${s.att}%`} />

@@ -6,16 +6,16 @@ import { FATES, FATE_IDS, modelById, READS, VERDICTS, VERDICT_IDS, type Dossier,
 import { sfx } from "../audio.ts";
 import { CH_H, CH_W, drawProof, drawTrack, drawTwin, offPaper, proofFit, TR_H, TR_W } from "../traffic-chart.ts";
 import { drawLampFace, TH_H, TH_W } from "../traffic-sky.ts";
-import { Live } from "./BenchBits.tsx";
-import { openPerson } from "./Crowd.tsx";
 import { num, Pills, useBusy, when, type P } from "./TrafficBits.tsx";
-import { Tiny, Until } from "./Travel.tsx";
+import { openPerson } from "../doors.ts";
+import { Live, Tiny, Until } from "./Bits.tsx";
+import { glide } from "../hooks.ts";
 
 type Quiz = { id: string; read: ReadId; proof: Proof };
 let last: "mezzi" | "luci" = "mezzi";
 export function Cases(p: P) {
   const { v, act, says, sel, pick } = p, [quiz, setQuiz] = useState<Quiz | null>(null), light = Boolean(sel && v.sights.some((s) => s.id === sel)), [part, setPart] = useState<"mezzi" | "luci">(light ? "luci" : last), x = v.cases.find((c) => c.id === sel) ?? null, y = v.sights.find((s) => s.id === sel) ?? null, fresh = v.sights.filter((s) => !s.verdict).length;
-  const show = (id: string | null) => (pick(id), setQuiz(null), p.hush(), sfx.traffic("foglio"), document.querySelector(".main")?.scrollTo({ top: 0, behavior: "smooth" }));
+  const show = (id: string | null) => (pick(id), setQuiz(null), p.hush(), sfx.traffic("foglio"), document.querySelector(".main")?.scrollTo({ top: 0, behavior: glide() }));
   return (
     <>
       <Pills all={[["mezzi", `Fascicoli · ${v.cases.length}`], ["luci", `Luci nel cielo · ${fresh}`]]} on={part} pick={(t) => ((last = t), setPart(t), show(null))} label="Che cosa si indaga" />

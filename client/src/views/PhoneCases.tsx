@@ -5,9 +5,9 @@ import { CASES, COLLARS, HELP_COST, ITEMS, LIES, petName, type CaseView, type Li
 import { fmtCr } from "../../../shared/rules.ts";
 import { sfx } from "../audio.ts";
 import { KNOWN_TOWNS } from "../towns-art.ts";
-import { FaceImg, openPerson } from "./Crowd.tsx";
-import { Ava, Snap, hhmm, type P } from "./PhoneBits.tsx";
-import { Gains } from "./Travel.tsx";
+import { Ava, Snap, type P } from "./PhoneBits.tsx";
+import { openPerson } from "../doors.ts";
+import { FaceImg, Gains, hhmm } from "./Bits.tsx";
 
 const TOWNS = [...KNOWN_TOWNS].sort((a, b) => a.localeCompare(b, "it"));
 const plain = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();

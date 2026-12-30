@@ -5,9 +5,8 @@ import { driveStart, driveTick, HZ, MODELS, TRACK, trackOf, type DriveInput, typ
 import { sfx } from "../audio.ts";
 import { drawRoad, landOf, ROAD_H, ROAD_W } from "../van-road.ts";
 import { isTyping, Stage } from "./AgencyBits.tsx";
-import { Bar, hhmm } from "./PhoneBits.tsx";
-import { fmtN, Gains } from "./Travel.tsx";
 import { LAND_NAME, liveryOf, secs, SpeedTrace } from "./VanBits.tsx";
+import { Bar, fmtN, Gains, hhmm } from "./Bits.tsx";
 
 const KEYS: Record<string, number> = { ArrowLeft: 1, a: 1, ArrowRight: 2, d: 2, ArrowDown: 4, s: 4, " ": 8 };
 type Drive = NonNullable<FurgoView["drive"]>;

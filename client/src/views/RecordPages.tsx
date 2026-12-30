@@ -10,11 +10,10 @@ import { sfx } from "../audio.ts";
 import { drawTape, TAPE_H, TAPE_W } from "../ledger-art.ts";
 import { net } from "../net.ts";
 import { drawDayIcon, TI } from "../today-icons.ts";
-import { Live } from "./BenchBits.tsx";
-import { ago } from "./Crowd.tsx";
 import { tz, useAsk, type P } from "./Record.tsx";
 import { Bars, Calendar, Chart, Clock, dayText, ME, mmss, OTHER, Radar, unitOf } from "./RecordCharts.tsx";
-import { fmtN, Tiny } from "./Travel.tsx";
+import { ago, fmtN, Live, Tiny } from "./Bits.tsx";
+import { glide } from "../hooks.ts";
 
 export const Range = ({ r, set }: { r: RangeId; set: (r: RangeId) => void }) => <div className="rg-pills" role="group" aria-label="Quanto indietro">{(Object.keys(RANGES) as RangeId[]).map((k) => <button key={k} className={`btn small ${r === k ? "on" : ""}`} aria-pressed={r === k} onClick={() => (sfx.ledger("tasto"), set(k))}>{RANGES[k].label}</button>)}</div>;
 /** Un anno di giorni non sta in uno schermo: oltre i tre mesi si ragiona a settimane. */
@@ -68,7 +67,7 @@ export function Boxes({ v, act, says }: P) {
       {on ? <Tape key={on} id={on} act={act} star={v.ops.find((o) => o.id === on)?.star ?? false} /> : null}
       {says}
       <div className="rg-pills" role="group" aria-label="Quali">{([["tutte", "Tutte"], ["stelle", "Da parte"], ["prese", "Tracciate"]] as const).map(([k, t]) => <button key={k} className={`btn small ${only === k ? "on" : ""}`} aria-pressed={only === k} onClick={() => setOnly(k)}>{t}</button>)}<label className="rg-field in"><span className="faint">Ordine</span><select value={sort} onChange={(e) => setSort(e.target.value as keyof typeof SORTS)}>{Object.entries(SORTS).map(([k, t]) => <option key={k} value={k}>{t}</option>)}</select></label><small className="faint">{`${fmtN(v.opsTotal)} registrate, ${v.ops.length} sul nastro, ${v.ops.filter((o) => o.star).length} da parte su ${STARS_MAX}`}</small></div>
-      <ul className="rg-ops">{l.slice(0, n).map((o) => <li key={o.id}><button className={o.id === on ? "on" : ""} onClick={() => (sfx.ledger("nastro"), setOn(o.id), document.querySelector(".main")?.scrollTo({ top: 0, behavior: "smooth" }))}><OpRow o={o} now={v.now} /></button></li>)}</ul>
+      <ul className="rg-ops">{l.slice(0, n).map((o) => <li key={o.id}><button className={o.id === on ? "on" : ""} onClick={() => (sfx.ledger("nastro"), setOn(o.id), document.querySelector(".main")?.scrollTo({ top: 0, behavior: glide() }))}><OpRow o={o} now={v.now} /></button></li>)}</ul>
       {!l.length ? <p className="dim">Nessuna, con questo filtro.</p> : null}
       {l.length > n ? <button className="btn" onClick={() => setN(n + 30)}>Mostrane altre</button> : null}
     </>

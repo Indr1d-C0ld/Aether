@@ -8,9 +8,10 @@ import { fmtCr, NUM_LOCALE } from "../../../shared/rules.ts";
 import { BlockPanel } from "./Block.tsx";
 import { TravelPanel } from "./Travel.tsx";
 import { net } from "../net.ts";
-import { blockWanted, peopleWanted, CityPanel, FriendsPanel, GathersPanel, NowPanel, StoriesPanel, streetWanted, travelWanted, useCrowd, wantStreet } from "./Crowd.tsx";
+import { CityPanel, FriendsPanel, GathersPanel, NowPanel, StoriesPanel, useCrowd } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 import { RAW } from "../i18n.ts";
+import { blockWanted, peopleWanted, streetWanted, travelWanted, wantStreet } from "../doors.ts";
 
 type SoulRow = { handle: string; city: string; clock: string; status: "sveglio" | "dorme" | "custodia"; about: string; last: string; ambition: string; progress: number; favor: number; gang: string | null; can: { act: string; label: string; why: string | null }[] };
 type GangRow = { id: string; name: string; side: "red" | "blue"; motto: string; members: string[]; score: number; mine: boolean };

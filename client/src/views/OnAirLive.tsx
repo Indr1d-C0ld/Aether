@@ -6,7 +6,7 @@ import { sfx } from "../audio.ts";
 import { music } from "../music.ts";
 import { drawLive, drawStudio, LAMP, LIVE_H, LIVE_W, STU_H, STU_W, studioOf, type LiveFx } from "../onair-art.ts";
 import { isTyping, Stage } from "./AgencyBits.tsx";
-import { Bar } from "./PhoneBits.tsx";
+import { Bar } from "./Bits.tsx";
 
 const HOLD = 0.42; // quanto gira la manopola in un secondo, da tastiera
 export function LiveGame({ spec, v, onEnd, onQuit }: { spec: LiveSpec; v: OnAirView; onEnd: (i: LiveInput) => void; onQuit: () => void }) {

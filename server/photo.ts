@@ -92,6 +92,8 @@ export function installPhoto(game: Game, crowd: ReturnType<typeof installCrowd>,
     list.sort((x, y) => y.at - x.at);
     return (wall = { at: now(), list }).list;
   }
+  // le foto di ieri e di oggi sono il conto più lungo di tutti: si preparano persona per persona
+  for (const r of RESIDENTS) game.warm.push(() => { const d = localDay(people.townOf(r).x, now()); gen.postsOf(r, d - 1), gen.postsOf(r, d); });
   const byId = (id: string): Post | null => {
     const [pid, day, i] = id.split(".");
     const r = residentById.get(pid ?? "");

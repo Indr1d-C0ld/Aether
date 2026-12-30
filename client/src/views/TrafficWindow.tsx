@@ -5,9 +5,8 @@ import { LAMPS } from "../../../shared/lamps.ts";
 import { modelById, type Pass, type Photo } from "../../../shared/traffic.ts";
 import { sfx } from "../audio.ts";
 import { drawPhoto, drawWindow, lampAt, passAt, PH_H, PH_W, WN_H, WN_W, wantOf } from "../traffic-sky.ts";
-import { Live } from "./BenchBits.tsx";
 import { kmOf, nameOf, when, type P } from "./TrafficBits.tsx";
-import { Tiny } from "./Travel.tsx";
+import { Live, Tiny } from "./Bits.tsx";
 
 export function Skylight(p: P) {
   const { v, act, says, sel, pick } = p, [pass, setPass] = useState<Pass | null>(null), [cam, setCam] = useState(false), [focus, setFocus] = useState(0.2), [named, setNamed] = useState<string[]>([]), [ok, setOk] = useState(false), [shot, setShot] = useState<Photo | null>(null), [over, setOver] = useState(true), t0 = useRef(0), fly = useRef<Flyby | null>(null), busy = useRef(false), lens = useRef(0.2), stage = useRef<HTMLDivElement>(null);

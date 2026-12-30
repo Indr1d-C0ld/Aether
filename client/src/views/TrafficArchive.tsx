@@ -4,7 +4,7 @@ import { RANKS, REPS, type CaseCard } from "../../../shared/traffic.ts";
 import { sfx } from "../audio.ts";
 import { CV_H, CV_W, drawCover } from "../traffic-room.ts";
 import { num, when, type P } from "./TrafficBits.tsx";
-import { Tiny } from "./Travel.tsx";
+import { Tiny } from "./Bits.tsx";
 
 const Cover = ({ id, k = 1 }: { id: string; k?: number }) => <Tiny w={CV_W} h={CV_H} k={k} paint={drawCover} id={`${id}|1`} />;
 /** Un caso vero. Quello che si sa, quello che si crede, quello che resta aperto. */

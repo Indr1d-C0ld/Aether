@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { GENRES, SHOWS, type Disc, type Genre, type OnAirReply, type OnAirView, type ShowId } from "../../../shared/onair.ts";
 import { COVER, drawCover, drawShow, OI } from "../onair-art.ts";
 import type { DeckCtx } from "./Deck.tsx";
-import { Tiny } from "./Travel.tsx";
+import { Tiny } from "./Bits.tsx";
 
 export type Act = (cmd: string, more?: Record<string, unknown>) => Promise<OnAirReply | null>;
 export type OaTab = "studio" | "palinsesto" | "redazione" | "posta" | "dischi" | "segnale" | "stazioni" | "registro";

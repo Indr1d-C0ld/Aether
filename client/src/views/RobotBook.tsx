@@ -5,8 +5,8 @@ import { NUM_LOCALE } from "../../../shared/rules.ts";
 import { sfx } from "../audio.ts";
 import { drawMem, drawRelic, ME_H, ME_W, memKey, RE_H, RE_W } from "../robot-room.ts";
 import { Bust, Part, PieceCard, type P } from "./RobotBits.tsx";
-import { Tiny } from "./Travel.tsx";
 import { RAW } from "../i18n.ts";
+import { Tiny } from "./Bits.tsx";
 
 const day = (ms: number) => new Date(ms).toLocaleDateString(NUM_LOCALE, { day: "numeric", month: "short" });
 export function Memories({ v, act, says }: P) {

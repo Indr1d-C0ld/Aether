@@ -7,9 +7,7 @@ import { sfx } from "../audio.ts";
 import { artOf, ClueImg, FactChip, KindChip, StarRow, WhoIs, type P } from "./AgencyBits.tsx";
 import { Cork } from "./AgencyBoard.tsx";
 import { StakeGame, TailGame, TorchGame } from "./AgencyPlay.tsx";
-import { Left } from "./BenchBits.tsx";
-import { FaceImg } from "./Crowd.tsx";
-import { Bar } from "./PhoneBits.tsx";
+import { Bar, FaceImg, Left } from "./Bits.tsx";
 
 type Sub = "pannello" | "persone" | "piste" | "rapporto";
 const SUBS: Record<Sub, string> = { pannello: "Pannello", persone: "Persone", piste: "Piste", rapporto: "Rapporto" };

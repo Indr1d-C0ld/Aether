@@ -7,6 +7,33 @@ export type DevEntry = { v: string; date: string; title: string; tags: string[];
 
 export const DEVLOG: DevEntry[] = [
   {
+    v: "0.62.7",
+    date: "2026-12-30",
+    title: "Un pezzo alla volta",
+    tags: ["correzioni"],
+    items: [
+      "Il gioco si apre molto prima: all'inizio scarica circa un terzo di prima, e ogni pagina arriva la prima volta che la apri. Dopo resta sul dispositivo.",
+      "Se esce una versione nuova mentre stai giocando, il deck si ricarica da solo e ti riporta sulla scheda che volevi aprire.",
+      "Chi entra per primo dopo un riavvio del server aspetta molto meno.",
+      "Con la tastiera adesso si vede sempre dove sei. Quando si apre la scheda di una persona, una bottega o un documento, Tab resta lì dentro e chiudendo torni dov'eri.",
+      "Se nel sistema hai scelto di ridurre le animazioni, il deck lo rispetta dappertutto: niente lampeggi, cielo e mappa fermi, pagine che non scorrono da sole. I minigiochi si muovono ancora.",
+      "La sfida della settimana al banco e il caso freddo dell'agenzia si possono mettere via e riprendere, ma restano come li hai lasciati, tempo e sbagli compresi. Prima ricominciavano da zero.",
+      "Una commissione o una taglia scade sempre: in un caso raro poteva restare in bacheca per sempre, con i tuoi crediti bloccati.",
+    ],
+    en: {
+      title: "One piece at a time",
+      items: [
+        "The game opens much sooner: at the start it downloads about a third of what it used to, and each page arrives the first time you open it. After that it stays on your device.",
+        "If a new version comes out while you're playing, the deck reloads by itself and takes you back to the tab you wanted to open.",
+        "Whoever logs in first after a server restart waits much less.",
+        "With the keyboard you can now always see where you are. When a person's card, a shop or a document opens, Tab stays inside it, and closing it takes you back to where you were.",
+        "If you've chosen to reduce motion on your system, the deck respects it everywhere: no blinking, still sky and map, pages that don't scroll by themselves. Minigames still move.",
+        "The bench's weekly challenge and the agency's cold case can be put away and picked up again, but they stay as you left them, time and mistakes included. They used to start over from zero.",
+        "A commission or a bounty always expires: in a rare case it could stay on the board forever, with your credits locked in.",
+      ],
+    },
+  },
+  {
     v: "0.62.6",
     date: "2026-12-30",
     title: "Mano leggera",

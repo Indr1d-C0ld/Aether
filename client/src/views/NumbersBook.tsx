@@ -5,7 +5,7 @@ import { NUM_LOCALE } from "../../../shared/rules.ts";
 import { sfx } from "../audio.ts";
 import { CASE_IDS, drawCase, NA_H, NA_W } from "../numbers-card.ts";
 import { khz, type P } from "./NumbersBits.tsx";
-import { Tiny } from "./Travel.tsx";
+import { Tiny } from "./Bits.tsx";
 
 export const CaseSheet = ({ c, fresh = false }: { c: CaseCard; fresh?: boolean }) => (
   <section className="nu-case"><Tiny w={NA_W} h={NA_H} k={2} paint={drawCase} id={`${c.id}|1`} /><div>{fresh ? <small className="nu-new">una busta nuova, nello schedario</small> : null}<span className="spread"><b>{c.title}</b><small>{c.years}</small></span>

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { AIMS, DESKS, MASKS, type AimId, type BeatKind, type CallsReply, type CallsView, type DeskId, type EndKind, type MaskId } from "../../../shared/calls.ts";
 import { drawCallIcon, IC } from "../calls-art.ts";
 import type { DeckCtx } from "./Deck.tsx";
-import { Tiny } from "./Travel.tsx";
+import { Tiny } from "./Bits.tsx";
 
 export type Act = (cmd: string, more?: Record<string, unknown>) => Promise<CallsReply | null>;
 export type CeTab = "quadro" | "chiama" | "incarichi" | "voci" | "stanza" | "registro";

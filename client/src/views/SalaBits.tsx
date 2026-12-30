@@ -6,7 +6,8 @@ import { sfx } from "../audio.ts";
 import { drawBars, drawTape, DK_H, DK_W, TP_H, TP_W } from "../sala-paper.ts";
 import { drawPart, PT_H, PT_W } from "../sala-room.ts";
 import type { DeckCtx } from "./Deck.tsx";
-import { Tiny, Until } from "./Travel.tsx";
+import { Tiny, Until } from "./Bits.tsx";
+import { glide } from "../hooks.ts";
 
 export type LsTab = "buste" | "catena" | "notte" | "sughero" | "rapporto" | "archivio";
 export type Act = (cmd: string, more?: Record<string, unknown>) => Promise<SalaReply | null>;
@@ -44,14 +45,14 @@ export const optName = (p: Practice, k: AskId, id: string) => p.asks.find((a) =>
 
 /** Una riga in alto, quattro sotto: quale l'ha battuta la stessa persona? */
 export function Hands({ p, act, quiz, setQuiz }: Q) {
-  const [k, setK] = useState<number | null>(null), box = useRef<HTMLElement>(null); useEffect(() => { box.current?.scrollIntoView({ block: "center", behavior: "smooth" }); }, []); if (quiz?.kind !== "mano" || quiz.pid !== p.id) return null;
+  const [k, setK] = useState<number | null>(null), box = useRef<HTMLElement>(null); useEffect(() => { box.current?.scrollIntoView({ block: "center", behavior: glide() }); }, []); if (quiz?.kind !== "mano" || quiz.pid !== p.id) return null;
   return <section className="tf-quiz ls-hands" ref={box}><b>{`La mano di ${quiz.name}`}</b><p className="dim">Il testo è lo stesso per tutti. Guarda quanto sono lunghe le linee, quanto larghe le pause, e dove la mano inciampa.</p><TapeRow t={quiz.sample} on label="La riga da riconoscere" /><small className="label">Chi l'ha battuta?</small>
     <ul>{quiz.opts.map((t, i) => <li key={i}><button className={k === i ? "on" : ""} aria-pressed={k === i} aria-label={`Riga ${i + 1}`} onClick={() => (setK(i), sfx.sala("mano", 5))}><TapeRow t={t} label={`Riga ${i + 1}`} /></button></li>)}</ul>
     <span className="rg-pills"><button className="btn primary" disabled={k === null} onClick={() => void act("match", { pid: p.id, value: k }).then((r) => { if (r) sfx.sala(r.bad ? "male" : "bene"), setQuiz(null); })}>È la stessa mano</button><button className="btn" onClick={() => setQuiz(null)}>Lascia stare</button></span></section>;
 }
 /** Il disco: si gira finché i picchi del messaggio tornano sotto la sagoma. */
 export function Dial({ p, act, quiz, setQuiz }: Q) {
-  const [t, setT] = useState<number[]>([0, 0, 0]), [at, setAt] = useState(0), box = useRef<HTMLElement>(null); useEffect(() => { box.current?.scrollIntoView({ block: "center", behavior: "smooth" }); }, []); if (quiz?.kind !== "disco" || quiz.pid !== p.id) return null; const n = quiz.bars.length, i = Math.min(at, n - 1), turn = (d: number) => { sfx.sala("scatto", (t[i]! + d + DISC) % DISC), setT(t.map((x, j) => (j === i ? (x + d + DISC) % DISC : x))); };
+  const [t, setT] = useState<number[]>([0, 0, 0]), [at, setAt] = useState(0), box = useRef<HTMLElement>(null); useEffect(() => { box.current?.scrollIntoView({ block: "center", behavior: glide() }); }, []); if (quiz?.kind !== "disco" || quiz.pid !== p.id) return null; const n = quiz.bars.length, i = Math.min(at, n - 1), turn = (d: number) => { sfx.sala("scatto", (t[i]! + d + DISC) % DISC), setT(t.map((x, j) => (j === i ? (x + d + DISC) % DISC : x))); };
   return <section className="tf-quiz" ref={box}><b>{n === 1 ? "Il disco dei segni" : `Il disco dei segni, a ${n} anelli`}</b><p className="dim">Le barre sono i segni del messaggio, le lineette rosse quelli di una lingua qualunque. Gira finché le une finiscono sotto le altre.</p>
     {n > 1 ? <span className="rg-pills" role="group" aria-label="Gli anelli">{quiz.bars.map((_, j) => <button key={j} className={`btn small ${i === j ? "on" : ""}`} aria-pressed={i === j} onClick={() => setAt(j)}>{`Anello ${j + 1}`}</button>)}</span> : null}
     <Sheet w={DK_W} h={DK_H} paint={drawBars} id={JSON.stringify([quiz.bars[i], t[i]])} label="Quante volte torna ogni segno" max={560} />

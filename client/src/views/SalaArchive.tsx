@@ -5,10 +5,10 @@ import type { CaseCard } from "../../../shared/traffic.ts";
 import { salaVol, setSalaVol, sfx } from "../audio.ts";
 import { AX_H, AX_W, CK_H, CK_W, DK_H, DK_W, drawAxes, drawBars, drawCork, drawHours, drawJoint, drawMap, drawSign, drawTape, HR_H, HR_W, JM_H, JM_W, MP, SG_H, SG_W, TP_H, TP_W, worldXY } from "../sala-paper.ts";
 import { CV_H, CV_W, drawCover, drawLesson, LS_H, LS_W } from "../sala-room.ts";
-import { openPerson } from "./Crowd.tsx";
 import { keyName, Sheet, TapeRow, type P } from "./SalaBits.tsx";
 import { num, when } from "./TrafficBits.tsx";
-import { Tiny, Until } from "./Travel.tsx";
+import { openPerson } from "../doors.ts";
+import { Tiny, Until } from "./Bits.tsx";
 
 const Cover = ({ id, k = 1 }: { id: string; k?: number }) => <Tiny w={CV_W} h={CV_H} k={k} paint={drawCover} id={id} />;
 export const CaseSheet = ({ c, fresh = false }: { c: CaseCard; fresh?: boolean }) => <article className="nu-case tf-case"><Cover id={c.id} k={1.6} /><div>{fresh ? <small className="t-amber">Una scheda per l'archivio</small> : null}<b className="nu-name">{c.title}</b><small className="dim">{c.years}</small><dl><dt>Che cosa si sa</dt><dd>{c.known}</dd><dt>Che cosa si crede</dt><dd>{c.thought}</dd><dt>Che cosa resta aperto</dt><dd>{c.never}</dd></dl><a href={c.url} target="_blank" rel="noreferrer noopener">La fonte</a></div></article>;

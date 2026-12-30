@@ -3,10 +3,9 @@ import { useEffect, useState } from "react";
 import { FATES, FATE_IDS, OWNERS, SLIDE, WAYS, WAY_IDS, lessDigit, overlap, type NetCard, type Puzzle, type WayId } from "../../../shared/numbers.ts";
 import { fmtCr } from "../../../shared/rules.ts";
 import { sfx } from "../audio.ts";
-import { FaceImg } from "./Crowd.tsx";
 import { Choose, dayName, Nothing, type P } from "./NumbersBits.tsx";
 import { Paper } from "./NumbersFiles.tsx";
-import { Until } from "./Travel.tsx";
+import { FaceImg, Until } from "./Bits.tsx";
 
 export function Table(p: P) {
   const { v, says, sel } = p, n = v.nets.find((x) => x.id === sel); if (!n) return <>{says}<Nothing {...p} /></>;

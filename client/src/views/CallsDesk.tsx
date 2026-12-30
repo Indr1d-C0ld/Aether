@@ -6,9 +6,8 @@ import { fmtCr } from "../../../shared/rules.ts";
 import { sfx } from "../audio.ts";
 import { Pips } from "./AgencyBits.tsx";
 import { AimImg, AimTag, END_WORD, MaskImg, MaskTag, mmss, type P } from "./CallsBits.tsx";
-import { FaceImg, openPerson } from "./Crowd.tsx";
-import { Bar } from "./PhoneBits.tsx";
-import { fmtN, Until } from "./Travel.tsx";
+import { openPerson } from "../doors.ts";
+import { Bar, FaceImg, fmtN, Until } from "./Bits.tsx";
 
 export const STATE: Record<NumRow["state"], [string, string]> = { risponde: ["risponderebbe", "t-green"], dorme: ["dorme", "t-violet"], segreteria: ["fuori: segreteria", "t-amber"], muto: ["non può rispondere", "t-red"], "non si sa": ["chissà", "faint"] };
 export const RULE: Record<JobRule, string> = { pulito: "riaggancia con grazia", voce: "con la tua voce", corta: "in sei battute", quieta: "senza insospettire", maschera: "con la voce chiesta" };

@@ -5,11 +5,9 @@ import { AIMS, BEATS, GATES, MASKS, TOPICS, type CallEnd, type CallView } from "
 import { sfx } from "../audio.ts";
 import { CALL_H, CALL_W, drawCall } from "../calls-art.ts";
 import { isTyping, Pips } from "./AgencyBits.tsx";
-import { Live } from "./BenchBits.tsx";
 import { AimTag, BeatImg, END_WORD, MaskTag, mmss, type P } from "./CallsBits.tsx";
-import { FaceImg, openPerson } from "./Crowd.tsx";
-import { Bar } from "./PhoneBits.tsx";
-import { Gains } from "./Travel.tsx";
+import { openPerson } from "../doors.ts";
+import { Bar, FaceImg, Gains, Live } from "./Bits.tsx";
 
 const HOWS = Object.keys(HOW) as How[];
 const BAND = ["tranquilla", "qualche dubbio", "sta in guardia", "a un passo dal capire"] as const;

@@ -1,7 +1,7 @@
 // Il mondo non perde e non raddoppia niente: errori del disco, riavvii nel momento sbagliato, storni, settimane che finiscono
 // mentre qualcuno non c'è, archivi pieni. Tutto in memoria, senza rete, con lo stesso salvataggio del server.
 // Uso: node scripts/smoke-integrity.ts
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -414,6 +414,66 @@ const wire = (game: any, who: any, bank: any, to: string, amount: number, opId: 
     }
   }
   check(`Ringroad: nessun urto nella corsia dove non si è ancora arrivati (${ran} passi)`, ran > 1000 && early === 0, early);
+}
+
+// ---- all'avvio i conti lunghi si fanno a bocconi
+{
+  const q = open("caldo.db"), g = q.game, all = g.warm.length;
+  const more = g.warmUp(0.001); // un millesimo di niente: un passo solo
+  check("i conti lunghi si preparano un pezzetto alla volta", all > 50 && more && g.warm.length === all - 1, [all, g.warm.length]);
+  g.warm.unshift(() => { throw new Error("storto"); });
+  let told = 0;
+  g.onFault = () => (told += 1);
+  while (g.warmUp(50));
+  check("uno che si rompe si segna e non ferma gli altri", g.warm.length === 0 && told === 1, [g.warm.length, told]);
+}
+
+// ---- una commissione scade sempre, e quello che è scaduto se ne va
+{
+  const q = open("scaduti.db"), g = q.game, x: any = g.createAgent("Committente", "red");
+  x.credits = 50_000, x.xp = 9000;
+  const node = [...g.nodes.values()].find((n: any) => n.kind !== "relay" && n.kind !== "gateway" && !n.inner) as any;
+  const jobs = ["x", null, "NaN", 1e9, -4].map((hours) => { const had = new Set(g.missions.keys()); const r = g.postBounty(x, { type: "locate", audience: "red", target: "NYX", reward: 1000, hours }); const m: any = [...g.missions.values()].find((y: any) => !had.has(y.id) && y.postedBy === x.id); if (m) m.status = "done"; return r.ok ? (m.expiresAt - Date.now()) / 3_600_000 : null; }).filter((h) => h !== null) as number[];
+  check("qualunque cosa si scriva nelle ore, la taglia scade entro un giorno", jobs.length >= 3 && jobs.every((h) => h > 0.9 && h < 24.1), jobs);
+  const old = Date.now() - 1000, late = Date.now() + 3_600_000;
+  node.badges = [{ agentId: x.id, until: old }, { agentId: x.id, until: late }], node.bioSwap = [{ agentId: x.id, until: old }];
+  x.fenced = { vecchio: Date.now() - 9 * 3_600_000, nuovo: Date.now() };
+  ahead += 61_000;
+  for (let i = 0; i < 3; i += 1) g.tick(250);
+  check("badge, impronte e vendite scadute non restano nel salvataggio", node.badges.length === 1 && node.badges[0].until === late && !node.bioSwap.length && Object.keys(x.fenced).join() === "nuovo", [node.badges, node.bioSwap, x.fenced]);
+}
+
+// ---- la sfida della settimana: rimetterla a posto non cancella gli sbagli
+{
+  const q = open("sfide.db"), g = q.game, x: any = g.createAgent("Sfidante", "red");
+  x.credits = 5000, x.xp = 9000;
+  const bench = (p: object) => g.act(x.id, "bench", p), agency = (p: object) => g.act(x.id, "agency", p);
+  bench({ cmd: "week" });
+  const mine = () => q.world.keep && (bench({ cmd: "view" }).data.view ?? bench({ cmd: "view" }).data);
+  const j0 = mine().jobs.find((j: any) => j.week);
+  check("la sfida del banco si prende", j0?.unit?.id !== undefined);
+  bench({ cmd: "drop", id: j0.id });
+  const gone = !mine().jobs.some((j: any) => j.week), r = bench({ cmd: "week" }), j1 = mine().jobs.find((j: any) => j.week);
+  check("rimessa nella scatola e ripresa, è la stessa e non una nuova", gone && r.ok && j1?.id === j0.id && j1.unit.id === j0.unit.id, [gone, r.ok, j0.id, j1?.id]);
+  agency({ cmd: "cold" });
+  const cold = () => (agency({ cmd: "view" }).data.view ?? agency({ cmd: "view" }).data).cases.find((c: any) => c.cold);
+  const c0 = cold();
+  agency({ cmd: "drop", case: c0.id });
+  const none = !cold(), again = agency({ cmd: "cold" }), c1 = cold();
+  check("anche il caso freddo si riapre com'era", none && again.ok && c1?.id === c0.id, [none, again.ok, c0.id, c1?.id]);
+}
+
+// ---- le carte di Oggi portano sulla sotto-scheda giusta: la pagina arriva dopo, e deve sapere che cosa le è stato chiesto
+{
+  const read = (f: string) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
+  const deck = read("client/src/views/Deck.tsx"), today = read("client/src/views/Today.tsx"), own: Record<string, string> = { radio: "radioWanted", site: "siteWanted", photo: "photoWanted", people: "peopleWanted" };
+  const bad = [...new Set([...read("server/today.ts").matchAll(/view: "(\w+)", tab: "([a-z]+)/g)].map((m) => `${m[1]}:${m[2]}`))].filter((k) => {
+    const [view, tab] = k.split(":") as [string, string], file = deck.match(new RegExp(`${view}: later\\(\\(\\) => import\\("\\./(\\w+\\.tsx)"`))?.[1];
+    if (!file) return true;
+    const page = read(`client/src/views/${file}`);
+    return own[view] ? !page.includes(own[view]) : !page.includes(`askedOf("${view}")`) || !new RegExp(`\\b${tab}\\b`).test(page);
+  });
+  check("ogni carta di Oggi trova la sua sotto-scheda", !bad.length && today.includes("openAt(ctx, view as ViewId, tab)"), bad);
 }
 rmSync(dir, { recursive: true, force: true });
 console.log(fails.length ? `\n${fails.length} prove fallite` : "\nTutto a posto");

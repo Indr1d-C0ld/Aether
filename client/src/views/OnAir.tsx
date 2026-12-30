@@ -10,24 +10,24 @@ import { net } from "../net.ts";
 import { drawStudio, STUDIO_SPOTS, STU_H, STU_W, studioOf, type StudioSpot } from "../onair-art.ts";
 import { onTune, tuned, tuneTo } from "../tuner.ts";
 import { Pips } from "./AgencyBits.tsx";
-import { Live } from "./BenchBits.tsx";
-import { ActBtn, FaceImg, openPerson } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 import { Signal, Stations, Register } from "./OnAirAir.tsx";
 import { Dot, h2, ShowImg, What, type Act, type OaTab, type P } from "./OnAirBits.tsx";
 import { Discs, Grid, Mail, News } from "./OnAirDesk.tsx";
 import { LiveEnd, LiveGame } from "./OnAirLive.tsx";
-import { hhmm } from "./PhoneBits.tsx";
-import { fmtN, Says, Until, type Say } from "./Travel.tsx";
+import { askedOf, openPerson } from "../doors.ts";
+import { ActBtn, FaceImg, fmtN, hhmm, Live, Says, Until, type Say } from "./Bits.tsx";
+import { glide } from "../hooks.ts";
 
 const TABS: Record<OaTab, string> = { studio: "Studio", palinsesto: "Palinsesto", redazione: "Redazione", posta: "Posta", dischi: "Dischi", segnale: "Segnale", stazioni: "Stazioni", registro: "Diario di bordo" };
 let lastTab: OaTab = "studio";
 let discList: Disc[] = [];
 /** Da un'altra pagina: apre la radio sulla scheda giusta. */
-export const openOnAir = (ctx: DeckCtx, tab: string) => (tab in TABS && (lastTab = tab as OaTab), ctx.go("onair"));
+const arrive = (tab: string) => { if (tab in TABS) (lastTab = tab as OaTab); };
 export const useTuned = () => { const [, set] = useState(0); useEffect(() => { const off = onTune(() => set((x) => x + 1)); return off; }, []); return tuned(); };
 
 export function OnAirPanel({ ctx }: { ctx: DeckCtx }) {
+  useState(() => { const t = askedOf("onair"); if (t) arrive(t); }); // la scheda chiesta da un'altra pagina, prima di leggerla
   const [v, setV] = useState<OnAirView | null>(null);
   const [says, setSays] = useState<Say | null>(null);
   const [discs, setDiscs] = useState<Disc[]>(discList);
@@ -127,7 +127,7 @@ function Studio(p: P) {
   const deck = useRef<HTMLElement>(null);
   const listen = () => { const off = on?.id === self; sfx.onair(off ? "spenta" : "onda"); tuneTo(off ? null : { id: self, name: v.name }, v.onNow?.g ?? null); };
   const spots: Record<StudioSpot, [string, () => void]> = {
-    microfono: ["Il microfono: la diretta", () => deck.current?.scrollIntoView({ block: "start", behavior: "smooth" })], piatti: ["I piatti: ascolta la tua stazione", listen], palinsesto: ["La lavagna: il palinsesto", () => go("palinsesto")], lettere: ["Il sacco della posta", () => go("posta")],
+    microfono: ["Il microfono: la diretta", () => deck.current?.scrollIntoView({ block: "start", behavior: glide() })], piatti: ["I piatti: ascolta la tua stazione", listen], palinsesto: ["La lavagna: il palinsesto", () => go("palinsesto")], lettere: ["Il sacco della posta", () => go("posta")],
     trasmettitore: ["Il trasmettitore: potenza e Guardia", () => go("segnale")], finestra: ["La finestra: le altre stazioni", () => go("stazioni")], dischi: ["Lo scaffale dei dischi", () => go("dischi")], ospite: ["La sedia degli ospiti", () => go("posta")],
   };
   const now = v.listeners.filter((l) => l.now);

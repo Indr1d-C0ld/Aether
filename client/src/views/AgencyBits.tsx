@@ -2,9 +2,9 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { DIMS, KINDS, LEVELS, factText, type AgencyReply, type AgencyView, type Clue, type Fact, type Kind, type Person } from "../../../shared/agency.ts";
 import { CH, CW, drawClue } from "../agency-icons.ts";
-import { FaceImg, openPerson } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { Tiny } from "./Travel.tsx";
+import { openPerson } from "../doors.ts";
+import { FaceImg, Tiny } from "./Bits.tsx";
 
 export type Act = (cmd: string, more?: Record<string, unknown>) => Promise<AgencyReply | null>;
 export type AgTab = "ufficio" | "casi" | "pratiche" | "schedario" | "attrezzi" | "registro";

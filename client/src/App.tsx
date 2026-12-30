@@ -1,9 +1,13 @@
-import { useEffect, useRef } from "react";
+import { Suspense, useEffect, useRef } from "react";
 import { useNet } from "./hooks.ts";
 import { Access } from "./views/Access.tsx";
-import { Deck } from "./views/Deck.tsx";
+import { later } from "./later.ts";
+import { Safe } from "./views/Safe.tsx";
 import { sfx } from "./audio.ts";
 import { Badge } from "./badges.tsx";
+
+const Deck = later(() => import("./views/Deck.tsx").then((m) => m.Deck));
+Deck.warm(); // si chiede subito: chi ha già le chiavi non passa dall'ingresso
 
 export function App() {
   const snap = useNet();
@@ -33,7 +37,15 @@ export function App() {
 
   return (
     <>
-      {snap.authed && snap.state ? <Deck snap={snap} /> : <Access snap={snap} />}
+      {snap.authed && snap.state ? (
+        <Safe view="deck" home={() => location.reload()}>
+          <Suspense fallback={<p className="page-wait" role="status">Accendo il deck…</p>}>
+            <Deck snap={snap} />
+          </Suspense>
+        </Safe>
+      ) : (
+        <Access snap={snap} />
+      )}
       <div className="toasts" aria-live="polite">
         {snap.toasts.map((t) => (
           <div key={t.id} className={`toast ${t.tone} ${t.badge ? "badge" : ""}`}>

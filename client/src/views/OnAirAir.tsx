@@ -4,12 +4,9 @@ import { fmtCr, fmtDec } from "../../../shared/rules.ts";
 import { sfx } from "../audio.ts";
 import { drawRing, MAP_H, MAP_W } from "../onair-art.ts";
 import { tuneTo } from "../tuner.ts";
-import { Left, Live } from "./BenchBits.tsx";
-import { ActBtn } from "./Crowd.tsx";
 import { useTuned } from "./OnAir.tsx";
 import { h2, What, type P } from "./OnAirBits.tsx";
-import { Bar } from "./PhoneBits.tsx";
-import { fmtN, Until } from "./Travel.tsx";
+import { ActBtn, Bar, fmtN, Left, Live, Until } from "./Bits.tsx";
 
 export function Signal({ v, act, says, ctx }: P) {
   const cr = ctx.state.me.credits;

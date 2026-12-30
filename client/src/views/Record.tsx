@@ -8,13 +8,12 @@ import {
 import { drawFork, drawGauge, drawSala, FORK_H, FORK_W, GAUGE_PX, SALA_H, SALA_SPOTS, SALA_W, sample, slotAt, type SalaSpot } from "../ledger-art.ts";
 import { sfx } from "../audio.ts";
 import { net } from "../net.ts";
-import { Live } from "./BenchBits.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { hhmm } from "./PhoneBits.tsx";
 import { unitOf } from "./RecordCharts.tsx";
 import { Boxes, Money, Records, Trend } from "./RecordPages.tsx";
 import { Bets, Sheets, TheWorld } from "./RecordWorld.tsx";
-import { fmtN, Says, Tiny, type Say } from "./Travel.tsx";
+import { fmtN, hhmm, Live, Says, Tiny, type Say } from "./Bits.tsx";
+import { askedOf } from "../doors.ts";
 
 export type RgTab = "sala" | "andamento" | "scatole" | "conti" | "primati" | "sfide" | "bollettino" | "mondo";
 const TABS: Record<RgTab, string> = { sala: "Sala strumenti", andamento: "Andamento", scatole: "Scatole nere", conti: "Conti", primati: "Primati", sfide: "Contro di me", bollettino: "Bollettino", mondo: "Il Reticolo" };
@@ -22,7 +21,7 @@ export type Act = (cmd: string, more?: Record<string, unknown>) => Promise<Ledge
 export type P = { v: LedgerView; act: Act; says: ReactNode; go: (t: RgTab) => void; ctx: DeckCtx };
 let lastTab: RgTab = "sala";
 /** Da un'altra pagina: apre il registro sulla scheda giusta. */
-export const openRecord = (ctx: DeckCtx, tab: string) => { if (tab in TABS) lastTab = tab as RgTab; ctx.go("record"); };
+const arrive = (tab: string) => { if (tab in TABS) lastTab = tab as RgTab; };
 export const tz = () => -new Date().getTimezoneOffset();
 /** Una lettura che non è la vista: serie, conti, confronti. */
 export function useAsk<T>(cmd: string, more: Record<string, unknown>, deps: unknown[]): T | null {
@@ -32,6 +31,7 @@ export function useAsk<T>(cmd: string, more: Record<string, unknown>, deps: unkn
 }
 
 export function RecordPanel({ ctx }: { ctx: DeckCtx }) {
+  useState(() => { const t = askedOf("record"); if (t) arrive(t); }); // la scheda chiesta da un'altra pagina, prima di leggerla
   const [v, setV] = useState<LedgerView | null>(null);
   const [says, setSays] = useState<Say | null>(null);
   const [tab, setTab] = useState<RgTab>(lastTab);

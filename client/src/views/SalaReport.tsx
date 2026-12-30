@@ -6,7 +6,7 @@ import { sfx } from "../audio.ts";
 import { CU_H, CU_W, drawCurve } from "../sala-paper.ts";
 import { Desk, Focus, Head, None, optName, Rare, Sheet, signed, Stars, type P } from "./SalaBits.tsx";
 import { Proofs } from "./SalaCork.tsx";
-import { Gains, Until } from "./Travel.tsx";
+import { Gains, Until } from "./Bits.tsx";
 
 type Draft = { claims: Record<AskId, Claim>; advice: AdviceId | null; to: SendId };
 const drafts: Record<string, Draft> = {}, blank = (): Draft => ({ claims: { chi: null, dove: null, cosa: null, quando: null }, advice: null, to: "cliente" });

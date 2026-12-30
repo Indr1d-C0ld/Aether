@@ -5,10 +5,9 @@ import { JUDGES, LAWYERS, PRESS, TONES, TONE_IDS, type CourtReply, type HearingV
 import { sfx } from "../audio.ts";
 import { AULA_H, AULA_SPOTS, AULA_W, aulaOf, drawAula, type AulaFx, type AulaSpot, type AulaView } from "../court-art.ts";
 import { Pips } from "./AgencyBits.tsx";
-import { Live } from "./BenchBits.tsx";
 import { Docs, Ico, Jury, Person, Stars3, toneNote, votesWord, type Act } from "./CourtBits.tsx";
-import { ActBtn, FaceImg } from "./Crowd.tsx";
-import { Gains } from "./Travel.tsx";
+import { ActBtn, FaceImg, Gains, Live } from "./Bits.tsx";
+import { glide } from "../hooks.ts";
 
 /** L'ultima aula vista: la sentenza si legge nella stessa stanza. */
 let lastRoom: AulaView | null = null;
@@ -22,7 +21,7 @@ export function Hearing({ h, act, says }: { h: HearingView; act: Act; says: Reac
   const s = h.stand;
   useEffect(() => { setClaim(null), setDoc(null); }, [s?.n, h.closing]);
   const boom = (k: NonNullable<AulaFx>["k"], tone?: Tone) => (fx.current = { k, at: performance.now(), ...(tone ? { tone } : {}) });
-  const down = (id: string) => () => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "smooth" });
+  const down = (id: string) => () => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: glide() });
   const spots: Record<AulaSpot, [string, () => void]> = { testimone: ["Chi testimonia", down("tb-stand")], giudice: ["Chi giudica", down("tb-log")], giuria: ["La giuria", down("tb-jury")], fascicolo: ["Il fascicolo", down("tb-docs")] };
   const after = (r: CourtReply | null) => r?.view.hearing ?? null;
   const object = async () => {
@@ -32,7 +31,7 @@ export function Hearing({ h, act, says }: { h: HearingView; act: Act; says: Reac
     if (!n) return;
     if (n.broken > was) boom("rotto"), sfx.court("colpo"); else boom("sbagliato"), sfx.court("sbaglio");
     setDoc(null);
-    document.querySelector(".main")?.scrollTo({ top: 0, behavior: "smooth" });
+    document.querySelector(".main")?.scrollTo({ top: 0, behavior: glide() });
   };
   const speak = async (cmd: "appeal" | "closing", tone: Tone) => { const r = await act(cmd, { tone }); if (r?.view.hearing) boom("tono", tone), sfx.court("voce"); else if (r?.view.verdict) sfx.court(r.view.verdict.won ? "vinta" : "persa"); };
   const c = s && claim !== null ? s.claims[claim] : null;

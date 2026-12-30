@@ -4,7 +4,7 @@ import type { AwayItem, PushPrefs, PushView } from "../../../shared/away.ts";
 import { fmtCr } from "../../../shared/rules.ts";
 import { net } from "../net.ts";
 import { deniedText, pushHere, pushOff, pushOn, pushSupported } from "../push.ts";
-import { focusMail } from "./Mail.tsx";
+import { openAt } from "../doors.ts";
 import type { DeckCtx } from "./Deck.tsx";
 
 const spell = (ms: number) => {
@@ -22,8 +22,7 @@ export function AwayCard({ ctx }: { ctx: DeckCtx }) {
   const group = (kind: AwayItem["kind"]) => r.items.filter((x) => x.kind === kind);
   const danger = group("danger");
   const open = (x: AwayItem) => {
-    focusMail(x.mail);
-    ctx.go("mail");
+    openAt(ctx, "mail", x.mail);
   };
   const list = (title: string, items: AwayItem[], cls: string) =>
     items.length ? (

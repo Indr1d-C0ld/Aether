@@ -9,22 +9,23 @@ import { fmtCr, fmtDec } from "../../../shared/rules.ts";
 import { sfx } from "../audio.ts";
 import { HUB_H, HUB_W, PIAZZA_H, QUEUE_H, drawHub, drawPiazza, drawQueue, hubSpots, queueSpots, stallSpots } from "../bench-room.ts";
 import { net } from "../net.ts";
-import { Dev, GEM_TONE, Item, Left, Live, Stars, Who, lookOf, nameOf, type Act, type BenchTab, type P } from "./BenchBits.tsx";
+import { Dev, GEM_TONE, Item, Stars, Who, lookOf, nameOf, type Act, type BenchTab, type P } from "./BenchBits.tsx";
 import { ShelfTab } from "./BenchShelf.tsx";
 import { DoneCard, Work, type Done } from "./BenchWork.tsx";
-import { FaceImg } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { Bar, hhmm } from "./PhoneBits.tsx";
-import { Says, fmtN, type Say } from "./Travel.tsx";
 import { RAW } from "../i18n.ts";
+import { Bar, FaceImg, fmtN, hhmm, Left, Live, Says, type Say } from "./Bits.tsx";
+import { askedOf } from "../doors.ts";
+import { glide } from "../hooks.ts";
 
 const TABS: Record<BenchTab, string> = { banco: "Banco", clienti: "Chi aspetta", mercatino: "Mercatino", mensola: "Mensola", attrezzi: "Attrezzi", registro: "Registro" };
 let lastTab: BenchTab = "banco";
 /** Da un'altra pagina: apre il banco sulla scheda giusta. */
-export const openBench = (ctx: DeckCtx, tab: string) => (tab in TABS && (lastTab = tab as BenchTab), ctx.go("bench"));
+const arrive = (tab: string) => { if (tab in TABS) (lastTab = tab as BenchTab); };
 let lastUnit: string | null = null;
 
 export function BenchPanel({ ctx }: { ctx: DeckCtx }) {
+  useState(() => { const t = askedOf("bench"); if (t) arrive(t); }); // la scheda chiesta da un'altra pagina, prima di leggerla
   const [v, setV] = useState<BenchView | null>(null);
   const [says, setSays] = useState<Say | null>(null);
   const [tab, setTabRaw] = useState<BenchTab>(lastTab);
@@ -142,7 +143,7 @@ function Clients({ v, act, says, open, go }: P) {
   const busy = v.jobs.filter((j) => !j.week).length;
   const rows = v.offers.map((o) => ({ id: o.id, model: o.model, face: o.who.face }));
   const take = async (id: string) => { const d = await act("take", { id }); if (d?.unit) open(d.unit.id); };
-  const show = (id: string) => { sfx.click(); setSel(id); document.getElementById(`bn-${id}`)?.scrollIntoView({ block: "center", behavior: "smooth" }); };
+  const show = (id: string) => { sfx.click(); setSel(id); document.getElementById(`bn-${id}`)?.scrollIntoView({ block: "center", behavior: glide() }); };
   return (
     <div className="panel-body list trip-body rf-body">
       <Live

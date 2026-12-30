@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { NodeKind, NodeView } from "../../../shared/types.ts";
 import type { TurfView } from "../../../shared/turf.ts";
 import type { CrowdPulse } from "../../../shared/crowd.ts";
-import { NodeCrowdBox, openSite, openStreet } from "./Crowd.tsx";
+import { NodeCrowdBox } from "./Crowd.tsx";
 import { ORG_KINDS } from "../../../shared/zones.ts";
 import { DaysList, NodeDayBox } from "./Place.tsx";
 import { KIND_LABEL, KIND_PROFILE, MISSION_LABEL, SCAN_COST, SENSOR_COST, scanFinds, socPresidia, socSensors, REGION_NAME, RELAY_CLASS, WARDIAL_COST, fmtCr, heatTraceFactor, regionAt, routeTrace, type HopInput } from "../../../shared/rules.ts";
@@ -19,6 +19,8 @@ import { Art, art } from "../art.tsx";
 import { NoteStrip } from "./Notes.tsx";
 import { t as tr } from "../i18n.ts";
 import type { DeckCtx } from "./Deck.tsx";
+import { openSite, openStreet } from "../doors.ts";
+import { calm } from "../hooks.ts";
 
 export function MapView({ ctx, trace }: { ctx: DeckCtx; trace: number | null }) {
   const { state, route, setRoute, selected, setSelected } = ctx;
@@ -191,7 +193,9 @@ export function MapView({ ctx, trace }: { ctx: DeckCtx; trace: number | null }) 
     if (!c || !base) return;
     const g = c.getContext("2d")!;
     let raf = 0;
-    const loop = (t: number) => {
+    const still = calm();
+    const loop = (now: number) => {
+      const t = still ? 0 : now;
       const s = sceneRef.current;
       drawMap(g, base, { nodes: s.nodes, gateway: gw, route: s.route, live: s.live, traceFrac: s.trace, selected: s.selected, presiding: s.presiding, view: s.view, t, now: s.now, turf: s.turf, crowd: s.crowd });
       if (s.sky) drawMapSky(g, s.sky, s.view, t);

@@ -410,6 +410,24 @@ Si conta il tempo di processore e non quello di orologio, così un computer occu
 
 Prove: `scripts/smoke-integrity.ts` (guasti, salvataggi, conti) e `scripts/smoke-limits.ts` (un server come quello pubblico: raffiche, chi non legge, troppe finestre, la corrente che va via dopo un'iscrizione).
 
+## Pagine a pezzi e tastiera (0.62.7)
+
+**Ogni pagina è un file a sé.** `later()` (`client/src/later.ts`) scarica un componente alla prima apertura; `Deck.tsx` tiene l'elenco in `PAGES`. Compressi, l'ingresso pesa 173 KB e la pagina Oggi, con tutto quello che le serve, 496: prima erano 1.415 per chiunque. Passando sopra una scheda, o arrivandoci con Tab, il suo pezzo si chiede in anticipo; console, mappa, bacheca e posta si chiedono da sé dopo due secondi e mezzo.
+
+**Una pagina non importa un'altra pagina.** Basta un `import` per rimettere insieme due pezzi. Per mandare qualcuno altrove si usa `client/src/doors.ts` (`openAt(ctx, "sky", "carta")`; la pagina legge `askedOf` quando si apre), e i pezzi piccoli in comune stanno in `client/src/views/Bits.tsx`, che non carica disegni. `smoke-limits` pesa l'ingresso e fallisce sopra i 230 KB.
+
+**Un pezzo che manca.** Con una versione nuova i file vecchi spariscono: chi ha il gioco aperto da prima riceve un 404. `Safe` lo riconosce (`Missing`), ricarica una volta al minuto al massimo e torna sulla stessa scheda; se non basta lo dice, senza segnarlo fra i difetti.
+
+**I conti lunghi all'avvio.** Un modulo che ha un conto uguale per tutti e lento mette i suoi passi in `game.warm`; il server li fa a bocconi da pochi millesimi appena è in ascolto. Oggi ci sono le foto di ieri e di oggi, e cielo, traffico e orbite delle città di chi ha giocato negli ultimi tre giorni (`game.recent()`). Primo battito più prima apertura di Oggi: da circa 1,5 secondi a circa 0,6.
+
+**Tastiera.** Il segno del fuoco è una regola sola in `styles.css`, con peso zero: chi ne ha uno suo lo tiene. Una finestra sopra la pagina prende `ref={dialogRef}` (`hooks.ts`): riceve il fuoco, Tab non ne esce, e alla chiusura si torna sul pulsante di prima.
+
+**Meno movimento.** Con `prefers-reduced-motion` ogni animazione CSS arriva subito alla fine. Nel codice si usano `calm()` per le scene e `glide()` per gli scorrimenti. I minigiochi si muovono lo stesso: il movimento è il gioco.
+
+**Le sfide della settimana** (`bench.ts`, `agency.ts`). Rimesse a posto, restano in `week.kept` com'erano.
+
+Prove: `smoke-integrity`, `smoke-limits`.
+
 ## Pagine leggere e conti per rete (0.62.6)
 
 **Un orologio per l'intestazione, un altro per le pagine.** `Deck` si ridisegna da 2 a 20 volte al secondo (ora, trace, programmi in corso). Le pagine no: stanno in `Page`, che è `memo`, e ricevono un contesto nuovo solo quando cambiano lo stato, la scheda, la rotta o la selezione, oppure è passato il loro intervallo (mezzo secondo; un minuto per Carriera, un decimo per Crew, dove si giocano i colpi in squadra). Seguono ogni fotogramma solo Connessione e Mappa (`LIVE`). Una pagina che deve muoversi più in fretta usa un orologio suo (`useFrame`), non quello del deck. Carriera ha 1216 schede: ognuna si ridisegna solo se cambia il suo valore, e il browser salta quelle fuori dallo schermo (`content-visibility`). Da ferma: da 1000 a meno di 10 millesimi di secondo di lavoro al secondo.
@@ -1370,7 +1388,7 @@ Scelta di fondo: **niente riga di comando**. La libertà dentro un nodo si dà c
 
 ## Prossimi passi proposti
 
-Aggiornato al 30 dicembre 2026 (0.62.6).
+Aggiornato al 30 dicembre 2026 (0.62.7).
 
 1. **Grafica PixelLab**: sfondi di città per la schermata d'accesso, ritratti degli handle NPC, icone dei software in 32×32 a palette VGA, splash per le schede dei nodi.
 2. ~~Audio~~ (fatto, sintetizzato nel browser). La musica e gli effetti di PixelLab richiedono un abbonamento Tier 2: con quello si potrebbero aggiungere brani registrati da alternare a quelli generativi.

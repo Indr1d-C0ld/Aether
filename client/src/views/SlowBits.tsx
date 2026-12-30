@@ -9,7 +9,7 @@ import { useShot } from "../slow-develop.ts";
 import { FULL, NONE, paintTake, type Look } from "../slow-pic.ts";
 import { drawStation, ST_H, ST_W } from "../slow-room.ts";
 import type { DeckCtx } from "./Deck.tsx";
-import { Tiny } from "./Travel.tsx";
+import { Tiny } from "./Bits.tsx";
 
 export type SlTab = "ritrovo" | "tavolo" | "trasmetti" | "album" | "amici" | "archivio";
 export type Act = (cmd: string, more?: Record<string, unknown>) => Promise<SlowReply | null>;

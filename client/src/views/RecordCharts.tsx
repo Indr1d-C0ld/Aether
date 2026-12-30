@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { NUM_LOCALE } from "../../../shared/rules.ts";
 import { t as tr } from "../i18n.ts";
-import { fmtN } from "./Travel.tsx";
+import { fmtN } from "./Bits.tsx";
 
 export const ME = "#1fa8c9", OTHER = "#d98a1f", THIRD = "#d14fb8";
 /** Dal vuoto al pieno: una tinta sola, sempre più chiara. */

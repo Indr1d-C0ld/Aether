@@ -6,7 +6,7 @@ import { sfx } from "../audio.ts";
 import { drawShift, SHIFT_H, SHIFT_W, slotAt, type ShiftFx } from "../calls-art.ts";
 import { isTyping, Stage } from "./AgencyBits.tsx";
 import { DeskImg } from "./CallsBits.tsx";
-import { Bar } from "./PhoneBits.tsx";
+import { Bar } from "./Bits.tsx";
 
 const KEYS = "qwertyasdfgh";
 export function ShiftGame({ s, onEnd, onQuit }: { s: NonNullable<CallsView["shift"]>; onEnd: (i: ShiftInput) => void; onQuit: () => void }) {

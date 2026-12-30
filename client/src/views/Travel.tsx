@@ -14,39 +14,19 @@ import { TH, TW, drawTrip, type SceneView } from "../travel-art.ts";
 import { MODEL_H, MODEL_W, drawModel, kindOf } from "../travel-models.ts";
 import { IC, drawRIcon } from "../radio-icons.ts";
 import { CARD_H, CARD_W, ICON_PX, KEY_PX, drawIcon, drawKey, drawPostcard, drawSightCard } from "../travel-sights.ts";
-import { ActBtn, FaceImg, Trust, WhoCard, openPerson, openRadio } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
+import { openPerson, openRadio } from "../doors.ts";
+import { ActBtn, FaceImg, fmtN, Gains, mmss, Says, Tiny, Trust, Until, useWide, WhoCard, type Say } from "./Bits.tsx";
+import { dialogRef } from "../hooks.ts";
 
-export type Say = { text: string; gains: string[]; bad: boolean };
 type Act = (cmd: string, more?: Record<string, unknown>) => Promise<unknown>;
 const KIND_NAME: Record<Kind, string> = { treno: "Treni", nave: "Navi", aereo: "Aerei" };
 const GATE: Record<Kind, string> = { treno: "bin.", nave: "molo", aereo: "uscita" };
 const TAG = { viaggio: "A bordo", controllo: "Controllo", fermata: "Alla fermata", corriere: "Nella tua testa" } as const;
 const mins = (ms: number) => `${Math.max(1, Math.round(ms / 60_000))} min`;
-export const fmtN = (n: number) => Math.round(n).toLocaleString(NUM_LOCALE);
-const mmss = (ms: number) => { const s = Math.max(0, Math.ceil(ms / 1000)); return s >= 3600 ? `${Math.floor(s / 3600)}:${String(Math.floor((s % 3600) / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}` : `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
 
-/** Un disegno piccolo e fermo: un'icona, una chiave, una cartolina. */
-export function Tiny({ w, h, k, paint, id, label }: { w: number; h: number; k: number; paint: (g: CanvasRenderingContext2D, id: string) => void; id: string; label?: string }) {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const t = window.setTimeout(() => { const g = ref.current?.getContext("2d"); if (g) paint(g, id); }, 0);
-    return () => window.clearTimeout(t);
-  }, [id, paint]);
-  return <canvas ref={ref} width={w} height={h} style={{ width: w * k, height: h * k }} role={label ? "img" : undefined} aria-label={label} aria-hidden={label ? undefined : true} />;
-}
 const Icon = ({ id }: { id: string }) => <Tiny w={ICON_PX} h={ICON_PX} k={2} paint={drawIcon} id={id} />;
 const KeyImg = ({ id }: { id: string }) => <Tiny w={KEY_PX} h={KEY_PX} k={3} paint={drawKey} id={id} label={KEYS[id]} />;
-
-/** Un conto alla rovescia che si aggiorna da solo. */
-export function Until({ at, off }: { at: number; off: number }) {
-  const [, beat] = useState(0);
-  useEffect(() => {
-    const t = window.setInterval(() => beat((n) => n + 1), 1000);
-    return () => window.clearInterval(t);
-  }, []);
-  return <b className="trip-clock">{mmss(at - Date.now() - off)}</b>;
-}
 
 /** La finestra sul viaggio: 480 × 270 punti, raddoppiati. Sul telefono si vede una parte della carrozza, e si trascina. */
 function Scene({ view, off, onPick }: { view: SceneView; off: number; onPick: (id: string) => void }) {
@@ -115,35 +95,6 @@ function Scene({ view, off, onPick }: { view: SceneView; off: number; onPick: (i
     </div>
   );
 }
-
-export const useWide = () => {
-  const [w, setW] = useState(() => window.matchMedia("(min-width: 900px)").matches);
-  useEffect(() => {
-    const m = window.matchMedia("(min-width: 900px)");
-    const on = () => setW(m.matches);
-    m.addEventListener("change", on);
-    return () => m.removeEventListener("change", on);
-  }, []);
-  return w;
-};
-export function Says({ s }: { s: Say | null }) {
-  if (!s || (!s.text && !s.gains.length)) return null;
-  return (
-    <div className={`who-says ${s.bad ? "t-red" : ""}`} aria-live="polite">
-      <span className="cap">{s.text.split("\n").map((x, i) => <Fragment key={i}>{i ? <br /> : null}{x}</Fragment>)}</span>
-      {s.gains.length ? <Gains l={s.gains} /> : null}
-    </div>
-  );
-}
-export const Gains = ({ l }: { l: string[] }) => (
-  <span className="block-gains">
-    {l.map((g, i) => (
-      <span key={i} className="chip amber">
-        {g}
-      </span>
-    ))}
-  </span>
-);
 
 export function TravelPanel({ ctx, toStreet }: { ctx: DeckCtx; toStreet: (city: string) => void }) {
   const [v, setV] = useState<TravelView | null>(null);
@@ -552,7 +503,7 @@ function Aboard({ t, off, says, act, pick, setPick, sight, cr, toRadio }: { t: T
       ) : null}
       {x && !wide ? createPortal(
         <div className="who-back" onClick={(e) => e.target === e.currentTarget && setPick(null)}>
-          <div className="panel who-sheet block-sheet" role="dialog" aria-label={x.who.name ?? "Chi viaggia con te"}>
+          <div ref={dialogRef} className="panel who-sheet block-sheet" role="dialog" aria-label={x.who.name ?? "Chi viaggia con te"}>
             <div className="panel-head">
               <span className="label">{x.who.name ?? x.who.handle ?? "Mai visto prima"}</span>
               <button className="btn small" onClick={() => setPick(null)} aria-label="Chiudi">
@@ -704,7 +655,7 @@ function Head({ v, act, off, cr }: { v: TravelView; act: Act; off: number; cr: n
 function KeyCard({ keys, onDone }: { keys: string[]; onDone: () => void }) {
   return createPortal(
     <div className="who-back">
-      <div className="panel who-sheet" role="dialog" aria-label="La chiave">
+      <div ref={dialogRef} className="panel who-sheet" role="dialog" aria-label="La chiave">
         <div className="panel-head">
           <span className="label">La chiave</span>
         </div>

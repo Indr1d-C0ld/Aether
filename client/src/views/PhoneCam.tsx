@@ -7,9 +7,9 @@ import { sfx } from "../audio.ts";
 import { CAM_H, CAM_W, FILM_H, FILM_W, VIEW_H, drawCam, drawFilmBox, layOf, seen } from "../cam-art.ts";
 import { net } from "../net.ts";
 import { SIZE, readFrame } from "../photo-art.ts";
-import { openPerson } from "./Crowd.tsx";
-import { Ava, KIND, Snap, starRow, type P } from "./PhoneBits.tsx";
-import { Tiny, Until, fmtN } from "./Travel.tsx";
+import { Ava, KIND, Snap, type P } from "./PhoneBits.tsx";
+import { openPerson } from "../doors.ts";
+import { fmtN, starRow, Tiny, Until } from "./Bits.tsx";
 
 type Frame = { x: number; y: number; z: 1 | 2 };
 /** L'inquadratura resta dentro la scena. */

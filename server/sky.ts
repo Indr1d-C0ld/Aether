@@ -320,6 +320,8 @@ export function installSky(game: Game, w: { crowd: ReturnType<typeof installCrow
   /** Il proverbio di oggi: solo quelli che nella propria città si possono misurare. */
   function sayingOf(a: AgentDoc) { const d = today(a), t = home(a), l = SAYINGS.map((_, i) => SAYINGS[(d * 7 + i) % SAYINGS.length]!); return l.find((s) => proof(s.id, t, d).n >= 5) ?? l[0]!; }
 
+  for (const a of game.recent()) game.warm.push(() => void sayingOf(a));
+
   // ---------------------------------------------------------------- quello che si vede
   function turn(a: AgentDoc, m: Me) { const d = today(a); if (m.day.d !== d) (m.day = { d, hands: 0, chases: 0, looks: [] }), dirty.add(a.id); if (m.saying.d !== d) m.saying = { d, said: null }; }
   function view(a: AgentDoc): SkyView {

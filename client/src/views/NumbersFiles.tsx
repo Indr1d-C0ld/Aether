@@ -3,8 +3,8 @@ import { useState } from "react";
 import { FORMATS, HOPS, LANGS, RULES, TOOLS, VICES, VOICES, type NetCard, type Sheet } from "../../../shared/numbers.ts";
 import { sfx } from "../audio.ts";
 import { playTune, sayDigit } from "../numbers-voice.ts";
-import { Until } from "./Travel.tsx";
 import { about, Choose, dayName, Groups, khz, Nothing, Postcard, Rare, turnAt, utcNow, type P } from "./NumbersBits.tsx";
+import { Until } from "./Bits.tsx";
 
 const STATE = { "in onda": "t-green", "solo vuoti": "t-amber", muta: "faint" } as const;
 export function Files(p: P) {

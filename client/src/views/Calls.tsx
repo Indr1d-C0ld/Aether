@@ -6,23 +6,23 @@ import { sfx } from "../audio.ts";
 import { drawRoom, ROOM_H, ROOM_SPOTS, ROOM_W, roomOf, type RoomSpot } from "../calls-art.ts";
 import { net } from "../net.ts";
 import { Pips } from "./AgencyBits.tsx";
-import { Live } from "./BenchBits.tsx";
 import type { Act, CeTab, P } from "./CallsBits.tsx";
 import { Dial, Jobs, Register, Room, Voices, type Draft } from "./CallsDesk.tsx";
 import { CallOver, CallPanel } from "./CallsLive.tsx";
 import { ShiftEnd, ShiftGame } from "./CallsShift.tsx";
-import { ActBtn, FaceImg, openPerson, phoneWanted } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { hhmm } from "./PhoneBits.tsx";
-import { Says, Until, type Say } from "./Travel.tsx";
+import { askedOf, openPerson, phoneWanted } from "../doors.ts";
+import { ActBtn, FaceImg, hhmm, Live, Says, Until, type Say } from "./Bits.tsx";
+import { glide } from "../hooks.ts";
 
 const TABS: Record<CeTab, string> = { quadro: "Quadro", chiama: "Chiama", incarichi: "Incarichi", voci: "Voci", stanza: "Stanza", registro: "Registro" };
 let lastTab: CeTab = "quadro";
 let draft: Draft = { pid: null, mask: "sbagliato", aim: "chiacchiera" };
 /** Da un'altra pagina: apre il centralino sulla scheda giusta, o con un numero già scelto. */
-export const openCalls = (ctx: DeckCtx, tab: string) => { if (tab in TABS) lastTab = tab as CeTab; ctx.go("calls"); };
+const arrive = (tab: string) => { if (tab in TABS) lastTab = tab as CeTab; };
 
 export function CallsPanel({ ctx }: { ctx: DeckCtx }) {
+  useState(() => { const t = askedOf("calls"); if (t) arrive(t); }); // la scheda chiesta da un'altra pagina, prima di leggerla
   const [v, setV] = useState<CallsView | null>(null);
   useState(() => { const pid = phoneWanted(); if (pid) (draft = { ...draft, pid }), (lastTab = "chiama"); }); // una volta sola, prima di leggere la scheda
   const [says, setSays] = useState<Say | null>(null);
@@ -110,7 +110,7 @@ function Board({ v, act, says, go }: P) {
   const off = v.now - Date.now();
   const look = roomOf(v);
   const hush = v.hush > v.now;
-  const down = (id: string) => () => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: "smooth" });
+  const down = (id: string) => () => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: glide() });
   const spots: Record<RoomSpot, [string, () => void]> = {
     quadro: ["Il quadro: un turno alle spine", down("ce-turno")], telefono: ["Il telefono: chiama qualcuno", () => go("chiama")], parete: ["La parete: la stanza e gli arredi", () => go("stanza")],
     nastro: ["Il registratore: il registro", () => go("registro")], finestra: ["La finestra: gli incarichi", () => go("incarichi")], linea: ["La cassetta della linea: gli attrezzi", () => go("stanza")],

@@ -5,9 +5,8 @@ import { COLORS, fits, FUEL_CR, MODEL_IDS, MODELS, MOD_IDS, MODS, PAIRS, paintCo
 import { sfx } from "../audio.ts";
 import { drawYard, YARD_H, YARD_W } from "../van-art.ts";
 import { CELL, cellX, drawVanRoom, ROOM_H, ROOM_W } from "../van-room.ts";
-import { Live } from "./BenchBits.tsx";
-import { Bar } from "./PhoneBits.tsx";
 import { liveryOf, paintSame, PieceImg, SignImg, StatBars, VanImg, type P } from "./VanBits.tsx";
+import { Bar, Live } from "./Bits.tsx";
 
 const sgn = (n: number) => (n > 0 ? `+${n}` : `${n}`);
 const Eff = ({ e }: { e: Partial<Record<StatId, number>> }) => <span className="fg-eff">{STAT_IDS.filter((k) => e[k]).map((k) => <small key={k} style={{ color: STATS[k].color }}>{`${STATS[k].label} ${sgn(e[k]!)}`}</small>)}</span>;

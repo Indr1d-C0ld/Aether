@@ -8,9 +8,8 @@ import { fmtCr } from "../../../shared/rules.ts";
 import { sfx } from "../audio.ts";
 import { BH, BW, liveBoard, paintBoard } from "../bench-board.ts";
 import { Pix } from "../pix.ts";
-import { Dev, GEM_TONE, Left, Live, Stars, Who, lookOf, type Act, type P } from "./BenchBits.tsx";
-import { Bar } from "./PhoneBits.tsx";
-import { fmtN } from "./Travel.tsx";
+import { Dev, GEM_TONE, Stars, Who, lookOf, type Act, type P } from "./BenchBits.tsx";
+import { Bar, fmtN, Left, Live } from "./Bits.tsx";
 
 export type Done = { u: UnitView; stars: number; says: string; gains: string[]; bad: boolean };
 const toneOf = (r: Reading | undefined) => (!r ? "" : r.old ? "old" : r.short || r.v === 0 ? "red" : r.v === 2 ? (r.rough ? "cyan" : "green") : "amber");

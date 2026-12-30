@@ -15,7 +15,7 @@ in una rete condivisa, dove i contratti pagano, il trace brucia e i log ricordan
 ![Licenza GPL 3](https://img.shields.io/badge/licenza-GPL--3.0-blue)
 ![Node 26](https://img.shields.io/badge/node-26-brightgreen)
 ![PWA](https://img.shields.io/badge/client-PWA-ff2bd6)
-![Versione 0.62.6](https://img.shields.io/badge/versione-0.62.6-39ff88)
+![Versione 0.62.7](https://img.shields.io/badge/versione-0.62.7-39ff88)
 [![Prove](https://github.com/Indr1d-C0ld/Aether/actions/workflows/prove.yml/badge.svg)](https://github.com/Indr1d-C0ld/Aether/actions/workflows/prove.yml)
 
 **Si gioca dal browser:** [timrouter.dns.army/aether](https://timrouter.dns.army/aether/) · novità nel [dev-log](#dev-log)
@@ -1277,6 +1277,7 @@ e si aggiorna a ogni modifica.
 
 | Versione | Data | Novità |
 |---|---|---|
+| 0.62.7 | 30 dicembre 2026 | Un pezzo alla volta: il gioco si apre scaricando un terzo di prima, tastiera e movimento ridotto rispettati dappertutto, le sfide della settimana si riprendono da dove erano |
 | 0.62.6 | 30 dicembre 2026 | Mano leggera: pagine molto più leggere, nessun tocco perso nelle BBS, le schede scelte restano dove le metti, e una crew senza chi la guida può sceglierne un'altra |
 | 0.62.5 | 29 dicembre 2026 | Chiavi di casa: la chiave si cambia dal gioco, «Esci» chiude la sessione anche sul server, gli altri dispositivi si chiudono con un tocco, e una crew non resta più senza guida |
 | 0.62.4 | 29 dicembre 2026 | Una volta sola: file, nastri, immagini, fascicoli e riscatti pagano una volta; contratti che chiedono il lavoro; un tetto unico per pagamenti e scambi; canali di crew riservati; nomi dei giocatori intatti in inglese |

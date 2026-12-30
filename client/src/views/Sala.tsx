@@ -6,22 +6,23 @@ import { MODES, OPEN_MAX, RANKS, type SalaReply, type SalaView } from "../../../
 import { sfx } from "../audio.ts";
 import { net } from "../net.ts";
 import { drawRoom, RM_H, RM_W, roomSpots } from "../sala-room.ts";
-import { Live } from "./BenchBits.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { hhmm } from "./PhoneBits.tsx";
 import { Archive, CaseSheet } from "./SalaArchive.tsx";
 import { Fit, Focus, Rare, type Act, type LsTab, type P, type Quiz } from "./SalaBits.tsx";
 import { Cork } from "./SalaCork.tsx";
 import { ChainTab, Night } from "./SalaNight.tsx";
 import { Report } from "./SalaReport.tsx";
-import { Says, Until, type Say } from "./Travel.tsx";
+import { hhmm, Live, Says, Until, type Say } from "./Bits.tsx";
+import { askedOf } from "../doors.ts";
+import { glide } from "../hooks.ts";
 
 const TABS: Record<LsTab, string> = { buste: "Buste", catena: "Catena", notte: "Notte", sughero: "Sughero", rapporto: "Rapporto", archivio: "Archivio" };
 let lastTab: LsTab = "buste", lastPid: string | null = null, lastSel: string | null = null;
 /** Da un'altra pagina: apre la Sala sulla scheda giusta, e sulla pratica giusta. */
-export const openSala = (ctx: DeckCtx, tab: string) => { const i = tab.indexOf(":"), t = i < 0 ? tab : tab.slice(0, i), id = i < 0 ? null : tab.slice(i + 1); if (t in TABS) { lastTab = t as LsTab; if (id) (lastSel = id), t !== "archivio" && (lastPid = id); } ctx.go("sala"); };
+const arrive = (tab: string) => { const i = tab.indexOf(":"), t = i < 0 ? tab : tab.slice(0, i), id = i < 0 ? null : tab.slice(i + 1); if (t in TABS) { lastTab = t as LsTab; if (id) (lastSel = id), t !== "archivio" && (lastPid = id); } };
 
 export function SalaPanel({ ctx }: { ctx: DeckCtx }) {
+  useState(() => { const t = askedOf("sala"); if (t) arrive(t); }); // la scheda chiesta da un'altra pagina, prima di leggerla
   const [v, setV] = useState<SalaView | null>(null), [says, setSays] = useState<Say | null>(null), [tab, setTab] = useState<LsTab>(lastTab), [pid, setPidS] = useState<string | null>(lastPid), [quiz, setQuiz] = useState<Quiz | null>(null), [got, setGot] = useState<SalaReply["got"]>(null), [drill, setDrill] = useState<SalaReply["drill"]>(null);
   const setPid = useCallback((id: string | null) => ((lastPid = id), setPidS(id), setQuiz(null), setSays(null)), []);
   const go = useCallback((t: LsTab, id?: string) => { sfx.sala("tasto"), (lastTab = t), (lastSel = null); if (id) setPid(id); setSays(null), setGot(null), setQuiz(null), setTab(t), document.querySelector(".main")?.scrollTo(0, 0); }, [setPid]);
@@ -50,7 +51,7 @@ function Mail(p: P) {
   const room = { hour: v.hour, w: v.w, city: v.home, chain: v.chain, letters: v.letters.length, open: openL.length, sent: v.practices.length - openL.length, pins: cards, hands: v.hands.length, arc: v.arc.length, focus: v.focus, mates: v.mates.map((m) => m.pid), warm: v.warm, coffee: v.coffee > v.now }, spot = (t: LsTab, label: string) => ({ id: t, ...roomSpots[t], label, onClick: () => go(t) });
   return (
     <>
-      <Live w={RM_W} h={RM_H} focus={250} label={`La Sala, a ${v.home}`} spots={[{ id: "buste", ...roomSpots.buste, label: "Le caselle della posta", onClick: () => { sfx.sala("busta"), document.querySelector(".ls-letters")?.scrollIntoView({ block: "start", behavior: "smooth" }); } }, spot("sughero", "Il sughero"), spot("catena", "La radio"), spot("notte", "Il rotolo"), spot("rapporto", "La macchina da scrivere"), spot("archivio", "Lo schedario"), { id: "gatto", ...roomSpots.gatto, label: "Il gatto", onClick: () => void act("cat").then((r) => r && sfx.sala("gatto")) }, { id: "caffe", ...roomSpots.caffe, label: "La caffettiera", onClick: () => void act("coffee").then((r) => r && sfx.sala("caffe")) }]} draw={(g, t) => drawRoom(g, room, t)} />
+      <Live w={RM_W} h={RM_H} focus={250} label={`La Sala, a ${v.home}`} spots={[{ id: "buste", ...roomSpots.buste, label: "Le caselle della posta", onClick: () => { sfx.sala("busta"), document.querySelector(".ls-letters")?.scrollIntoView({ block: "start", behavior: glide() }); } }, spot("sughero", "Il sughero"), spot("catena", "La radio"), spot("notte", "Il rotolo"), spot("rapporto", "La macchina da scrivere"), spot("archivio", "Lo schedario"), { id: "gatto", ...roomSpots.gatto, label: "Il gatto", onClick: () => void act("cat").then((r) => r && sfx.sala("gatto")) }, { id: "caffe", ...roomSpots.caffe, label: "La caffettiera", onClick: () => void act("coffee").then((r) => r && sfx.sala("caffe")) }]} draw={(g, t) => drawRoom(g, room, t)} />
       {says}<Focus {...p} />
       {!v.log.some((l) => l.text.startsWith("Rapporto")) && !v.practices.length && !v.past.length ? <section className="rg-sheet"><b>Come si lavora qui</b><p className="dim">Qualcuno, nell'aria, parla di nascosto. Una busta dice dove. Tu ascolti una notte alla volta, metti insieme chi chiama chi, da dove e perché, e alla fine scrivi un rapporto. Non serve avere ragione: serve sapere quanto si può averla.</p><small className="faint">Se è la prima volta, nello schedario c'è una valigetta con dodici lezioni.</small></section> : null}
       {openL.length ? <section><span className="spread"><span className="label">Sul tavolo</span><small className="dim">{`${openL.length} su ${OPEN_MAX}`}</small></span><ul className="ls-table">{openL.map((x) => <li key={x.id}><span><b className="nu-name">{x.city}</b><small>{MODES[x.mode].label}</small><small className="dim">{x.robotic ? "un apparecchio, a quanto pare" : x.stations.length ? `stazioni: ${x.stations.length} · prove: ${x.proofs.length}` : "ancora da ascoltare"}</small><small className="t-amber"><Until at={x.until} off={off} /></small></span><span className="rg-pills"><button className="btn small primary" onClick={() => go("notte", x.id)}>Ascolta</button>{x.heard.length ? <button className="btn small" onClick={() => go("sughero", x.id)}>Sughero</button> : null}{x.rolls ? <button className="btn small" onClick={() => go("rapporto", x.id)}>Rapporto</button> : <button className="btn small" onClick={() => void act("drop", { pid: x.id }).then((r) => r && sfx.sala("togli"))}>Rimettila a posto</button>}</span></li>)}</ul></section> : null}

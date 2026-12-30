@@ -4,7 +4,7 @@ import { PH, PW, type Author, type Pic, type PhotoView, type Reply } from "../..
 import { useDeveloped } from "../develop.ts";
 import type { Blip } from "../photo-art.ts";
 import type { DeckCtx } from "./Deck.tsx";
-import { FaceImg } from "./Crowd.tsx";
+import { FaceImg } from "./Bits.tsx";
 
 export type Act = (cmd: string, more?: Record<string, unknown>) => Promise<Reply | null>;
 export type P = { v: PhotoView; act: Act; says: ReactNode; ctx: DeckCtx };
@@ -44,14 +44,5 @@ export function Snap({ pic, covered = null, label, spots, className = "", onClic
 }
 /** Il volto di chi ha pubblicato: gli abitanti hanno il loro ritratto, i giocatori l'iniziale. */
 export const Ava = ({ who }: { who: Author }) => (who.face ? <FaceImg face={who.face} /> : <span className={`ph-ava ${who.mine ? "mine" : ""}`} aria-hidden="true">{who.handle.slice(0, 1).toUpperCase()}</span>);
-export const hhmm = (h: number) => `${String(Math.floor(h) % 24).padStart(2, "0")}:${String(Math.floor((h % 1) * 60)).padStart(2, "0")}`;
-export const starRow = (n: number) => "★".repeat(n) + "☆".repeat(Math.max(0, 5 - n));
-export const Bar = ({ label, v, max, tone, note }: { label: string; v: number; max: number; tone: string; note: string }) => (
-  <div className="rf-meter">
-    <span>{label}</span>
-    <i aria-hidden="true"><b className={tone} style={{ width: `${Math.max(0, Math.min(100, (v / Math.max(1, max)) * 100))}%` }} /></i>
-    <small className="faint">{note}</small>
-  </div>
-);
 /** Che cosa si vede, detto a chi la foto non la vede. */
 export const KIND: Record<Pic["k"], string> = { strada: "Una strada", bottega: "L'interno di una bottega", stanza: "Una stanza di lavoro", finestrino: "Il paesaggio dal finestrino", tavolo: "Un tavolo, da vicino", cielo: "I tetti e il cielo", tessere: "Quattro fototessere in due" };

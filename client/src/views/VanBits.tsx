@@ -8,7 +8,7 @@ import { loadBaseMap, MAP_H, MAP_STYLES, MAP_W } from "../pixel.ts";
 import { signLogo, vanSide, type Livery } from "../van-art.ts";
 import { CELL, drawPiece, PIECE_H } from "../van-room.ts";
 import type { DeckCtx } from "./Deck.tsx";
-import { Tiny } from "./Travel.tsx";
+import { Tiny } from "./Bits.tsx";
 
 export type Act = (cmd: string, more?: Record<string, unknown>) => Promise<FurgoReply | null>;
 export type FgTab = "cortile" | "strade" | "veglie" | "interni" | "carrozzeria" | "rivista" | "registro";

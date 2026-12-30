@@ -4,10 +4,9 @@ import { fmtCr } from "../../../shared/rules.ts";
 import type { Land } from "../../../shared/travel.ts";
 import { JOB_KIND, MODELS, ROADS, SENSES, SENSE_IDS, SPOTS, type JobKind, type ModelId, type SpotId } from "../../../shared/van.ts";
 import { sfx } from "../audio.ts";
-import { Bar } from "./PhoneBits.tsx";
-import { fmtN } from "./Travel.tsx";
 import { LAND_NAME, RoadMap, secs, SpeedTrace, Trace, type P } from "./VanBits.tsx";
 import { driveRows } from "./VanDrive.tsx";
+import { Bar, fmtN } from "./Bits.tsx";
 
 const pct = (a: number, b: number) => (b ? `${Math.round((a / b) * 100)}%` : "—");
 const HOW = { guida: "al volante", calma: "con calma", traghetto: "in traghetto" } as const;

@@ -2,9 +2,9 @@
 import type { ReactNode } from "react";
 import { DOCS, JOBS, OUTFITS, TRICKS, doubtWord, solidWord, type AliasReply, type AliasView, type AliasView2, type Guise, type Who } from "../../../shared/alias.ts";
 import { AIC, drawAliasIcon } from "../alias-art.ts";
-import { FaceImg, openPerson } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { Tiny } from "./Travel.tsx";
+import { openPerson } from "../doors.ts";
+import { FaceImg, Tiny } from "./Bits.tsx";
 
 export type Act = (cmd: string, more?: Record<string, unknown>) => Promise<AliasReply | null>;
 export type DvTab = "camerino" | "fascicolo" | "uscite" | "facce" | "registro";

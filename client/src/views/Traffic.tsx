@@ -7,23 +7,24 @@ import { setTrafficVol, sfx, trafficVol } from "../audio.ts";
 import { net } from "../net.ts";
 import { atticSpots, AT_H, AT_W, drawAttic, drawKit, TG_H, TG_W } from "../traffic-room.ts";
 import { drawHook, drawScope, HK_H, HK_W, nearest, SC, toKm, toneOf, ZOOMS, type ScopeView } from "../traffic-scope.ts";
-import { Live } from "./BenchBits.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { hhmm } from "./PhoneBits.tsx";
 import { Archive, CaseSheet } from "./TrafficArchive.tsx";
 import { Face, kmOf, nameOf, num, Pills, Rare, sideOf, toward, useBusy, type Act, type P, type TfTab } from "./TrafficBits.tsx";
 import { Notebook } from "./TrafficBook.tsx";
 import { Cases } from "./TrafficCases.tsx";
 import { Roofs } from "./TrafficRoofs.tsx";
 import { Skylight } from "./TrafficWindow.tsx";
-import { Says, Tiny, Until, type Say } from "./Travel.tsx";
+import { hhmm, Live, Says, Tiny, Until, type Say } from "./Bits.tsx";
+import { askedOf } from "../doors.ts";
+import { glide } from "../hooks.ts";
 
 const TABS: Record<TfTab, string> = { schermo: "Schermo", finestra: "Finestra", quaderno: "Quaderno", indagini: "Indagini", tetti: "Tetti", archivio: "Archivio" };
 let lastTab: TfTab = "schermo", lastSel: Partial<Record<TfTab, string | null>> = {};
 /** Da un'altra pagina: apre il traffico sulla scheda giusta, e sulla cosa giusta. */
-export const openTraffic = (ctx: DeckCtx, tab: string) => { const i = tab.indexOf(":"), t = i < 0 ? tab : tab.slice(0, i); if (t in TABS) { lastTab = t as TfTab; if (i > 0) lastSel = { ...lastSel, [t]: tab.slice(i + 1) }; } ctx.go("traffic"); };
+const arrive = (tab: string) => { const i = tab.indexOf(":"), t = i < 0 ? tab : tab.slice(0, i); if (t in TABS) { lastTab = t as TfTab; if (i > 0) lastSel = { ...lastSel, [t]: tab.slice(i + 1) }; } };
 
 export function TrafficPanel({ ctx }: { ctx: DeckCtx }) {
+  useState(() => { const t = askedOf("traffic"); if (t) arrive(t); }); // la scheda chiesta da un'altra pagina, prima di leggerla
   const [v, setV] = useState<TrafficView | null>(null), [says, setSays] = useState<Say | null>(null), [tab, setTab] = useState<TfTab>(lastTab), [sel, setSel] = useState<string | null>(lastSel[lastTab] ?? null), [hook, setHook] = useState<Hook | null>(null), [got, setGot] = useState<TrafficReply["got"]>(null), [at, setAt] = useState(Date.now());
   const put = useCallback((x: TrafficView) => (setV(x), setAt(Date.now())), []), pick = useCallback((id: string | null) => setSel((lastSel[lastTab] = id)), []);
   const go = useCallback((t: TfTab, id?: string) => { sfx.traffic("tasto"), (lastTab = t), id && (lastSel = { ...lastSel, [t]: id }), setSel(lastSel[t] ?? null), setSays(null), setGot(null), setHook(null), setTab(t), document.querySelector(".main")?.scrollTo(0, 0); }, []);
@@ -66,7 +67,7 @@ function Scope(p: P) {
   const tap = (e: PointerEvent<HTMLDivElement>) => { const r = e.currentTarget.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * SC, y = ((e.clientY - r.top) / r.height) * SC, n = nearest(view, x, y); if (n) return choose(n); pick(null); const km = toKm(range, x, y); if (v.rig.echo && v.echoes.some((q) => Math.hypot(q.x - km[0], q.y - km[1]) < Math.max(4, range / 28))) setPing(km), sfx.traffic("eco"); else setPing(null); };
   const list = useMemo(() => v.blips.filter((x) => passes(f, x)).sort((a, c) => Number(c.sos) - Number(a.sos) || Number(c.watch) - Number(a.watch) || kmOf(a) - kmOf(c)), [v.blips, f]), step = (d: 1 | -1) => { if (!list.length) return; const i = list.findIndex((x) => x.bid === sel); choose(list[(i < 0 ? (d > 0 ? 0 : list.length - 1) : i + d + list.length) % list.length]!); };
   const dots = useMemo(() => v.blips.slice(0, 40).map((x) => [x.x / 300, x.y / 300, toneOf(x)] as [number, number, string]), [v.blips]), room = { hour: v.hour, w: v.w, city: v.sky, gear: v.gear, dots, hang: v.watch.filter((w) => w.model && w.livery).slice(0, 4).map((w) => ({ model: w.model!, livery: w.livery! })), pins: [v.home, ...v.skies.filter((c) => c !== v.home)].map((c) => v.towns.find((t) => t.city === c)).filter((t) => t !== undefined).map((t) => ({ lat: t.lat, lon: t.lon, own: true })), photos: v.photos.filter((x) => x.keep).concat(v.photos.filter((x) => !x.keep)).slice(0, 5).map((x) => x.model), cases: v.cases.filter((c) => c.open).length, arc: v.arc.length, watch: v.watch.length, night: Boolean(v.night && !v.night.ready), guard: Boolean(v.guard && !v.guard.hid), sos: Boolean(v.sos && !v.sos.done), sky: v.blips.filter((x) => x.model && kmOf(x) < 150).map((x) => x.model!) };
-  if (!room.sky.length) room.sky = ["airone", "rondone", "maestrale"]; const spot = (t: TfTab, label: string) => ({ id: t, ...atticSpots[t], label, onClick: () => (t === "schermo" ? wall.current?.scrollIntoView({ block: "center", behavior: "smooth" }) : go(t)) }), jam = v.jam && !v.cases.some((c) => c.kind === "macchia" && !c.verdict);
+  if (!room.sky.length) room.sky = ["airone", "rondone", "maestrale"]; const spot = (t: TfTab, label: string) => ({ id: t, ...atticSpots[t], label, onClick: () => (t === "schermo" ? wall.current?.scrollIntoView({ block: "center", behavior: glide() }) : go(t)) }), jam = v.jam && !v.cases.some((c) => c.kind === "macchia" && !c.verdict);
   return (
     <>
       <Live w={AT_W} h={AT_H} focus={240} label={`La soffitta, a ${v.home}`} spots={[spot("schermo", "Lo schermo tondo"), spot("finestra", "Il lucernario"), spot("quaderno", "Il quaderno"), spot("indagini", "I fascicoli"), spot("tetti", "La carta dei tetti"), spot("archivio", "Lo scaffale")]} draw={(g, t) => drawAttic(g, room, t)} />

@@ -4,9 +4,9 @@ import { BOUTS_DAY, complete, HAND, MOVES, MOVE_IDS, ROUNDS, shapeOf, STYLES, ty
 import { sfx } from "../audio.ts";
 import { drawMove, MO_H, MO_W } from "../robot-moves.ts";
 import { drawRing, RI_H, RI_W, type RingView } from "../robot-ring.ts";
-import { FaceImg } from "./Crowd.tsx";
 import { Bars, Bust, PieceCard, type P } from "./RobotBits.tsx";
-import { Tiny, Until } from "./Travel.tsx";
+import { FaceImg, Tiny, Until } from "./Bits.tsx";
+import { glide } from "../hooks.ts";
 
 const SAY: Record<string, string> = { studio: "Si studiano.", spinto: "Una spinta, e un'asse di meno.", travolto: "Travolto dalla rincorsa!", vuoto: "Spinge il vuoto, e barcolla.", agganciato: "Agganciato: perde l'equilibrio.", sfondata: "La parata non basta: sfondata.", parata: "Parata piena.", muso: "Muso contro muso, nessuno cede.", forza: "Spingono tutti e due: vince chi è più forte.", braccio: "Braccio contro braccio." };
 const HOW = { ring: "fuori dalla pedana", terra: "a terra", punti: "ai punti" };
@@ -23,7 +23,7 @@ export function League(p: P) {
       {says}
       <dl className="rg-tiles"><div><dt>posizione</dt><dd>{`${v.rank}ª`}</dd><small className="faint">{v.pts === 1 ? "un punto" : `${v.pts} punti`}</small></div><div><dt>incontri di oggi</dt><dd>{`${v.bouts} su ${BOUTS_DAY}`}</dd></div><div><dt>la settimana finisce fra</dt><dd><Until at={v.week.until} off={off} /></dd>{v.week.last ? <small className="faint">{`la scorsa: ${v.week.last}ª`}</small> : null}</div></dl>
       {r ? <section className="rg-sheet rb-rival"><Bust s={shapeOf(r.body, "sereno")} k={1.5} label={r.name} /><div><span className="spread"><b>{r.name}</b>{r.beaten ? <small className="t-green">già battuto</small> : null}</span><span className="rb-owner">{r.face ? <FaceImg face={r.face} /> : null}<small className="dim">{r.real ? `il robot di ${r.owner}` : `${r.owner}, ${r.city}`}</small></span><p><b className="t-cyan">{STYLES[r.style].label}</b> <span className="dim">{STYLES[r.style].note}</span></p><Bars s={r.specs} was={undefined} /><button className="btn primary ob-big" disabled={!can} onClick={() => void act("fight", { id: r.id }).then((x) => x && (sfx.robot("gong"), document.querySelector(".main")?.scrollTo(0, 0)))}>Sul ring</button>{can ? null : <small className="t-amber">{v.out || v.run ? "Adesso è fuori." : !v.bouts ? "Per oggi il ring è chiuso." : !complete(v.body) ? "Gli manca un pezzo." : "È scarico: dagli il tempo di riprendersi."}</small>}</div></section> : <p className="dim">Tre punti a chi batti per la prima volta, uno alle rivincite. Tocca un avversario per guardarlo bene.</p>}
-      <ol className="rb-league">{rows.map((x, i) => <li key={x.id} className={x.id === "io" ? "me" : ""}><button disabled={!x.x} aria-pressed={pick === x.id} className={pick === x.id ? "on" : ""} onClick={() => (sfx.robot("tasto"), setPick(x.id), document.querySelector(".main")?.scrollTo({ top: 0, behavior: "smooth" }))}><b className={i < 3 ? "t-amber" : "faint"}>{i + 1}</b><Bust s={x.x ? shapeOf(x.x.body, "sereno") : shapeOf(v.body, v.mood)} k={0.5} /><span><b>{x.name}</b><small className="dim">{x.owner}</small></span>{x.x?.real ? <small className="chip violet">vero</small> : null}{x.x?.beaten ? <small className="t-green">battuto</small> : null}<b>{x.pts}</b></button></li>)}</ol>
+      <ol className="rb-league">{rows.map((x, i) => <li key={x.id} className={x.id === "io" ? "me" : ""}><button disabled={!x.x} aria-pressed={pick === x.id} className={pick === x.id ? "on" : ""} onClick={() => (sfx.robot("tasto"), setPick(x.id), document.querySelector(".main")?.scrollTo({ top: 0, behavior: glide() }))}><b className={i < 3 ? "t-amber" : "faint"}>{i + 1}</b><Bust s={x.x ? shapeOf(x.x.body, "sereno") : shapeOf(v.body, v.mood)} k={0.5} /><span><b>{x.name}</b><small className="dim">{x.owner}</small></span>{x.x?.real ? <small className="chip violet">vero</small> : null}{x.x?.beaten ? <small className="t-green">battuto</small> : null}<b>{x.pts}</b></button></li>)}</ol>
     </>
   );
 }

@@ -11,12 +11,11 @@ import { drawMondo, satIcon, spotOf, WM_H, WM_W } from "../orbit-pic.ts";
 import { drawQsl, QSL_H, QSL_W } from "../orbit-art.ts";
 import { CLOUDY } from "../sky-art.ts";
 import type { DomeView } from "../sky-dome.ts";
-import { Live } from "./BenchBits.tsx";
 import type { DeckCtx } from "./Deck.tsx";
 import { Inbox } from "./OrbitMail.tsx";
 import { Album, Dead, Nest, Numbers } from "./OrbitNight.tsx";
-import { hhmm } from "./PhoneBits.tsx";
-import { Says, Tiny, Until, type Say } from "./Travel.tsx";
+import { hhmm, Live, Says, Tiny, Until, type Say } from "./Bits.tsx";
+import { askedOf } from "../doors.ts";
 
 export type ObTab = "tetto" | "cupola" | "mondo" | "ricevuti" | "numeri" | "spenti" | "rondine" | "album";
 const TABS: Record<ObTab, string> = { tetto: "Il tetto", cupola: "Punta l'antenna", mondo: "Chi sta girando", ricevuti: "Ricevuti", numeri: "Numeri", spenti: "Spenti", rondine: "La Rondine", album: "Album" };
@@ -24,7 +23,7 @@ export type Act = (cmd: string, more?: Record<string, unknown>) => Promise<OrbRe
 export type P = { v: OrbView; act: Act; says: ReactNode; go: (t: ObTab) => void; ctx: DeckCtx; off: number };
 let lastTab: ObTab = "tetto";
 /** Da un'altra pagina: apre le orbite sulla scheda giusta. */
-export const openOrbit = (ctx: DeckCtx, tab: string) => { if (tab in TABS) lastTab = tab as ObTab; ctx.go("orbit"); };
+const arrive = (tab: string) => { if (tab in TABS) lastTab = tab as ObTab; };
 /** Il nome di un satellite: quello che gli ha dato chi l'ha svegliato, se c'è. */
 export const nameIn = (v: OrbView, id: SatId) => v.dead.find((d) => d.sat === id)?.adopted?.name ?? SATS[id].label;
 export const clockAt = (v: OrbView, ms: number) => hhmm((((v.hour + (ms - v.now) / 3600_000) % 24) + 24) % 24);
@@ -36,6 +35,7 @@ const rose = (az: number) => ROSE[Math.round(az / 45) % 8]!;
 export const domeOf = (v: OrbView): DomeView => ({ city: v.site.city, hour: v.hour, sun: v.sun, moon: v.moon, sky: v.w, cloud: v.w === "sereno" && v.cloud > 0.3 ? "cirri" : CLOUDY[v.w], sight: null, spot: 0, seed: v.site.city.length * 13, wind: 8 });
 
 export function OrbitPanel({ ctx }: { ctx: DeckCtx }) {
+  useState(() => { const t = askedOf("orbit"); if (t) arrive(t); }); // la scheda chiesta da un'altra pagina, prima di leggerla
   const [v, setV] = useState<OrbView | null>(null);
   const [says, setSays] = useState<Say | null>(null);
   const [tab, setTab] = useState<ObTab>(lastTab);

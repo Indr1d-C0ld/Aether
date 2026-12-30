@@ -9,8 +9,9 @@ import { fmtCr } from "../../../shared/rules.ts";
 import { net } from "../net.ts";
 import { sfx } from "../audio.ts";
 import { PLACE_H, drawPlace } from "../place-art.ts";
-import { openPerson } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
+import { openPerson } from "../doors.ts";
+import { dialogRef } from "../hooks.ts";
 
 const hh = (h: number) => `${String(h % 24).padStart(2, "0")}:00`;
 
@@ -260,7 +261,7 @@ export function ReadButton({ f, inside }: { f: FileView; inside: boolean }) {
       {/* fuori dal pannello, che ha gli angoli tagliati e la taglierebbe */}
       {doc ? createPortal(
         <div className="who-back" onClick={(e) => e.target === e.currentTarget && close()}>
-          <div className="panel who-sheet" role="dialog" aria-label={doc.title}>
+          <div ref={dialogRef} className="panel who-sheet" role="dialog" aria-label={doc.title}>
             <div className="panel-head">
               <span className="label">{doc.kind}</span>
               <button className="btn small" onClick={close} aria-label="Chiudi">

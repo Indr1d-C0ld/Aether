@@ -8,19 +8,18 @@ import { net } from "../net.ts";
 import { Bar, Card, Ico, type Act, type DvTab, type P } from "./AliasBits.tsx";
 import { Creation, File } from "./AliasFile.tsx";
 import { Ending, Outing } from "./AliasLive.tsx";
-import { Live } from "./BenchBits.tsx";
 import { Grade, Stars3 } from "./CourtBits.tsx";
-import { ActBtn, FaceImg, ago } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { hhmm } from "./PhoneBits.tsx";
-import { fmtN, Says, type Say } from "./Travel.tsx";
+import { ActBtn, ago, FaceImg, fmtN, hhmm, Live, Says, type Say } from "./Bits.tsx";
+import { askedOf } from "../doors.ts";
 
 const TABS: Record<DvTab, string> = { camerino: "Camerino", fascicolo: "Fascicolo", uscite: "Uscite", facce: "Due facce", registro: "Registro" };
 let lastTab: DvTab = "camerino";
 /** Da un'altra pagina: apre le identità sulla scheda giusta. */
-export const openAlias = (ctx: DeckCtx, tab: string) => { if (tab in TABS) lastTab = tab as DvTab; ctx.go("alias"); };
+const arrive = (tab: string) => { if (tab in TABS) lastTab = tab as DvTab; };
 
 export function AliasPanel({ ctx }: { ctx: DeckCtx }) {
+  useState(() => { const t = askedOf("alias"); if (t) arrive(t); }); // la scheda chiesta da un'altra pagina, prima di leggerla
   const [v, setV] = useState<AliasView2 | null>(null);
   const [says, setSays] = useState<Say | null>(null);
   const [tab, setTab] = useState<DvTab>(lastTab);

@@ -5,6 +5,7 @@ import { fmtCr } from "../../../shared/rules.ts";
 import { sfx } from "../audio.ts";
 import { Dev, GEM_TONE, Stars, lookOf, nameOf, type P } from "./BenchBits.tsx";
 import { Custom } from "./BenchWork.tsx";
+import { glide } from "../hooks.ts";
 
 type Which = "tutti" | "vivi" | "rotti";
 const WHICH: Record<Which, string> = { tutti: "Tutto", vivi: "Funziona", rotti: "Da riparare" };
@@ -43,7 +44,7 @@ function Detail({ u, v, act, open, close }: { u: UnitView; close: () => void } &
   const m = modelById.get(u.model)!;
   const [paint, setPaint] = useState(false);
   const box = useRef<HTMLElement>(null);
-  useEffect(() => void box.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }), []);
+  useEffect(() => void box.current?.scrollIntoView({ block: "nearest", behavior: glide() }), []);
   const [pid, setPid] = useState("");
   const seeks = v.seeks.filter((s) => s.model === u.model && u.stars >= 3);
   const ok = async (cmd: string, more: Record<string, unknown>, end = false) => { const d = await act(cmd, { unit: u.id, ...more }); if (!d) return; cmd === "sell" ? sfx.cash() : cmd === "use" ? sfx.bench("acceso") : sfx.ok(); if (end) close(); };

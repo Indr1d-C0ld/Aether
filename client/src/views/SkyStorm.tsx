@@ -5,9 +5,8 @@ import { fmtCr } from "../../../shared/rules.ts";
 import { cellAt, CH_TURNS, CH_W, chaseScore, coreDist, DENTS, FILM, HANDS, PROBES, reach, shotOf } from "../../../shared/sky.ts";
 import { sfx } from "../audio.ts";
 import { CACCIA_H, CACCIA_W, CX, CY, drawCaccia, VISTA } from "../sky-art.ts";
-import { Live } from "./BenchBits.tsx";
 import { hazard, Level, Wx, type P } from "./Sky.tsx";
-import { useWide } from "./Travel.tsx";
+import { Live, useWide } from "./Bits.tsx";
 
 export function Hunt({ v, act, says }: P) {
   const c = v.chase, f = v.chaseFrom, on = Boolean(c && !c.over), [seen, setSeen] = useState(false);

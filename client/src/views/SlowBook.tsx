@@ -5,11 +5,11 @@ import { FLAWS, KINDS, MODES, RANKS, RULES, type CaseCard, type StCard } from ".
 import { sfx } from "../audio.ts";
 import { drawMap, mapX, mapY, NM_H, NM_W } from "../numbers-map.ts";
 import { CASE_IDS, drawCase, ST_H, ST_W } from "../slow-room.ts";
-import { Live } from "./BenchBits.tsx";
-import { openPerson } from "./Crowd.tsx";
 import { turnAt } from "./NumbersBits.tsx";
 import { khz, Rare, Station, useBusy, when, type P } from "./SlowBits.tsx";
-import { Tiny, Until } from "./Travel.tsx";
+import { openPerson } from "../doors.ts";
+import { Live, Tiny, Until } from "./Bits.tsx";
+import { glide } from "../hooks.ts";
 
 export const CaseSheet = ({ c, fresh = false }: { c: CaseCard; fresh?: boolean }) => (
   <section className="nu-case"><Tiny w={ST_W} h={ST_H} k={2} paint={drawCase} id={`${c.id}|1`} /><div>{fresh ? <small className="nu-new">una busta nuova, nei faldoni</small> : null}<span className="spread"><b>{c.title}</b><small>{c.years}</small></span>
@@ -24,7 +24,7 @@ export function Book(p: P) {
         <dl className="rg-tiles small">{Object.entries(v.book).map(([k, n]) => <div key={k}><dt>{k}</dt><dd>{n.toLocaleString(NUM_LOCALE)}</dd></div>)}</dl></section>
       {s ? <Where key={s.id} {...p} s={s} /> : null}
       <section><span className="spread"><span className="label">Le stazioni ricevute</span><small className="dim">{v.stations.length === 1 ? "una" : v.stations.length}</small></span>
-        {v.stations.length ? <ul className="nu-wall sl-wall">{v.stations.map((x) => <li key={x.id}><button className={x.id === st ? "on" : ""} aria-pressed={x.id === st} onClick={() => (sfx.slow("foglio"), setSt(x.id), document.querySelector(".main")?.scrollTo({ top: 0, behavior: "smooth" }))}><Station s={x} /><b>{x.call || "senza nominativo"}</b><Rare g={x.grade} /><small className={x.city ? "t-green" : "dim"}>{x.city ?? x.place ?? (x.cands ? `${x.cands} città possibili` : "chissà dove")}</small></button></li>)}</ul> : <p className="dim">Ogni stazione ricevuta lascia una cartolina: il suo difetto, i suoi orari, e forse la sua città.</p>}</section>
+        {v.stations.length ? <ul className="nu-wall sl-wall">{v.stations.map((x) => <li key={x.id}><button className={x.id === st ? "on" : ""} aria-pressed={x.id === st} onClick={() => (sfx.slow("foglio"), setSt(x.id), document.querySelector(".main")?.scrollTo({ top: 0, behavior: glide() }))}><Station s={x} /><b>{x.call || "senza nominativo"}</b><Rare g={x.grade} /><small className={x.city ? "t-green" : "dim"}>{x.city ?? x.place ?? (x.cands ? `${x.cands} città possibili` : "chissà dove")}</small></button></li>)}</ul> : <p className="dim">Ogni stazione ricevuta lascia una cartolina: il suo difetto, i suoi orari, e forse la sua città.</p>}</section>
       <section><span className="spread"><span className="label">I casi veri</span><small className="dim">{`${v.cases.length} buste su ${v.casesAll}`}</small></span><p className="dim">Qui il gioco si ferma. Queste cose sono successe, e dove non si sa si dice che non si sa.</p>
         {c ? <CaseSheet c={c} /> : null}
         <ul className="nu-cases">{CASE_IDS.map((id) => { const x = v.cases.find((q) => q.id === id); return <li key={id}><button disabled={!x} className={on === id ? "on" : ""} aria-pressed={on === id} onClick={() => (sfx.slow("busta"), setOn(on === id ? null : id))}><Tiny w={ST_W} h={ST_H} k={1} paint={drawCase} id={`${id}|${x ? 1 : 0}`} /><small className={x ? "" : "faint"}>{x ? x.title : "busta chiusa"}</small></button></li>; })}</ul></section>

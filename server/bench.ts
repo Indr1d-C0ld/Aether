@@ -29,7 +29,7 @@ type Job = { id: string; pid: string; kind: JobKind; text: string; pay: number; 
 type Seek = { id: string; pid: string; model: ModelId; text: string; pay: number; done: boolean };
 type Me = {
   tools: Tool[]; gear: Gear[]; parts: Partial<Record<PartKind, number>>; jobs: Job[]; shelf: Unit[]; know: Record<ModelId, number>; sign: string; setup: Record<SetKey, string>; owned: string[]; seq: number; book: BenchBook;
-  day: { d: number; offers: Offer[]; taken: number; bought: string[]; hag: Record<string, number>; hagN: number; dump: number; uses: number; sold: number; seeks: Seek[] }; week: { n: number; min: number | null } | null; last: WeekView["last"];
+  day: { d: number; offers: Offer[]; taken: number; bought: string[]; hag: Record<string, number>; hagN: number; dump: number; uses: number; sold: number; seeks: Seek[] }; week: { n: number; min: number | null; /** la sfida rimessa nella scatola: si riprende da dov'era, sbagli compresi */ kept?: Job } | null; last: WeekView["last"];
 };
 type State = { me: Record<string, Me>; week: Record<string, Record<string, number>> };
 
@@ -483,7 +483,7 @@ export function installBench(game: Game, crowd: ReturnType<typeof installCrowd>,
       const j = m.jobs.find((x) => x.id === p.id);
       if (!j) return no("questo lavoro non c'è più");
       m.jobs = m.jobs.filter((x) => x !== j);
-      if (j.week !== undefined) { m.week = null; return reply(a, { says: "La sfida torna nella scatola. Fino a lunedì si può ricominciare da capo." }); }
+      if (j.week !== undefined) { m.week = { n: j.week, min: null, kept: j }; return reply(a, { says: "La sfida torna nella scatola, così com'è adesso. Fino a lunedì la ritrovi lì." }); }
       const r = residentById.get(j.pid)!;
       if (j.tag) on.tag?.(a, j.tag, false);
       return reply(a, { says: "L'hai restituito così com'era. Meglio dirlo subito che fra tre giorni.", gains: people.met(a, r.id) ? apply(a, m, r, { trust: -1 }) : [] });
@@ -492,6 +492,11 @@ export function installBench(game: Game, crowd: ReturnType<typeof installCrowd>,
       const w = weekN();
       if (m.week?.n === w && m.week.min !== null) return no("questa settimana hai già consegnato");
       if (m.jobs.some((j) => j.week === w)) return no("è già sul tuo banco");
+      const kept = m.week?.n === w ? m.week.kept : undefined;
+      if (kept) {
+        m.week = { n: w, min: null }, m.jobs.push(kept);
+        return reply(a, { says: "La scatola è come l'avevi lasciata: il tempo e gli sbagli di prima contano ancora." }, kept.unit);
+      }
       const unit = build(m, weekModel(w), 3, hash(`sfida:${w}:guasti`), { from: "sfida" });
       m.week = { n: w, min: null };
       m.jobs.push({ id: `j${m.seq}`, pid: RESIDENTS[hash(`gi:${w}`) % RESIDENTS.length]!.id, kind: "ripara", text: "Lo stesso apparecchio, gli stessi guasti, per tutti. Vince chi ci mette meno.", pay: 0, due: (Math.floor((now() / DAY + 3) / 7) * 7 + 4) * DAY, wish: null, unit, week: w });

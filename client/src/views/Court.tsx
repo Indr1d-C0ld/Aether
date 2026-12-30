@@ -6,23 +6,22 @@ import { JUDGES, JUDGE_IDS, LAWYERS, type CaseView, type CourtReply, type CourtV
 import { sfx } from "../audio.ts";
 import { drawHall, HALL_H, HALL_SPOTS, HALL_W, hallSeed, type HallSpot } from "../court-art.ts";
 import { net } from "../net.ts";
-import { Left, Live } from "./BenchBits.tsx";
 import { Docs, Grade, Person, type Act, type P, type TbTab } from "./CourtBits.tsx";
 import { CasePage } from "./CourtCase.tsx";
 import { Hearing, Verdict } from "./CourtLive.tsx";
-import { ActBtn, FaceImg, ago } from "./Crowd.tsx";
 import type { DeckCtx } from "./Deck.tsx";
-import { hhmm } from "./PhoneBits.tsx";
-import { fmtN, Says, type Say } from "./Travel.tsx";
 import { RAW } from "../i18n.ts";
+import { ActBtn, ago, FaceImg, fmtN, hhmm, Left, Live, Says, type Say } from "./Bits.tsx";
+import { askedOf } from "../doors.ts";
 
 const TABS: Record<Exclude<TbTab, "causa">, string> = { corridoio: "Corridoio", bacheca: "Bacheca", giuria: "Giuria", registro: "Registro" };
 let lastTab: TbTab = "corridoio";
 let lastCase: string | null = null;
 /** Da un'altra pagina: apre il tribunale sulla scheda giusta, o sulla propria causa. */
-export const openCourt = (ctx: DeckCtx, tab: string) => { if (tab in TABS || tab === "causa") (lastTab = tab as TbTab), (lastCase = tab === "causa" ? "mio" : null); ctx.go("court"); };
+const arrive = (tab: string) => { if (tab in TABS || tab === "causa") (lastTab = tab as TbTab), (lastCase = tab === "causa" ? "mio" : null); };
 
 export function CourtPanel({ ctx }: { ctx: DeckCtx }) {
+  useState(() => { const t = askedOf("court"); if (t) arrive(t); }); // la scheda chiesta da un'altra pagina, prima di leggerla
   const [v, setV] = useState<CourtView | null>(null);
   const [says, setSays] = useState<Say | null>(null);
   const [tab, setTab] = useState<TbTab>(lastTab);
