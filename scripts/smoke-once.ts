@@ -45,13 +45,16 @@ game.clockForce = "giorno";
 // ---- quello che c'è in un file si scopre una volta
 {
   const a = mk("Copione"), n = [...game.nodes.values()].find((x: any) => ["lab", "corp"].includes(x.kind) && !x.hidden && !x.inner && game.tierOf(x) >= 2 && x.files.some((f: any) => f.value >= 4 && !f.loot && !f.cache && !f.deleted)) as any;
-  const f = n.files.find((q: any) => q.value >= 4 && !q.loot && !q.cache && !q.deleted), op = inside(a, n), c0 = a.credits;
+  const f = n.files.find((q: any) => q.value >= 4 && !q.loot && !q.cache && !q.deleted), c0 = a.credits;
+  let op = inside(a, n), why = "";
   op.decrypted?.add?.(f.id);
+  // il mondo intanto va avanti, e qualcosa può far cadere il collegamento: ci si ricollega e si continua
+  const copy = () => { let r = act(a, "copy", { fileId: f.id }); if (!r.ok) { why = r.error ?? ""; act(a, "disconnect"), (clock.t += MIN), (op = inside(a, n)), op.decrypted?.add?.(f.id), (r = act(a, "copy", { fileId: f.id })); } return r.ok; };
   let copies = 0, found = 0;
-  const go = (times: number) => { for (let i = 0; i < times; i += 1) { if (!act(a, "copy", { fileId: f.id }).ok) break; copies += 1, work(op); for (const st of a.storage) if (st.content) found += 1, act(a, "leak", { key: st.key, use: st.content.kind === "research" ? "rival" : "press" }); a.storage = []; } };
+  const go = (times: number) => { for (let i = 0; i < times; i += 1) { if (!copy()) break; copies += 1, work(op); for (const st of a.storage) if (st.content) found += 1, act(a, "leak", { key: st.key, use: st.content.kind === "research" ? "rival" : "press" }); a.storage = []; } };
   go(40);
   const once = found, gain = a.credits - c0;
-  check("ricopiare lo stesso file non fa trovare un altro segreto", copies === 40 && once <= 1 && gain <= 3000, { copies, once, gain });
+  check("ricopiare lo stesso file non fa trovare un altro segreto", copies === 40 && once <= 1 && gain <= 3000, { copies, once, gain, why });
   act(a, "disconnect");
 }
 
@@ -128,7 +131,9 @@ game.clockForce = "giorno";
     for (let i = 0; i < 6; i += 1) {
       const x = S.meOf(a).takes.find((q: any) => q.key === key);
       if (!x || !act(a, "slow", { cmd: "bin", id: x.id }).ok) break;
-      const y = take(sig);
+      // con un segnale debole ogni tanto arriva solo neve: si riprova, come farebbe chi gioca
+      let y: any = null;
+      for (let k = 0; k < 80 && !y; k += 1) y = take(sig);
       if (!y) break;
       back += 1;
       if (act(a, "slow", { cmd: "fate", id: y.id, pick: "pubblica" }).ok) again += 1;

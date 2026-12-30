@@ -24,7 +24,7 @@ export const DEVLOG: DevEntry[] = [
     en: {
       title: "One piece at a time",
       items: [
-        "The game opens much sooner: at the start it downloads about a third of what it used to, and each page arrives the first time you open it. After that it stays on your device.",
+        "The game opens much sooner: at the start it downloads about a third less than it used to (the English texts still arrive all at once), and each page arrives the first time you open it. After that it stays on your device.",
         "If a new version comes out while you're playing, the deck reloads by itself and takes you back to the tab you wanted to open.",
         "Whoever logs in first after a server restart waits much less.",
         "With the keyboard you can now always see where you are. When a person's card, a shop or a document opens, Tab stays inside it, and closing it takes you back to where you were.",

@@ -412,7 +412,7 @@ Prove: `scripts/smoke-integrity.ts` (guasti, salvataggi, conti) e `scripts/smoke
 
 ## Pagine a pezzi e tastiera (0.62.7)
 
-**Ogni pagina è un file a sé.** `later()` (`client/src/later.ts`) scarica un componente alla prima apertura; `Deck.tsx` tiene l'elenco in `PAGES`. Compressi, l'ingresso pesa 173 KB e la pagina Oggi, con tutto quello che le serve, 496: prima erano 1.415 per chiunque. Passando sopra una scheda, o arrivandoci con Tab, il suo pezzo si chiede in anticipo; console, mappa, bacheca e posta si chiedono da sé dopo due secondi e mezzo.
+**Ogni pagina è un file a sé.** `later()` (`client/src/later.ts`) scarica un componente alla prima apertura; `Deck.tsx` tiene l'elenco in `PAGES`. Compressi, l'ingresso pesa 173 KB e la pagina Oggi, con tutto quello che le serve, 496: prima erano 1.415 per chiunque. In inglese si aggiunge il catalogo, 1,1 MB ancora in un pezzo solo. Passando sopra una scheda, o arrivandoci con Tab, il suo pezzo si chiede in anticipo; console, mappa, bacheca e posta si chiedono da sé dopo due secondi e mezzo.
 
 **Una pagina non importa un'altra pagina.** Basta un `import` per rimettere insieme due pezzi. Per mandare qualcuno altrove si usa `client/src/doors.ts` (`openAt(ctx, "sky", "carta")`; la pagina legge `askedOf` quando si apre), e i pezzi piccoli in comune stanno in `client/src/views/Bits.tsx`, che non carica disegni. `smoke-limits` pesa l'ingresso e fallisce sopra i 230 KB.
 
