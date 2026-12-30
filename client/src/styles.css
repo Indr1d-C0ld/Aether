@@ -92,13 +92,18 @@ textarea {
   outline: none;
   min-height: 40px;
 }
-/* dove si trova la tastiera: si vede solo a chi la usa. Chi ha un segno suo lo tiene */
+/* dove si trova la tastiera: si vede solo a chi la usa. Sta dentro il bordo, perché fuori lo taglierebbero gli angoli
+   dei pulsanti (clip-path) e i riquadri che scorrono. Chi ha un segno suo lo tiene */
 :where(a, button, summary, [role="button"], [tabindex]):focus-visible {
   outline: 2px solid var(--amber);
-  outline-offset: 2px;
-}
-:where(.nav, .tabs, .toasts) button:focus-visible {
   outline-offset: -2px;
+}
+:where(.btn, .faction-card):focus-visible {
+  outline-offset: -4px;
+}
+/* sul pieno l'ambra non si stacca: lì il segno è scuro */
+:where(.btn.primary):focus-visible {
+  outline-color: var(--void);
 }
 .who-sheet:focus-visible {
   outline: none;

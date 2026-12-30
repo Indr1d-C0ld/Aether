@@ -1,6 +1,7 @@
 // Il mondo non perde e non raddoppia niente: errori del disco, riavvii nel momento sbagliato, storni, settimane che finiscono
 // mentre qualcuno non c'è, archivi pieni. Tutto in memoria, senza rete, con lo stesso salvataggio del server.
 // Uso: node scripts/smoke-integrity.ts
+import { SHOW_MIN, airing } from "../shared/orbit.ts";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -463,6 +464,19 @@ const wire = (game: any, who: any, bank: any, to: string, amount: number, opId: 
   check("anche il caso freddo si riapre com'era", none && again.ok && c1?.id === c0.id, [none, again.ok, c0.id, c1?.id]);
 }
 
+// ---- una trasmissione si copia dal primo secondo, e fino a un minuto dopo la fine
+{
+  const g = open("onda.db").game, x: any = g.createAgent("Ascoltatore", "red"), clock = Date.now;
+  x.credits = 5000, x.xp = 9000;
+  const orbit = (t: number, p: object) => { Date.now = () => t; try { return g.act(x.id, "orbit", p); } finally { Date.now = clock; } };
+  const q = airing("marea", clock()), from = q.from + 2 * 3600_000, end = from + SHOW_MIN * 60_000, got: boolean[] = [];
+  for (const [i, late] of [[0, 5_000 - SHOW_MIN * 60_000], [1, 30_000], [2, 90_000]] as const) {
+    const day = i * 2 * 3600_000, heard = orbit(from + day + 4_000, { cmd: "listen", id: "marea" });
+    got.push(orbit(end + day + late, { cmd: "copy", id: "marea", groups: heard.data?.groups }).ok);
+  }
+  check("una trasmissione si copia dal primo secondo e fino a un minuto dopo la fine", got.join() === "true,true,false", got);
+}
+
 // ---- le carte di Oggi portano sulla sotto-scheda giusta: la pagina arriva dopo, e deve sapere che cosa le è stato chiesto
 {
   const read = (f: string) => readFileSync(new URL(`../${f}`, import.meta.url), "utf8");
@@ -475,6 +489,14 @@ const wire = (game: any, who: any, bank: any, to: string, amount: number, opId: 
   });
   check("ogni carta di Oggi trova la sua sotto-scheda", !bad.length && today.includes("openAt(ctx, view as ViewId, tab)"), bad);
 }
+
+// ---- il segno della tastiera sta dentro i pulsanti: fuori lo taglierebbero gli angoli (clip-path)
+{
+  const css = readFileSync(new URL("../client/src/styles.css", import.meta.url), "utf8");
+  const inside = [...css.matchAll(/^:where\([^{]*\):focus-visible \{([^}]*)\}/gm)].map((m) => Number(m[1]!.match(/outline-offset: (-?\d+)px/)?.[1])).filter((n) => !Number.isNaN(n));
+  check("il segno della tastiera sta dentro i pulsanti", inside.length === 2 && inside.every((n) => n < 0) && /:where\(\.btn, [^)]*\):focus-visible \{\s*outline-offset: -4px/.test(css), inside);
+}
+
 rmSync(dir, { recursive: true, force: true });
 console.log(fails.length ? `\n${fails.length} prove fallite` : "\nTutto a posto");
 process.exit(fails.length ? 1 : 0);

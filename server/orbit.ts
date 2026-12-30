@@ -342,7 +342,7 @@ export function installOrbit(game: Game, w: { crowd: ReturnType<typeof installCr
       }
       case "copy": {
         if (!has(STATIONS, p.id)) return no("quella stazione non esiste");
-        const q = airing(p.id, now() - 60_000), st = stepOf(m, p.id), l = p.groups;
+        const on = airing(p.id, now()), q = on.on ? on : airing(p.id, now() - 60_000), st = stepOf(m, p.id), l = p.groups; // finita da meno di un minuto vale ancora
         if (!q.on) return no("la trasmissione è finita");
         if (m.copied[p.id] === q.from || st >= SHEETS) return no("questo l'hai già copiato");
         if (!Array.isArray(l) || l.length !== GROUPS || !l.every((x) => typeof x === "string" && /^\d{0,5}$/.test(x))) return no("il foglietto è illeggibile");

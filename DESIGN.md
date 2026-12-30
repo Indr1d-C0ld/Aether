@@ -420,7 +420,7 @@ Prove: `scripts/smoke-integrity.ts` (guasti, salvataggi, conti) e `scripts/smoke
 
 **I conti lunghi all'avvio.** Un modulo che ha un conto uguale per tutti e lento mette i suoi passi in `game.warm`; il server li fa a bocconi da pochi millesimi appena è in ascolto. Oggi ci sono le foto di ieri e di oggi, e cielo, traffico e orbite delle città di chi ha giocato negli ultimi tre giorni (`game.recent()`). Primo battito più prima apertura di Oggi: da circa 1,5 secondi a circa 0,6.
 
-**Tastiera.** Il segno del fuoco è una regola sola in `styles.css`, con peso zero: chi ne ha uno suo lo tiene. Una finestra sopra la pagina prende `ref={dialogRef}` (`hooks.ts`): riceve il fuoco, Tab non ne esce, e alla chiusura si torna sul pulsante di prima.
+**Tastiera.** Il segno del fuoco è una regola sola in `styles.css`, con peso zero: chi ne ha uno suo lo tiene. Sta sempre dentro il bordo (`outline-offset` negativo), perché fuori lo taglierebbero gli angoli dei pulsanti e i riquadri che scorrono; sui pulsanti pieni è scuro. Si controlla sull'immagine: lo stile calcolato dice che c'è anche quando non si vede. Una finestra sopra la pagina prende `ref={dialogRef}` (`hooks.ts`): riceve il fuoco, Tab non ne esce, e alla chiusura si torna sul pulsante di prima.
 
 **Meno movimento.** Con `prefers-reduced-motion` ogni animazione CSS arriva subito alla fine. Nel codice si usano `calm()` per le scene e `glide()` per gli scorrimenti. I minigiochi si muovono lo stesso: il movimento è il gioco.
 

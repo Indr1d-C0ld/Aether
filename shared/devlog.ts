@@ -19,6 +19,7 @@ export const DEVLOG: DevEntry[] = [
       "Se nel sistema hai scelto di ridurre le animazioni, il deck lo rispetta dappertutto: niente lampeggi, cielo e mappa fermi, pagine che non scorrono da sole. I minigiochi si muovono ancora.",
       "La sfida della settimana al banco e il caso freddo dell'agenzia si possono mettere via e riprendere, ma restano come li hai lasciati, tempo e sbagli compresi. Prima ricominciavano da zero.",
       "Una commissione o una taglia scade sempre: in un caso raro poteva restare in bacheca per sempre, con i tuoi crediti bloccati.",
+      "Orbite: i numeri copiati nel primo minuto di una trasmissione valgono. Prima il gioco rispondeva che era già finita.",
     ],
     en: {
       title: "One piece at a time",
@@ -30,6 +31,7 @@ export const DEVLOG: DevEntry[] = [
         "If you've chosen to reduce motion on your system, the deck respects it everywhere: no blinking, still sky and map, pages that don't scroll by themselves. Minigames still move.",
         "The bench's weekly challenge and the agency's cold case can be put away and picked up again, but they stay as you left them, time and mistakes included. They used to start over from zero.",
         "A commission or a bounty always expires: in a rare case it could stay on the board forever, with your credits locked in.",
+        "Orbits: numbers copied in the first minute of a broadcast now count. The game used to say it was already over.",
       ],
     },
   },
